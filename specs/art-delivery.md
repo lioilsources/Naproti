@@ -2,7 +2,7 @@
 
 **version: 1** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7 · kontroluje `naproti art qa` (M1) · objednávka `docs/art-requests.md`
 
-Dodávka je vstup pro `naproti art qa` a `naproti art pack`. Vyrábí ji session @L40S v repu `NaprotiArt`;
+Dodávka je vstup pro `naproti art qa` a `naproti art pack`. Vyrábí ji session @L40S v repu `Naproti-content`;
 appka ji nikdy nečte přímo, jen balíček (`specs/pack.md`).
 
 ## Strom
@@ -22,7 +22,7 @@ delivery/<world>/
 ```
 
 - `<world>` je id z `content/games/catalog.yaml` → `worlds` (`farma` první). Průvodci jdou jako `delivery/guides/`.
-- `<id>` je id postavy z `NaprotiArt/content/worlds/<world>/cast.yaml`; role a tým nese obsazení.
+- `<id>` je id postavy z `Naproti-content/content/worlds/<world>/cast.yaml`; role a tým nese obsazení.
 - Snímky číslované od `0001`, čtyři číslice, bez děr.
 - `<type>` kostky: `d4, d6, d8, d10, d12, d20, color`. Stěny `face_1` … `face_<n>`; u barevné `face_1..6` v pořadí
   barev z `tuning.yaml` (přijde s `dice_kit`).
@@ -66,4 +66,4 @@ nový seed, nejvýš 3 pokusy, pak ruční fronta (hlásí @L40S přes PromoClow
 
 ## Změny
 
-Změna formátu = vyšší `version` tady i v `NaprotiArt` a nová objednávka.
+Změna formátu = vyšší `version` tady i v `Naproti-content` a nová objednávka.

@@ -4,7 +4,7 @@
 Mobilní appka (Flutter, iOS a Android) s 50 hrami pro dva na jednom zařízení: telefon nebo tablet leží
 na stole, hráči sedí naproti sobě a každý vidí hru ze svého pohledu. Cílovka 5–10 let a rodič.
 Zadání: `Prompts/00-NAPROTI_PLAN.md` (plán 00 se nemění; přírůstky `01-…`). Postup: `plans/PROGRESS.md`.
-Grafiku vyrábí session @L40S v repu `NaprotiArt`; tady jen objednávka, formát a `naproti art qa|pack`.
+Grafiku vyrábí session @L40S v repu `Naproti-content`; tady jen objednávka, formát a `naproti art qa|pack`.
 
 ## Build a test
 ```
@@ -44,6 +44,8 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - Nástroje v Go, žádný bash (R14).
 
 ## Odchylky
+- Art repo se jmenuje `Naproti-content` (plán píše `NaprotiArt`); obě repa jsou public (plán 16, otázka 6: rozhodl Ol1n).
+  Každý push je publikace: žádné LAN adresy, domovské cesty, názvy svazků, e-maily, klíče (`public-repo.md`).
 - Odchylka od lang.md / flutter.md (l10n přes ARB): texty jdou z `i18n/*.json` přes generovanou tabulku `tr()`
   v `shared_gen`, ne přes ARB a `gen-l10n`. Důvod: čtou je i čisté balíčky a sady mimo `BuildContext` (stejně jako GTT).
 - Appka používá `WidgetsApp` bez Material; ikony kreslí kód (`Glyph`), hra jde ovládat bez čtení.

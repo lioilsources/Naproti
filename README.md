@@ -36,4 +36,4 @@ Testy a gate před pushem: viz [`CLAUDE.md`](CLAUDE.md).
 
 ## Licence
 
-Kód je soukromý do vydání (plán 16, otázka 6).
+Repo je veřejné. Grafika a obsah světů žijí v [`Naproti-content`](https://github.com/lioilsources/Naproti-content).

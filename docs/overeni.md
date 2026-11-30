@@ -15,7 +15,7 @@ Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-11-3
 | 4.8 | perspektivní vrstva stolu drží 60 fps | totéž měření (deska kreslená přes `Canvas.transform` s perspektivní maticí) | čeká na Ol1na |
 | 4.6 | Android `immersiveSticky` | nastaveno (`TableDevice.enter`), zámek na výšku v manifestu | čeká na zkoušku na zařízení |
 | 4.6 | iOS gesta od hran | `TableViewController` v `AppDelegate.swift`: `preferredScreenEdgesDeferringSystemGestures = .all`, skrytý home indikátor a status bar; storyboard ho používá | čeká na zkoušku na zařízení |
-| 11.8 | workflow, WAI první/poslední snímek, Blender, TTS, kapacita L40S | otázky jsou v `docs/art-requests.md`; `NaprotiArt` zatím neexistuje | čeká na @L40S |
+| 11.8 | workflow, WAI první/poslední snímek, Blender, TTS, kapacita L40S | otázky jsou v objednávce (`docs/art-requests.md`, PR do `Naproti-content`) | čeká na @L40S |
 | 11.6 | dekódování WebP ve Flutteru | změří se v M1 na prvním balíčku | todo (M1) |
 | 12 | `flutter_soloud` | zvuk přichází v M1 | todo (M1) |
 | 5.4 | varianty nových her ve dvou zdrojích | u každé nové hry ve specifikaci | průběžně |

@@ -26,7 +26,7 @@ items:
   - {id: M0-S8, milestone: M0, name: "Galerie; Dáma se zástupnou grafikou v režimech naproti, solo, loutky", size: L, status: hotovo,
      started: 2026-11-30T14:15, done: 2026-11-30T14:37, evidence: "tg_dama/test/game_test.dart (tah ťuknutím na nakloněné desce, odpověď průvodce); flutter analyze"}
   - {id: M0-S9, milestone: M0, name: "specs/pack.md, specs/art-delivery.md, objednávka pro @L40S se style checkem Farmy", size: M, status: wip,
-     started: 2026-11-30T14:42, evidence: "docs/art-requests.md; chybí PR do NaprotiArt (repo neexistuje)"}
+     started: 2026-11-30T14:42, evidence: "docs/art-requests.md; PR s objednávkou v lioilsources/Naproti-content"}
   # ---------- M0 – Kostra (acceptance)
   - {id: M0-A1, milestone: M0, name: "dva lidé dohrají partii dámy naproti sobě na telefonu i tabletu", size: M, status: todo}
   - {id: M0-A2, milestone: M0, name: "vektory GTT dama projdou přes adaptér", size: S, status: hotovo,

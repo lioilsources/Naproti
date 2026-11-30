@@ -1,7 +1,7 @@
 # Objednávka grafiky pro @L40S
 
-**Stav:** návrh k odeslání. Cíl je `NaprotiArt/docs/art-requests.md` jako PR (NAPROTI_PLAN 11.8); repo `NaprotiArt`
-zatím neexistuje, zakládá ho session @L40S. Do té doby platí tato kopie. Závazné je to, co stojí v objednávce.
+**Stav:** odesláno jako PR do `lioilsources/Naproti-content` → `docs/art-requests.md` (NAPROTI_PLAN 11.8).
+Závazná je verze v `Naproti-content`; tahle kopie slouží kódovací session.
 
 Appka dnes kreslí všechno z kódu (figurky L0: tvar s očima v barvě týmu a znakem role). Hotová grafika přichází po
 celých světech přes balíčky (`specs/pack.md`) a nahrazuje zástupnou kresbu tam, kde existuje.
@@ -88,5 +88,5 @@ Asi 900 vět na jazyk (texty dodá kódovací session v `i18n/`), jméno souboru
 
 | Krok | Stav |
 |---|---|
-| 0 style check Farmy | čeká na založení `NaprotiArt` a odeslání objednávky |
+| 0 style check Farmy | objednávka odeslána, čeká na @L40S |
 | 1–5 | todo |

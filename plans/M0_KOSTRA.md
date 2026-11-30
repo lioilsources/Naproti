@@ -14,7 +14,7 @@ Rozpis milníku M0 z NAPROTI_PLAN kap. 15 do položek `plans/progress.yaml`.
 | M0-S6 | houpačka (`TableProjection`, `SeesawController`) s přepínačem obou variant figurek | testy projekce; Galerie: „Figurky k majiteli / k hráči na tahu" |
 | M0-S7 | potlačení gest od hran, zámek na výšku, obrazovka nezhasíná | `TableDevice`, `TableViewController`; zkouška na zařízení |
 | M0-S8 | Galerie; Dáma se zástupnou grafikou v režimech `naproti`, `solo`, `loutky` | widget testy `tg_dama/test/game_test.dart` |
-| M0-S9 | `specs/pack.md`, `specs/art-delivery.md`, objednávka pro @L40S se style checkem Farmy | soubory; PR do `NaprotiArt` |
+| M0-S9 | `specs/pack.md`, `specs/art-delivery.md`, objednávka pro @L40S se style checkem Farmy | soubory; PR do `Naproti-content` |
 
 ## Akceptace
 
