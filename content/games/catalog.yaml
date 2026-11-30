@@ -1,0 +1,69 @@
+# Shelf of games (NAPROTI_PLAN 5.1, 5.2). `naproti gen` turns it into GameId, gameCatalog.
+# turns: T turn-based, TF turn-based with physics, S simultaneous, R realtime.
+# hidden: peek (PeekHand/PeekCup), blind (draw from the opponent's backs), open (open variant); 4.4.
+# source: gtt = rules vendored from GTT (6.3), new = spec from scratch. minutes = target length.
+
+guides: [sova, lisak, zajic, bobr, veverka]
+
+engines:
+  - {id: board, guide: sova}
+  - {id: cards, guide: lisak}
+  - {id: dice, guide: zajic}
+  - {id: flick, guide: bobr}
+  - {id: sport, guide: bobr}
+  - {id: arcade, guide: veverka}
+  - {id: puzzle, guide: veverka}
+
+worlds: [farma, dzungle, ocean, vesmir, dino, hrad, cukrarna, led, zahrada, hrackarna]
+
+games:
+  - {id: dama, engine: board, turns: T, hidden: [], source: gtt, min_age: 6, minutes: 8}
+  - {id: mlyn, engine: board, turns: T, hidden: [], source: gtt, min_age: 6, minutes: 6}
+  - {id: piskvorky, engine: board, turns: T, hidden: [], source: gtt, min_age: 5, minutes: 5}
+  - {id: ctyri, engine: board, turns: T, hidden: [], source: gtt, min_age: 5, minutes: 4}
+  - {id: reversi, engine: board, turns: T, hidden: [], source: gtt, min_age: 7, minutes: 6}
+  - {id: ovecky, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 5}
+  - {id: sachy, engine: board, turns: T, hidden: [], source: gtt, min_age: 7, minutes: 8}
+  - {id: vrhcaby, engine: board, turns: T, hidden: [], source: new, min_age: 8, minutes: 8}
+  - {id: clovece, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 8}
+  - {id: mankala, engine: board, turns: T, hidden: [], source: new, min_age: 6, minutes: 5}
+  - {id: zajic, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: halma, engine: board, turns: T, hidden: [], source: new, min_age: 7, minutes: 8}
+  - {id: tecky, engine: board, turns: T, hidden: [], source: new, min_age: 6, minutes: 5}
+  - {id: zebriky, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: sirky, engine: board, turns: T, hidden: [], source: gtt, min_age: 6, minutes: 2}
+  - {id: pexeso, engine: cards, turns: T, hidden: [], source: new, min_age: 5, minutes: 5}
+  - {id: postreh, engine: cards, turns: S, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: prebijena, engine: cards, turns: S, hidden: [], source: new, min_age: 5, minutes: 5}
+  - {id: prsi, engine: cards, turns: T, hidden: [peek], source: gtt, min_age: 6, minutes: 5}
+  - {id: petr, engine: cards, turns: T, hidden: [peek, blind], source: new, min_age: 5, minutes: 4}
+  - {id: kvarteto, engine: cards, turns: T, hidden: [peek], source: new, min_age: 6, minutes: 6}
+  - {id: rychlik, engine: cards, turns: S, hidden: [open], source: new, min_age: 7, minutes: 4}
+  - {id: placacka, engine: cards, turns: S, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: domino, engine: cards, turns: T, hidden: [peek, open], source: new, min_age: 6, minutes: 6}
+  - {id: kostky, engine: dice, turns: T, hidden: [], source: gtt, min_age: 7, minutes: 8}
+  - {id: machacek, engine: dice, turns: T, hidden: [peek], source: new, min_age: 7, minutes: 6}
+  - {id: prase, engine: dice, turns: T, hidden: [], source: gtt, min_age: 6, minutes: 4}
+  - {id: desetitisic, engine: dice, turns: T, hidden: [], source: gtt, min_age: 8, minutes: 8}
+  - {id: trefa, engine: dice, turns: T, hidden: [], source: new, min_age: 6, minutes: 5}
+  - {id: sneci, engine: dice, turns: T, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: krabicka, engine: dice, turns: T, hidden: [], source: new, min_age: 6, minutes: 5}
+  - {id: hokej, engine: sport, turns: R, hidden: [], source: gtt, min_age: 5, minutes: 4}
+  - {id: kulicky, engine: flick, turns: TF, hidden: [], source: gtt, min_age: 5, minutes: 4}
+  - {id: cara, engine: flick, turns: TF, hidden: [], source: gtt, min_age: 5, minutes: 4}
+  - {id: kulecnik, engine: flick, turns: TF, hidden: [], source: gtt, min_age: 8, minutes: 8}
+  - {id: bowling, engine: sport, turns: TF, hidden: [], source: gtt, min_age: 5, minutes: 6}
+  - {id: minigolf, engine: sport, turns: TF, hidden: [], source: gtt, min_age: 6, minutes: 7}
+  - {id: sipky, engine: sport, turns: TF, hidden: [], source: gtt, min_age: 7, minutes: 6}
+  - {id: soupana, engine: flick, turns: TF, hidden: [], source: new, min_age: 6, minutes: 5}
+  - {id: knofliky, engine: flick, turns: TF, hidden: [], source: new, min_age: 6, minutes: 6}
+  - {id: pinkani, engine: sport, turns: R, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: petanque, engine: flick, turns: TF, hidden: [], source: new, min_age: 6, minutes: 6}
+  - {id: blechy, engine: flick, turns: TF, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: plechovky, engine: sport, turns: TF, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: krtek, engine: arcade, turns: S, hidden: [], source: gtt, min_age: 5, minutes: 2}
+  - {id: posuvne, engine: puzzle, turns: S, hidden: [], source: gtt, min_age: 7, minutes: 4}
+  - {id: had, engine: arcade, turns: R, hidden: [], source: gtt, min_age: 7, minutes: 4}
+  - {id: kdodriv, engine: arcade, turns: S, hidden: [], source: new, min_age: 5, minutes: 4}
+  - {id: pretahovana, engine: arcade, turns: S, hidden: [], source: new, min_age: 5, minutes: 2}
+  - {id: rybky, engine: arcade, turns: S, hidden: [], source: new, min_age: 5, minutes: 2}

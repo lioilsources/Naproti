@@ -1,0 +1,198 @@
+import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_kit/table_kit.dart';
+import 'package:tg_dama/tg_dama.dart';
+
+import 'bench.dart';
+
+/// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
+final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit)> playableGames = {
+  GameId.dama: (setup, onExit) => DamaGame(setup: setup, onExit: onExit),
+};
+
+/// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.
+class Gallery extends StatefulWidget {
+  const Gallery({super.key, required this.tuning, required this.locale});
+
+  final Tuning tuning;
+  final String locale;
+
+  @override
+  State<Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<Gallery> {
+  SeatMode _mode = SeatMode.naproti;
+  WorldId _world = WorldId.farma;
+  int _seed = 1, _level = 3;
+  TiltFigures _tilt = TiltFigures.owner;
+  bool _noSwing = false;
+
+  String t(MessageKey k, [Map<String, Object> a = const {}]) => tr(widget.locale, k, a);
+
+  TableSetup get _setup => TableSetup(
+    tuning: widget.tuning,
+    locale: widget.locale,
+    mode: _mode,
+    seed: _seed,
+    aiLevel: _level,
+    world: _world,
+    tiltFigures: _tilt,
+    noSwing: _noSwing || MediaQuery.of(context).disableAnimations,
+  );
+
+  void _open(Widget Function(BuildContext) page) =>
+      Navigator.of(context).push(PageRouteBuilder<void>(pageBuilder: (context, _, _) => page(context)));
+
+  @override
+  Widget build(BuildContext context) {
+    final pad = MediaQuery.of(context).padding;
+    return ColoredBox(
+      color: const Color(Tokens.colorUiBackground),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(Tokens.spaceMd, pad.top + Tokens.spaceMd, Tokens.spaceMd, pad.bottom),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              t(MessageKey.galleryTitle),
+              style: const TextStyle(fontSize: Tokens.fontXl, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: Tokens.spaceSm),
+            Wrap(
+              spacing: Tokens.spaceSm,
+              runSpacing: Tokens.spaceSm,
+              children: [
+                for (final m in SeatMode.values)
+                  _Chip(
+                    label: t(switch (m) {
+                      SeatMode.naproti => MessageKey.seatsNaproti,
+                      SeatMode.solo => MessageKey.seatsSolo,
+                      SeatMode.loutky => MessageKey.seatsLoutky,
+                    }),
+                    on: _mode == m,
+                    onTap: () => setState(() => _mode = m),
+                  ),
+                _Chip(
+                  label: '${t(MessageKey.galleryWorld)}: ${t(MessageKey.values.byName('world${_cap(_world.id)}'))}',
+                  on: true,
+                  onTap: () => setState(() => _world = WorldId.values[(_world.index + 1) % WorldId.values.length]),
+                ),
+                _Chip(label: '${t(MessageKey.gallerySeed)}: $_seed', on: true, onTap: () => setState(() => _seed++)),
+                _Chip(
+                  label: '${t(MessageKey.galleryLevel)}: $_level',
+                  on: true,
+                  onTap: () => setState(() => _level = _level % 5 + 1),
+                ),
+                _Chip(
+                  label: t(_tilt == TiltFigures.owner ? MessageKey.galleryTiltOwner : MessageKey.galleryTiltTurn),
+                  on: true,
+                  onTap: () => setState(() => _tilt = TiltFigures.values[(_tilt.index + 1) % 2]),
+                ),
+                _Chip(
+                  label: t(MessageKey.galleryNoSwing),
+                  on: _noSwing,
+                  onTap: () => setState(() => _noSwing = !_noSwing),
+                ),
+                _Chip(
+                  label: t(MessageKey.galleryBench),
+                  on: true,
+                  onTap: () => _open((_) => BenchScreen(setup: _setup)),
+                ),
+              ],
+            ),
+            const SizedBox(height: Tokens.spaceMd),
+            Expanded(
+              child: GridView.count(
+                crossAxisCount: 3,
+                mainAxisSpacing: Tokens.spaceSm,
+                crossAxisSpacing: Tokens.spaceSm,
+                childAspectRatio: 1.2,
+                children: [
+                  for (final g in gameCatalog.values)
+                    _GameTile(
+                      name: t(MessageKey.values.byName('game${_cap(g.id.id)}')),
+                      meta: g,
+                      onTap: playableGames.containsKey(g.id)
+                          ? () {
+                              final setup = _setup;
+                              _open((ctx) => playableGames[g.id]!(setup, () => Navigator.of(ctx).pop()));
+                            }
+                          : null,
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String _cap(String id) => id[0].toUpperCase() + id.substring(1);
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.on, required this.onTap});
+
+  final String label;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      padding: const EdgeInsets.symmetric(horizontal: Tokens.spaceMd, vertical: Tokens.spaceSm),
+      decoration: BoxDecoration(
+        color: Color(on ? Tokens.colorUiApronActive : Tokens.colorUiButton),
+        borderRadius: BorderRadius.circular(Tokens.radiusMd),
+      ),
+      child: Text(label),
+    ),
+  );
+}
+
+class _GameTile extends StatelessWidget {
+  const _GameTile({required this.name, required this.meta, this.onTap});
+
+  final String name;
+  final GameMeta meta;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.all(Tokens.spaceSm),
+      decoration: BoxDecoration(
+        color: Color(onTap != null ? Tokens.colorUiApron : Tokens.colorGalleryMissing),
+        borderRadius: BorderRadius.circular(Tokens.radiusMd),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Flexible(
+            child: Text(
+              name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: Color(onTap != null ? Tokens.colorUiText : Tokens.colorUiTextMuted),
+              ),
+            ),
+          ),
+          const Spacer(),
+          Text(
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            '${meta.engine.id} · ${meta.turns.name.toUpperCase()} · ${meta.minAge}+',
+            style: const TextStyle(fontSize: Tokens.fontSm, color: Color(Tokens.colorUiTextMuted)),
+          ),
+        ],
+      ),
+    ),
+  );
+}

@@ -1,0 +1,35 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:naproti/src/gallery.dart';
+import 'package:shared_gen/shared_gen.dart';
+
+void main() {
+  testWidgets('Gallery lists all 50 catalog games, only playable ones open', (tester) async {
+    tester.view.physicalSize = const Size(400, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      WidgetsApp(
+        color: const Color(0xFF000000),
+        pageRouteBuilder: <T>(s, b) => PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
+        home: Gallery(tuning: defaultTuning, locale: 'cs'),
+      ),
+    );
+    expect(gameCatalog, hasLength(50));
+    expect(find.text(tr('cs', MessageKey.gameDama)), findsOneWidget);
+    expect(find.text(tr('cs', MessageKey.gamePexeso)), findsOneWidget);
+    expect(playableGames.keys, [GameId.dama]);
+  });
+
+  test('every game and world has a name in every locale', () {
+    for (final loc in messageLocales) {
+      for (final g in GameId.values) {
+        final key = MessageKey.values.byName('game${g.id[0].toUpperCase()}${g.id.substring(1)}');
+        expect(tr(loc, key), isNotEmpty);
+      }
+      for (final w in WorldId.values) {
+        expect(MessageKey.values.byName('world${w.id[0].toUpperCase()}${w.id.substring(1)}'), isNotNull);
+      }
+    }
+  });
+}

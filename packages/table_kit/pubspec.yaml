@@ -1,0 +1,22 @@
+name: table_kit
+description: The two-sided table (NAPROTI_PLAN 4) - layout, SeatTransform, TableProjection (seesaw), SeatPointerRouter, aprons, pause, result, draw, tick loop.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_gen:
+    path: ../shared_gen
+  table_api:
+    path: ../table_api
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

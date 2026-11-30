@@ -1,0 +1,28 @@
+# Reaction table of the director (NAPROTI_PLAN 7.3). Games only add rows.
+# Roles: actor, victim, team_of_actor, team_of_victim, guide, pair_adjacent.
+captured:
+  actor:          {clip: hit, bubble: star, sfx: capture}
+  victim:         {clip: sad, then: poof}
+  team_of_actor:  {clip: cheer, max: 2}
+  team_of_victim: {bubble: sweat, max: 1}
+  guide:          {line: capture, chance: 30}
+  priority: 8
+promoted:
+  actor:          {clip: cheer, bubble: crown}
+  priority: 7
+nearWin:
+  team_of_actor:  {clip: cheer, bubble: trophy, max: 3}
+  priority: 6
+moved:
+  actor:          {clip: hop}
+  priority: 2
+turnPassed:
+  team_of_actor:  {clip: wave, max: 1}
+  priority: 3
+won:
+  team_of_actor:  {clip: cheer, bubble: trophy}
+  team_of_victim: {clip: sad}
+  priority: 9
+idle:               # 8–15 s nobody plays
+  pair_adjacent:  {clip: talk, bubbles: [question, heart], babble: true}
+  priority: 1

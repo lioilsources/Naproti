@@ -1,0 +1,53 @@
+# Naproti
+
+## Účel
+Mobilní appka (Flutter, iOS a Android) s 50 hrami pro dva na jednom zařízení: telefon nebo tablet leží
+na stole, hráči sedí naproti sobě a každý vidí hru ze svého pohledu. Cílovka 5–10 let a rodič.
+Zadání: `Prompts/00-NAPROTI_PLAN.md` (plán 00 se nemění; přírůstky `01-…`). Postup: `plans/PROGRESS.md`.
+Grafiku vyrábí session @L40S v repu `NaprotiArt`; tady jen objednávka, formát a `naproti art qa|pack`.
+
+## Build a test
+```
+(cd tools/naproti && go build -o ../../run/bin/naproti ./cmd/naproti)
+run/bin/naproti gen && run/bin/naproti validate && run/bin/naproti vectors check
+flutter pub get && flutter analyze packages app
+for p in packages/*/ app; do [ -d $p/test ] && (cd $p && flutter test); done
+(cd tools/naproti && go test ./...)
+run/bin/naproti gen --check && run/bin/naproti progress --check
+run/bin/naproti progress --tests   # po každé dokončené položce plans/progress.yaml
+(cd app && flutter run --profile)  # lokálně vždy --profile
+```
+Gate před pushem: všechny řádky výše kromě `flutter run`.
+
+## Mapa
+- `app/` – shell: Galerie (ladicí seznam her), měření 40 figurek, iOS `TableViewController` (gesta od hran).
+- `packages/table_api/` – kontrakt v2 (`specs/README.md`): `Seat`, `TableRules`, `GameEvent`, `HintReason`, přehrávání vektorů.
+- `packages/table_kit/` – stůl (`specs/table.md`): `TableLayout`, `SeatTransform`, `TableProjection` (houpačka),
+  `SeesawController`, `SeatPointerRouter`, zástěry, pauza, výsledek, rozlosování, `TickLoop`.
+- `packages/figure_kit/` – figurky L0–L2, `FigurePainter` (jedno `drawAtlas`), `ClipBudget`.
+- `packages/tg_<id>/` – jedna hra: `rules.dart` (čistý), `table_rules.dart` (adaptér v2 u převzatých), `game.dart` (UI).
+- `packages/rules_core/`, `packages/mg_physics/` – převzato z GTT beze změn (`VENDORED.md`).
+- `packages/shared_gen/` – generuje `naproti gen`, needitovat.
+- `tools/naproti/` – Go: `gen`, `validate`, `vectors check|record`, `vendor`, `progress`.
+- `content/` (katalog her, tuning, reakce), `i18n/`, `design/tokens.json`, `schema/`, `specs/`, `vectors/`.
+
+## Invarianty
+- Herní čísla jen v `content/tuning.yaml`, texty jen v `i18n/`, barvy jen v `design/tokens.json`;
+  kód je čte přes `shared_gen` (`Tuning`, `tr`, `Tokens`). Natvrdo nic (R16). Typ v `Tuning` určuje literál: `25` int, `25.0` double.
+- Kód bez specifikace v `specs/` se nepíše; změna chování = vyšší `version` + nové vektory (R6).
+- Pravidla jen celá čísla, PRNG ze `specs/prng.md`, AI rozpočet v iteracích; `rules.dart` neimportuje Flutter (test hlídá).
+- Pravidla počítají v souřadnicích sedadla A. O 180° otáčí jen `SeatTransform`, náklon jen `TableProjection`.
+- Dotyk přes `SeatPointerRouter` (surové `Listener` události), ne `GestureDetector` na stole.
+- Převzaté z GTT se mění jen přes `naproti vendor`; `specs/games/*.gtt.md` a `vectors/gtt/` needitovat. GTT se odsud nemění.
+- Žádné LLM za běhu, žádná síť při hře, žádné reklamy ani sledování (R9, R10). Nic o peníze (R11).
+- Obecné názvy her; chráněná jména her a studií nikde v produktu (R13).
+- Nástroje v Go, žádný bash (R14).
+
+## Odchylky
+- Odchylka od lang.md / flutter.md (l10n přes ARB): texty jdou z `i18n/*.json` přes generovanou tabulku `tr()`
+  v `shared_gen`, ne přes ARB a `gen-l10n`. Důvod: čtou je i čisté balíčky a sady mimo `BuildContext` (stejně jako GTT).
+- Appka používá `WidgetsApp` bez Material; ikony kreslí kód (`Glyph`), hra jde ovládat bez čtení.
+
+## Kam dál
+`specs/README.md` (kontrakt v2), `specs/table.md` (stůl), `specs/pack.md`, `specs/art-delivery.md`,
+`docs/art-requests.md` (objednávka pro @L40S), `docs/overeni.md` (OVĚŘ z plánu), `plans/M0_KOSTRA.md`, `VENDORED.md`.
