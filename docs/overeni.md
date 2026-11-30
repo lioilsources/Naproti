@@ -1,0 +1,23 @@
+# OVĚŘ z plánu: co je zjištěné
+
+Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-11-30.
+
+| Kde | Co | Zjištění | Stav |
+|---|---|---|---|
+| 0 | GTT @ `95f260d` | commit existuje v `origin` (v lokálním checkoutu až po `git fetch`); vendor čte přes `git show`, pracovní strom GTT nemění | hotovo |
+| 5.2 #3 | co umí `mg_piskvorky` | spec v2, deska 15×15, ale `size` je v configu (`minigames.piskvorky.size`); na telefonu 360 dp dá pole 40 dp deska 9×9 | zjištěno, rozhodne se v M2 |
+| 5.2 #7 | rozsah `mg_sachy` | jsou to **Gardnerovy minišachy 5×5** (bez rošády, dvojkroku a mimochodem), ne plné šachy. Plán chce plné šachy a junior „malé šachy 5×6". Návrh: GTT pravidla jako junior (5×5 místo 5×6), plné šachy jako nová pravidla | čeká na Ol1na (M2) |
+| 5.2 #7 | lekce PrincessChess | lokálně `Chess4Princesses` (repo existuje); obsah lekcí se projde v M5 | todo (M5) |
+| 5.2 #22 | nápady z Fuse | repo `Fuse` lokálně ani v `Dev/` není | čeká na Ol1na: kde je |
+| 9.2 | FRAKCE_PLAN | soubor `FRAKCE_PLAN*` v `Dev/` do hloubky 3 není | čeká na Ol1na: kde je |
+| 13 | PASS_PLAN (Ol1n Pass) | repo `Pass` existuje; projde se v M7 | todo (M7) |
+| 2, R2 | 40 figurek při 60 fps | měření je v appce: Galerie → „Měření 40 figurek" (drawAtlas, houpačka stále kmitá, fps z `FrameTiming`); chybí běh na referenčním telefonu v `--profile` | čeká na Ol1na |
+| 4.8 | perspektivní vrstva stolu drží 60 fps | totéž měření (deska kreslená přes `Canvas.transform` s perspektivní maticí) | čeká na Ol1na |
+| 4.6 | Android `immersiveSticky` | nastaveno (`TableDevice.enter`), zámek na výšku v manifestu | čeká na zkoušku na zařízení |
+| 4.6 | iOS gesta od hran | `TableViewController` v `AppDelegate.swift`: `preferredScreenEdgesDeferringSystemGestures = .all`, skrytý home indikátor a status bar; storyboard ho používá | čeká na zkoušku na zařízení |
+| 11.8 | workflow, WAI první/poslední snímek, Blender, TTS, kapacita L40S | otázky jsou v objednávce (`docs/art-requests.md`, PR do `Naproti-content`) | čeká na @L40S |
+| 11.6 | dekódování WebP ve Flutteru | změří se v M1 na prvním balíčku | todo (M1) |
+| 12 | `flutter_soloud` | zvuk přichází v M1 | todo (M1) |
+| 5.4 | varianty nových her ve dvou zdrojích | u každé nové hry ve specifikaci | průběžně |
+| 5.5 | známky (Pexeso, Člověče…) | před vydáním | todo (L) |
+| 13 | pravidla storů pro dětskou cílovku | před M7 | todo (M7) |

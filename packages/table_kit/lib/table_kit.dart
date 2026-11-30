@@ -1,0 +1,12 @@
+/// The two-sided table (NAPROTI_PLAN 4, specs/table.md).
+library;
+
+export 'src/apron.dart';
+export 'src/device.dart';
+export 'src/geometry.dart';
+export 'src/glyphs.dart';
+export 'src/loop.dart';
+export 'src/overlays.dart';
+export 'src/pointer.dart';
+export 'src/seesaw.dart';
+export 'src/setup.dart';

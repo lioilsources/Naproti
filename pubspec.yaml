@@ -1,0 +1,15 @@
+name: naproti_workspace
+publish_to: none
+environment:
+  sdk: ^3.12.2
+workspace:
+  - app
+  - packages/shared_gen
+  - packages/rules_core
+  - packages/mg_physics
+  - packages/table_api
+  - packages/table_kit
+  - packages/figure_kit
+  - packages/tg_dama
+dev_dependencies:
+  flutter_lints: ^6.0.0

@@ -1,0 +1,138 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
+
+/// Icons drawn by code, so the table needs no reading and no icon font (NAPROTI_PLAN 1).
+enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no }
+
+class GlyphPainter extends CustomPainter {
+  const GlyphPainter(this.glyph, this.color);
+
+  final Glyph glyph;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    canvas.translate((size.width - s) / 2, (size.height - s) / 2);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s * 0.1
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()..color = color;
+    Offset p(double x, double y) => Offset(x * s, y * s);
+    switch (glyph) {
+      case Glyph.pause:
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTRB(.25 * s, .2 * s, .42 * s, .8 * s), Radius.circular(s * .05)),
+          fill,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTRB(.58 * s, .2 * s, .75 * s, .8 * s), Radius.circular(s * .05)),
+          fill,
+        );
+      case Glyph.play:
+        canvas.drawPath(Path()..addPolygon([p(.3, .18), p(.82, .5), p(.3, .82)], true), fill);
+      case Glyph.undo:
+        canvas.drawArc(Rect.fromCircle(center: p(.55, .55), radius: .27 * s), math.pi, math.pi * 1.4, false, stroke);
+        canvas.drawPath(Path()..addPolygon([p(.12, .52), p(.28, .3), p(.4, .58)], true), fill);
+      case Glyph.hint:
+        canvas.drawCircle(p(.5, .42), .2 * s, fill);
+        canvas.drawLine(p(.42, .7), p(.58, .7), stroke);
+        canvas.drawLine(p(.45, .84), p(.55, .84), stroke);
+        for (var i = 0; i < 5; i++) {
+          final a = math.pi * (1.0 + i / 4);
+          canvas.drawLine(
+            p(.5 + .3 * math.cos(a), .42 + .3 * math.sin(a)),
+            p(.5 + .38 * math.cos(a), .42 + .38 * math.sin(a)),
+            stroke,
+          );
+        }
+      case Glyph.flag:
+        canvas.drawLine(p(.3, .15), p(.3, .88), stroke);
+        canvas.drawPath(Path()..addPolygon([p(.3, .17), p(.8, .32), p(.3, .5)], true), fill);
+      case Glyph.replay:
+        canvas.drawArc(Rect.fromCircle(center: p(.5, .5), radius: .3 * s), -math.pi * .3, math.pi * 1.6, false, stroke);
+        canvas.drawPath(Path()..addPolygon([p(.66, .1), p(.86, .3), p(.6, .36)], true), fill);
+      case Glyph.shelf:
+        for (final (x, y) in [(.2, .2), (.55, .2), (.2, .55), (.55, .55)]) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(Rect.fromLTWH(x * s, y * s, .25 * s, .25 * s), Radius.circular(s * .05)),
+            fill,
+          );
+        }
+      case Glyph.yes:
+        canvas.drawPath(Path()..addPolygon([p(.2, .52), p(.42, .74), p(.82, .28)], false), stroke);
+      case Glyph.no:
+        canvas.drawLine(p(.25, .25), p(.75, .75), stroke);
+        canvas.drawLine(p(.75, .25), p(.25, .75), stroke);
+    }
+  }
+
+  @override
+  bool shouldRepaint(GlyphPainter old) => old.glyph != glyph || old.color != color;
+}
+
+/// A round button with a glyph, at least `table.button_dp` (4.1). [onTap] null = disabled.
+class GlyphButton extends StatelessWidget {
+  const GlyphButton({super.key, required this.glyph, required this.size, this.onTap, this.strong = false, this.badge});
+
+  final Glyph glyph;
+  final double size;
+  final VoidCallback? onTap;
+  final bool strong;
+
+  /// Small number in the corner (hints left).
+  final int? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onTap != null;
+    final fg = Color(enabled ? (strong ? Tokens.colorUiBackground : Tokens.colorUiText) : Tokens.colorUiDisabled);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox.square(
+        dimension: size,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(strong && enabled ? Tokens.colorUiButtonStrong : Tokens.colorUiButton),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(size * 0.22),
+                  child: CustomPaint(painter: GlyphPainter(glyph, fg)),
+                ),
+              ),
+            ),
+            if (badge != null)
+              Positioned(
+                right: 0,
+                top: 0,
+                child: Container(
+                  width: size * 0.36,
+                  height: size * 0.36,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(Tokens.colorUiAccent)),
+                  child: Text(
+                    '$badge',
+                    style: TextStyle(
+                      color: const Color(Tokens.colorUiBackground),
+                      fontSize: size * 0.22,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

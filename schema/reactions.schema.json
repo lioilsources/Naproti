@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reactions.schema.json",
+  "title": "Reaction table",
+  "description": "content/reactions.yaml: which figure plays what on a GameEvent (NAPROTI_PLAN 7.3).",
+  "type": "object",
+  "propertyNames": {"enum": ["moved", "captured", "promoted", "blocked", "threatened", "scored", "missed", "rolled", "matched", "mismatched", "bluffCalled", "streak", "comeback", "nearWin", "turnPassed", "idle", "won", "lost", "draw"]},
+  "additionalProperties": {
+    "type": "object",
+    "required": ["priority"],
+    "properties": {"priority": {"type": "integer", "minimum": 0, "maximum": 10}},
+    "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clip": {"enum": ["idle", "hop", "cheer", "sad", "wave", "talk", "hit", "sleep", "blink", "dance"]},
+        "then": {"enum": ["poof"]},
+        "bubble": {"type": "string"},
+        "bubbles": {"type": "array", "items": {"type": "string"}},
+        "babble": {"type": "boolean"},
+        "sfx": {"type": "string"},
+        "line": {"type": "string"},
+        "chance": {"type": "integer", "minimum": 0, "maximum": 100},
+        "max": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+analyzer:
+  exclude:
+    - lib/src/**
+
+formatter:
+  page_width: 120

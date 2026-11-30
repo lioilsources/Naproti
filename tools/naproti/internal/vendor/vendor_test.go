@@ -1,0 +1,53 @@
+package vendor
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestRewriteOnlyGameDart(t *testing.T) {
+	in := []byte("import 'dart:io';\nimport 'package:mg_dama/mg_dama.dart';\nimport 'package:rules_core/vector_test_support.dart';\nTuningMinigamesDama t;\n" +
+		"void main() {\n  test('x', () {});\n\n  final vectors = File('$repoRoot/vectors/dama.json').existsSync();\n  test(\n    'vectors/dama.json',\n    () => expect(1, 1),\n  );\n}\n")
+	got := string(Rewrite(Entry{To: "packages/tg_dama/test/gtt_rules_test.dart"}, in))
+	for _, want := range []string{"package:tg_dama/tg_dama.dart", "TuningGamesDama", "test('x', () {});\n}\n"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("rewrite lacks %q:\n%s", want, got)
+		}
+	}
+	for _, gone := range []string{"dart:io", "vector_test_support", "final vectors"} {
+		if strings.Contains(got, gone) {
+			t.Errorf("rewrite keeps %q:\n%s", gone, got)
+		}
+	}
+	if string(Rewrite(Entry{To: "packages/rules_core/lib/x.dart"}, in)) != string(in) {
+		t.Error("shared packages must stay unchanged")
+	}
+}
+
+func TestMergeTuningCopiesBlock(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "tuning.yaml")
+	if err := os.WriteFile(p, []byte("table:\n  tilt_deg: 16\ngames: {}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gtt := []byte("minigames:\n  dama:\n    quiet_limit: 50  # draw\n  other:\n    x: 1\n")
+	if err := MergeTuning(p, gtt, []string{"dama"}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(p)
+	s := string(b)
+	if !strings.Contains(s, "games:\n  dama:\n    quiet_limit: 50 # draw") || strings.Contains(s, "other") {
+		t.Fatalf("merged tuning:\n%s", s)
+	}
+	if err := MergeTuning(p, gtt, []string{"nope"}); err == nil {
+		t.Error("missing block must fail")
+	}
+}
+
+func TestManifestHasNoLocalPaths(t *testing.T) {
+	md := Manifest("95f260d0000000", []string{"dama"}, []Entry{{From: "a", To: "b", SHA256: strings.Repeat("ab", 32)}})
+	if !strings.Contains(md, "`95f260d0000000`") || !strings.Contains(md, "| `a` | `b` |") {
+		t.Fatalf("manifest:\n%s", md)
+	}
+}

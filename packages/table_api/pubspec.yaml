@@ -1,0 +1,16 @@
+name: table_api
+description: Contract v2 of table games (specs/README.md) - seats, TableRules, GameEvent, HintReason, vector replay. Pure Dart, no UI.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  rules_core:
+    path: ../rules_core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

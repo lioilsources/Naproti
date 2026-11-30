@@ -1,0 +1,43 @@
+# The single source of game numbers (NAPROTI_PLAN R16). Code reads them through the generated
+# `Tuning` class (packages/shared_gen); nothing may hard-code these values.
+# Types come from the literal: 25 generates an int field, 25.0 a double.
+# Lengths in dp, times in ms unless the key says otherwise.
+
+table:
+  apron_min_dp: 96.0 # smallest apron height (4.1)
+  button_dp: 56.0 # smallest button (4.1)
+  cell_min_dp: 40.0 # smallest board cell, flat (4.1)
+  cell_min_tilted_dp: 36.0 # smallest far-edge cell after tilting (4.8)
+  snap_cells: 0.75 # a touch snaps to the nearest legal target within this many cells
+  tilt:
+    deg: 16.0 # seesaw angle towards the seat to move (4.8)
+    camera: 2.5 # camera distance in table heights
+    swing_ms: 450
+    bounce: 2 # damped after-swings
+    thickness: 0.035 # visible board edge, share of the table height
+    turn_figures: false # variant `turn`: every figure faces the seat to move (16, question 13)
+  rotate_court_ms: 400 # directional courts turn to the seat to move (4.2)
+  draw:
+    arrow_ms: 1800 # starting-seat draw (4.7)
+  undo:
+    confirm: true # the opponent confirms an undo (4.3); off with handicap
+  hints_per_game: 3 # guide hints per game (8.2)
+ai:
+  think_ms: 600 # the guide pauses before its move in solo
+  hint_level: 5 # AI level used for hints (8.2)
+figures:
+  max_clips: 6 # figures playing a clip at once (7.2)
+  max_portrait_clips: 4 # live pictures playing a clip at once (7.5)
+  fps: 12
+# Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
+handicap:
+  levels: 3
+# Per-game numbers; GTT games are copied in by `naproti vendor` (6.3).
+games:
+  dama:
+    ai_depth: [1, 2, 3, 4, 5] # minimax plies per AI level 1..5
+    ai_error_pct: [35, 20, 10, 5, 0]
+    quiet_limit: 50 # plies without a capture or a man move = draw
+    fast_plies: 80 # a win within this many plies = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.6

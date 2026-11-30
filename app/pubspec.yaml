@@ -1,0 +1,35 @@
+name: naproti
+description: "Naproti - 50 games for two at one table, phone lying between the players."
+publish_to: 'none'
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  wakelock_plus: ^1.3.0
+  cute_kid_fonts:
+    git:
+      url: https://github.com/lioilsources/CuteKidFonts.git
+      ref: v0.2.1
+  shared_gen:
+    path: ../packages/shared_gen
+  table_api:
+    path: ../packages/table_api
+  table_kit:
+    path: ../packages/table_kit
+  figure_kit:
+    path: ../packages/figure_kit
+  tg_dama:
+    path: ../packages/tg_dama
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: false

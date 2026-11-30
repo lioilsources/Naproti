@@ -1,0 +1,43 @@
+# Progress of Naproti. Rules: plans/PROGRESS.md (top). Regenerate: run/bin/naproti progress [--tests].
+# One item = one scope point or acceptance criterion of NAPROTI_PLAN ch. 15, broken down in plans/M<n>_*.md.
+# size: S = 1, M = 2, L = 4 points, set once, never changed.
+# status: todo | wip | hotovo | čeká na Ol1na | ověřeno   (ověřeno is set by Ol1n only)
+# started / done: local time YYYY-MM-DDTHH:MM; done = the moment the item left wip.
+# reopened: list of {date, reason} when an item went back from hotovo/ověřeno (regression).
+
+milestones: [M0, M1, M2, M3, M4, M5, M6, M7, L]
+
+items:
+  # ---------- M0 – Kostra (scope), plans/M0_KOSTRA.md
+  - {id: M0-S1, milestone: M0, name: "repozitář se strukturou kap. 12, CLAUDE.md, README", size: S, status: hotovo,
+     started: 2026-11-30T13:50, done: 2026-11-30T14:50, evidence: "strom repa; CLAUDE.md do 80 řádků"}
+  - {id: M0-S2, milestone: M0, name: "tools/naproti z tools/metro: gen, validate, vectors, progress", size: M, status: hotovo,
+     started: 2026-11-30T13:55, done: 2026-11-30T14:05, evidence: "go test ./... v tools/naproti; naproti gen --check; naproti validate"}
+  - {id: M0-S3, milestone: M0, name: "naproti vendor; převzetí rules_core, mg_physics, dama; VENDORED.md", size: M, status: hotovo,
+     started: 2026-11-30T14:00, done: 2026-11-30T14:18, evidence: "go test ./internal/vendor; VENDORED.md; flutter test v packages/mg_physics"}
+  - {id: M0-S4, milestone: M0, name: "kontrakt v2 (specs/README.md, table_api) a adaptér Dámy (dama v2)", size: M, status: hotovo,
+     started: 2026-11-30T14:06, done: 2026-11-30T14:28, evidence: "flutter test v packages/table_api a packages/tg_dama (vectors/dama.json v2)"}
+  - {id: M0-S5, milestone: M0, name: "table_kit: rozložení, SeatTransform, zástěry, víc prstů, pauza, výsledek, rozlosování", size: L, status: hotovo,
+     started: 2026-11-30T14:08, done: 2026-11-30T14:35, evidence: "flutter test v packages/table_kit; widget testy tg_dama"}
+  - {id: M0-S6, milestone: M0, name: "houpačka TableProjection + SeesawController, přepínač variant figurek", size: M, status: "čeká na Ol1na",
+     started: 2026-11-30T14:08, done: 2026-11-30T14:35, evidence: "testy projekce v table_kit; Galerie: Figurky k majiteli / k hráči na tahu; chybí výběr varianty"}
+  - {id: M0-S7, milestone: M0, name: "potlačení gest od hran, zámek na výšku, obrazovka nezhasíná", size: S, status: "čeká na Ol1na",
+     started: 2026-11-30T14:38, done: 2026-11-30T14:40, evidence: "TableDevice (immersiveSticky), TableViewController (iOS); chybí zkouška na iPhonu a Androidu"}
+  - {id: M0-S8, milestone: M0, name: "Galerie; Dáma se zástupnou grafikou v režimech naproti, solo, loutky", size: L, status: hotovo,
+     started: 2026-11-30T14:15, done: 2026-11-30T14:37, evidence: "tg_dama/test/game_test.dart (tah ťuknutím na nakloněné desce, odpověď průvodce); flutter analyze"}
+  - {id: M0-S9, milestone: M0, name: "specs/pack.md, specs/art-delivery.md, objednávka pro @L40S se style checkem Farmy", size: M, status: hotovo,
+     started: 2026-11-30T14:42, done: 2026-11-30T15:10, evidence: "specs/pack.md, specs/art-delivery.md; objednávka lioilsources/Naproti-content#1"}
+  # ---------- M0 – Kostra (acceptance)
+  - {id: M0-A1, milestone: M0, name: "dva lidé dohrají partii dámy naproti sobě na telefonu i tabletu", size: M, status: todo}
+  - {id: M0-A2, milestone: M0, name: "vektory GTT dama projdou přes adaptér", size: S, status: hotovo,
+     started: 2026-11-30T14:20, done: 2026-11-30T14:27, evidence: "tg_dama/test/vectors_test.dart: vectors/gtt/dama.json through the adapter (8 případů)"}
+  - {id: M0-A3, milestone: M0, name: "test souměrnosti projde (zástěry, houpačka)", size: S, status: hotovo,
+     started: 2026-11-30T14:30, done: 2026-11-30T14:36, evidence: "table_kit/test/symmetry_test.dart; geometry_test.dart (náklon k B = náklon k A otočený)"}
+  - {id: M0-A4, milestone: M0, name: "měření R2: 40 figurek, 60 fps, i s nakloněnou deskou", size: M, status: "čeká na Ol1na",
+     started: 2026-11-30T14:25, done: 2026-11-30T14:37, evidence: "Galerie → Měření 40 figurek v profile buildu na referenčním telefonu"}
+  - {id: M0-A5, milestone: M0, name: "Ol1n vybral variantu houpačky (otázka 13)", size: S, status: todo}
+
+counters:
+  tests: {total: 60, passing: 60, measured: 2026-11-30T14:52}
+  fps:
+    referenční telefon: {}
