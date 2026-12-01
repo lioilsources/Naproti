@@ -1,6 +1,6 @@
 # OVĚŘ z plánu: co je zjištěné
 
-Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-11-30.
+Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-12-01.
 
 | Kde | Co | Zjištění | Stav |
 |---|---|---|---|
@@ -8,8 +8,8 @@ Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-11-3
 | 5.2 #3 | co umí `mg_piskvorky` | spec v2, deska 15×15, ale `size` je v configu (`minigames.piskvorky.size`); na telefonu 360 dp dá pole 40 dp deska 9×9 | zjištěno, rozhodne se v M2 |
 | 5.2 #7 | rozsah `mg_sachy` | jsou to **Gardnerovy minišachy 5×5** (bez rošády, dvojkroku a mimochodem), ne plné šachy. Plán chce plné šachy a junior „malé šachy 5×6". Návrh: GTT pravidla jako junior (5×5 místo 5×6), plné šachy jako nová pravidla | čeká na Ol1na (M2) |
 | 5.2 #7 | lekce PrincessChess | lokálně `Chess4Princesses` (repo existuje); obsah lekcí se projde v M5 | todo (M5) |
-| 5.2 #22 | nápady z Fuse | repo `Fuse` lokálně ani v `Dev/` není | čeká na Ol1na: kde je |
-| 9.2 | FRAKCE_PLAN | soubor `FRAKCE_PLAN*` v `Dev/` do hloubky 3 není | čeká na Ol1na: kde je |
+| 5.2 #22 | nápady z Fuse | Fuse jako repo neexistuje; jeho plán zmiňuje `MutantCards` (sdílený `cardkit`, síťová hra). Pro Rychlík (č. 22) jen inspirace, pravidla jsou v plánu | nepotřeba (Ol1n 2026-12-01) |
+| 9.2 | FRAKCE_PLAN | podle Ol1na jsou frakce v projektu Archion/Chess; role figurek (`pawn` … `king`) už plán 9.2 určuje sám | nepotřeba (Ol1n 2026-12-01) |
 | 13 | PASS_PLAN (Ol1n Pass) | repo `Pass` existuje; projde se v M7 | todo (M7) |
 | 2, R2 | 40 figurek při 60 fps | měření je v appce: Galerie → „Měření 40 figurek" (drawAtlas, houpačka stále kmitá, fps z `FrameTiming`); chybí běh na referenčním telefonu v `--profile` | čeká na Ol1na |
 | 4.8 | perspektivní vrstva stolu drží 60 fps | totéž měření (deska kreslená přes `Canvas.transform` s perspektivní maticí) | čeká na Ol1na |

@@ -37,6 +37,22 @@ items:
      started: 2026-11-30T14:25, done: 2026-11-30T14:37, evidence: "Galerie → Měření 40 figurek v profile buildu na referenčním telefonu"}
   - {id: M0-A5, milestone: M0, name: "Ol1n vybral variantu houpačky (otázka 13)", size: S, status: todo}
 
+  # ---------- M1 – Svislý řez: Farma (scope), plans/M1_FARMA.md
+  - {id: M1-S1, milestone: M1, name: "naproti art qa a art pack: dodávka → balíček", size: M, status: todo}
+  - {id: M1-S2, milestone: M1, name: "skin_kit: svět, sloty, ArtIndex, náhrady, balíček ze souboru", size: M, status: todo}
+  - {id: M1-S3, milestone: M1, name: "figure_kit L1/L2 z balíčku a Režisér reakcí", size: L, status: todo}
+  - {id: M1-S4, milestone: M1, name: "card_kit a hra pexeso", size: L, status: todo}
+  - {id: M1-S5, milestone: M1, name: "dice_kit a hra kostky (GTT, adaptér v2)", size: L, status: todo}
+  - {id: M1-S6, milestone: M1, name: "hra ovecky (Ovečky a vlk)", size: M, status: todo}
+  - {id: M1-S7, milestone: M1, name: "hra hokej (GTT), druhá pálka pro člověka", size: L, status: todo}
+  - {id: M1-S8, milestone: M1, name: "guide_kit: tutoriál, nápověda, komentář; tutoriál Oveček", size: M, status: todo}
+  - {id: M1-S9, milestone: M1, name: "zvuk přes flutter_soloud", size: S, status: todo}
+  # ---------- M1 – Svislý řez: Farma (acceptance)
+  - {id: M1-A1, milestone: M1, name: "pět her Farmy naproti, solo i loutky", size: M, status: todo}
+  - {id: M1-A2, milestone: M1, name: "Farma z balíčku: figurky L2, živé kartičky, mluvící Sova", size: M, status: todo}
+  - {id: M1-A3, milestone: M1, name: "změřeno: čas na klip, velikost balíčku, fps, paměť", size: S, status: todo}
+  - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
+
 counters:
   tests: {total: 60, passing: 60, measured: 2026-11-30T14:52}
   fps:
