@@ -125,6 +125,13 @@ enum MessageKey {
   kostkyCat12('kostkyCat12'),
   kostkyBonus('kostkyBonus'),
   kostkyTotal('kostkyTotal'),
+  oveckyT1('ovecky_t1'),
+  oveckyT2('ovecky_t2'),
+  oveckyT3('ovecky_t3'),
+  oveckyT4('ovecky_t4'),
+  tutorialDone('tutorialDone'),
+  guideCapture('guide_capture'),
+  galleryTutorial('galleryTutorial'),
   ;
 
   const MessageKey(this.key);
@@ -255,6 +262,13 @@ const Map<String, Map<String, String>> _messages = {
     'kostkyCat12': 'Šance',
     'kostkyBonus': 'Bonus',
     'kostkyTotal': 'Celkem',
+    'ovecky_t1': 'Ovečky chodí šikmo dopředu, vždycky o jedno pole.',
+    'ovecky_t2': 'Teď ty. Posuň ovečku.',
+    'ovecky_t3': 'Vlk chodí šikmo, dopředu i dozadu.',
+    'ovecky_t4': 'Vlk má jen jednu cestu ven. Zavři mu ji!',
+    'tutorialDone': 'Výborně! Jdeme hrát.',
+    'guide_capture': 'Ten skok se povedl!',
+    'galleryTutorial': 'Tutoriál',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -377,6 +391,13 @@ const Map<String, Map<String, String>> _messages = {
     'kostkyCat12': 'Chance',
     'kostkyBonus': 'Bonus',
     'kostkyTotal': 'Total',
+    'ovecky_t1': 'Sheep move one square diagonally forward.',
+    'ovecky_t2': 'Your turn. Move a sheep.',
+    'ovecky_t3': 'The wolf moves diagonally, forwards and backwards.',
+    'ovecky_t4': 'The wolf has one way out. Close it!',
+    'tutorialDone': 'Well done! Let\'s play.',
+    'guide_capture': 'What a jump!',
+    'galleryTutorial': 'Tutorial',
   },
 };
 

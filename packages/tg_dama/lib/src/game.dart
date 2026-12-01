@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -55,7 +56,8 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   final _frame = ValueNotifier<double>(0);
   Seat? _undoAsk; // physical seat waiting for the other's confirmation
   ({List<int> path, String text, Seat seat})? _hint;
-  Timer? _hintTimer;
+  Timer? _hintTimer, _commentTimer;
+  String? _comment;
 
   // Move animation: board before the move, the path and when it started.
   ({String board, List<int> path, double t0})? _anim;
@@ -143,6 +145,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   void dispose() {
     disposeShell();
     _hintTimer?.cancel();
+    _commentTimer?.cancel();
     _ticker.dispose();
     _sprites.dispose();
     _frame.dispose();
@@ -175,7 +178,15 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     final path = _game.lastMove;
     setState(() => _anim = (board: before, path: path, t0: _frame.value));
     _cues.move(path.first, path.last);
-    _cues.apply(_director.react(events, _frame.value, (e) => _cast(e, path)), _frame.value);
+    final d = _director.react(events, _frame.value, (e) => _cast(e, path));
+    _cues.apply(d, _frame.value);
+    final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+    if (key != null) {
+      // The guide comments (8.3): both aprons show it for a moment.
+      _commentTimer?.cancel();
+      _comment = tr(_loc, key);
+      _commentTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _comment = null) : null);
+    }
     final ms = (math.max(1, path.length - 1) * _segS * 1000).round() + 120;
     Future.delayed(Duration(milliseconds: ms), () {
       if (!mounted) return;
@@ -370,6 +381,8 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     String? notice;
     if (_hint != null && _hint!.seat == phys) {
       notice = _hint!.text;
+    } else if (_comment != null) {
+      notice = _comment;
     } else if (toMove && _game.rules.mustCaptureNow(_game.state)) {
       notice = tr(_loc, MessageKey.damaMustCapture);
     } else if (toMove) {

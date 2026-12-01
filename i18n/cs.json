@@ -118,5 +118,12 @@
   "kostkyCat11": "Poker",
   "kostkyCat12": "Šance",
   "kostkyBonus": "Bonus",
-  "kostkyTotal": "Celkem"
+  "kostkyTotal": "Celkem",
+  "ovecky_t1": "Ovečky chodí šikmo dopředu, vždycky o jedno pole.",
+  "ovecky_t2": "Teď ty. Posuň ovečku.",
+  "ovecky_t3": "Vlk chodí šikmo, dopředu i dozadu.",
+  "ovecky_t4": "Vlk má jen jednu cestu ven. Zavři mu ji!",
+  "tutorialDone": "Výborně! Jdeme hrát.",
+  "guide_capture": "Ten skok se povedl!",
+  "galleryTutorial": "Tutoriál"
 }

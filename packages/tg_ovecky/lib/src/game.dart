@@ -4,12 +4,14 @@ import 'dart:math' as math;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
+import 'tutorial.dart';
 
 /// Ovečky a vlk at the table (specs/games/ovecky.md): checker board on the seesaw, sheep and wolf as figures.
 class OveckyGame extends StatefulWidget {
@@ -107,7 +109,55 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
     _anim = null;
     _hint = null;
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['ovecky']!, OveckyTutorial(_rules, _st.config), _st);
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<OveckyState, OveckyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _animate(before, tut.state, a, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _selected = -1;
+      _last = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   List<int> _piecesOf(Seat seat) => [
@@ -142,7 +192,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
 
   @override
   void afterMove() {
-    if (!mounted) return;
+    if (!mounted || _tut != null) return;
     if (finishIfOver(_st.over)) {
       final w = resignedWinner ?? (_st.winner == null ? null : phys(_st.winner!));
       if (w != null) _wins[w] = _wins[w]! + 1;
@@ -202,10 +252,45 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
             if (a.from == _selected) a.to,
         };
 
+  /// Moves a piece on screen from [before] to [after] without the game flow (tutorial).
+  void _animate(OveckyState before, OveckyState after, OveckyAction a, {required VoidCallback then}) {
+    setState(() {
+      _st = after;
+      _last = (from: a.from, to: a.to);
+      _anim = (board: before.board, from: a.from, to: a.to, t0: _frame.value);
+    });
+    _cues.move(a.from, a.to);
+    widget.onState?.call(_st);
+    Future.delayed(Duration(milliseconds: (_moveS * 1000).round() + 60), () {
+      if (!mounted) return;
+      setState(() => _anim = null);
+      then();
+    });
+  }
+
   void _onTable(SeatPointer p, GridBoardView view) {
     if (p.phase != PointerPhase.down) return;
     final sq = view.cellAt(p.local, targets: _targets, snapCells: _t.snapCells);
     if (sq < 0) return;
+    final tut = _tut;
+    if (tut != null && _targets.contains(sq)) {
+      final before = _st;
+      final a = OveckyAction(_st.turn, _selected, sq);
+      _selected = -1;
+      if (tut.tryMove(a)) {
+        _cues.apply(
+          Direction(
+            cues: [Cue(a.from, clip: 'cheer', bubble: 'star')],
+          ),
+          _frame.value,
+        );
+        _animate(before, tut.state, a, then: () => Future.delayed(const Duration(milliseconds: 600), _tutorialNext));
+      } else {
+        // A wrong try changes nothing: the piece only shakes its head (8.1).
+        setState(() => _cues.apply(Direction(cues: [Cue(a.from, clip: 'sad')]), _frame.value));
+      }
+      return;
+    }
     if (_targets.contains(sq)) {
       _apply(OveckyAction(_st.turn, _selected, sq));
       return;
@@ -253,7 +338,9 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -349,6 +436,18 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          text: tr(locale, tut.done ? MessageKey.tutorialDone : tut.step.say),
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final notice = _hint != null && _hint!.seat == p ? _hint!.text : (toMove ? tr(locale, MessageKey.yourTurn) : null);

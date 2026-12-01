@@ -40,6 +40,7 @@ class _GalleryState extends State<Gallery> {
   int _seed = 1, _level = 3;
   TiltFigures _tilt = TiltFigures.owner;
   bool _noSwing = false;
+  bool _tutorial = false;
   final Map<WorldId, Skin> _skins = {};
 
   @override
@@ -61,6 +62,7 @@ class _GalleryState extends State<Gallery> {
     world: _world,
     tiltFigures: _tilt,
     noSwing: _noSwing || MediaQuery.of(context).disableAnimations,
+    tutorial: _tutorial,
   );
 
   void _open(Widget Function(BuildContext) page) =>
@@ -115,6 +117,11 @@ class _GalleryState extends State<Gallery> {
                   label: t(MessageKey.galleryNoSwing),
                   on: _noSwing,
                   onTap: () => setState(() => _noSwing = !_noSwing),
+                ),
+                _Chip(
+                  label: t(MessageKey.galleryTutorial),
+                  on: _tutorial,
+                  onTap: () => setState(() => _tutorial = !_tutorial),
                 ),
                 _Chip(
                   label: t(MessageKey.galleryBench),

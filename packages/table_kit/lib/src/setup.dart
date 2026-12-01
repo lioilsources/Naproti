@@ -32,6 +32,7 @@ class TableSetup {
     this.world = WorldId.farma,
     this.tiltFigures = TiltFigures.owner,
     this.noSwing = false,
+    this.tutorial = false,
   });
 
   final Tuning tuning;
@@ -47,6 +48,9 @@ class TableSetup {
   /// "Bez houpání" or the system's reduce-motion setting: the table stays level (4.8).
   final bool noSwing;
 
+  /// Start with the guide's tutorial when the game has one (8.1).
+  final bool tutorial;
+
   TableSetup copyWith({int? seed}) => TableSetup(
     tuning: tuning,
     locale: locale,
@@ -56,5 +60,6 @@ class TableSetup {
     world: world,
     tiltFigures: tiltFigures,
     noSwing: noSwing,
+    tutorial: tutorial,
   );
 }

@@ -118,5 +118,12 @@
   "kostkyCat11": "Five of a kind",
   "kostkyCat12": "Chance",
   "kostkyBonus": "Bonus",
-  "kostkyTotal": "Total"
+  "kostkyTotal": "Total",
+  "ovecky_t1": "Sheep move one square diagonally forward.",
+  "ovecky_t2": "Your turn. Move a sheep.",
+  "ovecky_t3": "The wolf moves diagonally, forwards and backwards.",
+  "ovecky_t4": "The wolf has one way out. Close it!",
+  "tutorialDone": "Well done! Let's play.",
+  "guide_capture": "What a jump!",
+  "galleryTutorial": "Tutorial"
 }
