@@ -16,6 +16,7 @@ workspace:
   - packages/dice_kit
   - packages/tg_kostky
   - packages/tg_ovecky
+  - packages/tg_hokej
   - packages/tg_dama
 dev_dependencies:
   flutter_lints: ^6.0.0

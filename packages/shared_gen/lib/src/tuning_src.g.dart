@@ -74,6 +74,27 @@ games:
     ai_nodes: 20000 # search budget per move
     fast_plies: 30 # sheep win within this many plies = 3 stars
     time_cap_s: 420
+  hokej:
+    w: 6000
+    h: 10000
+    puck_r: 250
+    mallet_r: 350
+    goal_half: 900
+    e_wall: 900
+    e_mallet: 900
+    dec: 1
+    max_puck: 450
+    mallet_speed: 600
+    ai_speed: [100, 140, 180, 220, 260]
+    ai_react: [16, 12, 8, 5, 3]
+    ai_def_y: 1200
+    home_y: 1200
+    serve_y: 1500
+    goals: 7
+    goal_pause: 60
+    star_margins: [5, 3]
+    tick_hz: 60
+    time_cap_s: 360
 ''';
 
 /// Tuning parsed from [tuningYaml].

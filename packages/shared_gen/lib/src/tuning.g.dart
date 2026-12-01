@@ -371,7 +371,8 @@ class TuningGames {
       : dama = TuningGamesDama._(r.sub('dama')),
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
         kostky = TuningGamesKostky._(r.sub('kostky')),
-        ovecky = TuningGamesOvecky._(r.sub('ovecky'));
+        ovecky = TuningGamesOvecky._(r.sub('ovecky')),
+        hokej = TuningGamesHokej._(r.sub('hokej'));
 
   final TuningGamesDama dama;
 
@@ -381,11 +382,14 @@ class TuningGames {
 
   final TuningGamesOvecky ovecky;
 
+  final TuningGamesHokej hokej;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
+        'hokej': hokej.toJson(),
       };
 }
 
@@ -523,6 +527,93 @@ class TuningGamesOvecky {
         'ai_error_pct': aiErrorPct,
         'ai_nodes': aiNodes,
         'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesHokej {
+  TuningGamesHokej._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        puckR = r.i('puck_r'),
+        malletR = r.i('mallet_r'),
+        goalHalf = r.i('goal_half'),
+        eWall = r.i('e_wall'),
+        eMallet = r.i('e_mallet'),
+        dec = r.i('dec'),
+        maxPuck = r.i('max_puck'),
+        malletSpeed = r.i('mallet_speed'),
+        aiSpeed = r.il('ai_speed'),
+        aiReact = r.il('ai_react'),
+        aiDefY = r.i('ai_def_y'),
+        homeY = r.i('home_y'),
+        serveY = r.i('serve_y'),
+        goals = r.i('goals'),
+        goalPause = r.i('goal_pause'),
+        starMargins = r.il('star_margins'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int w;
+
+  int h;
+
+  int puckR;
+
+  int malletR;
+
+  int goalHalf;
+
+  int eWall;
+
+  int eMallet;
+
+  int dec;
+
+  int maxPuck;
+
+  int malletSpeed;
+
+  List<int> aiSpeed;
+
+  List<int> aiReact;
+
+  int aiDefY;
+
+  int homeY;
+
+  int serveY;
+
+  int goals;
+
+  int goalPause;
+
+  List<int> starMargins;
+
+  int tickHz;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'puck_r': puckR,
+        'mallet_r': malletR,
+        'goal_half': goalHalf,
+        'e_wall': eWall,
+        'e_mallet': eMallet,
+        'dec': dec,
+        'max_puck': maxPuck,
+        'mallet_speed': malletSpeed,
+        'ai_speed': aiSpeed,
+        'ai_react': aiReact,
+        'ai_def_y': aiDefY,
+        'home_y': homeY,
+        'serve_y': serveY,
+        'goals': goals,
+        'goal_pause': goalPause,
+        'star_margins': starMargins,
+        'tick_hz': tickHz,
         'time_cap_s': timeCapS,
       };
 }

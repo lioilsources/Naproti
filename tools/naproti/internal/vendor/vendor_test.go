@@ -65,3 +65,11 @@ func TestWithVendoredKeepsEarlierGames(t *testing.T) {
 		t.Fatalf("without VENDORED.md: %s", got)
 	}
 }
+
+func TestRewriteKeepsSharedPhysics(t *testing.T) {
+	in := []byte("import 'package:mg_physics/mg_physics.dart';\nimport 'package:mg_hokej/mg_hokej.dart';\n")
+	got := string(Rewrite(Entry{To: "packages/tg_hokej/lib/src/rules.dart"}, in))
+	if !strings.Contains(got, "package:mg_physics/mg_physics.dart") || !strings.Contains(got, "package:tg_hokej/tg_hokej.dart") {
+		t.Fatalf("got %q", got)
+	}
+}

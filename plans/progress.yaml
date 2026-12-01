@@ -49,7 +49,8 @@ items:
      started: 2026-12-01T05:06, done: 2026-12-01T05:16, evidence: "vectors/gtt/kostky.json přes adaptér; vectors/kostky.json v2; flutter test v packages/dice_kit a packages/tg_kostky; TableShell v table_kit (dáma, pexeso, kostky)"}
   - {id: M1-S6, milestone: M1, name: "hra ovecky (Ovečky a vlk)", size: M, status: hotovo,
      started: 2026-12-01T05:18, done: 2026-12-01T05:25, evidence: "specs/games/ovecky.md v1; vectors/ovecky.json; flutter test v packages/tg_ovecky (pravidla, AI silné ovečky drží vlka, widget testy)"}
-  - {id: M1-S7, milestone: M1, name: "hra hokej (GTT), druhá pálka pro člověka", size: L, status: todo}
+  - {id: M1-S7, milestone: M1, name: "hra hokej (GTT), druhá pálka pro člověka", size: L, status: hotovo,
+     started: 2026-12-01T05:27, done: 2026-12-01T05:33, evidence: "specs/games/hokej.md v3; vectors/gtt/hokej.json přehrané pravidly v3 (automat jako aiAction); vectors/hokej.json; widget test dvou prstů po polovinách"}
   - {id: M1-S8, milestone: M1, name: "guide_kit: tutoriál, nápověda, komentář; tutoriál Oveček", size: M, status: todo}
   - {id: M1-S9, milestone: M1, name: "zvuk přes flutter_soloud", size: S, status: todo}
   # ---------- M1 – Svislý řez: Farma (acceptance)
@@ -59,6 +60,6 @@ items:
   - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
 
 counters:
-  tests: {total: 114, passing: 114, measured: 2026-12-01T05:25}
+  tests: {total: 124, passing: 124, measured: 2026-12-01T05:33}
   fps:
     referenční telefon: {}

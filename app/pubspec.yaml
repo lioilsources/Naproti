@@ -31,6 +31,8 @@ dependencies:
     path: ../packages/tg_kostky
   tg_ovecky:
     path: ../packages/tg_ovecky
+  tg_hokej:
+    path: ../packages/tg_hokej
 
 dev_dependencies:
   flutter_test:
