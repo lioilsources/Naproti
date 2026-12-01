@@ -102,5 +102,21 @@
   "hintRisk": "Pozor, tady tě můžou sebrat.",
   "hintGeneric": "Zkus tenhle tah.",
   "pexesoAgain": "Pár! Hraješ znovu.",
-  "pexesoPairs": "Páry: {n}"
+  "pexesoPairs": "Páry: {n}",
+  "kostkyRoll": "Hodit (zbývá {n})",
+  "kostkyCat0": "Jedničky",
+  "kostkyCat1": "Dvojky",
+  "kostkyCat2": "Trojky",
+  "kostkyCat3": "Čtyřky",
+  "kostkyCat4": "Pětky",
+  "kostkyCat5": "Šestky",
+  "kostkyCat6": "Trojice",
+  "kostkyCat7": "Čtveřice",
+  "kostkyCat8": "Full",
+  "kostkyCat9": "Malá postupka",
+  "kostkyCat10": "Velká postupka",
+  "kostkyCat11": "Poker",
+  "kostkyCat12": "Šance",
+  "kostkyBonus": "Bonus",
+  "kostkyTotal": "Celkem"
 }

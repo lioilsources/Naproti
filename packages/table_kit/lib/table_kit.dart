@@ -10,3 +10,4 @@ export 'src/overlays.dart';
 export 'src/pointer.dart';
 export 'src/seesaw.dart';
 export 'src/setup.dart';
+export 'src/shell.dart';

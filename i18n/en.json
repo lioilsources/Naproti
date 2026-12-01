@@ -102,5 +102,21 @@
   "hintRisk": "Careful, you can be taken here.",
   "hintGeneric": "Try this move.",
   "pexesoAgain": "A pair! Go again.",
-  "pexesoPairs": "Pairs: {n}"
+  "pexesoPairs": "Pairs: {n}",
+  "kostkyRoll": "Roll ({n} left)",
+  "kostkyCat0": "Ones",
+  "kostkyCat1": "Twos",
+  "kostkyCat2": "Threes",
+  "kostkyCat3": "Fours",
+  "kostkyCat4": "Fives",
+  "kostkyCat5": "Sixes",
+  "kostkyCat6": "Three of a kind",
+  "kostkyCat7": "Four of a kind",
+  "kostkyCat8": "Full house",
+  "kostkyCat9": "Small straight",
+  "kostkyCat10": "Large straight",
+  "kostkyCat11": "Five of a kind",
+  "kostkyCat12": "Chance",
+  "kostkyBonus": "Bonus",
+  "kostkyTotal": "Total"
 }

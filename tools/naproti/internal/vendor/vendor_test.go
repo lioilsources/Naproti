@@ -51,3 +51,17 @@ func TestManifestHasNoLocalPaths(t *testing.T) {
 		t.Fatalf("manifest:\n%s", md)
 	}
 }
+
+func TestWithVendoredKeepsEarlierGames(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "VENDORED.md"), []byte("# x\n\n- Hry: dama\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got := strings.Join(WithVendored(root, []string{"kostky", "dama"}), ",")
+	if got != "dama,kostky" {
+		t.Fatalf("got %s", got)
+	}
+	if got := strings.Join(WithVendored(t.TempDir(), []string{"dama"}), ","); got != "dama" {
+		t.Fatalf("without VENDORED.md: %s", got)
+	}
+}

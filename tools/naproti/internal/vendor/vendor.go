@@ -157,8 +157,10 @@ func Rewrite(e Entry, b []byte) []byte {
 	return []byte(s)
 }
 
-// Run copies everything in the plan into root and writes VENDORED.md.
+// Run copies everything in the plan into root and writes VENDORED.md. Games already listed in VENDORED.md
+// are vendored again with the new ones, so the manifest always covers every vendored game.
 func Run(root string, src Source, ids []string) error {
+	ids = WithVendored(root, ids)
 	full, err := src.FullCommit()
 	if err != nil {
 		return err
@@ -195,6 +197,32 @@ func Run(root string, src Source, ids []string) error {
 	}
 	slog.Info("vendor", "commit", full[:7], "files", len(p.Entries), "games", strings.Join(ids, ","))
 	return nil
+}
+
+// WithVendored returns the games listed on the "- Hry:" line of VENDORED.md followed by new ids, without duplicates.
+func WithVendored(root string, ids []string) []string {
+	var out []string
+	seen := map[string]bool{}
+	add := func(id string) {
+		id = strings.TrimSpace(id)
+		if id != "" && !seen[id] {
+			seen[id] = true
+			out = append(out, id)
+		}
+	}
+	if b, err := os.ReadFile(filepath.Join(root, repo.Vendored)); err == nil {
+		for _, line := range strings.Split(string(b), "\n") {
+			if rest, ok := strings.CutPrefix(line, "- Hry: "); ok {
+				for _, id := range strings.Split(rest, ",") {
+					add(id)
+				}
+			}
+		}
+	}
+	for _, id := range ids {
+		add(id)
+	}
+	return out
 }
 
 // MergeTuning copies minigames.<id> of GTT's tuning into games.<id> of ours; existing blocks are replaced.

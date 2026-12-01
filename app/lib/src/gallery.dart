@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_dama/tg_dama.dart';
+import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
 
 import 'bench.dart';
@@ -10,6 +11,7 @@ import 'bench.dart';
 final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit)> playableGames = {
   GameId.dama: (setup, onExit) => DamaGame(setup: setup, onExit: onExit),
   GameId.pexeso: (setup, onExit) => PexesoGame(setup: setup, onExit: onExit),
+  GameId.kostky: (setup, onExit) => KostkyGame(setup: setup, onExit: onExit),
 };
 
 /// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.

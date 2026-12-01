@@ -35,6 +35,9 @@ figures:
   max_clips: 6 # figures playing a clip at once (7.2)
   max_portrait_clips: 4 # live pictures playing a clip at once (7.5)
   fps: 12
+dice:
+  roll_ms: 900 # a roll tumbles this long, then lands on the face the rules chose (10)
+  tray_share: 0.3 # dice tray: share of the table height on the mover's side
 skin:
   cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
 # Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
@@ -58,6 +61,13 @@ games:
     reveal_ms: 1100 # a mismatched pair stays face up this long
     flip_ms: 220
     time_cap_s: 600
+  kostky:
+    bonus_at: 63 # upper section total for the bonus
+    bonus: 35
+    ai_error_pct: [40, 25, 12, 5, 0]
+    star_margins: [60, 20]
+    time_cap_s: 480
+    ai_think_s: 0.7
 ''';
 
 /// Tuning parsed from [tuningYaml].
