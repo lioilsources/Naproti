@@ -347,12 +347,16 @@ class TuningHandicap {
 /// Per-game numbers; GTT games are copied in by `naproti vendor` (6.3).
 class TuningGames {
   TuningGames._(_R r)
-      : dama = TuningGamesDama._(r.sub('dama'));
+      : dama = TuningGamesDama._(r.sub('dama')),
+        pexeso = TuningGamesPexeso._(r.sub('pexeso'));
 
   final TuningGamesDama dama;
 
+  final TuningGamesPexeso pexeso;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
+        'pexeso': pexeso.toJson(),
       };
 }
 
@@ -387,5 +391,47 @@ class TuningGamesDama {
         'fast_plies': fastPlies,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesPexeso {
+  TuningGamesPexeso._(_R r)
+      : sizePhone = r.il('size_phone'),
+        sizeTablet = r.il('size_tablet'),
+        sizeJunior = r.il('size_junior'),
+        aiMemory = r.il('ai_memory'),
+        aiRecallPct = r.il('ai_recall_pct'),
+        revealMs = r.i('reveal_ms'),
+        flipMs = r.i('flip_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// cols, rows (specs/games/pexeso.md)
+  List<int> sizePhone;
+
+  List<int> sizeTablet;
+
+  List<int> sizeJunior;
+
+  /// last flips the AI remembers, per level 1..5
+  List<int> aiMemory;
+
+  List<int> aiRecallPct;
+
+  /// a mismatched pair stays face up this long
+  int revealMs;
+
+  int flipMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'size_phone': sizePhone,
+        'size_tablet': sizeTablet,
+        'size_junior': sizeJunior,
+        'ai_memory': aiMemory,
+        'ai_recall_pct': aiRecallPct,
+        'reveal_ms': revealMs,
+        'flip_ms': flipMs,
+        'time_cap_s': timeCapS,
       };
 }

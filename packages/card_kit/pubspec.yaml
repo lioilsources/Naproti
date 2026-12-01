@@ -1,0 +1,22 @@
+name: card_kit
+description: Cards and tiles (NAPROTI_PLAN 5.3, 7.5) - grids of tiles, backs and frames drawn by code, live pictures in a frame, flip animation.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  figure_kit:
+    path: ../figure_kit
+  shared_gen:
+    path: ../shared_gen
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

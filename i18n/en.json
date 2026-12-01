@@ -100,5 +100,7 @@
   "hintDevelop": "Move ahead to crown a piece.",
   "hintScore": "This scores.",
   "hintRisk": "Careful, you can be taken here.",
-  "hintGeneric": "Try this move."
+  "hintGeneric": "Try this move.",
+  "pexesoAgain": "A pair! Go again.",
+  "pexesoPairs": "Pairs: {n}"
 }

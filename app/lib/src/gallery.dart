@@ -2,12 +2,14 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_dama/tg_dama.dart';
+import 'package:tg_pexeso/tg_pexeso.dart';
 
 import 'bench.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
 final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit)> playableGames = {
   GameId.dama: (setup, onExit) => DamaGame(setup: setup, onExit: onExit),
+  GameId.pexeso: (setup, onExit) => PexesoGame(setup: setup, onExit: onExit),
 };
 
 /// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.

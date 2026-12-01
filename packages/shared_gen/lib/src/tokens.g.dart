@@ -30,6 +30,17 @@ abstract final class Tokens {
   static const int colorFigureShadow = 0x55000000;
   static const int colorFigureCrown = 0xFFF4C430;
   static const int colorGalleryMissing = 0x30FFF8EC;
+  static const int colorCardBack = 0xFF3E6E9C;
+  static const int colorCardBackPattern = 0x2EFFFFFF;
+  static const int colorCardBackEdge = 0xFF244766;
+  static const int colorCardFrame = 0xFFFFF8EC;
+  static const int colorCardFrameEdge = 0xFFC9BFAE;
+  static const int colorCardProp = 0xFFF6E7C8;
+  static const int colorCardPropInk = 0xFF5E3B22;
+  static const int colorCardBall = 0xFFE0533D;
+  static const int colorCardPuck = 0xFF26262C;
+  static const int colorCardMarble = 0xFF5AA9E6;
+  static const int colorCardFish = 0xFFF2A541;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

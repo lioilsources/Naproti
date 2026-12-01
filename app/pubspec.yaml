@@ -25,6 +25,8 @@ dependencies:
     path: ../packages/figure_kit
   tg_dama:
     path: ../packages/tg_dama
+  tg_pexeso:
+    path: ../packages/tg_pexeso
 
 dev_dependencies:
   flutter_test:

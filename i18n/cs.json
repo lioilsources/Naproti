@@ -100,5 +100,7 @@
   "hintDevelop": "Jdi dopředu, ať máš dámu.",
   "hintScore": "Tohle ti dá body.",
   "hintRisk": "Pozor, tady tě můžou sebrat.",
-  "hintGeneric": "Zkus tenhle tah."
+  "hintGeneric": "Zkus tenhle tah.",
+  "pexesoAgain": "Pár! Hraješ znovu.",
+  "pexesoPairs": "Páry: {n}"
 }

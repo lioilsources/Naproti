@@ -49,6 +49,15 @@ games:
     fast_plies: 80 # a win within this many plies = 3 stars
     time_cap_s: 480
     ai_think_s: 0.6
+  pexeso:
+    size_phone: [4, 6] # cols, rows (specs/games/pexeso.md)
+    size_tablet: [6, 6]
+    size_junior: [4, 4]
+    ai_memory: [2, 4, 6, 10, 36] # last flips the AI remembers, per level 1..5
+    ai_recall_pct: [50, 65, 80, 90, 100]
+    reveal_ms: 1100 # a mismatched pair stays face up this long
+    flip_ms: 220
+    time_cap_s: 600
 ''';
 
 /// Tuning parsed from [tuningYaml].

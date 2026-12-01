@@ -11,6 +11,8 @@ workspace:
   - packages/table_kit
   - packages/figure_kit
   - packages/skin_kit
+  - packages/card_kit
+  - packages/tg_pexeso
   - packages/tg_dama
 dev_dependencies:
   flutter_lints: ^6.0.0

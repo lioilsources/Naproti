@@ -107,6 +107,8 @@ enum MessageKey {
   hintScore('hintScore'),
   hintRisk('hintRisk'),
   hintGeneric('hintGeneric'),
+  pexesoAgain('pexesoAgain'),
+  pexesoPairs('pexesoPairs'),
   ;
 
   const MessageKey(this.key);
@@ -219,6 +221,8 @@ const Map<String, Map<String, String>> _messages = {
     'hintScore': 'Tohle ti dá body.',
     'hintRisk': 'Pozor, tady tě můžou sebrat.',
     'hintGeneric': 'Zkus tenhle tah.',
+    'pexesoAgain': 'Pár! Hraješ znovu.',
+    'pexesoPairs': 'Páry: {n}',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -323,6 +327,8 @@ const Map<String, Map<String, String>> _messages = {
     'hintScore': 'This scores.',
     'hintRisk': 'Careful, you can be taken here.',
     'hintGeneric': 'Try this move.',
+    'pexesoAgain': 'A pair! Go again.',
+    'pexesoPairs': 'Pairs: {n}',
   },
 };
 
