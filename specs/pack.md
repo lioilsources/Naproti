@@ -1,6 +1,6 @@
 # Balíček světa pro appku
 
-**version: 1** · plán: NAPROTI_PLAN 11.6, 7.1, 9.2 · vyrábí `naproti art pack` (M1) · čte `skin_kit` (M1)
+**version: 2** · plán: NAPROTI_PLAN 11.6, 7.1, 9.2 · vyrábí `naproti art pack` · čte `skin_kit`
 
 Balíček vzniká z dodávky (`specs/art-delivery.md`) a je jediná podoba grafiky, kterou appka zná. Vydává ho @L40S do
 GitHub Releases; sha256 jde do `packs.lock` přes PR do `Naproti`.
@@ -18,12 +18,15 @@ GitHub Releases; sha256 jde do `packs.lock` přes PR do `Naproti`.
 pack-<world>-<ver>-<1x|2x>/
   world.json
   figures/<id>/figure.json
-  figures/<id>/atlas.webp          s alfou, nejvýš 2048 × 2048
-  figures/<id>/still.png
+  figures/<id>/atlas_<n>.webp      L2: stránky s alfou, každá nejvýš 2048 × 2048
+  figures/<id>/still.png           L1 i L2: oříznutý na postavu, delší strana 256 (1x) / 384 (2x)
   portraits/<id>/portrait.json
-  portraits/<id>/atlas.webp        bez alfy; snímek 1x = 160 × 220, 2x = 240 × 330
+  portraits/<id>/atlas_<n>.webp    L2: bez alfy; snímek 1x = 160 × 220, 2x = 240 × 330
   portraits/<id>/still.webp
-  cards/  tiles/  props/  board/  dice/<type>/  audio/
+  board/<name>.webp                256 (1x) / 512 (2x)
+  props/<name>.webp                128 (1x) / 256 (2x)
+  dice/<type>/dice.json, atlas_<n>.webp   128 (1x) / 192 (2x)
+  audio/<name>.ogg
 ```
 
 ## `world.json`
@@ -33,39 +36,66 @@ pack-<world>-<ver>-<1x|2x>/
   "id": "farma", "version": 1, "density": "1x",
   "teams": {"a": {"color": "#F2EDE4"}, "b": {"color": "#D2553F"}},
   "cast": [{"id": "ovecka", "team": "a", "role": "pawn", "voice": "maly"}],
-  "slots": {"board.light": "board/light.webp", "board.dark": "board/dark.webp", "table": "board/table.webp",
-            "props.ball": "props/ball.webp", "audio.music": "audio/music.ogg"},
+  "tiers": {"ovecka": "L2"},
+  "portraits": {"ovecka": "L1"},
+  "slots": {"board.light": "board/light.webp", "board.table": "board/table.webp",
+            "props.ball": "props/ball.webp", "dice.d6": "dice/d6/dice.json", "audio.music": "audio/music.ogg"},
   "materials": {"board": "dřevo", "edge": "dřevo"}
 }
 ```
 
 - `cast`: 14 postav, každý tým 6 rolí (`pawn, runner, heavy, sage, queen, king`) a neutrální `critter`, `racer`.
+- `tiers`, `portraits`: stupeň každé postavy v tomto balíčku (L0 = soubor chybí, appka kreslí kódem).
+- `slots`: klíč `<druh>.<jméno souboru>`; jména podle dodávky (`board/light.png` → `board.light`).
 - `voice`: hlasová barva žvatlání (`maly, velky, pisklavy, brucoun, robot, bublavy`).
 - Chybějící role: náhrada `queen → king → heavy → pawn`; chybějící soubor: nižší stupeň figurky (L2 → L1 → L0).
 
 ## `figure.json`
 
 ```json
-{"tier": "L2", "class": "A", "pivot": [0.5, 0.96], "size": [256, 256], "fps": 12,
+{"tier": "L2", "class": "A", "pivot": [0.5, 0.996], "size": [182, 256], "fps": 12, "pages": 2,
  "clips": {"idle": {"frames": [0, 1, 2], "loop": true}, "hop": {"frames": [3, 4], "loop": false}}}
 ```
 
 - `tier`: `L1` (jen `still.png`) nebo `L2` (atlas a klipy).
 - `pivot`: pata postavy jako podíl rámečku; appka kreslí stín pod ní a otáčí kolem ní.
-- `size`: rámeček snímku v pixelech dané hustoty; snímky v atlasu po řádcích zleva doprava, index od 0.
-- `fps`: 12 (`tuning.yaml` → `figures.fps`).
+- `size`: rámeček snímku v pixelech dané hustoty. Všechny snímky i `still.png` jsou oříznuté stejně (sjednocený obrys
+  postavy ve všech klipech), takže pata sedí na `pivot` v každém snímku.
+- Snímky jdou po řádcích zleva doprava přes stránky: stránka má `floor(2048 / w)` sloupců a `floor(2048 / h)` řádků;
+  index `i` leží na stránce `i / (sloupce × řádky)`. Poslední stránka může být menší.
+- `fps`: 12 (`tuning.yaml` → `figures.fps`); klipy dodané v ≥ 16 fps se převzorkují.
 
 ## `portrait.json`
 
 ```json
-{"class": "P1", "size": [160, 220], "fps": 12, "clips": {"blink": {"frames": [0, 1], "loop": true}}}
+{"tier": "L2", "class": "P1", "size": [160, 220], "fps": 12, "pages": 1,
+ "clips": {"blink": {"frames": [0, 1], "loop": true}}}
 ```
+
+## `dice.json`
+
+```json
+{"size": [128, 128], "fps": 12, "pages": 1, "roll": [0, 1, …, 15], "faces": {"1": [16, 17, 18, 19], "2": […]}}
+```
+
+## `packs.lock` (v repu Naproti)
+
+```yaml
+packs:
+  pack-farma-1-1x: {sha256: …, bytes: 21300000}
+```
+
+`naproti art pack` vypíše řádky; zip je reprodukovatelný (seřazené soubory, pevný čas), takže stejná dodávka dá
+stejný sha256.
 
 ## Rozpočty (11.5)
 
 Základ appky do 150 MB, balíček světa do 45 MB (cíl 23 MB 1x, 40 MB 2x). Atlas nejvýš 2048 × 2048.
-WebP: **OVĚŘ** v M1 rychlost dekódování na referenčním telefonu; když nevyhoví, `atlas.png` a `still.png` (změna = version 2).
+WebP: **OVĚŘ** v M1 rychlost dekódování na referenčním telefonu; když nevyhoví, `naproti art pack --format png` (změna = version 3).
 
 ## Změny
 
 Změna formátu = vyšší `version` na obou stranách (`naproti art pack` i `skin_kit`).
+
+- 2: atlas po stránkách `atlas_<n>` (150 snímků figurky třídy A se do jedné stránky 2048² nevejde), ořez na postavu,
+  `tiers` a `portraits` ve `world.json`, `dice.json`, tvar `packs.lock`.

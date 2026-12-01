@@ -1,0 +1,42 @@
+# Thresholds for `naproti art qa` and settings for `naproti art pack` (specs/art-delivery.md, specs/pack.md).
+# Provisional values: Ol1n tunes them on the first 10 clips he approves by eye (NAPROTI_PLAN 11.4).
+
+fps_min: 16              # delivered clips have at least this many frames per second
+pack_fps: 12             # clips are resampled to this rate in the pack (tuning.yaml figures.fps)
+clip_tolerance: 0.25     # clip length may differ from clip_seconds by this fraction
+alpha_cutoff: 16         # alpha below this counts as transparent
+island_max_px: 24        # an alpha island outside the largest area may have at most this many pixels
+foot_drift_max: 0.02     # idle: the foot may move by at most this fraction of the figure height
+seam_max: 0.035          # first vs last frame: mean absolute difference of RGBA, 0..1
+edge_bg_max: 0.03        # portraits: border strip vs frame 1, mean absolute difference, 0..1
+edge_strip: 0.04         # portraits: border strip width as a fraction of the shorter side
+webp_quality: 82         # cwebp -q for colour; alpha is kept lossless
+
+clip_seconds:
+  idle: 2.0
+  hop: 1.0
+  cheer: 1.5
+  sad: 1.5
+  wave: 1.5
+  talk: 2.0
+  hit: 1.0
+  sleep: 2.0
+
+portrait_clip_seconds:
+  blink: 2.0
+  wave: 1.2
+  dance: 1.5
+  sad: 1.0
+
+loops: [idle, talk, sleep, blink]
+
+density:
+  "1x": {figure: 256, portrait: [160, 220], board: 256, prop: 128, die: 128}
+  "2x": {figure: 384, portrait: [240, 330], board: 512, prop: 256, die: 192}
+
+atlas_max: 2048
+
+budget_mb:
+  "1x": 23
+  "2x": 40
+  max: 45

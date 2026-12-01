@@ -28,7 +28,7 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - `packages/tg_<id>/` – jedna hra: `rules.dart` (čistý), `table_rules.dart` (adaptér v2 u převzatých), `game.dart` (UI).
 - `packages/rules_core/`, `packages/mg_physics/` – převzato z GTT beze změn (`VENDORED.md`).
 - `packages/shared_gen/` – generuje `naproti gen`, needitovat.
-- `tools/naproti/` – Go: `gen`, `validate`, `vectors check|record`, `vendor`, `progress`.
+- `tools/naproti/` – Go: `gen`, `validate`, `vectors check|record`, `vendor`, `progress`, `art qa|pack` (prahy `content/qa.yaml`).
 - `content/` (katalog her, tuning, reakce), `i18n/`, `design/tokens.json`, `schema/`, `specs/`, `vectors/`.
 
 ## Invarianty

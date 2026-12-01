@@ -38,7 +38,8 @@ items:
   - {id: M0-A5, milestone: M0, name: "Ol1n vybral variantu houpačky (otázka 13)", size: S, status: todo}
 
   # ---------- M1 – Svislý řez: Farma (scope), plans/M1_FARMA.md
-  - {id: M1-S1, milestone: M1, name: "naproti art qa a art pack: dodávka → balíček", size: M, status: todo}
+  - {id: M1-S1, milestone: M1, name: "naproti art qa a art pack: dodávka → balíček", size: M, status: hotovo,
+     started: 2026-12-01T04:41, done: 2026-12-01T04:51, evidence: "go test ./internal/art (QA najde ostrůvek, posun paty, šev, alfu portrétu, licenci; balíček reprodukovatelný); content/qa.yaml"}
   - {id: M1-S2, milestone: M1, name: "skin_kit: svět, sloty, ArtIndex, náhrady, balíček ze souboru", size: M, status: todo}
   - {id: M1-S3, milestone: M1, name: "figure_kit L1/L2 z balíčku a Režisér reakcí", size: L, status: todo}
   - {id: M1-S4, milestone: M1, name: "card_kit a hra pexeso", size: L, status: todo}
