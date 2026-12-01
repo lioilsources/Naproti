@@ -5,6 +5,7 @@ import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -12,7 +13,10 @@ import 'rules.dart';
 
 /// Ovečky a vlk at the table (specs/games/ovecky.md): checker board on the seesaw, sheep and wolf as figures.
 class OveckyGame extends StatefulWidget {
-  const OveckyGame({super.key, required this.setup, required this.onExit, this.onState});
+  const OveckyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
+
+  /// The world's art; without it the figures are L0.
+  final Skin? skin;
 
   final TableSetup setup;
   final VoidCallback onExit;
@@ -40,6 +44,16 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
   final _frame = ValueNotifier<double>(0);
   final _sprites = FigureSprites.l0();
   late final _figurePainter = FigurePainter(_sprites);
+  late final _director = Director(
+    prng: Prng(_s.seed ^ 0x51ED),
+    tuning: _s.tuning.figures,
+    teamOf: (f) => switch (_st.board[f as int]) {
+      's' => 0,
+      'w' => 1,
+      _ => null,
+    },
+  );
+  late final _cues = StageCues(bubbleS: _s.tuning.figures.bubbleS);
   late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
 
   int _selected = -1;
@@ -56,8 +70,24 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
   void initState() {
     super.initState();
     initShell();
-    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _ticker = createTicker((d) {
+      _frame.value = d.inMicroseconds / 1e6;
+      _idle();
+    })..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  /// Figures with art in the world pack (L1/L2, 7.1); the rest stay L0.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    for (final (team, role) in [(0, Role.pawn), (1, Role.heavy)]) {
+      final sheet = await skin.figure(team, role);
+      if (sheet != null) _figurePainter.sheets[(team, role)] = sheet;
+    }
+    if (mounted) setState(() {});
   }
 
   @override
@@ -76,7 +106,26 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
     _last = null;
     _anim = null;
     _hint = null;
+    _cues.clear();
     widget.onState?.call(_st);
+  }
+
+  List<int> _piecesOf(Seat seat) => [
+    for (var i = 0; i < 64; i++)
+      if (_st.board[i] == (seat == Seat.a ? 's' : 'w')) i,
+  ];
+
+  /// Neighbouring sheep chat after a quiet spell (7.3 idle).
+  void _idle() {
+    if (!playing || _anim != null) return;
+    final sheep = _piecesOf(Seat.a);
+    final pairs = <(Object, Object)>[
+      for (final i in sheep)
+        for (final j in sheep)
+          if (i < j && (rowOf(i) - rowOf(j)).abs() <= 1 && (colOf(i) - colOf(j)).abs() == 2) (i, j),
+    ];
+    final d = _director.idle(_frame.value, pairs);
+    if (d != null) _cues.apply(d, _frame.value);
   }
 
   @override
@@ -112,6 +161,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
   }
 
   void _apply(OveckyAction a) {
+    final prev = _st;
     final before = _st.board;
     _st = _rules.apply(_st, a);
     widget.onState?.call(_st);
@@ -125,6 +175,19 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
       _last = (from: a.from, to: a.to);
       _anim = (board: before, from: a.from, to: a.to, t0: _frame.value);
     });
+    _cues.move(a.from, a.to);
+    final events = _rules.events(prev, a, _st);
+    _cues.apply(
+      _director.react(events, _frame.value, (e) {
+        final seat = e.seat ?? a.by!;
+        return {
+          'actor': seat == a.by ? [a.to] : const [],
+          'team_of_actor': _piecesOf(seat),
+          'team_of_victim': _piecesOf(seat.other),
+        };
+      }),
+      _frame.value,
+    );
     Future.delayed(Duration(milliseconds: (_moveS * 1000).round() + 60), () {
       if (!mounted) return;
       setState(() => _anim = null);
@@ -261,6 +324,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
         hop = t;
       }
       final stand = view.stand(at);
+      final cue = _cues.at(anim != null && i == anim.from ? anim.to : i, now);
       final facing = _s.tiltFigures == TiltFigures.turn && mover != null
           ? SeatTransform.angleFor(mover)
           : SeatTransform.angleFor(owner);
@@ -274,6 +338,10 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
           phase: i / 64,
           hop: hop,
           wobble: wobble,
+          clip: cue.clip,
+          clipT: cue.clipT,
+          bubble: cue.bubble,
+          bubbleT: cue.bubbleT,
         ),
       );
     }

@@ -5,6 +5,7 @@ import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -15,7 +16,10 @@ import 'table_rules.dart';
 
 /// Dáma at the table (specs/games/dama.md): two seats, seesaw, figures, hints, undo, solo guide.
 class DamaGame extends StatefulWidget {
-  const DamaGame({super.key, required this.setup, required this.onExit, this.onSession});
+  const DamaGame({super.key, required this.setup, required this.onExit, this.onSession, this.skin});
+
+  /// The world's art; without it the figures are L0.
+  final Skin? skin;
 
   final TableSetup setup;
   final VoidCallback onExit;
@@ -42,6 +46,12 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   late final Ticker _ticker;
   final _sprites = FigureSprites.l0();
   late final _figurePainter = FigurePainter(_sprites);
+  late final _director = Director(
+    prng: Prng(_s.seed ^ 0x51ED),
+    tuning: _s.tuning.figures,
+    teamOf: (f) => _teamOn(_game.state.board, f as int) ?? _teamOn(_anim?.board, f),
+  );
+  late final _cues = StageCues(bubbleS: _s.tuning.figures.bubbleS);
   final _frame = ValueNotifier<double>(0);
   Seat? _undoAsk; // physical seat waiting for the other's confirmation
   ({List<int> path, String text, Seat seat})? _hint;
@@ -56,8 +66,24 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   void initState() {
     super.initState();
     initShell();
-    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _ticker = createTicker((d) {
+      _frame.value = d.inMicroseconds / 1e6;
+      _idle();
+    })..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  /// Figures with art in the world pack (L1/L2, 7.1); the rest stay L0.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    for (final (team, role) in [(0, Role.pawn), (0, Role.king), (1, Role.pawn), (1, Role.king)]) {
+      final sheet = await skin.figure(team, role);
+      if (sheet != null) _figurePainter.sheets[(team, role)] = sheet;
+    }
+    if (mounted) setState(() {});
   }
 
   @override
@@ -70,6 +96,47 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     _undoAsk = null;
     _hint = null;
     _anim = null;
+    _cues.clear();
+  }
+
+  static int? _teamOn(String? board, int sq) => switch (board?[sq]) {
+    'a' || 'A' => 0,
+    'b' || 'B' => 1,
+    _ => null,
+  };
+
+  List<int> _piecesOf(String board, Seat seat) => [
+    for (var i = 0; i < 32; i++)
+      if (board[i].toLowerCase() == seat.id) i,
+  ];
+
+  /// Who plays which role of an event (7.3): the piece that moved, the captured ones, both teams.
+  RoleCast _cast(GameEvent e, List<int> path) {
+    final board = _game.state.board;
+    final seat = e.seat ?? Seat.a;
+    final actor = path.isEmpty ? const <int>[] : [path.last];
+    return {
+      'actor': actor,
+      'victim': e.type == GameEventType.captured ? e.cells : const [],
+      'team_of_actor': _piecesOf(board, seat),
+      'team_of_victim': _piecesOf(board, seat.other),
+    };
+  }
+
+  /// Two neighbouring figures of a team chat after a quiet spell (7.3 idle).
+  void _idle() {
+    if (!playing || _anim != null) return;
+    final board = _game.state.board;
+    final pairs = <(Object, Object)>[];
+    for (var i = 0; i < 32; i++) {
+      for (var j = i + 1; j < 32; j++) {
+        final ti = _teamOn(board, i);
+        if (ti == null || ti != _teamOn(board, j)) continue;
+        if ((rowOf(i) - rowOf(j)).abs() == 1 && (colOf(i) - colOf(j)).abs() == 1) pairs.add((i, j));
+      }
+    }
+    final d = _director.idle(_frame.value, pairs);
+    if (d != null) _cues.apply(d, _frame.value);
   }
 
   @override
@@ -107,6 +174,8 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     _hint = null;
     final path = _game.lastMove;
     setState(() => _anim = (board: before, path: path, t0: _frame.value));
+    _cues.move(path.first, path.last);
+    _cues.apply(_director.react(events, _frame.value, (e) => _cast(e, path)), _frame.value);
     final ms = (math.max(1, path.length - 1) * _segS * 1000).round() + 120;
     Future.delayed(Duration(milliseconds: ms), () {
       if (!mounted) return;
@@ -259,6 +328,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
           ? SeatTransform.angleFor(mover)
           : SeatTransform.angleFor(owner);
       final waves = anim == null && mover == owner && wobbleT < 1.2 && i == _game.state.board.indexOf(ch);
+      final cue = _cues.at(anim != null && i == anim.path.first ? anim.path.last : i, now);
       out.add(
         FigureInstance(
           team: rulesSeat == Seat.a ? 0 : 1,
@@ -270,6 +340,10 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
           hop: waves ? (wobbleT / 0.6) % 1 : hop,
           wobble: wobble,
           alpha: alpha,
+          clip: cue.clip,
+          clipT: cue.clipT,
+          bubble: cue.bubble,
+          bubbleT: cue.bubbleT,
         ),
       );
     }

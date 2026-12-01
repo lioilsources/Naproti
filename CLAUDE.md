@@ -26,7 +26,8 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
   `SeesawController`, `SeatPointerRouter`, zástěry, pauza, výsledek, rozlosování, `TickLoop`,
   `TableShell` (společná kostra tahové hry: rozlosování, pauza, vzdání, nápovědy, průvodce, odveta),
   `GridBoardView` a `CheckerBoardPainter` (šachovnice n × n).
-- `packages/figure_kit/` – figurky L0–L2, `FigurePainter` (jedno `drawAtlas`), `ClipBudget`, `SpriteSheet`.
+- `packages/figure_kit/` – figurky L0–L2, `FigurePainter` (`drawAtlas` na obrázek), `ClipBudget`, `SpriteSheet`,
+  Režisér reakcí (`Director`, `StageCues`) z `content/reactions.yaml` (generuje `naproti gen`), bubliny.
 - `packages/dice_kit/` – kostky d4–d20 a barevná: kresba L0, list z balíčku, animace hodu na danou stěnu.
 - `packages/card_kit/` – kartičky: `TileGrid` (8 : 11), rub a rámeček z kódu, živý obrázek, otočení.
 - `packages/skin_kit/` – svět z balíčku (`specs/pack.md`): `Skin`, náhrady rolí a stupňů, rozpočet paměti.

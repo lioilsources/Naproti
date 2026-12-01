@@ -281,7 +281,12 @@ class TuningFigures {
   TuningFigures._(_R r)
       : maxClips = r.i('max_clips'),
         maxPortraitClips = r.i('max_portrait_clips'),
-        fps = r.i('fps');
+        fps = r.i('fps'),
+        bubbleGapS = r.d('bubble_gap_s'),
+        bubbleS = r.d('bubble_s'),
+        idleMinS = r.d('idle_min_s'),
+        idleMaxS = r.d('idle_max_s'),
+        guideLineGapS = r.d('guide_line_gap_s');
 
   /// figures playing a clip at once (7.2)
   int maxClips;
@@ -291,21 +296,30 @@ class TuningFigures {
 
   int fps;
 
+  /// at least this long between two bubbles of one side (7.3)
+  double bubbleGapS;
+
+  /// a bubble stays this long
+  double bubbleS;
+
+  /// nobody played this long: two neighbours chat (7.3 idle)
+  double idleMinS;
+
+  double idleMaxS;
+
+  /// the guide comments at most once in this time (8.3)
+  double guideLineGapS;
+
   Map<String, Object> toJson() => {
         'max_clips': maxClips,
         'max_portrait_clips': maxPortraitClips,
         'fps': fps,
+        'bubble_gap_s': bubbleGapS,
+        'bubble_s': bubbleS,
+        'idle_min_s': idleMinS,
+        'idle_max_s': idleMaxS,
+        'guide_line_gap_s': guideLineGapS,
       };
-
-  /// Value by YAML key, null when the key is unknown.
-  int? operator [](String key) => switch (key) {
-        'max_clips' => maxClips,
-        'max_portrait_clips' => maxPortraitClips,
-        'fps' => fps,
-        _ => null,
-      };
-
-  static const keys = ['max_clips', 'max_portrait_clips', 'fps'];
 }
 
 class TuningDice {

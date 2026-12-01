@@ -26,3 +26,15 @@ won:
 idle:               # 8–15 s nobody plays
   pair_adjacent:  {clip: talk, bubbles: [question, heart], babble: true}
   priority: 1
+blocked:            # Ovečky: the sheep took a way from the wolf
+  actor:          {clip: cheer}
+  team_of_victim: {bubble: sweat, max: 1}
+  priority: 5
+scored:             # a goal, a written score
+  actor:          {clip: cheer, bubble: star}
+  team_of_actor:  {clip: cheer, max: 2}
+  priority: 6
+draw:
+  team_of_actor:  {clip: wave}
+  team_of_victim: {clip: wave}
+  priority: 9

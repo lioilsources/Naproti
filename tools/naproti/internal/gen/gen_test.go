@@ -124,3 +124,29 @@ func TestCatalogChecksRows(t *testing.T) {
 		t.Error("unknown turns must be an error")
 	}
 }
+
+func TestReactionsTable(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "content"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	src := "captured:\n  actor: {clip: hit, bubble: star}\n  guide: {line: capture, chance: 30}\n  priority: 8\nidle:\n  pair_adjacent: {clip: talk, bubbles: [question, heart], babble: true}\n  priority: 1\n"
+	if err := os.WriteFile(filepath.Join(root, "content", "reactions.yaml"), []byte(src), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	o := NewOutput(root)
+	if err := Reactions(o, "content/reactions.yaml"); err != nil {
+		t.Fatal(err)
+	}
+	got := string(o.Files["packages/shared_gen/lib/src/reactions.g.dart"])
+	for _, want := range []string{
+		"'captured': ReactionRow(8, {",
+		"'actor': ReactionSpec(clip: 'hit', bubble: 'star'),",
+		"'guide': ReactionSpec(line: 'capture', chance: 30),",
+		"'pair_adjacent': ReactionSpec(clip: 'talk', bubbles: ['question', 'heart'], babble: true),",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in\n%s", want, got)
+		}
+	}
+}

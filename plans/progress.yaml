@@ -42,7 +42,8 @@ items:
      started: 2026-12-01T04:41, done: 2026-12-01T04:51, evidence: "go test ./internal/art (QA najde ostrůvek, posun paty, šev, alfu portrétu, licenci; balíček reprodukovatelný); content/qa.yaml"}
   - {id: M1-S2, milestone: M1, name: "skin_kit: svět, sloty, ArtIndex, náhrady, balíček ze souboru", size: M, status: hotovo,
      started: 2026-12-01T04:53, done: 2026-12-01T04:56, evidence: "flutter test v packages/skin_kit (náhrada rolí, L2 → L1 → L0, rozpočet paměti)"}
-  - {id: M1-S3, milestone: M1, name: "figure_kit L1/L2 z balíčku a Režisér reakcí", size: L, status: todo}
+  - {id: M1-S3, milestone: M1, name: "figure_kit L1/L2 z balíčku a Režisér reakcí", size: L, status: hotovo,
+     started: 2026-12-01T05:35, done: 2026-12-01T05:40, evidence: "flutter test v packages/figure_kit (Režisér: priorita, jedna bublina na stranu, mezera, komentář, klábosení; kreslení L0 i z listu); reactions.g.dart z naproti gen; Dáma a Ovečky hrají reakce"}
   - {id: M1-S4, milestone: M1, name: "card_kit a hra pexeso", size: L, status: hotovo,
      started: 2026-12-01T04:58, done: 2026-12-01T05:05, evidence: "specs/games/pexeso.md v1; vectors/pexeso.json; flutter test v packages/card_kit a packages/tg_pexeso (pravidla, AI, widget test na nakloněném stole)"}
   - {id: M1-S5, milestone: M1, name: "dice_kit a hra kostky (GTT, adaptér v2)", size: L, status: hotovo,
@@ -60,6 +61,6 @@ items:
   - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
 
 counters:
-  tests: {total: 124, passing: 124, measured: 2026-12-01T05:33}
+  tests: {total: 131, passing: 131, measured: 2026-12-01T05:40}
   fps:
     referenční telefon: {}

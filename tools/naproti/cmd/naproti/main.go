@@ -214,6 +214,7 @@ func runGen(root string, check bool) error {
 		func() error { return gen.Tokens(o, repo.Tokens) },
 		func() error { return gen.I18n(o, repo.I18n) },
 		func() error { return gen.Ids(o, repo.Catalog) },
+		func() error { return gen.Reactions(o, repo.Reactions) },
 	}
 	for _, s := range steps {
 		if err := s(); err != nil {

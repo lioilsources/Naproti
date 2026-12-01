@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_hokej/tg_hokej.dart';
@@ -10,13 +11,17 @@ import 'package:tg_pexeso/tg_pexeso.dart';
 import 'bench.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
-final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit)> playableGames = {
-  GameId.dama: (setup, onExit) => DamaGame(setup: setup, onExit: onExit),
-  GameId.pexeso: (setup, onExit) => PexesoGame(setup: setup, onExit: onExit),
-  GameId.kostky: (setup, onExit) => KostkyGame(setup: setup, onExit: onExit),
-  GameId.ovecky: (setup, onExit) => OveckyGame(setup: setup, onExit: onExit),
-  GameId.hokej: (setup, onExit) => HokejGame(setup: setup, onExit: onExit),
+final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin skin)> playableGames = {
+  GameId.dama: (setup, onExit, skin) => DamaGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.pexeso: (setup, onExit, skin) => PexesoGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.kostky: (setup, onExit, skin) => KostkyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.ovecky: (setup, onExit, skin) => OveckyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.hokej: (setup, onExit, skin) => HokejGame(setup: setup, onExit: onExit),
 };
+
+/// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.
+Future<Skin> openSkin(WorldId world, Tuning tuning) =>
+    Skin.open(world.id, AssetPackSource('assets/packs/${world.id}'), tuning: tuning);
 
 /// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.
 class Gallery extends StatefulWidget {
@@ -35,6 +40,15 @@ class _GalleryState extends State<Gallery> {
   int _seed = 1, _level = 3;
   TiltFigures _tilt = TiltFigures.owner;
   bool _noSwing = false;
+  final Map<WorldId, Skin> _skins = {};
+
+  @override
+  void dispose() {
+    for (final s in _skins.values) {
+      s.dispose();
+    }
+    super.dispose();
+  }
 
   String t(MessageKey k, [Map<String, Object> a = const {}]) => tr(widget.locale, k, a);
 
@@ -122,9 +136,11 @@ class _GalleryState extends State<Gallery> {
                       name: t(MessageKey.values.byName('game${_cap(g.id.id)}')),
                       meta: g,
                       onTap: playableGames.containsKey(g.id)
-                          ? () {
+                          ? () async {
                               final setup = _setup;
-                              _open((ctx) => playableGames[g.id]!(setup, () => Navigator.of(ctx).pop()));
+                              final skin = _skins[_world] ??= await openSkin(_world, widget.tuning);
+                              if (!mounted) return;
+                              _open((ctx) => playableGames[g.id]!(setup, () => Navigator.of(ctx).pop(), skin));
                             }
                           : null,
                     ),

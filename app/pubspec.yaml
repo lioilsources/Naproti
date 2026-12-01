@@ -19,6 +19,8 @@ dependencies:
     path: ../packages/shared_gen
   table_api:
     path: ../packages/table_api
+  skin_kit:
+    path: ../packages/skin_kit
   table_kit:
     path: ../packages/table_kit
   figure_kit:

@@ -29,6 +29,11 @@ figures:
   max_clips: 6 # figures playing a clip at once (7.2)
   max_portrait_clips: 4 # live pictures playing a clip at once (7.5)
   fps: 12
+  bubble_gap_s: 4.0 # at least this long between two bubbles of one side (7.3)
+  bubble_s: 1.8 # a bubble stays this long
+  idle_min_s: 8.0 # nobody played this long: two neighbours chat (7.3 idle)
+  idle_max_s: 15.0
+  guide_line_gap_s: 20.0 # the guide comments at most once in this time (8.3)
 dice:
   roll_ms: 900 # a roll tumbles this long, then lands on the face the rules chose (10)
   tray_share: 0.3 # dice tray: share of the table height on the mover's side
