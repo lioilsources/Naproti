@@ -1,0 +1,303 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:figure_kit/figure_kit.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart';
+import 'package:table_kit/table_kit.dart';
+
+import 'rules.dart';
+
+/// Ovečky a vlk at the table (specs/games/ovecky.md): checker board on the seesaw, sheep and wolf as figures.
+class OveckyGame extends StatefulWidget {
+  const OveckyGame({super.key, required this.setup, required this.onExit, this.onState});
+
+  final TableSetup setup;
+  final VoidCallback onExit;
+  final void Function(OveckyState state)? onState;
+
+  @override
+  State<OveckyGame> createState() => _OveckyGameState();
+}
+
+class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, TableShell<OveckyGame> {
+  @override
+  TableSetup get setup => widget.setup;
+  @override
+  VoidCallback get onExit => widget.onExit;
+  @override
+  TableResult? get rulesResult => _rules.result(_st);
+  TableSetup get _s => widget.setup;
+  TuningTable get _t => tableTuning;
+
+  static const _moveS = 0.32;
+
+  final _rules = OveckyRules();
+  late OveckyState _st;
+  late final Ticker _ticker;
+  final _frame = ValueNotifier<double>(0);
+  final _sprites = FigureSprites.l0();
+  late final _figurePainter = FigurePainter(_sprites);
+  late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
+
+  int _selected = -1;
+  ({int from, int to})? _last;
+  ({String board, int from, int to, double t0})? _anim;
+  ({OveckyAction action, String text, Seat seat})? _hint;
+  Timer? _hintTimer;
+  double _swingT0 = -10;
+
+  /// Games won per physical seat in this match (two games with swapped roles, spec "Naproti").
+  final Map<Seat, int> _wins = {Seat.a: 0, Seat.b: 0};
+
+  @override
+  void initState() {
+    super.initState();
+    initShell();
+    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _start(first: true);
+  }
+
+  @override
+  void newGame() => _start(first: false);
+
+  void _start({required bool first}) {
+    final g = _s.tuning.games.ovecky;
+    _st = _rules.init({
+      'aiDepth': g.aiDepth,
+      'aiErrorPct': g.aiErrorPct,
+      'aiNodes': g.aiNodes,
+      'fastPlies': g.fastPlies,
+    }, roundSeed);
+    resetShell(first: first);
+    _selected = -1;
+    _last = null;
+    _anim = null;
+    _hint = null;
+    widget.onState?.call(_st);
+  }
+
+  @override
+  void dispose() {
+    disposeShell();
+    _hintTimer?.cancel();
+    _ticker.dispose();
+    _sprites.dispose();
+    _frame.dispose();
+    super.dispose();
+  }
+
+  Seat? get _physToMove => _rules.toMove(_st) == null ? null : phys(_st.turn);
+
+  @override
+  void afterMove() {
+    if (!mounted) return;
+    if (finishIfOver(_st.over)) {
+      final w = resignedWinner ?? (_st.winner == null ? null : phys(_st.winner!));
+      if (w != null) _wins[w] = _wins[w]! + 1;
+      return;
+    }
+    if (clock.elapsed.inSeconds >= _s.tuning.games.ovecky.timeCapS) {
+      _apply(const OveckyAction.timeout());
+      return;
+    }
+    final mover = _physToMove!;
+    _swingT0 = _frame.value;
+    swingAndGuide(mover, () => _anim == null ? _physToMove : null, () {
+      final seat = rulesOf(mover);
+      _apply(_rules.aiAction(_st, seat, _s.aiLevel, _ai[seat]!));
+    });
+  }
+
+  void _apply(OveckyAction a) {
+    final before = _st.board;
+    _st = _rules.apply(_st, a);
+    widget.onState?.call(_st);
+    _selected = -1;
+    _hint = null;
+    if (a.by == null) {
+      afterMove();
+      return;
+    }
+    setState(() {
+      _last = (from: a.from, to: a.to);
+      _anim = (board: before, from: a.from, to: a.to, t0: _frame.value);
+    });
+    Future.delayed(Duration(milliseconds: (_moveS * 1000).round() + 60), () {
+      if (!mounted) return;
+      setState(() => _anim = null);
+      afterMove();
+    });
+  }
+
+  Set<int> get _targets => _selected < 0
+      ? const {}
+      : {
+          for (final a in _rules.legalActions(_st, _st.turn))
+            if (a.from == _selected) a.to,
+        };
+
+  void _onTable(SeatPointer p, GridBoardView view) {
+    if (p.phase != PointerPhase.down) return;
+    final sq = view.cellAt(p.local, targets: _targets, snapCells: _t.snapCells);
+    if (sq < 0) return;
+    if (_targets.contains(sq)) {
+      _apply(OveckyAction(_st.turn, _selected, sq));
+      return;
+    }
+    final own = _rules.legalActions(_st, _st.turn).any((a) => a.from == sq);
+    setState(() => _selected = own ? sq : -1);
+  }
+
+  void _askHint(Seat p) {
+    if (_anim != null || !takeHint(p, _physToMove)) return;
+    final seat = rulesOf(p);
+    final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.plies, seat));
+    _hintTimer?.cancel();
+    setState(() => _hint = (action: a, text: tr(locale, hintKey(_rules.explain(_st, a))), seat: p));
+    _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return ColoredBox(
+      color: const Color(Tokens.colorUiBackground),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final layout = TableLayout.compute(
+            c.biggest,
+            topInset: mq.padding.top,
+            bottomInset: mq.padding.bottom,
+            apronMin: _t.apronMinDp,
+            puppets: _s.mode == SeatMode.loutky,
+          );
+          final side = layout.table.width;
+          seesaw.maxDeg = _s.noSwing
+              ? 0
+              : TableProjection.safeDeg(
+                  Size.square(side),
+                  side / oveckySide,
+                  deg: _t.tilt.deg,
+                  camera: _t.tilt.camera,
+                  minDp: _t.cellMinTiltedDp,
+                );
+          return shellStack(
+            layout: layout,
+            table: _table(side),
+            apron: _apron,
+            router: SeatPointerRouter(
+              layout: layout,
+              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              onTable: (p) => _onTable(p, _view(side)),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  GridBoardView _view(double side) => GridBoardView(
+    side,
+    oveckySide,
+    flip: flip,
+    projection: TableProjection(Size.square(side), deg: seesaw.deg, camera: _t.tilt.camera),
+  );
+
+  Widget _table(double side) => AnimatedBuilder(
+    animation: Listenable.merge([seesaw, _frame]),
+    builder: (context, _) {
+      final view = _view(side);
+      final hint = _hint?.action;
+      final mine = playing && _anim == null && !isGuide(_physToMove ?? Seat.a);
+      return Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: CheckerBoardPainter(
+                view: view,
+                thickness: _t.tilt.thickness,
+                highlights: mine ? _targets : const {},
+                selected: hint != null && hint.by != null ? [hint.from, hint.to] : [if (_selected >= 0) _selected],
+                lastMove: _last == null ? const [] : [_last!.from, _last!.to],
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: CustomPaint(
+              painter: FiguresLayer(
+                figures: _figures(view),
+                painter: _figurePainter,
+                timeS: _frame.value,
+                heightDp: view.cell * 0.95,
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+
+  List<FigureInstance> _figures(GridBoardView view) {
+    final now = _frame.value;
+    final anim = _anim;
+    final board = anim?.board ?? _st.board;
+    final mover = _physToMove;
+    final wobbleT = now - _swingT0;
+    final wobble = wobbleT < 0.8 ? 0.08 * math.sin(wobbleT * 18) * (0.8 - wobbleT) : 0.0;
+    final out = <FigureInstance>[];
+    for (var i = 0; i < board.length; i++) {
+      final ch = board[i];
+      if (ch == '.') continue;
+      final rulesSeat = ch == 's' ? Seat.a : Seat.b;
+      final owner = phys(rulesSeat);
+      var at = view.center(i);
+      var hop = 0.0;
+      if (anim != null && i == anim.from) {
+        final t = ((now - anim.t0) / _moveS).clamp(0.0, 1.0);
+        at = Offset.lerp(view.center(anim.from), view.center(anim.to), t)!;
+        hop = t;
+      }
+      final stand = view.stand(at);
+      final facing = _s.tiltFigures == TiltFigures.turn && mover != null
+          ? SeatTransform.angleFor(mover)
+          : SeatTransform.angleFor(owner);
+      out.add(
+        FigureInstance(
+          team: rulesSeat == Seat.a ? 0 : 1,
+          role: ch == 's' ? Role.pawn : Role.heavy,
+          feet: stand.feet,
+          scale: stand.scale * (ch == 'w' ? 1.15 : 1),
+          facing: facing,
+          phase: i / 64,
+          hop: hop,
+          wobble: wobble,
+        ),
+      );
+    }
+    return out;
+  }
+
+  Widget _apron(Seat p) {
+    final rulesSeat = rulesOf(p);
+    final toMove = phase == TablePhase.play && _physToMove == p;
+    final notice = _hint != null && _hint!.seat == p ? _hint!.text : (toMove ? tr(locale, MessageKey.yourTurn) : null);
+    return Apron(
+      turned: _s.mode == SeatMode.naproti && p == Seat.b,
+      buttonDp: _t.buttonDp,
+      data: ApronData(
+        seat: p,
+        team: rulesSeat == Seat.a ? 0 : 1,
+        score: '${_wins[p]}',
+        toMove: toMove,
+        notice: notice,
+        guide: isGuide(p),
+        hintsLeft: hints[p],
+        onHint: toMove ? () => _askHint(p) : null,
+        onPause: phase == TablePhase.play ? () => setPaused(true) : null,
+      ),
+    );
+  }
+}

@@ -370,7 +370,8 @@ class TuningGames {
   TuningGames._(_R r)
       : dama = TuningGamesDama._(r.sub('dama')),
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
-        kostky = TuningGamesKostky._(r.sub('kostky'));
+        kostky = TuningGamesKostky._(r.sub('kostky')),
+        ovecky = TuningGamesOvecky._(r.sub('ovecky'));
 
   final TuningGamesDama dama;
 
@@ -378,10 +379,13 @@ class TuningGames {
 
   final TuningGamesKostky kostky;
 
+  final TuningGamesOvecky ovecky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
         'kostky': kostky.toJson(),
+        'ovecky': ovecky.toJson(),
       };
 }
 
@@ -490,5 +494,35 @@ class TuningGamesKostky {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesOvecky {
+  TuningGamesOvecky._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s');
+
+  /// plies per AI level 1..5 (specs/games/ovecky.md)
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move
+  int aiNodes;
+
+  /// sheep win within this many plies = 3 stars
+  int fastPlies;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
       };
 }

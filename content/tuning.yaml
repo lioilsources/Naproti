@@ -62,3 +62,9 @@ games:
     star_margins: [60, 20]
     time_cap_s: 480
     ai_think_s: 0.7
+  ovecky:
+    ai_depth: [1, 2, 4, 6, 8] # plies per AI level 1..5 (specs/games/ovecky.md)
+    ai_error_pct: [35, 20, 10, 4, 0]
+    ai_nodes: 20000 # search budget per move
+    fast_plies: 30 # sheep win within this many plies = 3 stars
+    time_cap_s: 420

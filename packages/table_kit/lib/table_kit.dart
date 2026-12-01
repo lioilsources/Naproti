@@ -2,6 +2,7 @@
 library;
 
 export 'src/apron.dart';
+export 'src/board.dart';
 export 'src/device.dart';
 export 'src/geometry.dart';
 export 'src/glyphs.dart';

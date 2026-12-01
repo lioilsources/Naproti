@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/painting.dart';
+import 'package:flutter/rendering.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// Roles of a world's cast (NAPROTI_PLAN 9.2): six per team and two neutral characters.
@@ -219,4 +219,19 @@ class FigurePainter {
     }
     canvas.drawAtlas(sprites.image, _xf, _src, _colors, BlendMode.modulate, null, _paint);
   }
+}
+
+/// A canvas layer of standing figures (never projected flat) over a tilted board.
+class FiguresLayer extends CustomPainter {
+  FiguresLayer({required this.figures, required this.painter, required this.timeS, required this.heightDp});
+
+  final List<FigureInstance> figures;
+  final FigurePainter painter;
+  final double timeS, heightDp;
+
+  @override
+  void paint(Canvas canvas, Size size) => painter.paint(canvas, figures, timeS: timeS, heightDp: heightDp);
+
+  @override
+  bool shouldRepaint(FiguresLayer old) => true;
 }

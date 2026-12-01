@@ -29,6 +29,8 @@ dependencies:
     path: ../packages/tg_pexeso
   tg_kostky:
     path: ../packages/tg_kostky
+  tg_ovecky:
+    path: ../packages/tg_ovecky
 
 dev_dependencies:
   flutter_test:
