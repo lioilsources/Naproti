@@ -23,12 +23,20 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - `app/` – shell: Galerie (ladicí seznam her), měření 40 figurek, iOS `TableViewController` (gesta od hran).
 - `packages/table_api/` – kontrakt v2 (`specs/README.md`): `Seat`, `TableRules`, `GameEvent`, `HintReason`, přehrávání vektorů.
 - `packages/table_kit/` – stůl (`specs/table.md`): `TableLayout`, `SeatTransform`, `TableProjection` (houpačka),
-  `SeesawController`, `SeatPointerRouter`, zástěry, pauza, výsledek, rozlosování, `TickLoop`.
-- `packages/figure_kit/` – figurky L0–L2, `FigurePainter` (jedno `drawAtlas`), `ClipBudget`.
+  `SeesawController`, `SeatPointerRouter`, zástěry, pauza, výsledek, rozlosování, `TickLoop`,
+  `TableShell` (společná kostra tahové hry: rozlosování, pauza, vzdání, nápovědy, průvodce, odveta),
+  `GridBoardView` a `CheckerBoardPainter` (šachovnice n × n).
+- `packages/figure_kit/` – figurky L0–L2, `FigurePainter` (`drawAtlas` na obrázek), `ClipBudget`, `SpriteSheet`,
+  Režisér reakcí (`Director`, `StageCues`) z `content/reactions.yaml` (generuje `naproti gen`), bubliny.
+- `packages/dice_kit/` – kostky d4–d20 a barevná: kresba L0, list z balíčku, animace hodu na danou stěnu.
+- `packages/card_kit/` – kartičky: `TileGrid` (8 : 11), rub a rámeček z kódu, živý obrázek, otočení.
+- `packages/guide_kit/` – průvodci: `TutorialRun` nad skutečnými pravidly (`content/games/<id>/tutorial.yaml`), `GuideSay`.
+- `packages/sound_kit/` – zvuk přes `flutter_soloud`, zástupné zvuky syntetizuje kód; `TableSetup.sound`.
+- `packages/skin_kit/` – svět z balíčku (`specs/pack.md`): `Skin`, náhrady rolí a stupňů, rozpočet paměti.
 - `packages/tg_<id>/` – jedna hra: `rules.dart` (čistý), `table_rules.dart` (adaptér v2 u převzatých), `game.dart` (UI).
 - `packages/rules_core/`, `packages/mg_physics/` – převzato z GTT beze změn (`VENDORED.md`).
 - `packages/shared_gen/` – generuje `naproti gen`, needitovat.
-- `tools/naproti/` – Go: `gen`, `validate`, `vectors check|record`, `vendor`, `progress`.
+- `tools/naproti/` – Go: `gen`, `validate`, `vectors check|record`, `vendor`, `progress`, `art qa|pack` (prahy `content/qa.yaml`).
 - `content/` (katalog her, tuning, reakce), `i18n/`, `design/tokens.json`, `schema/`, `specs/`, `vectors/`.
 
 ## Invarianty

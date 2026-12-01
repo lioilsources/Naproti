@@ -1,0 +1,22 @@
+name: dice_kit
+description: Dice (NAPROTI_PLAN 10) - d4 to d20 and the colour die drawn by code (L0) or from a world pack, roll animation that lands on the face the rules chose.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  figure_kit:
+    path: ../figure_kit
+  shared_gen:
+    path: ../shared_gen
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

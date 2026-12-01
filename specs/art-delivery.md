@@ -1,6 +1,6 @@
 # Dodávka grafiky od @L40S
 
-**version: 1** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7 · kontroluje `naproti art qa` (M1) · objednávka `docs/art-requests.md`
+**version: 2** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7 · kontroluje `naproti art qa` · prahy `content/qa.yaml` · objednávka `docs/art-requests.md`
 
 Dodávka je vstup pro `naproti art qa` a `naproti art pack`. Vyrábí ji session @L40S v repu `Naproti-content`;
 appka ji nikdy nečte přímo, jen balíček (`specs/pack.md`).
@@ -23,6 +23,7 @@ delivery/<world>/
 
 - `<world>` je id z `content/games/catalog.yaml` → `worlds` (`farma` první). Průvodci jdou jako `delivery/guides/`.
 - `<id>` je id postavy z `Naproti-content/content/worlds/<world>/cast.yaml`; role a tým nese obsazení.
+- Snímky klipu mají fps zapsané v `SOURCES.yaml` (klíč adresáře klipu nebo nadřazeného adresáře).
 - Snímky číslované od `0001`, čtyři číslice, bez děr.
 - `<type>` kostky: `d4, d6, d8, d10, d12, d20, color`. Stěny `face_1` … `face_<n>`; u barevné `face_1..6` v pořadí
   barev z `tuning.yaml` (přijde s `dice_kit`).
@@ -40,6 +41,32 @@ delivery/<world>/
 Délky a zadání pohybu: NAPROTI_PLAN 11.3. Každý klip začíná a končí ve výchozí póze. Smyčky (`idle, talk, sleep, blink`)
 mají šev pod prahem `content/qa.yaml`.
 
+## `cast.yaml` (v `Naproti-content/content/worlds/<world>/`)
+
+```yaml
+world: farma
+teams: {a: {color: "#F2EDE4"}, b: {color: "#D2553F"}}   # pozadí živých obrázků
+materials: {board: dřevo, edge: dřevo}
+cast:
+  - {id: ovecka, team: a, role: pawn, voice: maly}       # team: a | b | prázdné u critter a racer
+```
+
+Role: `pawn, runner, heavy, sage, queen, king, critter, racer, guide`. Hlas: `maly, velky, pisklavy, brucoun, robot,
+bublavy`. Další pole (popis, paleta, prompty) si session @L40S přidává libovolně, nástroj je přeskočí.
+
+## `SOURCES.yaml`
+
+```yaml
+licenses:
+  wai-x: {commercial: true, url: "https://…", note: "výstupy smí do placené appky"}
+files:
+  figures/ovecka/still.png: {model: …, workflow: figure-v1, seed: 1234, license: wai-x}
+  figures/ovecka/idle/:     {model: …, workflow: i2v-loop, seed: 77, license: wai-x, fps: 16}
+```
+
+Klíč je soubor, nebo adresář končící `/`, který kryje všechno pod sebou (platí nejdelší shoda). Licence musí být
+v `licenses` s `commercial: true`.
+
 ## Figurka (`figures/`)
 
 - Celá postava zepředu, mírně shora (~30°), dívá se do kamery, nohy dole uprostřed.
@@ -52,7 +79,15 @@ mají šev pod prahem `content/qa.yaml`.
 - Bez alfy, jednoduché pozadí v barvě týmu, bez rámu a bez textu (rám kreslí kód).
 - Kamera ani pozadí se nehýbou; hlava neopustí obraz kromě klipu `sad`.
 
-## Kontrola (`naproti art qa`, M1)
+## Kontrola (`naproti art qa`)
+
+```
+naproti art qa   --content <Naproti-content> --world farma
+naproti art pack --content <Naproti-content> --world farma --version 1   # nejdřív QA, pak balíček
+```
+
+`naproti` se staví z repa Naproti (`tools/naproti`); prahy čte z jeho `content/qa.yaml`. Balení do WebP potřebuje
+`cwebp`. Neúplná dodávka je v pořádku: postava bez `still.png` zůstane L0, bez všech klipů své třídy L1 (varování).
 
 1. Strom a jména podle tohoto souboru; každý soubor má záznam v `SOURCES.yaml` s licencí, která dovoluje komerční užití.
 2. Rozměry, alfa (figurky ano, živé obrázky ne), počet snímků a fps.
@@ -62,8 +97,11 @@ mají šev pod prahem `content/qa.yaml`.
 6. Velikost v rozpočtu (11.5).
 
 Prahy se nastaví podle prvních 10 klipů, které Ol1n schválí okem, a zapíšou do `content/qa.yaml`. Neprošlý klip:
-nový seed, nejvýš 3 pokusy, pak ruční fronta (hlásí @L40S přes PromoClown). Výstup `qa/report.json`.
+nový seed, nejvýš 3 pokusy, pak ruční fronta (hlásí @L40S přes PromoClown). Výstup `qa/<world>/report.json`
+v `Naproti-content`: chyby a varování po souborech a stupeň (L0–L2) každé postavy.
 
 ## Změny
 
 Změna formátu = vyšší `version` tady i v `Naproti-content` a nová objednávka.
+
+- 2: formát `cast.yaml` a `SOURCES.yaml` (adresářové klíče, `fps`), příkazy a cesta k reportu.

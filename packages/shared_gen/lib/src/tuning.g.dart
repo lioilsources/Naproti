@@ -71,6 +71,9 @@ class Tuning {
       : table = TuningTable._(r.sub('table')),
         ai = TuningAi._(r.sub('ai')),
         figures = TuningFigures._(r.sub('figures')),
+        dice = TuningDice._(r.sub('dice')),
+        sound = TuningSound._(r.sub('sound')),
+        skin = TuningSkin._(r.sub('skin')),
         handicap = TuningHandicap._(r.sub('handicap')),
         games = TuningGames._(r.sub('games'));
 
@@ -88,6 +91,12 @@ class Tuning {
 
   final TuningFigures figures;
 
+  final TuningDice dice;
+
+  final TuningSound sound;
+
+  final TuningSkin skin;
+
   /// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
   final TuningHandicap handicap;
 
@@ -98,6 +107,9 @@ class Tuning {
         'table': table.toJson(),
         'ai': ai.toJson(),
         'figures': figures.toJson(),
+        'dice': dice.toJson(),
+        'sound': sound.toJson(),
+        'skin': skin.toJson(),
         'handicap': handicap.toJson(),
         'games': games.toJson(),
       };
@@ -273,7 +285,12 @@ class TuningFigures {
   TuningFigures._(_R r)
       : maxClips = r.i('max_clips'),
         maxPortraitClips = r.i('max_portrait_clips'),
-        fps = r.i('fps');
+        fps = r.i('fps'),
+        bubbleGapS = r.d('bubble_gap_s'),
+        bubbleS = r.d('bubble_s'),
+        idleMinS = r.d('idle_min_s'),
+        idleMaxS = r.d('idle_max_s'),
+        guideLineGapS = r.d('guide_line_gap_s');
 
   /// figures playing a clip at once (7.2)
   int maxClips;
@@ -283,21 +300,87 @@ class TuningFigures {
 
   int fps;
 
+  /// at least this long between two bubbles of one side (7.3)
+  double bubbleGapS;
+
+  /// a bubble stays this long
+  double bubbleS;
+
+  /// nobody played this long: two neighbours chat (7.3 idle)
+  double idleMinS;
+
+  double idleMaxS;
+
+  /// the guide comments at most once in this time (8.3)
+  double guideLineGapS;
+
   Map<String, Object> toJson() => {
         'max_clips': maxClips,
         'max_portrait_clips': maxPortraitClips,
         'fps': fps,
+        'bubble_gap_s': bubbleGapS,
+        'bubble_s': bubbleS,
+        'idle_min_s': idleMinS,
+        'idle_max_s': idleMaxS,
+        'guide_line_gap_s': guideLineGapS,
+      };
+}
+
+class TuningDice {
+  TuningDice._(_R r)
+      : rollMs = r.i('roll_ms'),
+        trayShare = r.d('tray_share');
+
+  /// a roll tumbles this long, then lands on the face the rules chose (10)
+  int rollMs;
+
+  /// dice tray: share of the table height on the mover's side
+  double trayShare;
+
+  Map<String, Object> toJson() => {
+        'roll_ms': rollMs,
+        'tray_share': trayShare,
+      };
+}
+
+class TuningSound {
+  TuningSound._(_R r)
+      : volume = r.d('volume');
+
+  /// effects volume 0–1 (12)
+  double volume;
+
+  Map<String, Object> toJson() => {
+        'volume': volume,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'volume' => volume,
+        _ => null,
+      };
+
+  static const keys = ['volume'];
+}
+
+class TuningSkin {
+  TuningSkin._(_R r)
+      : cacheMb = r.i('cache_mb');
+
+  /// decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
+  int cacheMb;
+
+  Map<String, Object> toJson() => {
+        'cache_mb': cacheMb,
       };
 
   /// Value by YAML key, null when the key is unknown.
   int? operator [](String key) => switch (key) {
-        'max_clips' => maxClips,
-        'max_portrait_clips' => maxPortraitClips,
-        'fps' => fps,
+        'cache_mb' => cacheMb,
         _ => null,
       };
 
-  static const keys = ['max_clips', 'max_portrait_clips', 'fps'];
+  static const keys = ['cache_mb'];
 }
 
 /// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
@@ -323,12 +406,28 @@ class TuningHandicap {
 /// Per-game numbers; GTT games are copied in by `naproti vendor` (6.3).
 class TuningGames {
   TuningGames._(_R r)
-      : dama = TuningGamesDama._(r.sub('dama'));
+      : dama = TuningGamesDama._(r.sub('dama')),
+        pexeso = TuningGamesPexeso._(r.sub('pexeso')),
+        kostky = TuningGamesKostky._(r.sub('kostky')),
+        ovecky = TuningGamesOvecky._(r.sub('ovecky')),
+        hokej = TuningGamesHokej._(r.sub('hokej'));
 
   final TuningGamesDama dama;
 
+  final TuningGamesPexeso pexeso;
+
+  final TuningGamesKostky kostky;
+
+  final TuningGamesOvecky ovecky;
+
+  final TuningGamesHokej hokej;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
+        'pexeso': pexeso.toJson(),
+        'kostky': kostky.toJson(),
+        'ovecky': ovecky.toJson(),
+        'hokej': hokej.toJson(),
       };
 }
 
@@ -363,5 +462,196 @@ class TuningGamesDama {
         'fast_plies': fastPlies,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesPexeso {
+  TuningGamesPexeso._(_R r)
+      : sizePhone = r.il('size_phone'),
+        sizeTablet = r.il('size_tablet'),
+        sizeJunior = r.il('size_junior'),
+        aiMemory = r.il('ai_memory'),
+        aiRecallPct = r.il('ai_recall_pct'),
+        revealMs = r.i('reveal_ms'),
+        flipMs = r.i('flip_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// cols, rows (specs/games/pexeso.md)
+  List<int> sizePhone;
+
+  List<int> sizeTablet;
+
+  List<int> sizeJunior;
+
+  /// last flips the AI remembers, per level 1..5
+  List<int> aiMemory;
+
+  List<int> aiRecallPct;
+
+  /// a mismatched pair stays face up this long
+  int revealMs;
+
+  int flipMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'size_phone': sizePhone,
+        'size_tablet': sizeTablet,
+        'size_junior': sizeJunior,
+        'ai_memory': aiMemory,
+        'ai_recall_pct': aiRecallPct,
+        'reveal_ms': revealMs,
+        'flip_ms': flipMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesKostky {
+  TuningGamesKostky._(_R r)
+      : bonusAt = r.i('bonus_at'),
+        bonus = r.i('bonus'),
+        aiErrorPct = r.il('ai_error_pct'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// upper section total for the bonus
+  int bonusAt;
+
+  int bonus;
+
+  List<int> aiErrorPct;
+
+  List<int> starMargins;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'bonus_at': bonusAt,
+        'bonus': bonus,
+        'ai_error_pct': aiErrorPct,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesOvecky {
+  TuningGamesOvecky._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s');
+
+  /// plies per AI level 1..5 (specs/games/ovecky.md)
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move
+  int aiNodes;
+
+  /// sheep win within this many plies = 3 stars
+  int fastPlies;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesHokej {
+  TuningGamesHokej._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        puckR = r.i('puck_r'),
+        malletR = r.i('mallet_r'),
+        goalHalf = r.i('goal_half'),
+        eWall = r.i('e_wall'),
+        eMallet = r.i('e_mallet'),
+        dec = r.i('dec'),
+        maxPuck = r.i('max_puck'),
+        malletSpeed = r.i('mallet_speed'),
+        aiSpeed = r.il('ai_speed'),
+        aiReact = r.il('ai_react'),
+        aiDefY = r.i('ai_def_y'),
+        homeY = r.i('home_y'),
+        serveY = r.i('serve_y'),
+        goals = r.i('goals'),
+        goalPause = r.i('goal_pause'),
+        starMargins = r.il('star_margins'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int w;
+
+  int h;
+
+  int puckR;
+
+  int malletR;
+
+  int goalHalf;
+
+  int eWall;
+
+  int eMallet;
+
+  int dec;
+
+  int maxPuck;
+
+  int malletSpeed;
+
+  List<int> aiSpeed;
+
+  List<int> aiReact;
+
+  int aiDefY;
+
+  int homeY;
+
+  int serveY;
+
+  int goals;
+
+  int goalPause;
+
+  List<int> starMargins;
+
+  int tickHz;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'puck_r': puckR,
+        'mallet_r': malletR,
+        'goal_half': goalHalf,
+        'e_wall': eWall,
+        'e_mallet': eMallet,
+        'dec': dec,
+        'max_puck': maxPuck,
+        'mallet_speed': malletSpeed,
+        'ai_speed': aiSpeed,
+        'ai_react': aiReact,
+        'ai_def_y': aiDefY,
+        'home_y': homeY,
+        'serve_y': serveY,
+        'goals': goals,
+        'goal_pause': goalPause,
+        'star_margins': starMargins,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
       };
 }

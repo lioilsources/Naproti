@@ -29,6 +29,18 @@ figures:
   max_clips: 6 # figures playing a clip at once (7.2)
   max_portrait_clips: 4 # live pictures playing a clip at once (7.5)
   fps: 12
+  bubble_gap_s: 4.0 # at least this long between two bubbles of one side (7.3)
+  bubble_s: 1.8 # a bubble stays this long
+  idle_min_s: 8.0 # nobody played this long: two neighbours chat (7.3 idle)
+  idle_max_s: 15.0
+  guide_line_gap_s: 20.0 # the guide comments at most once in this time (8.3)
+dice:
+  roll_ms: 900 # a roll tumbles this long, then lands on the face the rules chose (10)
+  tray_share: 0.3 # dice tray: share of the table height on the mover's side
+sound:
+  volume: 0.8 # effects volume 0–1 (12)
+skin:
+  cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
 # Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
 handicap:
   levels: 3
@@ -41,3 +53,46 @@ games:
     fast_plies: 80 # a win within this many plies = 3 stars
     time_cap_s: 480
     ai_think_s: 0.6
+  pexeso:
+    size_phone: [4, 6] # cols, rows (specs/games/pexeso.md)
+    size_tablet: [6, 6]
+    size_junior: [4, 4]
+    ai_memory: [2, 4, 6, 10, 36] # last flips the AI remembers, per level 1..5
+    ai_recall_pct: [50, 65, 80, 90, 100]
+    reveal_ms: 1100 # a mismatched pair stays face up this long
+    flip_ms: 220
+    time_cap_s: 600
+  kostky:
+    bonus_at: 63 # upper section total for the bonus
+    bonus: 35
+    ai_error_pct: [40, 25, 12, 5, 0]
+    star_margins: [60, 20]
+    time_cap_s: 480
+    ai_think_s: 0.7
+  ovecky:
+    ai_depth: [1, 2, 4, 6, 8] # plies per AI level 1..5 (specs/games/ovecky.md)
+    ai_error_pct: [35, 20, 10, 4, 0]
+    ai_nodes: 20000 # search budget per move
+    fast_plies: 30 # sheep win within this many plies = 3 stars
+    time_cap_s: 420
+  hokej:
+    w: 6000
+    h: 10000
+    puck_r: 250
+    mallet_r: 350
+    goal_half: 900
+    e_wall: 900
+    e_mallet: 900
+    dec: 1
+    max_puck: 450
+    mallet_speed: 600
+    ai_speed: [100, 140, 180, 220, 260]
+    ai_react: [16, 12, 8, 5, 3]
+    ai_def_y: 1200
+    home_y: 1200
+    serve_y: 1500
+    goals: 7
+    goal_pause: 60
+    star_margins: [5, 3]
+    tick_hz: 60
+    time_cap_s: 360

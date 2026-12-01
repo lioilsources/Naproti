@@ -4,7 +4,9 @@ import 'dart:math' as math;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -13,11 +15,12 @@ import 'rules.dart';
 import 'session.dart';
 import 'table_rules.dart';
 
-enum _Phase { draw, play, result }
-
 /// Dáma at the table (specs/games/dama.md): two seats, seesaw, figures, hints, undo, solo guide.
 class DamaGame extends StatefulWidget {
-  const DamaGame({super.key, required this.setup, required this.onExit, this.onSession});
+  const DamaGame({super.key, required this.setup, required this.onExit, this.onSession, this.skin});
+
+  /// The world's art; without it the figures are L0.
+  final Skin? skin;
 
   final TableSetup setup;
   final VoidCallback onExit;
@@ -29,29 +32,32 @@ class DamaGame extends StatefulWidget {
   State<DamaGame> createState() => _DamaGameState();
 }
 
-class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
+class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, TableShell<DamaGame> {
+  @override
+  TableSetup get setup => widget.setup;
+  @override
+  VoidCallback get onExit => widget.onExit;
+  @override
+  TableResult? get rulesResult => _game.result;
   TableSetup get _s => widget.setup;
-  TuningTable get _t => _s.tuning.table;
-  String get _loc => _s.locale;
+  TuningTable get _t => tableTuning;
+  String get _loc => locale;
 
   late DamaSession _game;
-  late final SeesawController _seesaw;
   late final Ticker _ticker;
-  late final AppLifecycleListener _life;
   final _sprites = FigureSprites.l0();
   late final _figurePainter = FigurePainter(_sprites);
+  late final _director = Director(
+    prng: Prng(_s.seed ^ 0x51ED),
+    tuning: _s.tuning.figures,
+    teamOf: (f) => _teamOn(_game.state.board, f as int) ?? _teamOn(_anim?.board, f),
+  );
+  late final _cues = StageCues(bubbleS: _s.tuning.figures.bubbleS);
   final _frame = ValueNotifier<double>(0);
-  final _clock = Stopwatch();
-
-  _Phase _phase = _Phase.draw;
-  bool _paused = false;
-  late bool _flip;
-  int _round = 0;
-  Seat? _resignedWinner;
   Seat? _undoAsk; // physical seat waiting for the other's confirmation
-  final Map<Seat, int> _hints = {};
   ({List<int> path, String text, Seat seat})? _hint;
-  Timer? _aiTimer, _hintTimer;
+  Timer? _hintTimer, _commentTimer;
+  String? _comment;
 
   // Move animation: board before the move, the path and when it started.
   ({String board, List<int> path, double t0})? _anim;
@@ -61,91 +67,104 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _seesaw = SeesawController(this, maxDeg: 0, swingMs: _t.tilt.swingMs, bounce: _t.tilt.bounce);
-    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
-    _life = AppLifecycleListener(onHide: () => _setPaused(true));
-    _newGame(first: true);
+    initShell();
+    _ticker = createTicker((d) {
+      _frame.value = d.inMicroseconds / 1e6;
+      _idle();
+    })..start();
+    _start(first: true);
+    _loadSkin();
   }
 
-  void _newGame({bool first = false}) {
-    final seed = _s.seed + _round;
-    _game = DamaSession(config: DamaConfig.fromTuning(_s.tuning.games.dama), seed: seed);
+  /// Figures with art in the world pack (L1/L2, 7.1); the rest stay L0.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    for (final (team, role) in [(0, Role.pawn), (0, Role.king), (1, Role.pawn), (1, Role.king)]) {
+      final sheet = await skin.figure(team, role);
+      if (sheet != null) _figurePainter.sheets[(team, role)] = sheet;
+    }
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void newGame() => _start(first: false);
+
+  void _start({required bool first}) {
+    _game = DamaSession(config: DamaConfig.fromTuning(_s.tuning.games.dama), seed: roundSeed);
     widget.onSession?.call(_game);
-    // The draw decides who starts (4.7); a rematch lets the other seat start.
-    _flip = first ? Prng(seed).nextInt(2) == 1 : !_flip;
-    _phase = _Phase.draw;
-    _resignedWinner = null;
+    resetShell(first: first); // the draw decides who starts (4.7); a rematch lets the other seat start
     _undoAsk = null;
     _hint = null;
     _anim = null;
-    for (final s in Seat.values) {
-      _hints[s] = _t.hintsPerGame;
+    _cues.clear();
+  }
+
+  static int? _teamOn(String? board, int sq) => switch (board?[sq]) {
+    'a' || 'A' => 0,
+    'b' || 'B' => 1,
+    _ => null,
+  };
+
+  List<int> _piecesOf(String board, Seat seat) => [
+    for (var i = 0; i < 32; i++)
+      if (board[i].toLowerCase() == seat.id) i,
+  ];
+
+  /// Who plays which role of an event (7.3): the piece that moved, the captured ones, both teams.
+  RoleCast _cast(GameEvent e, List<int> path) {
+    final board = _game.state.board;
+    final seat = e.seat ?? Seat.a;
+    final actor = path.isEmpty ? const <int>[] : [path.last];
+    return {
+      'actor': actor,
+      'victim': e.type == GameEventType.captured ? e.cells : const [],
+      'team_of_actor': _piecesOf(board, seat),
+      'team_of_victim': _piecesOf(board, seat.other),
+    };
+  }
+
+  /// Two neighbouring figures of a team chat after a quiet spell (7.3 idle).
+  void _idle() {
+    if (!playing || _anim != null) return;
+    final board = _game.state.board;
+    final pairs = <(Object, Object)>[];
+    for (var i = 0; i < 32; i++) {
+      for (var j = i + 1; j < 32; j++) {
+        final ti = _teamOn(board, i);
+        if (ti == null || ti != _teamOn(board, j)) continue;
+        if ((rowOf(i) - rowOf(j)).abs() == 1 && (colOf(i) - colOf(j)).abs() == 1) pairs.add((i, j));
+      }
     }
-    _clock
-      ..reset()
-      ..stop();
-    _seesaw.swingTo(null, animate: false);
+    final d = _director.idle(_frame.value, pairs);
+    if (d != null) _cues.apply(d, _frame.value);
   }
 
   @override
   void dispose() {
-    _aiTimer?.cancel();
+    disposeShell();
     _hintTimer?.cancel();
+    _commentTimer?.cancel();
     _ticker.dispose();
-    _life.dispose();
-    _seesaw.dispose();
     _sprites.dispose();
     _frame.dispose();
     super.dispose();
   }
 
-  Seat _phys(Seat rulesSeat) => _flip ? rulesSeat.other : rulesSeat;
-  Seat _rulesOf(Seat phys) => _flip ? phys.other : phys;
-  bool _isGuide(Seat phys) => _s.mode == SeatMode.solo && phys == Seat.b;
-  Seat? get _physToMove => _game.toMove == null ? null : _phys(_game.toMove!);
+  Seat? get _physToMove => _game.toMove == null ? null : phys(_game.toMove!);
 
-  void _setPaused(bool p) {
-    if (_phase != _Phase.play || _paused == p) return;
-    setState(() => _paused = p);
-    if (p) {
-      _clock.stop();
-      _aiTimer?.cancel();
-      _seesaw.swingTo(null);
-    } else {
-      _clock.start();
-      _afterMove();
-    }
-  }
-
-  void _startPlay() {
-    setState(() => _phase = _Phase.play);
-    _clock.start();
-    _afterMove();
-  }
-
-  /// After a move (or the draw): swing to the seat to move, let the guide play, or end the game.
-  void _afterMove() {
-    if (!mounted) return;
-    if (_game.result != null || _resignedWinner != null) {
-      _clock.stop();
-      _seesaw.swingTo(null);
-      setState(() => _phase = _Phase.result);
-      return;
-    }
-    if (_clock.elapsed.inSeconds >= _s.tuning.games.dama.timeCapS) {
+  @override
+  void afterMove() {
+    if (!mounted || finishIfOver(_game.result != null)) return;
+    if (clock.elapsed.inSeconds >= _s.tuning.games.dama.timeCapS) {
       setState(_game.timeout);
-      _afterMove();
+      afterMove();
       return;
     }
     final mover = _physToMove!;
     _swingT0 = _frame.value;
-    _seesaw.swingTo(_s.noSwing ? null : mover).then((_) {
-      if (!mounted || _paused || _phase != _Phase.play || !_isGuide(mover)) return;
-      _aiTimer = Timer(Duration(milliseconds: _s.tuning.ai.thinkMs), () {
-        if (!mounted || _paused || _physToMove != mover) return;
-        _play(() => _game.play(_game.aiMove(_rulesOf(mover), _s.aiLevel)));
-      });
-    });
+    swingAndGuide(mover, () => _physToMove, () => _play(() => _game.play(_game.aiMove(rulesOf(mover), _s.aiLevel))));
   }
 
   void _play(List<GameEvent>? Function() move) {
@@ -158,20 +177,26 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
     _hint = null;
     final path = _game.lastMove;
     setState(() => _anim = (board: before, path: path, t0: _frame.value));
+    _cues.move(path.first, path.last);
+    final d = _director.react(events, _frame.value, (e) => _cast(e, path));
+    _cues.apply(d, _frame.value);
+    _s.sound.play('place');
+    for (final sfx in d.sfx) {
+      _s.sound.play(sfx);
+    }
+    final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+    if (key != null) {
+      // The guide comments (8.3): both aprons show it for a moment.
+      _commentTimer?.cancel();
+      _comment = tr(_loc, key);
+      _commentTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _comment = null) : null);
+    }
     final ms = (math.max(1, path.length - 1) * _segS * 1000).round() + 120;
     Future.delayed(Duration(milliseconds: ms), () {
       if (!mounted) return;
       setState(() => _anim = null);
-      _afterMove();
+      afterMove();
     });
-  }
-
-  TableTouch _touch() {
-    final mover = _physToMove;
-    if (_phase != _Phase.play || _paused || _anim != null || _seesaw.swinging || mover == null || _isGuide(mover)) {
-      return const TurnTouch(null);
-    }
-    return TurnTouch(mover);
   }
 
   void _onTable(SeatPointer p, DamaView view) {
@@ -184,13 +209,10 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
   }
 
   void _askHint(Seat phys) {
-    if (_physToMove != phys || (_hints[phys] ?? 0) <= 0) return;
+    if (!takeHint(phys, _physToMove)) return;
     final h = _game.hint(_s.tuning.ai.hintLevel);
     _hintTimer?.cancel();
-    setState(() {
-      _hints[phys] = _hints[phys]! - 1;
-      _hint = (path: h.action.path, text: tr(_loc, _hintKey(h.reason)), seat: phys);
-    });
+    setState(() => _hint = (path: h.action.path, text: tr(_loc, hintKey(h.reason)), seat: phys));
     _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
   }
 
@@ -201,12 +223,12 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
       setState(() => _undoAsk = phys);
       return;
     }
-    _aiTimer?.cancel();
+    guideTimer?.cancel();
     setState(() {
-      _game.undoFor(_rulesOf(phys));
+      _game.undoFor(rulesOf(phys));
       _undoAsk = null;
     });
-    _afterMove();
+    afterMove();
   }
 
   @override
@@ -231,37 +253,16 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
             camera: _t.tilt.camera,
             minDp: _t.cellMinTiltedDp,
           );
-          _seesaw.maxDeg = _s.noSwing ? 0 : maxDeg;
-          return Stack(
-            children: [
-              Positioned.fromRect(rect: layout.table, child: _table(side)),
-              Positioned.fromRect(rect: layout.apronB, child: _apron(Seat.b)),
-              Positioned.fromRect(rect: layout.apronA, child: _apron(Seat.a)),
-              Positioned.fill(
-                child: SeatPointerRouter(layout: layout, touch: _touch, onTable: (p) => _onTable(p, _view(side))),
-              ),
-              if (_phase == _Phase.draw)
-                Positioned.fill(
-                  child: DrawOverlay(start: _phys(Seat.a), ms: _t.draw.arrowMs, onDone: _startPlay, locale: _loc),
-                ),
-              if (_paused)
-                Positioned.fill(
-                  child: PauseOverlay(
-                    locale: _loc,
-                    buttonDp: _t.buttonDp,
-                    puppets: _s.mode != SeatMode.naproti,
-                    onResume: () => _setPaused(false),
-                    onGiveUp: (seat) {
-                      setState(() {
-                        _paused = false;
-                        _resignedWinner = seat.other;
-                      });
-                      _afterMove();
-                    },
-                  ),
-                ),
-              if (_phase == _Phase.result) Positioned.fill(child: _resultOverlay()),
-            ],
+          seesaw.maxDeg = _s.noSwing ? 0 : maxDeg;
+          return shellStack(
+            layout: layout,
+            table: _table(side),
+            apron: _apron,
+            router: SeatPointerRouter(
+              layout: layout,
+              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              onTable: (p) => _onTable(p, _view(side)),
+            ),
           );
         },
       ),
@@ -270,12 +271,12 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
 
   DamaView _view(double side) => DamaView(
     side,
-    flip: _flip,
-    projection: TableProjection(Size.square(side), deg: _seesaw.deg, camera: _t.tilt.camera),
+    flip: flip,
+    projection: TableProjection(Size.square(side), deg: seesaw.deg, camera: _t.tilt.camera),
   );
 
   Widget _table(double side) => AnimatedBuilder(
-    animation: Listenable.merge([_seesaw, _frame]),
+    animation: Listenable.merge([seesaw, _frame]),
     builder: (context, _) {
       final view = _view(side);
       final hintPath = _hint?.path ?? const <int>[];
@@ -285,9 +286,9 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
             child: CustomPaint(
               painter: BoardPainter(
                 view: view,
-                deg: _seesaw.deg,
+                deg: seesaw.deg,
                 thickness: _t.tilt.thickness,
-                highlights: _phase == _Phase.play && _anim == null && !_isGuide(_physToMove ?? Seat.a)
+                highlights: phase == TablePhase.play && _anim == null && !isGuide(_physToMove ?? Seat.a)
                     ? (_game.partial.isEmpty ? const <int>{} : _game.targets)
                     : const {},
                 selected: hintPath.isNotEmpty ? hintPath : _game.partial,
@@ -322,7 +323,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
       final ch = board[i];
       if (ch == '.') continue;
       final rulesSeat = ch.toLowerCase() == 'a' ? Seat.a : Seat.b;
-      final owner = _phys(rulesSeat);
+      final owner = phys(rulesSeat);
       var at = view.center(i);
       var hop = 0.0, alpha = 1.0;
       if (anim != null) {
@@ -342,6 +343,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
           ? SeatTransform.angleFor(mover)
           : SeatTransform.angleFor(owner);
       final waves = anim == null && mover == owner && wobbleT < 1.2 && i == _game.state.board.indexOf(ch);
+      final cue = _cues.at(anim != null && i == anim.path.first ? anim.path.last : i, now);
       out.add(
         FigureInstance(
           team: rulesSeat == Seat.a ? 0 : 1,
@@ -353,6 +355,10 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
           hop: waves ? (wobbleT / 0.6) % 1 : hop,
           wobble: wobble,
           alpha: alpha,
+          clip: cue.clip,
+          clipT: cue.clipT,
+          bubble: cue.bubble,
+          bubbleT: cue.bubbleT,
         ),
       );
     }
@@ -372,13 +378,15 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
   }
 
   Widget _apron(Seat phys) {
-    final rulesSeat = _rulesOf(phys);
-    final toMove = _phase == _Phase.play && _physToMove == phys;
+    final rulesSeat = rulesOf(phys);
+    final toMove = phase == TablePhase.play && _physToMove == phys;
     final pieces = countPieces(boardToGtt(_game.state.board), rulesSeat == Seat.a ? 'player' : 'ai');
     final turned = _s.mode == SeatMode.naproti;
     String? notice;
     if (_hint != null && _hint!.seat == phys) {
       notice = _hint!.text;
+    } else if (_comment != null) {
+      notice = _comment;
     } else if (toMove && _game.rules.mustCaptureNow(_game.state)) {
       notice = tr(_loc, MessageKey.damaMustCapture);
     } else if (toMove) {
@@ -394,11 +402,11 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
         score: '$pieces',
         toMove: toMove,
         notice: notice,
-        guide: _isGuide(phys),
-        hintsLeft: _hints[phys],
+        guide: isGuide(phys),
+        hintsLeft: hints[phys],
         onHint: toMove ? () => _askHint(phys) : null,
-        onUndo: _phase == _Phase.play && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
-        onPause: _phase == _Phase.play ? () => _setPaused(true) : null,
+        onUndo: phase == TablePhase.play && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
+        onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),
       overlay: asked
           ? ApronQuestion(
@@ -410,33 +418,4 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin {
           : null,
     );
   }
-
-  Widget _resultOverlay() {
-    final r = _game.result;
-    final winner = _resignedWinner ?? (r?.winner == null ? null : _phys(r!.winner!));
-    final solo = _s.mode == SeatMode.solo;
-    return ResultOverlay(
-      locale: _loc,
-      buttonDp: _t.buttonDp,
-      winner: winner,
-      puppets: _s.mode != SeatMode.naproti,
-      stars: solo && !_flip && _resignedWinner == null ? r?.stars : null,
-      onRematch: () => setState(() {
-        _round++;
-        _newGame();
-      }),
-      onOther: widget.onExit,
-    );
-  }
 }
-
-MessageKey _hintKey(HintReason r) => switch (r) {
-  HintReason.capture => MessageKey.hintCapture,
-  HintReason.block => MessageKey.hintBlock,
-  HintReason.threat => MessageKey.hintThreat,
-  HintReason.safe => MessageKey.hintSafe,
-  HintReason.develop => MessageKey.hintDevelop,
-  HintReason.score => MessageKey.hintScore,
-  HintReason.risk => MessageKey.hintRisk,
-  HintReason.generic => MessageKey.hintGeneric,
-};

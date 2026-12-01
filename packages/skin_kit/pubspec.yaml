@@ -1,0 +1,22 @@
+name: skin_kit
+description: Worlds and their art (NAPROTI_PLAN 9) - world packs, slots, role and tier fallbacks, decoded sprite sheets with a memory budget.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  figure_kit:
+    path: ../figure_kit
+  shared_gen:
+    path: ../shared_gen
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

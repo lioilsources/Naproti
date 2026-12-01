@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"naproti/internal/art"
 	"os"
 	"path/filepath"
 	"strings"
@@ -76,6 +77,9 @@ func Run(root string, only ...string) []error {
 	}
 	if len(only) == 0 {
 		if _, err := gen.LoadCatalog(root, repo.Catalog); err != nil {
+			errs = append(errs, err)
+		}
+		if _, err := art.LoadConfig(filepath.Join(root, art.QAPath)); err != nil {
 			errs = append(errs, err)
 		}
 	}

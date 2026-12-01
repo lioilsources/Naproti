@@ -19,12 +19,24 @@ dependencies:
     path: ../packages/shared_gen
   table_api:
     path: ../packages/table_api
+  skin_kit:
+    path: ../packages/skin_kit
+  sound_kit:
+    path: ../packages/sound_kit
   table_kit:
     path: ../packages/table_kit
   figure_kit:
     path: ../packages/figure_kit
   tg_dama:
     path: ../packages/tg_dama
+  tg_pexeso:
+    path: ../packages/tg_pexeso
+  tg_kostky:
+    path: ../packages/tg_kostky
+  tg_ovecky:
+    path: ../packages/tg_ovecky
+  tg_hokej:
+    path: ../packages/tg_hokej
 
 dev_dependencies:
   flutter_test:

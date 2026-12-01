@@ -32,7 +32,11 @@ celých světech přes balíčky (`specs/pack.md`) a nahrazuje zástupnou kresbu
 
 Objednávka jde po celých světech, aby šla kdykoli přerušit a appka měla úplné světy.
 
-### 0. Style check Farmy (S0) – první den, vybírá Ol1n
+### 0. Style check Farmy (S0) – první den
+
+**Rozhodnutí Ol1na (2026-12-01):** kterýkoli z navržených stylů je v pořádku. @L40S vybere variantu sám, zapíše ji
+do `review/style/pick.yaml` a rovnou pokračuje krokem 1; na výběr se nečeká.
+
 
 4 varianty stylu, v každé: jedna figurka (ovečka, tým A, role `pawn`), tatáž postava naplocho na kartě, kus desky a
 stolu (dřevo, seno). `review/style/v1..v4.png`, 1080 × 1920, a zdrojové obrázky vedle. Další kroky až po výběru.
@@ -88,5 +92,5 @@ Asi 900 vět na jazyk (texty dodá kódovací session v `i18n/`), jméno souboru
 
 | Krok | Stav |
 |---|---|
-| 0 style check Farmy | objednávka odeslána, čeká na @L40S |
+| 0 style check Farmy | styl vybírá @L40S sám (Ol1n: kterýkoli je v pořádku) |
 | 1–5 | todo |

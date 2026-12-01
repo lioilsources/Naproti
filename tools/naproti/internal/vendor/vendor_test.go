@@ -51,3 +51,25 @@ func TestManifestHasNoLocalPaths(t *testing.T) {
 		t.Fatalf("manifest:\n%s", md)
 	}
 }
+
+func TestWithVendoredKeepsEarlierGames(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "VENDORED.md"), []byte("# x\n\n- Hry: dama\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got := strings.Join(WithVendored(root, []string{"kostky", "dama"}), ",")
+	if got != "dama,kostky" {
+		t.Fatalf("got %s", got)
+	}
+	if got := strings.Join(WithVendored(t.TempDir(), []string{"dama"}), ","); got != "dama" {
+		t.Fatalf("without VENDORED.md: %s", got)
+	}
+}
+
+func TestRewriteKeepsSharedPhysics(t *testing.T) {
+	in := []byte("import 'package:mg_physics/mg_physics.dart';\nimport 'package:mg_hokej/mg_hokej.dart';\n")
+	got := string(Rewrite(Entry{To: "packages/tg_hokej/lib/src/rules.dart"}, in))
+	if !strings.Contains(got, "package:mg_physics/mg_physics.dart") || !strings.Contains(got, "package:tg_hokej/tg_hokej.dart") {
+		t.Fatalf("got %q", got)
+	}
+}

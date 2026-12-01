@@ -1,0 +1,21 @@
+name: sound_kit
+description: Sound (NAPROTI_PLAN 12) - low-latency effects through flutter_soloud, placeholder sounds synthesized by code until the world pack brings its own.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_soloud: ^5.4.3
+  shared_gen:
+    path: ../shared_gen
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

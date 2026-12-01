@@ -1,0 +1,18 @@
+# Ovečky a vlk tutorial (NAPROTI_PLAN 8.1, specs/games/ovecky.md "Průvodce"). Cells: 0–63 by rows from seat B's side.
+# setup: sheep, wolf, turn (a|b); demo/expect: by, from, to, piece (sheep|wolf). `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: ovecky_t1                # Sheep go one step diagonally forward.
+    setup: {sheep: [56, 58, 60, 62], wolf: 3, turn: a}
+    demo: {by: a, from: 58, to: 49}
+  - say: ovecky_t2                # Your turn: move a sheep.
+    setup: {sheep: [56, 58, 60, 62], wolf: 3, turn: a}
+    expect: {by: a, piece: sheep}
+    highlight: legal
+  - say: ovecky_t3                # The wolf goes diagonally in all directions.
+    setup: {sheep: [42, 44, 58, 62], wolf: 35, turn: b}
+    demo: {by: b, from: 35, to: 26}
+  - say: ovecky_t4                # Close the wolf in: it has one way out.
+    setup: {sheep: [21, 23, 40, 46], wolf: 7, turn: a}
+    expect: {by: a, to: 14}
+    highlight: legal

@@ -124,3 +124,60 @@ func TestCatalogChecksRows(t *testing.T) {
 		t.Error("unknown turns must be an error")
 	}
 }
+
+func TestReactionsTable(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "content"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	src := "captured:\n  actor: {clip: hit, bubble: star}\n  guide: {line: capture, chance: 30}\n  priority: 8\nidle:\n  pair_adjacent: {clip: talk, bubbles: [question, heart], babble: true}\n  priority: 1\n"
+	if err := os.WriteFile(filepath.Join(root, "content", "reactions.yaml"), []byte(src), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	o := NewOutput(root)
+	if err := Reactions(o, "content/reactions.yaml"); err != nil {
+		t.Fatal(err)
+	}
+	got := string(o.Files["packages/shared_gen/lib/src/reactions.g.dart"])
+	for _, want := range []string{
+		"'captured': ReactionRow(8, {",
+		"'actor': ReactionSpec(clip: 'hit', bubble: 'star'),",
+		"'guide': ReactionSpec(line: 'capture', chance: 30),",
+		"'pair_adjacent': ReactionSpec(clip: 'talk', bubbles: ['question', 'heart'], babble: true),",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in\n%s", want, got)
+		}
+	}
+}
+
+func TestTutorialsNeedKnownTexts(t *testing.T) {
+	root := t.TempDir()
+	for _, d := range []string{"content/games/x", "i18n"} {
+		if err := os.MkdirAll(filepath.Join(root, d), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tut := "guide: sova\nsteps:\n  - say: x_t1\n    setup: {sheep: [56, 58], turn: a}\n    expect: {by: a, piece: sheep}\n    highlight: legal\n"
+	if err := os.WriteFile(filepath.Join(root, "content/games/x/tutorial.yaml"), []byte(tut), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "i18n/en.json"), []byte(`{"x_t1": "Go."}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	o := NewOutput(root)
+	if err := Tutorials(o, "content/games", "i18n"); err != nil {
+		t.Fatal(err)
+	}
+	got := string(o.Files["packages/shared_gen/lib/src/tutorials.g.dart"])
+	want := "TutorialStep(say: MessageKey.xT1, setup: {'sheep': [56, 58], 'turn': 'a'}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),"
+	if !strings.Contains(got, want) {
+		t.Errorf("missing %q in\n%s", want, got)
+	}
+	if err := os.WriteFile(filepath.Join(root, "i18n/en.json"), []byte(`{}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := Tutorials(NewOutput(root), "content/games", "i18n"); err == nil {
+		t.Error("a say key missing from i18n must fail")
+	}
+}

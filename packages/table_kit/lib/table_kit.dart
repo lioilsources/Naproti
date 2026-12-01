@@ -2,6 +2,7 @@
 library;
 
 export 'src/apron.dart';
+export 'src/board.dart';
 export 'src/device.dart';
 export 'src/geometry.dart';
 export 'src/glyphs.dart';
@@ -10,3 +11,4 @@ export 'src/overlays.dart';
 export 'src/pointer.dart';
 export 'src/seesaw.dart';
 export 'src/setup.dart';
+export 'src/shell.dart';
