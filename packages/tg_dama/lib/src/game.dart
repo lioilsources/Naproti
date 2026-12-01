@@ -180,6 +180,10 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     _cues.move(path.first, path.last);
     final d = _director.react(events, _frame.value, (e) => _cast(e, path));
     _cues.apply(d, _frame.value);
+    _s.sound.play('place');
+    for (final sfx in d.sfx) {
+      _s.sound.play(sfx);
+    }
     final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
     if (key != null) {
       // The guide comments (8.3): both aprons show it for a moment.

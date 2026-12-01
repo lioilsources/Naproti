@@ -43,6 +43,8 @@ figures:
 dice:
   roll_ms: 900 # a roll tumbles this long, then lands on the face the rules chose (10)
   tray_share: 0.3 # dice tray: share of the table height on the mover's side
+sound:
+  volume: 0.8 # effects volume 0–1 (12)
 skin:
   cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
 # Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).

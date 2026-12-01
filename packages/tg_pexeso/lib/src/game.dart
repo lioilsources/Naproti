@@ -186,8 +186,10 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
       for (final e in events) {
         switch (e.type) {
           case GameEventType.moved:
+            _s.sound.play('flip');
             _playClip(e.cells.first, 'wave');
           case GameEventType.matched:
+            _s.sound.play('capture');
             for (final c in e.cells) {
               _playClip(c, 'dance');
             }

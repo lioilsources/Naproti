@@ -31,6 +31,7 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - `packages/dice_kit/` – kostky d4–d20 a barevná: kresba L0, list z balíčku, animace hodu na danou stěnu.
 - `packages/card_kit/` – kartičky: `TileGrid` (8 : 11), rub a rámeček z kódu, živý obrázek, otočení.
 - `packages/guide_kit/` – průvodci: `TutorialRun` nad skutečnými pravidly (`content/games/<id>/tutorial.yaml`), `GuideSay`.
+- `packages/sound_kit/` – zvuk přes `flutter_soloud`, zástupné zvuky syntetizuje kód; `TableSetup.sound`.
 - `packages/skin_kit/` – svět z balíčku (`specs/pack.md`): `Skin`, náhrady rolí a stupňů, rozpočet paměti.
 - `packages/tg_<id>/` – jedna hra: `rules.dart` (čistý), `table_rules.dart` (adaptér v2 u převzatých), `game.dart` (UI).
 - `packages/rules_core/`, `packages/mg_physics/` – převzato z GTT beze změn (`VENDORED.md`).

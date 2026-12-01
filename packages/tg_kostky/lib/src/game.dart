@@ -127,6 +127,7 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
           if (prev.rolls == 0 || !a.keep.contains(i)) i,
       ];
       setState(() => _roll = (rolled: rolled, t0: _frame.value));
+      _s.sound.play('roll');
       _rollTimer = Timer(Duration(milliseconds: _s.tuning.dice.rollMs), () {
         if (!mounted) return;
         setState(() => _roll = null);
@@ -134,6 +135,7 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
       });
       return;
     }
+    if (a.isScore) _s.sound.play('place');
     setState(() => _held = List.filled(5, false));
     afterMove();
   }

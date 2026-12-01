@@ -72,6 +72,7 @@ class Tuning {
         ai = TuningAi._(r.sub('ai')),
         figures = TuningFigures._(r.sub('figures')),
         dice = TuningDice._(r.sub('dice')),
+        sound = TuningSound._(r.sub('sound')),
         skin = TuningSkin._(r.sub('skin')),
         handicap = TuningHandicap._(r.sub('handicap')),
         games = TuningGames._(r.sub('games'));
@@ -92,6 +93,8 @@ class Tuning {
 
   final TuningDice dice;
 
+  final TuningSound sound;
+
   final TuningSkin skin;
 
   /// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
@@ -105,6 +108,7 @@ class Tuning {
         'ai': ai.toJson(),
         'figures': figures.toJson(),
         'dice': dice.toJson(),
+        'sound': sound.toJson(),
         'skin': skin.toJson(),
         'handicap': handicap.toJson(),
         'games': games.toJson(),
@@ -337,6 +341,26 @@ class TuningDice {
         'roll_ms': rollMs,
         'tray_share': trayShare,
       };
+}
+
+class TuningSound {
+  TuningSound._(_R r)
+      : volume = r.d('volume');
+
+  /// effects volume 0–1 (12)
+  double volume;
+
+  Map<String, Object> toJson() => {
+        'volume': volume,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'volume' => volume,
+        _ => null,
+      };
+
+  static const keys = ['volume'];
 }
 
 class TuningSkin {

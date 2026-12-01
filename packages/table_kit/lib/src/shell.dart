@@ -112,6 +112,7 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
     clock.stop();
     guideTimer?.cancel();
     seesaw.swingTo(null);
+    setup.sound.play('win');
     setState(() => phase = TablePhase.result);
     return true;
   }
@@ -131,6 +132,7 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
     void Function() guide, {
     List<Future<void>> also = const [],
   }) {
+    if (!setup.noSwing && seesaw.maxDeg > 0) setup.sound.play('seesaw');
     Future.wait([seesaw.swingTo(setup.noSwing ? null : mover), ...also]).then((_) {
       if (!mounted || !playing || !isGuide(mover)) return;
       guideTimer?.cancel();

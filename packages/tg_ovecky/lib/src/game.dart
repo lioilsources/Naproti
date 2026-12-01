@@ -226,6 +226,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
       _anim = (board: before, from: a.from, to: a.to, t0: _frame.value);
     });
     _cues.move(a.from, a.to);
+    _s.sound.play('place');
     final events = _rules.events(prev, a, _st);
     _cues.apply(
       _director.react(events, _frame.value, (e) {

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
+import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_hokej/tg_hokej.dart';
@@ -25,10 +26,11 @@ Future<Skin> openSkin(WorldId world, Tuning tuning) =>
 
 /// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.
 class Gallery extends StatefulWidget {
-  const Gallery({super.key, required this.tuning, required this.locale});
+  const Gallery({super.key, required this.tuning, required this.locale, this.sound = const SilentSound()});
 
   final Tuning tuning;
   final String locale;
+  final TableSound sound;
 
   @override
   State<Gallery> createState() => _GalleryState();
@@ -63,6 +65,7 @@ class _GalleryState extends State<Gallery> {
     tiltFigures: _tilt,
     noSwing: _noSwing || MediaQuery.of(context).disableAnimations,
     tutorial: _tutorial,
+    sound: widget.sound,
   );
 
   void _open(Widget Function(BuildContext) page) =>

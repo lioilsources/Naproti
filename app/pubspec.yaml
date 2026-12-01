@@ -21,6 +21,8 @@ dependencies:
     path: ../packages/table_api
   skin_kit:
     path: ../packages/skin_kit
+  sound_kit:
+    path: ../packages/sound_kit
   table_kit:
     path: ../packages/table_kit
   figure_kit:

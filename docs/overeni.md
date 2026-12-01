@@ -1,6 +1,6 @@
 # OVĚŘ z plánu: co je zjištěné
 
-Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-12-01.
+Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-12-01 (M1).
 
 | Kde | Co | Zjištění | Stav |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-12-0
 | 4.6 | iOS gesta od hran | `TableViewController` v `AppDelegate.swift`: `preferredScreenEdgesDeferringSystemGestures = .all`, skrytý home indikátor a status bar; storyboard ho používá | čeká na zkoušku na zařízení |
 | 11.8 | workflow, WAI první/poslední snímek, Blender, TTS, kapacita L40S | otázky jsou v objednávce (`docs/art-requests.md`, PR do `Naproti-content`) | čeká na @L40S |
 | 11.6 | dekódování WebP ve Flutteru | změří se v M1 na prvním balíčku | todo (M1) |
-| 12 | `flutter_soloud` | zvuk přichází v M1 | todo (M1) |
+| 12 | `flutter_soloud` | zapojeno (`sound_kit`, 5.4.3): zástupné zvuky z kódu, iOS build projde; latenci a hlasitost ověřit na zařízení | čeká na Ol1na |
 | 5.4 | varianty nových her ve dvou zdrojích | u každé nové hry ve specifikaci | průběžně |
 | 5.5 | známky (Pexeso, Člověče…) | před vydáním | todo (L) |
 | 13 | pravidla storů pro dětskou cílovku | před M7 | todo (M7) |

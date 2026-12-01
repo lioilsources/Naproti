@@ -1,4 +1,5 @@
 import 'package:shared_gen/shared_gen.dart';
+import 'package:sound_kit/sound_kit.dart';
 
 /// Seat modes (specs/table.md 4.5).
 enum SeatMode {
@@ -33,6 +34,7 @@ class TableSetup {
     this.tiltFigures = TiltFigures.owner,
     this.noSwing = false,
     this.tutorial = false,
+    this.sound = const SilentSound(),
   });
 
   final Tuning tuning;
@@ -51,6 +53,9 @@ class TableSetup {
   /// Start with the guide's tutorial when the game has one (8.1).
   final bool tutorial;
 
+  /// Table sounds (12); silent in tests.
+  final TableSound sound;
+
   TableSetup copyWith({int? seed}) => TableSetup(
     tuning: tuning,
     locale: locale,
@@ -61,5 +66,6 @@ class TableSetup {
     tiltFigures: tiltFigures,
     noSwing: noSwing,
     tutorial: tutorial,
+    sound: sound,
   );
 }

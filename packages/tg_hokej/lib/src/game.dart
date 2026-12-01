@@ -92,6 +92,7 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
     final prev = _st;
     _st = _rules.apply(prev, a);
     if (_st.goalsA != prev.goalsA || _st.goalsB != prev.goalsB || _st.over) {
+      if (!_st.over) _s.sound.play('goal');
       _aiClock = 0;
       setState(() {});
       if (_st.over) afterMove();
