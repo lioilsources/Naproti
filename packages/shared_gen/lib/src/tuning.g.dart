@@ -71,6 +71,7 @@ class Tuning {
       : table = TuningTable._(r.sub('table')),
         ai = TuningAi._(r.sub('ai')),
         figures = TuningFigures._(r.sub('figures')),
+        skin = TuningSkin._(r.sub('skin')),
         handicap = TuningHandicap._(r.sub('handicap')),
         games = TuningGames._(r.sub('games'));
 
@@ -88,6 +89,8 @@ class Tuning {
 
   final TuningFigures figures;
 
+  final TuningSkin skin;
+
   /// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
   final TuningHandicap handicap;
 
@@ -98,6 +101,7 @@ class Tuning {
         'table': table.toJson(),
         'ai': ai.toJson(),
         'figures': figures.toJson(),
+        'skin': skin.toJson(),
         'handicap': handicap.toJson(),
         'games': games.toJson(),
       };
@@ -298,6 +302,26 @@ class TuningFigures {
       };
 
   static const keys = ['max_clips', 'max_portrait_clips', 'fps'];
+}
+
+class TuningSkin {
+  TuningSkin._(_R r)
+      : cacheMb = r.i('cache_mb');
+
+  /// decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
+  int cacheMb;
+
+  Map<String, Object> toJson() => {
+        'cache_mb': cacheMb,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'cache_mb' => cacheMb,
+        _ => null,
+      };
+
+  static const keys = ['cache_mb'];
 }
 
 /// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).

@@ -53,7 +53,7 @@ pack-<world>-<ver>-<1x|2x>/
 ## `figure.json`
 
 ```json
-{"tier": "L2", "class": "A", "pivot": [0.5, 0.996], "size": [182, 256], "fps": 12, "pages": 2,
+{"tier": "L2", "class": "A", "pivot": [0.5, 0.996], "size": [182, 256], "fps": 12, "pages": 2, "grid": [11, 8],
  "clips": {"idle": {"frames": [0, 1, 2], "loop": true}, "hop": {"frames": [3, 4], "loop": false}}}
 ```
 
@@ -61,21 +61,21 @@ pack-<world>-<ver>-<1x|2x>/
 - `pivot`: pata postavy jako podíl rámečku; appka kreslí stín pod ní a otáčí kolem ní.
 - `size`: rámeček snímku v pixelech dané hustoty. Všechny snímky i `still.png` jsou oříznuté stejně (sjednocený obrys
   postavy ve všech klipech), takže pata sedí na `pivot` v každém snímku.
-- Snímky jdou po řádcích zleva doprava přes stránky: stránka má `floor(2048 / w)` sloupců a `floor(2048 / h)` řádků;
-  index `i` leží na stránce `i / (sloupce × řádky)`. Poslední stránka může být menší.
+- Snímky jdou po řádcích zleva doprava přes stránky: plná stránka má `grid` = [sloupce, řádky]
+  (`floor(2048 / w)`, `floor(2048 / h)`); index `i` leží na stránce `i / (sloupce × řádky)`. Poslední stránka může být menší.
 - `fps`: 12 (`tuning.yaml` → `figures.fps`); klipy dodané v ≥ 16 fps se převzorkují.
 
 ## `portrait.json`
 
 ```json
-{"tier": "L2", "class": "P1", "size": [160, 220], "fps": 12, "pages": 1,
+{"tier": "L2", "class": "P1", "size": [160, 220], "fps": 12, "pages": 1, "grid": [12, 9],
  "clips": {"blink": {"frames": [0, 1], "loop": true}}}
 ```
 
 ## `dice.json`
 
 ```json
-{"size": [128, 128], "fps": 12, "pages": 1, "roll": [0, 1, …, 15], "faces": {"1": [16, 17, 18, 19], "2": […]}}
+{"size": [128, 128], "fps": 12, "pages": 1, "grid": [16, 16], "roll": [0, 1, …, 15], "faces": {"1": [16, 17, 18, 19], "2": […]}}
 ```
 
 ## `packs.lock` (v repu Naproti)

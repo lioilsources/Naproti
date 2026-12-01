@@ -35,6 +35,8 @@ figures:
   max_clips: 6 # figures playing a clip at once (7.2)
   max_portrait_clips: 4 # live pictures playing a clip at once (7.5)
   fps: 12
+skin:
+  cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
 # Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
 handicap:
   levels: 3

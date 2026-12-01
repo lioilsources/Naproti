@@ -265,7 +265,7 @@ func TestPackWritesReproduciblePacks(t *testing.T) {
 	}
 	var fig figureJSON
 	readJSON(t, filepath.Join(out, "pack-farma-1-1x/figures/ovecka/figure.json"), &fig)
-	if fig.Tier != "L2" || fig.Class != "B" || fig.Fps != 12 || fig.Pages < 1 {
+	if fig.Tier != "L2" || fig.Class != "B" || fig.Fps != 12 || fig.Pages < 1 || fig.Grid[0] != 2048/fig.Size[0] {
 		t.Errorf("figure.json %+v", fig)
 	}
 	if n := len(fig.Clips["idle"].Frames); n != 24 {

@@ -125,6 +125,7 @@ type figureJSON struct {
 	Size  [2]int              `json:"size"`
 	Fps   int                 `json:"fps,omitempty"`
 	Pages int                 `json:"pages,omitempty"`
+	Grid  [2]int              `json:"grid,omitempty"`
 	Clips map[string]clipJSON `json:"clips,omitempty"`
 }
 
@@ -134,6 +135,7 @@ type portraitJSON struct {
 	Size  [2]int              `json:"size"`
 	Fps   int                 `json:"fps,omitempty"`
 	Pages int                 `json:"pages,omitempty"`
+	Grid  [2]int              `json:"grid,omitempty"`
 	Clips map[string]clipJSON `json:"clips,omitempty"`
 }
 
@@ -141,6 +143,7 @@ type diceJSON struct {
 	Size  [2]int           `json:"size"`
 	Fps   int              `json:"fps"`
 	Pages int              `json:"pages"`
+	Grid  [2]int           `json:"grid"`
 	Roll  []int            `json:"roll"`
 	Faces map[string][]int `json:"faces"`
 }
@@ -266,7 +269,7 @@ func (p *packer) figure(it *Item, m Member, tier string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		meta.Pages = pages
+		meta.Pages, meta.Grid = pages, p.grid(fw, fh)
 	}
 	return tier, writeJSON(filepath.Join(p.dir, dir, "figure.json"), meta)
 }
@@ -299,7 +302,7 @@ func (p *packer) portrait(it *Item, m Member, tier string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		meta.Pages = pages
+		meta.Pages, meta.Grid = pages, p.grid(w, h)
 	}
 	return tier, writeJSON(filepath.Join(p.dir, dir, "portrait.json"), meta)
 }
@@ -332,9 +335,12 @@ func (p *packer) die(it *Item) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	meta.Pages = pages
+	meta.Pages, meta.Grid = pages, p.grid(s, s)
 	return dir + "/dice.json", writeJSON(filepath.Join(p.dir, dir, "dice.json"), meta)
 }
+
+// grid is the columns and rows of a full atlas page for frames of w×h.
+func (p *packer) grid(w, h int) [2]int { return [2]int{p.cfg.AtlasMax / w, p.cfg.AtlasMax / h} }
 
 // atlas lays frames row by row into pages of at most atlas_max × atlas_max and returns the page count.
 func (p *packer) atlas(dir string, files []string, crop image.Rectangle, fw, fh int) (int, error) {

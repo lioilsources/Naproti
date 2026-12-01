@@ -2,3 +2,4 @@
 library;
 
 export 'src/figures.dart';
+export 'src/sheet.dart';

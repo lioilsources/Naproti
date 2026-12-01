@@ -40,7 +40,8 @@ items:
   # ---------- M1 – Svislý řez: Farma (scope), plans/M1_FARMA.md
   - {id: M1-S1, milestone: M1, name: "naproti art qa a art pack: dodávka → balíček", size: M, status: hotovo,
      started: 2026-12-01T04:41, done: 2026-12-01T04:51, evidence: "go test ./internal/art (QA najde ostrůvek, posun paty, šev, alfu portrétu, licenci; balíček reprodukovatelný); content/qa.yaml"}
-  - {id: M1-S2, milestone: M1, name: "skin_kit: svět, sloty, ArtIndex, náhrady, balíček ze souboru", size: M, status: todo}
+  - {id: M1-S2, milestone: M1, name: "skin_kit: svět, sloty, ArtIndex, náhrady, balíček ze souboru", size: M, status: hotovo,
+     started: 2026-12-01T04:53, done: 2026-12-01T04:56, evidence: "flutter test v packages/skin_kit (náhrada rolí, L2 → L1 → L0, rozpočet paměti)"}
   - {id: M1-S3, milestone: M1, name: "figure_kit L1/L2 z balíčku a Režisér reakcí", size: L, status: todo}
   - {id: M1-S4, milestone: M1, name: "card_kit a hra pexeso", size: L, status: todo}
   - {id: M1-S5, milestone: M1, name: "dice_kit a hra kostky (GTT, adaptér v2)", size: L, status: todo}
@@ -55,6 +56,6 @@ items:
   - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
 
 counters:
-  tests: {total: 60, passing: 60, measured: 2026-11-30T14:52}
+  tests: {total: 70, passing: 70, measured: 2026-12-01T04:56}
   fps:
     referenční telefon: {}
