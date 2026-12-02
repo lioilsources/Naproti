@@ -1,0 +1,152 @@
+{
+  "id": "farma",
+  "version": 1,
+  "density": "2x",
+  "teams": {
+    "a": {
+      "color": "#F2EDE4"
+    },
+    "b": {
+      "color": "#D2553F"
+    }
+  },
+  "cast": [
+    {
+      "id": "ovecka",
+      "team": "a",
+      "role": "pawn",
+      "voice": "maly"
+    },
+    {
+      "id": "kuzlatko",
+      "team": "a",
+      "role": "runner",
+      "voice": "pisklavy"
+    },
+    {
+      "id": "byk",
+      "team": "a",
+      "role": "heavy",
+      "voice": "velky"
+    },
+    {
+      "id": "pes",
+      "team": "a",
+      "role": "sage",
+      "voice": "brucoun"
+    },
+    {
+      "id": "kravicka",
+      "team": "a",
+      "role": "queen",
+      "voice": "maly"
+    },
+    {
+      "id": "kohout",
+      "team": "a",
+      "role": "king",
+      "voice": "velky"
+    },
+    {
+      "id": "lisak_malo",
+      "team": "b",
+      "role": "pawn",
+      "voice": "pisklavy"
+    },
+    {
+      "id": "lasicka",
+      "team": "b",
+      "role": "runner",
+      "voice": "pisklavy"
+    },
+    {
+      "id": "jezevec",
+      "team": "b",
+      "role": "heavy",
+      "voice": "brucoun"
+    },
+    {
+      "id": "vrana",
+      "team": "b",
+      "role": "sage",
+      "voice": "robot"
+    },
+    {
+      "id": "liska",
+      "team": "b",
+      "role": "queen",
+      "voice": "maly"
+    },
+    {
+      "id": "lis",
+      "team": "b",
+      "role": "king",
+      "voice": "velky"
+    },
+    {
+      "id": "krtecek",
+      "team": "",
+      "role": "critter",
+      "voice": "brucoun"
+    },
+    {
+      "id": "snek",
+      "team": "",
+      "role": "racer",
+      "voice": "bublavy"
+    }
+  ],
+  "tiers": {
+    "byk": "L1",
+    "jezevec": "L1",
+    "kohout": "L1",
+    "kravicka": "L1",
+    "krtecek": "L1",
+    "kuzlatko": "L1",
+    "lasicka": "L1",
+    "lis": "L1",
+    "lisak_malo": "L1",
+    "liska": "L1",
+    "ovecka": "L1",
+    "pes": "L1",
+    "snek": "L1",
+    "vrana": "L1"
+  },
+  "portraits": {
+    "byk": "L1",
+    "jezevec": "L1",
+    "kohout": "L1",
+    "kravicka": "L1",
+    "krtecek": "L1",
+    "kuzlatko": "L1",
+    "lasicka": "L1",
+    "lis": "L1",
+    "lisak_malo": "L1",
+    "liska": "L1",
+    "ovecka": "L1",
+    "pes": "L1",
+    "snek": "L1",
+    "vrana": "L1"
+  },
+  "slots": {
+    "board.dark": "board/dark.webp",
+    "board.edge": "board/edge.webp",
+    "board.light": "board/light.webp",
+    "board.line": "board/line.webp",
+    "board.pit": "board/pit.webp",
+    "board.table": "board/table.webp",
+    "props.ball": "props/ball.webp",
+    "props.bat": "props/bat.webp",
+    "props.can": "props/can.webp",
+    "props.fish_l": "props/fish_l.webp",
+    "props.fish_m": "props/fish_m.webp",
+    "props.fish_s": "props/fish_s.webp",
+    "props.marble": "props/marble.webp",
+    "props.puck": "props/puck.webp",
+    "props.stone": "props/stone.webp"
+  },
+  "materials": {
+    "board": "látka",
+    "edge": "dřevo"
+  }
+}

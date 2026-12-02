@@ -61,11 +61,12 @@ items:
      started: 2026-12-02T01:20, done: 2026-12-02T01:58, evidence: "specs/pack.md v3, specs/art-delivery.md v3; naproti art qa|pack --voice; go test internal/art (Ogg, žvatlání, hlas); flutter test sound_kit, skin_kit, guide_kit"}
   - {id: M1-A1, milestone: M1, name: "pět her Farmy naproti, solo i loutky", size: M, status: "čeká na Ol1na",
      started: 2026-12-01T04:58, done: 2026-12-01T05:58, evidence: "Galerie: dama, ovecky, pexeso, kostky, hokej; widget testy každé hry (naproti i solo); chybí partie na zařízení"}
-  - {id: M1-A2, milestone: M1, name: "Farma z balíčku: figurky L2, živé kartičky, mluvící Sova", size: M, status: todo}
+  - {id: M1-A2, milestone: M1, name: "Farma z balíčku: figurky L2, živé kartičky, mluvící Sova", size: M, status: wip,
+     started: 2026-12-02T09:00, evidence: "pack-farma-1-2x v app/assets/packs/farma (L1: 14 postav, portréty, deska, rekvizity), test app/test/farma_pack_test.dart; chybí L2 klipy, zvuky, hlas Sovy"}
   - {id: M1-A3, milestone: M1, name: "změřeno: čas na klip, velikost balíčku, fps, paměť", size: S, status: todo}
   - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
 
 counters:
-  tests: {total: 151, passing: 151, measured: 2026-12-02T01:56}
+  tests: {total: 152, passing: 152, measured: 2026-12-02T09:00}
   fps:
     referenční telefon: {}

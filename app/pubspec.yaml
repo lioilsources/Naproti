@@ -45,3 +45,37 @@ dev_dependencies:
 
 flutter:
   uses-material-design: false
+  assets:
+    - assets/packs/farma/
+    - assets/packs/farma/board/
+    - assets/packs/farma/figures/
+    - assets/packs/farma/figures/byk/
+    - assets/packs/farma/figures/jezevec/
+    - assets/packs/farma/figures/kohout/
+    - assets/packs/farma/figures/kravicka/
+    - assets/packs/farma/figures/krtecek/
+    - assets/packs/farma/figures/kuzlatko/
+    - assets/packs/farma/figures/lasicka/
+    - assets/packs/farma/figures/lis/
+    - assets/packs/farma/figures/lisak_malo/
+    - assets/packs/farma/figures/liska/
+    - assets/packs/farma/figures/ovecka/
+    - assets/packs/farma/figures/pes/
+    - assets/packs/farma/figures/snek/
+    - assets/packs/farma/figures/vrana/
+    - assets/packs/farma/portraits/
+    - assets/packs/farma/portraits/byk/
+    - assets/packs/farma/portraits/jezevec/
+    - assets/packs/farma/portraits/kohout/
+    - assets/packs/farma/portraits/kravicka/
+    - assets/packs/farma/portraits/krtecek/
+    - assets/packs/farma/portraits/kuzlatko/
+    - assets/packs/farma/portraits/lasicka/
+    - assets/packs/farma/portraits/lis/
+    - assets/packs/farma/portraits/lisak_malo/
+    - assets/packs/farma/portraits/liska/
+    - assets/packs/farma/portraits/ovecka/
+    - assets/packs/farma/portraits/pes/
+    - assets/packs/farma/portraits/snek/
+    - assets/packs/farma/portraits/vrana/
+    - assets/packs/farma/props/
