@@ -175,6 +175,7 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
     _hintTimer?.cancel();
     setState(() {
       _hint = (action: a, text: tr(_loc, hintKey(_rules.explain(_st, a))), seat: p);
+      guideSpeak(hintKey(_rules.explain(_st, a)));
       if (a.isRoll && _st.rolls > 0) _held = [for (var i = 0; i < 5; i++) a.keep.contains(i)];
     });
     _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);

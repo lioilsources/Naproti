@@ -33,7 +33,75 @@ void main() {
     const s = SilentSound();
     s.play('place');
     s.play('nonsense');
-    await s.use('place', Uint8List(0));
+    expect(s.say('ovecky_t1'), isFalse);
+    s.babble('robot', 7);
+    await s.useWorld({'place': Uint8List(0)});
+    await s.useBabble('maly', [Uint8List(0)]);
+    s.useVoice({'ovecky_t1'}, (_) async => null);
     s.dispose();
   });
+
+  test('every voice has twelve short syllables', () {
+    expect(babbleVoices, containsAll(['maly', 'velky', 'pisklavy', 'brucoun', 'robot', 'bublavy']));
+    for (final v in babbleVoices) {
+      final lengths = {for (var i = 0; i < 12; i++) notesMs(placeholderSyllable(v, i))};
+      expect(lengths.every((ms) => ms >= 60 && ms <= 500), isTrue, reason: v);
+      expect(synthWav(placeholderSyllable(v, 3)), isNot(synthWav(placeholderSyllable(v, 4))), reason: v);
+    }
+    // Voices differ in pitch: the small voice is higher than the grumbler.
+    expect(placeholderSyllable('pisklavy', 0)[1].hz, greaterThan(placeholderSyllable('brucoun', 0)[1].hz));
+  });
+
+  test('a babble sentence has 2–4 syllables decided by the seed alone', () {
+    final sizes = <int>{};
+    for (var seed = 0; seed < 200; seed++) {
+      final plan = babblePlan(seed, min: 2, max: 4, count: 12);
+      expect(plan, babblePlan(seed, min: 2, max: 4, count: 12));
+      expect(plan.length, inInclusiveRange(2, 4));
+      expect(plan.every((i) => i >= 0 && i < 12), isTrue);
+      sizes.add(plan.length);
+    }
+    expect(sizes, {2, 3, 4});
+    expect(keySeed('hintCapture'), keySeed('hintCapture'));
+    expect(keySeed('hintCapture'), isNot(keySeed('hintBlock')));
+  });
+
+  test('speak plays the recording, else babbles in the guide voice', () {
+    final s = _Recorder({'ovecky_t1'});
+    expect(s.speak('ovecky_t1', 'velky'), isTrue);
+    expect(s.speak('hintBlock', 'velky'), isFalse);
+    expect(s.log, ['say ovecky_t1', 'babble velky ${keySeed('hintBlock')}']);
+  });
+}
+
+class _Recorder extends TableSound {
+  _Recorder(this.lines);
+
+  final Set<String> lines;
+  final log = <String>[];
+
+  @override
+  void play(String name) => log.add('play $name');
+
+  @override
+  bool say(String key) {
+    if (!lines.contains(key)) return false;
+    log.add('say $key');
+    return true;
+  }
+
+  @override
+  void babble(String voice, int seed) => log.add('babble $voice $seed');
+
+  @override
+  Future<void> useWorld(Map<String, Uint8List> sounds) async {}
+
+  @override
+  Future<void> useBabble(String voice, List<Uint8List> syllables) async {}
+
+  @override
+  void useVoice(Set<String>? keys, LineLoader? load) {}
+
+  @override
+  void dispose() {}
 }

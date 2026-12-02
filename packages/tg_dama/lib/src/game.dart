@@ -138,7 +138,24 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
       }
     }
     final d = _director.idle(_frame.value, pairs);
-    if (d != null) _cues.apply(d, _frame.value);
+    if (d != null) {
+      _cues.apply(d, _frame.value);
+      _babble(d);
+    }
+  }
+
+  /// Figures cued to babble speak in their voice (7.4): men and kings of each team.
+  void _babble(Direction d) {
+    final board = _game.state.board;
+    for (final c in d.cues) {
+      final sq = c.figure;
+      if (!c.babble || sq is! int) continue;
+      final team = _teamOn(board, sq);
+      if (team == null) continue;
+      final role = board[sq] == board[sq].toUpperCase() ? Role.king : Role.pawn;
+      final voices = _s.tuning.sound.voices;
+      figureBabble(widget.skin?.voiceOf(team, role, voices) ?? roleVoice(role, voices), sq);
+    }
   }
 
   @override
@@ -180,6 +197,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     _cues.move(path.first, path.last);
     final d = _director.react(events, _frame.value, (e) => _cast(e, path));
     _cues.apply(d, _frame.value);
+    _babble(d);
     _s.sound.play('place');
     for (final sfx in d.sfx) {
       _s.sound.play(sfx);
@@ -189,6 +207,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
       // The guide comments (8.3): both aprons show it for a moment.
       _commentTimer?.cancel();
       _comment = tr(_loc, key);
+      guideSpeak(key);
       _commentTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _comment = null) : null);
     }
     final ms = (math.max(1, path.length - 1) * _segS * 1000).round() + 120;
@@ -213,6 +232,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     final h = _game.hint(_s.tuning.ai.hintLevel);
     _hintTimer?.cancel();
     setState(() => _hint = (path: h.action.path, text: tr(_loc, hintKey(h.reason)), seat: phys));
+    guideSpeak(hintKey(h.reason));
     _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
   }
 

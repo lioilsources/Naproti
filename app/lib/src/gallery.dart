@@ -9,6 +9,7 @@ import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
 
+import 'audio.dart';
 import 'bench.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
@@ -149,6 +150,7 @@ class _GalleryState extends State<Gallery> {
                           ? () async {
                               final setup = _setup;
                               final skin = _skins[_world] ??= await openSkin(_world, widget.tuning);
+                              await useWorldSounds(widget.sound, skin);
                               if (!mounted) return;
                               _open((ctx) => playableGames[g.id]!(setup, () => Navigator.of(ctx).pop(), skin));
                             }

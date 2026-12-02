@@ -345,22 +345,82 @@ class TuningDice {
 
 class TuningSound {
   TuningSound._(_R r)
-      : volume = r.d('volume');
+      : volume = r.d('volume'),
+        voiceVolume = r.d('voice_volume'),
+        babbleMin = r.i('babble_min'),
+        babbleMax = r.i('babble_max'),
+        babbleGapMs = r.i('babble_gap_ms'),
+        voices = TuningSoundVoices._(r.sub('voices'));
 
   /// effects volume 0–1 (12)
   double volume;
 
+  /// guide speech volume 0–1 (8.5)
+  double voiceVolume;
+
+  /// a babble sentence has 2–4 syllables, chosen by the figure's seed (7.4)
+  int babbleMin;
+
+  int babbleMax;
+
+  /// pause between two syllables
+  int babbleGapMs;
+
+  /// Babble voice of a role when the world's cast names none (7.4; a pack's cast.yaml `voice` wins).
+  final TuningSoundVoices voices;
+
   Map<String, Object> toJson() => {
         'volume': volume,
+        'voice_volume': voiceVolume,
+        'babble_min': babbleMin,
+        'babble_max': babbleMax,
+        'babble_gap_ms': babbleGapMs,
+        'voices': voices.toJson(),
       };
+}
 
-  /// Value by YAML key, null when the key is unknown.
-  double? operator [](String key) => switch (key) {
-        'volume' => volume,
-        _ => null,
+/// Babble voice of a role when the world's cast names none (7.4; a pack's cast.yaml `voice` wins).
+class TuningSoundVoices {
+  TuningSoundVoices._(_R r)
+      : pawn = r.s('pawn'),
+        runner = r.s('runner'),
+        heavy = r.s('heavy'),
+        sage = r.s('sage'),
+        queen = r.s('queen'),
+        king = r.s('king'),
+        critter = r.s('critter'),
+        racer = r.s('racer'),
+        guide = r.s('guide');
+
+  String pawn;
+
+  String runner;
+
+  String heavy;
+
+  String sage;
+
+  String queen;
+
+  String king;
+
+  String critter;
+
+  String racer;
+
+  String guide;
+
+  Map<String, Object> toJson() => {
+        'pawn': pawn,
+        'runner': runner,
+        'heavy': heavy,
+        'sage': sage,
+        'queen': queen,
+        'king': king,
+        'critter': critter,
+        'racer': racer,
+        'guide': guide,
       };
-
-  static const keys = ['volume'];
 }
 
 class TuningSkin {

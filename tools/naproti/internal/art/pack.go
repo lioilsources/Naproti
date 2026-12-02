@@ -111,6 +111,7 @@ type worldJSON struct {
 	Portraits map[string]string `json:"portraits"`
 	Slots     map[string]string `json:"slots"`
 	Materials map[string]string `json:"materials"`
+	Babble    map[string]int    `json:"babble,omitempty"`
 }
 
 type clipJSON struct {
@@ -207,6 +208,17 @@ func (p *packer) write(den string) error {
 			return err
 		}
 		w.Slots["audio."+strings.TrimSuffix(name, ".ogg")] = "audio/" + name
+	}
+	for _, v := range sortedKeys(p.d.Babble) {
+		if w.Babble == nil {
+			w.Babble = map[string]int{}
+		}
+		for _, f := range p.d.Babble[v] {
+			if err := copyFile(f, filepath.Join(p.dir, "babble", v, filepath.Base(f))); err != nil {
+				return err
+			}
+		}
+		w.Babble[v] = len(p.d.Babble[v])
 	}
 	return writeJSON(filepath.Join(p.dir, "world.json"), w)
 }

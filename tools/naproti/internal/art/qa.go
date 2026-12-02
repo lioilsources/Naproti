@@ -93,6 +93,20 @@ func QA(cfg *Config, d *Delivery, cast *Cast) *Report {
 	for _, t := range sortedKeys(d.Dice) {
 		q.die(d.Dice[t])
 	}
+	for _, p := range d.Audio {
+		limit := cfg.Audio.SoundMaxS
+		if strings.TrimSuffix(filepath.Base(p), ".ogg") == "music" {
+			limit = cfg.Audio.MusicMaxS
+		}
+		q.sound(p, 0, limit)
+	}
+	q.babble()
+	q.finish()
+	return q.r
+}
+
+// finish sorts the findings and counts them.
+func (q *qa) finish() {
 	sort.SliceStable(q.r.Findings, func(i, j int) bool { return q.r.Findings[i].Path < q.r.Findings[j].Path })
 	for _, f := range q.r.Findings {
 		if f.Level == "error" {
@@ -102,7 +116,6 @@ func QA(cfg *Config, d *Delivery, cast *Cast) *Report {
 		}
 	}
 	q.r.OK = q.r.Errors == 0
-	return q.r
 }
 
 // tree: names, unknown files, cast coverage, SOURCES.yaml coverage and licences (check 1).
@@ -140,20 +153,7 @@ func (q *qa) tree(cast *Cast) {
 		}
 	}
 	for _, rel := range q.allFiles() {
-		e, ok := q.src.Lookup(rel)
-		if !ok {
-			q.errf("license", rel, "no entry in SOURCES.yaml")
-			continue
-		}
-		lic, ok := q.src.Licenses[e.License]
-		switch {
-		case e.License == "":
-			q.errf("license", rel, "SOURCES.yaml entry has no licence")
-		case !ok:
-			q.errf("license", rel, "licence %q is not listed under licenses", e.License)
-		case !lic.Commercial:
-			q.errf("license", rel, "licence %q does not allow commercial use", e.License)
-		}
+		q.license(rel)
 	}
 }
 
@@ -170,6 +170,11 @@ func (q *qa) allFiles() []string {
 					add(f)
 				}
 			}
+		}
+	}
+	for _, files := range q.d.Babble {
+		for _, p := range files {
+			add(p)
 		}
 	}
 	for _, list := range [][]string{q.d.Props, q.d.Board, q.d.Audio} {

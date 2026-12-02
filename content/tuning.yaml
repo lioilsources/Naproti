@@ -39,6 +39,12 @@ dice:
   tray_share: 0.3 # dice tray: share of the table height on the mover's side
 sound:
   volume: 0.8 # effects volume 0–1 (12)
+  voice_volume: 1.0 # guide speech volume 0–1 (8.5)
+  babble_min: 2 # a babble sentence has 2–4 syllables, chosen by the figure's seed (7.4)
+  babble_max: 4
+  babble_gap_ms: 30 # pause between two syllables
+  # Babble voice of a role when the world's cast names none (7.4; a pack's cast.yaml `voice` wins).
+  voices: {pawn: maly, runner: pisklavy, heavy: brucoun, sage: velky, queen: bublavy, king: velky, critter: pisklavy, racer: robot, guide: velky}
 skin:
   cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
 # Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
