@@ -235,7 +235,9 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.flips, seat));
     _hintTimer?.cancel();
-    setState(() => _hint = (card: a.card, text: tr(_loc, hintKey(_rules.explain(_st, a))), seat: p));
+    final reason = hintKey(_rules.explain(_st, a));
+    setState(() => _hint = (card: a.card, text: tr(_loc, reason), seat: p));
+    guideSpeak(reason);
     _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
   }
 

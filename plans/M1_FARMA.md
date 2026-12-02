@@ -19,6 +19,7 @@ převezme, jakmile přijde balíček.
 | M1-S7 | hra `hokej` převzatá z GTT, druhá pálka pro člověka (realtime) | vektory GTT přes adaptér, `vectors/hokej.json`, testy `tg_hokej` |
 | M1-S8 | `guide_kit`: tutoriál (`content/games/<id>/tutorial.yaml`), nápověda, komentář; tutoriál Oveček | test: každý `expect` jde splnit legální akcí |
 | M1-S9 | zvuk přes `flutter_soloud` (položení, braní, hod, výhra, houpačka), zástupné zvuky z kódu | zkouška na zařízení; `docs/overeni.md` |
+| M1-S10 | hlas průvodce (8.5) a žvatlání figurek (7.4): dodávka a balíček hlasu, `babble/` v pack-guides, zvuky světa z balíčku; zástupné žvatlání z kódu | `specs/pack.md` v3, `specs/art-delivery.md` v3; testy `naproti art` a `sound_kit`, `guide_kit` |
 
 ## Akceptace
 

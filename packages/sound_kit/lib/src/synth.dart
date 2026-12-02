@@ -31,6 +31,60 @@ const placeholderSounds = <String, List<Note>>{
   'goal': [Note(440, 120, wave: Wave.square, decay: 6, gain: 0.25), Note(660, 220, decay: 5)],
 };
 
+/// Placeholder babble (7.4) until pack-guides brings `babble/<voice>/NN.ogg`: per voice 12 syllables, each a short
+/// consonant burst and a vowel glide around the voice's pitch. Voices: maly, velky, pisklavy, brucoun, robot, bublavy.
+const _voicePitch = <String, (double hz, Wave wave, double wobble)>{
+  'maly': (420, Wave.sine, 60),
+  'velky': (190, Wave.sine, 30),
+  'pisklavy': (760, Wave.sine, 120),
+  'brucoun': (120, Wave.square, 15),
+  'robot': (300, Wave.square, 0),
+  'bublavy': (340, Wave.sine, 220),
+};
+
+/// The voices placeholder babble knows.
+List<String> get babbleVoices => _voicePitch.keys.toList();
+
+/// Syllable [i] (0–11) of [voice] as notes; an unknown voice speaks like `maly`.
+List<Note> placeholderSyllable(String voice, int i) {
+  final (hz, wave, wobble) = _voicePitch[voice] ?? _voicePitch['maly']!;
+  // Twelve vowels: pitch steps of a pentatonic-ish ladder, alternating rising and falling glides.
+  const steps = [1.0, 1.12, 0.9, 1.25, 0.84, 1.33, 1.06, 0.95, 1.18, 0.8, 1.4, 1.0];
+  final f = hz * steps[i % steps.length];
+  final glide = (i.isEven ? 1 : -1) * (wobble + f * 0.08);
+  final gain = wave == Wave.square ? 0.18 : 0.45;
+  return [
+    Note(0, 18 + (i % 3) * 6, wave: Wave.noise, decay: 80, gain: 0.12),
+    Note(f, 90 + (i % 4) * 20, wave: wave, decay: 9, gain: gain, slide: glide),
+  ];
+}
+
+/// Length of [notes] in ms.
+double notesMs(List<Note> notes) => notes.fold(0.0, (s, n) => s + n.ms);
+
+/// Which syllables a babble sentence uses (7.4): [min]–[max] of [count] syllables, decided by [seed] alone.
+List<int> babblePlan(int seed, {required int min, required int max, required int count}) {
+  var x = (seed & 0x7FFFFFFF) ^ 0x2545F491;
+  int next() {
+    x ^= (x << 13) & 0xFFFFFFFF;
+    x ^= x >> 17;
+    x ^= (x << 5) & 0xFFFFFFFF;
+    return x & 0x7FFFFFFF;
+  }
+
+  final n = min + next() % (max - min + 1);
+  return [for (var i = 0; i < n; i++) next() % count];
+}
+
+/// A stable seed for a text key (FNV-1a), so a line always babbles the same way.
+int keySeed(String key) {
+  var h = 0x811C9DC5;
+  for (final c in key.codeUnits) {
+    h = ((h ^ c) * 0x01000193) & 0xFFFFFFFF;
+  }
+  return h;
+}
+
 /// 16-bit mono PCM WAV of [notes] at [rate] Hz. Deterministic (the noise has a fixed seed).
 Uint8List synthWav(List<Note> notes, {int rate = 22050}) {
   final samples = <int>[];

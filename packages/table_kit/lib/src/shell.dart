@@ -117,6 +117,13 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
     return true;
   }
 
+  /// The guide says [key] (a hint, a comment, 8.2–8.5): the recorded line, else babble in the guide's voice.
+  void guideSpeak(MessageKey key) => setup.sound.speak(key.key, setup.tuning.sound.voices.guide);
+
+  /// A figure babbles (7.4): [figure] makes the sentence its own, [round] and the clock vary it between chats.
+  void figureBabble(String voice, Object figure) =>
+      setup.sound.babble(voice, Object.hash(setup.seed, figure, round, clock.elapsedMilliseconds ~/ 1000));
+
   /// Uses one hint of [physSeat]; false when none is left or it is not its turn.
   bool takeHint(Seat physSeat, Seat? physToMove) {
     if (physToMove != physSeat || (hints[physSeat] ?? 0) <= 0) return false;

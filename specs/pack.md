@@ -1,6 +1,6 @@
 # Balíček světa pro appku
 
-**version: 2** · plán: NAPROTI_PLAN 11.6, 7.1, 9.2 · vyrábí `naproti art pack` · čte `skin_kit`
+**version: 3** · plán: NAPROTI_PLAN 11.6, 7.1, 9.2, 7.4, 8.5 · vyrábí `naproti art pack` · čte `skin_kit`
 
 Balíček vzniká z dodávky (`specs/art-delivery.md`) a je jediná podoba grafiky, kterou appka zná. Vydává ho @L40S do
 GitHub Releases; sha256 jde do `packs.lock` přes PR do `Naproti`.
@@ -27,7 +27,14 @@ pack-<world>-<ver>-<1x|2x>/
   props/<name>.webp                128 (1x) / 256 (2x)
   dice/<type>/dice.json, atlas_<n>.webp   128 (1x) / 192 (2x)
   audio/<name>.ogg
+  babble/<voice>/NN.ogg            jen pack-guides: slabiky žvatlání (7.4), v obou hustotách stejné
+
+pack-voice-<lang>-<ver>/
+  voice.json                       {"lang": "cs", "version": 1, "lines": {"ovecky_t1": "lines/ovecky_t1.ogg"}}
+  lines/<key>.ogg                  věta průvodce, jméno = klíč z i18n (8.5)
 ```
+
+Balíček hlasu nemá hustotu; cíl `content/qa.yaml` → `audio.voice_max_mb`.
 
 ## `world.json`
 
@@ -40,7 +47,8 @@ pack-<world>-<ver>-<1x|2x>/
   "portraits": {"ovecka": "L1"},
   "slots": {"board.light": "board/light.webp", "board.table": "board/table.webp",
             "props.ball": "props/ball.webp", "dice.d6": "dice/d6/dice.json", "audio.music": "audio/music.ogg"},
-  "materials": {"board": "dřevo", "edge": "dřevo"}
+  "materials": {"board": "dřevo", "edge": "dřevo"},
+  "babble": {"maly": 12}
 }
 ```
 
@@ -48,6 +56,8 @@ pack-<world>-<ver>-<1x|2x>/
 - `tiers`, `portraits`: stupeň každé postavy v tomto balíčku (L0 = soubor chybí, appka kreslí kódem).
 - `slots`: klíč `<druh>.<jméno souboru>`; jména podle dodávky (`board/light.png` → `board.light`).
 - `voice`: hlasová barva žvatlání (`maly, velky, pisklavy, brucoun, robot, bublavy`).
+- `babble`: jen pack-guides; počet slabik každé barvy v `babble/<voice>/`. Barva bez slabik žvatlá zástupným zvukem z kódu.
+- `audio.<name>`: nahradí zástupný zvuk appky téhož jména (`place, capture, roll, win, seesaw, flip, goal`).
 - Chybějící role: náhrada `queen → king → heavy → pawn`; chybějící soubor: nižší stupeň figurky (L2 → L1 → L0).
 
 ## `figure.json`
@@ -99,3 +109,4 @@ Změna formátu = vyšší `version` na obou stranách (`naproti art pack` i `sk
 
 - 2: atlas po stránkách `atlas_<n>` (150 snímků figurky třídy A se do jedné stránky 2048² nevejde), ořez na postavu,
   `tiers` a `portraits` ve `world.json`, `dice.json`, tvar `packs.lock`.
+- 3: `babble` ve `world.json` a `babble/` v pack-guides, balíček hlasu `pack-voice-<lang>-<ver>` s `voice.json`.
