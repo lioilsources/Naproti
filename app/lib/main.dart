@@ -7,13 +7,15 @@ import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import 'src/audio.dart';
 import 'src/gallery.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await TableDevice.enter();
   await WakelockPlus.enable();
-  final sound = await SoloudSound.start(volume: defaultTuning.sound.volume);
+  final sound = await SoloudSound.start(defaultTuning.sound);
+  await loadVoices(sound, deviceLocale());
   runApp(NaprotiApp(sound: sound));
 }
 

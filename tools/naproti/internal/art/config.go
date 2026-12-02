@@ -40,6 +40,19 @@ type Config struct {
 	Density             map[string]Density `yaml:"density"`
 	AtlasMax            int                `yaml:"atlas_max"`
 	BudgetMB            map[string]float64 `yaml:"budget_mb"`
+	Audio               AudioQA            `yaml:"audio"`
+}
+
+// AudioQA holds the limits for sounds, babble syllables and guide lines (specs/art-delivery.md, Zvuk).
+type AudioQA struct {
+	Codecs     []string   `yaml:"codecs"`
+	SoundMaxS  float64    `yaml:"sound_max_s"`
+	MusicMaxS  float64    `yaml:"music_max_s"`
+	LineMaxS   float64    `yaml:"line_max_s"`
+	SyllableS  [2]float64 `yaml:"syllable_s"`
+	Syllables  int        `yaml:"syllables"`
+	Voices     []string   `yaml:"voices"`
+	VoiceMaxMB float64    `yaml:"voice_max_mb"`
 }
 
 // LoadConfig reads content/qa.yaml strictly (unknown keys are errors).
@@ -56,6 +69,9 @@ func LoadConfig(path string) (*Config, error) {
 	}
 	if c.FpsMin <= 0 || c.PackFps <= 0 || c.AtlasMax <= 0 {
 		return nil, fmt.Errorf("%s: fps_min, pack_fps and atlas_max must be positive", path)
+	}
+	if len(c.Audio.Codecs) == 0 || c.Audio.Syllables <= 0 || len(c.Audio.Voices) == 0 {
+		return nil, fmt.Errorf("%s: audio.codecs, audio.syllables and audio.voices must be set", path)
 	}
 	for _, d := range []string{"1x", "2x"} {
 		if _, ok := c.Density[d]; !ok {

@@ -38,6 +38,8 @@ var (
 	voices       = map[string]bool{"maly": true, "velky": true, "pisklavy": true, "brucoun": true, "robot": true, "bublavy": true}
 	idPattern    = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
 	framePattern = regexp.MustCompile(`^(\d{4})\.png$`)
+	// syllablePattern names one babble syllable: 01.ogg … 99.ogg.
+	syllablePattern = regexp.MustCompile(`^\d{2}\.ogg$`)
 	colorPattern = regexp.MustCompile(`^#[0-9A-Fa-f]{6}$`)
 )
 
@@ -162,6 +164,9 @@ func (s *Sources) Lookup(rel string) (Source, bool) {
 	if e, ok := s.Files[rel]; ok {
 		return e, true
 	}
+	if e, ok := s.Files["./"]; ok && !strings.Contains(rel, "/") {
+		return e, true // "./" covers the files at the delivery root (voice lines)
+	}
 	best, found := "", false
 	for k := range s.Files {
 		if strings.HasSuffix(k, "/") && strings.HasPrefix(rel, k) && len(k) > len(best) {
@@ -198,6 +203,7 @@ type Delivery struct {
 	Board     []string            // absolute paths
 	Dice      map[string]*Item    // type → roll and face_<n> clips
 	Audio     []string            // absolute paths
+	Babble    map[string][]string // voice → syllables 01.ogg … (guides delivery, NAPROTI_PLAN 7.4)
 	Unknown   []string            // relative paths that fit no slot
 	Gaps      map[string][]string // clip dir → problems with frame numbering
 }
@@ -206,7 +212,7 @@ type Delivery struct {
 // content problems are found by QA.
 func Scan(root, world string) (*Delivery, error) {
 	d := &Delivery{Root: root, World: world, Figures: map[string]*Item{}, Portraits: map[string]*Item{},
-		Dice: map[string]*Item{}, Gaps: map[string][]string{}}
+		Dice: map[string]*Item{}, Gaps: map[string][]string{}, Babble: map[string][]string{}}
 	if _, err := os.Stat(root); err != nil {
 		return nil, err
 	}
@@ -234,6 +240,11 @@ func Scan(root, world string) (*Delivery, error) {
 			if ok {
 				d.Board = append(d.Board, path)
 			}
+		case "babble":
+			ok = len(parts) == 3 && idPattern.MatchString(parts[1]) && syllablePattern.MatchString(parts[2])
+			if ok {
+				d.Babble[parts[1]] = append(d.Babble[parts[1]], path)
+			}
 		case "audio":
 			ok = len(parts) == 2 && strings.HasSuffix(rel, ".ogg")
 			if ok {
@@ -247,6 +258,9 @@ func Scan(root, world string) (*Delivery, error) {
 	})
 	if err != nil {
 		return nil, err
+	}
+	for _, files := range d.Babble {
+		sort.Strings(files)
 	}
 	for _, group := range []map[string]*Item{d.Figures, d.Portraits, d.Dice} {
 		for _, it := range group {

@@ -40,3 +40,13 @@ budget_mb:
   "1x": 23
   "2x": 40
   max: 45
+
+audio:
+  codecs: [vorbis, opus]
+  sound_max_s: 3.0         # world sounds (place, capture, roll, win, seesaw)
+  music_max_s: 180.0       # audio/music.ogg, a calm loop
+  line_max_s: 8.0          # one guide line (8.5)
+  syllable_s: [0.06, 0.5]  # one babble syllable (7.4)
+  syllables: 12            # syllables per voice (7.4)
+  voices: [maly, velky, pisklavy, brucoun, robot, bublavy]
+  voice_max_mb: 12         # pack-voice-<lang> target (8.5: about 10 MB)

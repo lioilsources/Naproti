@@ -175,7 +175,23 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
           if (i < j && (rowOf(i) - rowOf(j)).abs() <= 1 && (colOf(i) - colOf(j)).abs() == 2) (i, j),
     ];
     final d = _director.idle(_frame.value, pairs);
-    if (d != null) _cues.apply(d, _frame.value);
+    if (d != null) {
+      _cues.apply(d, _frame.value);
+      _babble(d);
+    }
+  }
+
+  /// Figures cued to babble speak in their voice (7.4): sheep and the wolf.
+  void _babble(Direction d) {
+    for (final c in d.cues) {
+      final sq = c.figure;
+      if (!c.babble || sq is! int) continue;
+      final ch = _st.board[sq];
+      if (ch != 's' && ch != 'w') continue;
+      final (team, role) = ch == 's' ? (0, Role.pawn) : (1, Role.heavy);
+      final voices = _s.tuning.sound.voices;
+      figureBabble(widget.skin?.voiceOf(team, role, voices) ?? roleVoice(role, voices), sq);
+    }
   }
 
   @override
@@ -305,7 +321,9 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.plies, seat));
     _hintTimer?.cancel();
-    setState(() => _hint = (action: a, text: tr(locale, hintKey(_rules.explain(_st, a))), seat: p));
+    final reason = hintKey(_rules.explain(_st, a));
+    setState(() => _hint = (action: a, text: tr(locale, reason), seat: p));
+    guideSpeak(reason);
     _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
   }
 
@@ -442,7 +460,10 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
       return ColoredBox(
         color: const Color(Tokens.colorUiApron),
         child: GuideSay(
-          text: tr(locale, tut.done ? MessageKey.tutorialDone : tut.step.say),
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          voice: _s.tuning.sound.voices.guide,
           buttonDp: _t.buttonDp,
           onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
           onSkip: _endTutorial,

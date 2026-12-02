@@ -1,6 +1,6 @@
 # Dodávka grafiky od @L40S
 
-**version: 2** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7 · kontroluje `naproti art qa` · prahy `content/qa.yaml` · objednávka `docs/art-requests.md`
+**version: 3** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7, 7.4, 8.5 · kontroluje `naproti art qa` · prahy `content/qa.yaml` · objednávka `docs/art-requests.md`
 
 Dodávka je vstup pro `naproti art qa` a `naproti art pack`. Vyrábí ji session @L40S v repu `Naproti-content`;
 appka ji nikdy nečte přímo, jen balíček (`specs/pack.md`).
@@ -18,6 +18,7 @@ delivery/<world>/
   dice/<type>/roll/0001.png …        16 snímků smyčky kutálení, pohled shora, RGBA 256 × 256
   dice/<type>/face_<n>/0001.png …    4–6 snímků dojezdu na stěnu n, RGBA 256 × 256
   audio/<name>.ogg                   hudba (smyčka), zvuky (položení, braní, hod, výhra, houpačka)
+  babble/<voice>/01.ogg … 12.ogg     jen v delivery/guides/: slabiky žvatlání, společné všem světům (7.4)
   SOURCES.yaml                       ke každému souboru: model, workflow, seed, licence výstupu
 ```
 
@@ -79,11 +80,27 @@ v `licenses` s `commercial: true`.
 - Bez alfy, jednoduché pozadí v barvě týmu, bez rámu a bez textu (rám kreslí kód).
 - Kamera ani pozadí se nehýbou; hlava neopustí obraz kromě klipu `sad`.
 
+## Zvuk (`audio/`, `babble/`, `voice/`)
+
+Vše Ogg Vorbis nebo Ogg Opus, mono, normalizované na stejnou hlasitost. Limity v `content/qa.yaml` → `audio`.
+
+- `audio/<name>.ogg`: jména jako zástupné zvuky appky (`place, capture, roll, win, seesaw, flip, goal`) a `music`
+  (klidná smyčka). Zvuk nejvýš `sound_max_s`, hudba nejvýš `music_max_s`.
+- `babble/<voice>/NN.ogg` v `delivery/guides/`: pro každou hlasovou barvu (`maly, velky, pisklavy, brucoun, robot,
+  bublavy`) 12 slabik beze smyslu, `01.ogg` … `12.ogg`, každá `syllable_s` dlouhá. Věta = 2–4 slabiky; skládá je appka.
+- Hlas průvodce (8.5) je zvláštní dodávka `delivery/voice/<lang>/<key>.ogg` s vlastním `SOURCES.yaml`
+  (klíč `./` kryje celý adresář). `<key>` je klíč z `i18n/<lang>.json`, věta nejvýš `line_max_s`.
+  Průvodce mluví klíči `say` z `content/games/*/tutorial.yaml`, komentáři `guide_<line>` z `content/reactions.yaml`,
+  nápovědami `hintCapture … hintGeneric` a `tutorialDone`. Chybějící věta je varování: appka ukáže bublinu a průvodce
+  žvatlá.
+
 ## Kontrola (`naproti art qa`)
 
 ```
 naproti art qa   --content <Naproti-content> --world farma
 naproti art pack --content <Naproti-content> --world farma --version 1   # nejdřív QA, pak balíček
+naproti art qa   --content <Naproti-content> --voice cs                  # hlas průvodce → qa/voice-cs/report.json
+naproti art pack --content <Naproti-content> --voice cs --version 1      # → packs/pack-voice-cs-1
 ```
 
 `naproti` se staví z repa Naproti (`tools/naproti`); prahy čte z jeho `content/qa.yaml`. Balení do WebP potřebuje
@@ -95,6 +112,7 @@ naproti art pack --content <Naproti-content> --world farma --version 1   # nejd�
 4. Živý obrázek: pozadí u okrajů se mezi snímky nemění.
 5. Oba: šev smyčky a výchozí póza první a poslední snímek pod prahem.
 6. Velikost v rozpočtu (11.5).
+7. Zvuk: platné Ogg (Vorbis/Opus), délka v limitu; žvatlání 12 slabik ke každé známé barvě; věty hlasu jsou klíče `i18n`.
 
 Prahy se nastaví podle prvních 10 klipů, které Ol1n schválí okem, a zapíšou do `content/qa.yaml`. Neprošlý klip:
 nový seed, nejvýš 3 pokusy, pak ruční fronta (hlásí @L40S přes PromoClown). Výstup `qa/<world>/report.json`
@@ -105,3 +123,4 @@ v `Naproti-content`: chyby a varování po souborech a stupeň (L0–L2) každé
 Změna formátu = vyšší `version` tady i v `Naproti-content` a nová objednávka.
 
 - 2: formát `cast.yaml` a `SOURCES.yaml` (adresářové klíče, `fps`), příkazy a cesta k reportu.
+- 3: zvuk: `babble/` v `delivery/guides/`, dodávka hlasu `delivery/voice/<lang>/`, kontrola Ogg a délek.

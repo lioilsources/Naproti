@@ -45,6 +45,7 @@ class WorldPack {
     required this.portraitTiers,
     required this.slots,
     required this.materials,
+    this.babble = const {},
   });
 
   factory WorldPack.fromJson(Map<String, dynamic> j) {
@@ -64,6 +65,7 @@ class WorldPack {
       },
       slots: {for (final e in (j['slots'] as Map<String, dynamic>? ?? {}).entries) e.key: e.value as String},
       materials: {for (final e in (j['materials'] as Map<String, dynamic>? ?? {}).entries) e.key: e.value as String},
+      babble: {for (final e in (j['babble'] as Map<String, dynamic>? ?? {}).entries) e.key: e.value as int},
     );
   }
 
@@ -91,6 +93,9 @@ class WorldPack {
   final Map<String, FigureTier> portraitTiers;
   final Map<String, String> slots;
   final Map<String, String> materials;
+
+  /// Babble syllables per voice (pack-guides only, 7.4): `babble/<voice>/01.ogg` … .
+  final Map<String, int> babble;
 
   /// The cast member playing [role] for [team], with the substitution order of 9.2:
   /// queen → king → heavy → pawn; runner and sage fall back to pawn. Neutral roles have no fallback.

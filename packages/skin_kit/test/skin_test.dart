@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 
 Future<Uint8List> png(int w, int h, Color c) async {
@@ -160,6 +161,47 @@ void main() {
       expect(skin.cachedCount, 2);
       skin.dispose();
       expect(skin.cachedCount, 0);
+    });
+  });
+
+  group('sound', () {
+    test('world sounds, babble and voices', () async {
+      final w = world()..['slots'] = {'audio.place': 'audio/place.ogg', 'board.light': 'board/light.png'};
+      w['babble'] = {'maly': 2};
+      final skin = await Skin.open(
+        'farma',
+        MemoryPackSource({
+          'world.json': js(w),
+          'audio/place.ogg': Uint8List.fromList([1, 2]),
+          'babble/maly/01.ogg': Uint8List.fromList([3]),
+          'babble/maly/02.ogg': Uint8List.fromList([4]),
+        }),
+      );
+      expect((await skin.sounds()).keys, ['place']);
+      expect((await skin.babble('maly')).map((b) => b.first), [3, 4]);
+      expect(await skin.babble('robot'), isEmpty);
+      final voices = defaultTuning.sound.voices;
+      expect(skin.voiceOf(1, Role.king, voices), 'brucoun'); // from the cast
+      expect(skin.voiceOf(null, Role.critter, voices), voices.critter); // nobody cast: the role default
+      expect(Skin.empty('farma').voiceOf(0, Role.pawn, voices), voices.pawn);
+    });
+
+    test('a voice pack lists its lines and reads them on demand', () async {
+      final v = await VoicePack.open(
+        MemoryPackSource({
+          'voice.json': js({
+            'lang': 'cs',
+            'version': 1,
+            'lines': {'ovecky_t1': 'lines/ovecky_t1.ogg'},
+          }),
+          'lines/ovecky_t1.ogg': Uint8List.fromList([9]),
+        }),
+      );
+      expect(v!.lang, 'cs');
+      expect(v.has('ovecky_t1'), isTrue);
+      expect(await v.line('ovecky_t1'), [9]);
+      expect(await v.line('hintBlock'), isNull);
+      expect(await VoicePack.open(MemoryPackSource({})), isNull);
     });
   });
 }

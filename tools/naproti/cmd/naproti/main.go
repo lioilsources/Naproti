@@ -9,6 +9,8 @@
 //	naproti art qa --content DIR --world W         check DIR/delivery/W (specs/art-delivery.md), write DIR/qa/W/report.json
 //	naproti art pack --content DIR --world W --version N [--format webp|png] [--out DIR]
 //	                                               QA, then write pack-W-N-1x|2x (specs/pack.md) and their zips
+//	naproti art qa|pack --content DIR --voice L [--version N] [--out DIR]
+//	                                               the same for DIR/delivery/voice/L → pack-voice-L-N
 package main
 
 import (
@@ -84,7 +86,12 @@ func main() {
 		version := fs.Int("version", 0, "pack version (art pack)")
 		format := fs.String("format", "webp", "image format in the pack: webp or png")
 		out := fs.String("out", "", "pack output directory (default CONTENT/packs)")
+		voice := fs.String("voice", "", "guide voice language (cs, en) instead of --world")
 		_ = fs.Parse(args[1:])
+		if *content != "" && *voice != "" && *world == "" {
+			fail(runVoice(root, args[0], *content, *voice, *version, *out))
+			return
+		}
 		if *content == "" || *world == "" {
 			usage()
 		}
@@ -144,6 +151,55 @@ func runArt(root, cmd, content, world string, version int, format, out string) e
 		}
 		fmt.Printf("  %s: {sha256: %s, bytes: %d}\n", r.Name, r.Sha256, r.Bytes)
 	}
+	return nil
+}
+
+func runVoice(root, cmd, content, lang string, version int, out string) error {
+	cfg, err := art.LoadConfig(filepath.Join(root, art.QAPath))
+	if err != nil {
+		return err
+	}
+	keys, err := art.I18nKeys(filepath.Join(root, "i18n", lang+".json"))
+	if err != nil {
+		return err
+	}
+	guide, err := art.GuideKeys(root)
+	if err != nil {
+		return err
+	}
+	d, err := art.ScanVoice(filepath.Join(content, "delivery", "voice", lang), lang)
+	if err != nil {
+		return err
+	}
+	rep := art.QAVoice(cfg, d, keys, guide)
+	reportPath := filepath.Join(content, "qa", "voice-"+lang, "report.json")
+	if err := art.WriteReport(reportPath, rep); err != nil {
+		return err
+	}
+	for _, f := range rep.Findings {
+		if f.Level == "error" {
+			slog.Error("qa", "path", f.Path, "check", f.Check, "msg", f.Msg)
+		}
+	}
+	slog.Info("qa", "voice", lang, "lines", len(d.Lines), "errors", rep.Errors, "warnings", rep.Warnings, "report", reportPath)
+	if cmd == "qa" {
+		if !rep.OK {
+			return fmt.Errorf("QA failed with %d errors", rep.Errors)
+		}
+		return nil
+	}
+	if out == "" {
+		out = filepath.Join(content, "packs")
+	}
+	r, err := art.PackVoice(cfg, d, rep, version, out)
+	if err != nil {
+		return err
+	}
+	if r.Warning != "" {
+		slog.Warn("budget", "pack", r.Name, "msg", r.Warning)
+	}
+	fmt.Println("# packs.lock entry (send as a PR to Naproti):")
+	fmt.Printf("  %s: {sha256: %s, bytes: %d}\n", r.Name, r.Sha256, r.Bytes)
 	return nil
 }
 
@@ -241,7 +297,7 @@ func runGen(root string, check bool) error {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: naproti gen [--check] | validate | vectors check | vectors record --module M | vendor --from DIR --commit C --ids a,b | progress [--tests|--check] | art qa|pack --content DIR --world W [--version N]")
+	fmt.Fprintln(os.Stderr, "usage: naproti gen [--check] | validate | vectors check | vectors record --module M | vendor --from DIR --commit C --ids a,b | progress [--tests|--check] | art qa|pack --content DIR (--world W | --voice L) [--version N]")
 	os.Exit(2)
 }
 

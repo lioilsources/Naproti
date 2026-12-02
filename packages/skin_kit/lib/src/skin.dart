@@ -9,6 +9,18 @@ import 'package:shared_gen/shared_gen.dart';
 import 'pack.dart';
 import 'source.dart';
 
+/// The default babble voice of [role] (`tuning.yaml` → `sound.voices`).
+String roleVoice(Role role, TuningSoundVoices v) => switch (role) {
+  Role.pawn => v.pawn,
+  Role.runner => v.runner,
+  Role.heavy => v.heavy,
+  Role.sage => v.sage,
+  Role.queen => v.queen,
+  Role.king => v.king,
+  Role.critter => v.critter,
+  Role.racer => v.racer,
+};
+
 /// The art of one world: reads its pack lazily, falls back by role (9.2) and by tier (7.1), and keeps decoded
 /// sheets within a memory budget (`tuning.yaml` → `skin.cache_mb`).
 ///
@@ -69,6 +81,35 @@ class Skin {
   Future<SpriteSheet?> die(String type) async {
     if (!pack.slots.containsKey('dice.$type')) return null;
     return _sheet('dice/$type', 'dice.json', const []);
+  }
+
+  /// The world's sounds (`audio.<name>` slots, 9.2) as Ogg bytes by name; they replace the code placeholders.
+  Future<Map<String, Uint8List>> sounds() async {
+    final out = <String, Uint8List>{};
+    for (final e in pack.slots.entries) {
+      if (!e.key.startsWith('audio.')) continue;
+      final raw = await _source?.bytes(e.value);
+      if (raw != null) out[e.key.substring(6)] = raw;
+    }
+    return out;
+  }
+
+  /// The babble syllables of [voice] (7.4), empty when this pack has none.
+  Future<List<Uint8List>> babble(String voice) async {
+    final out = <Uint8List>[];
+    for (var i = 1; i <= (pack.babble[voice] ?? 0); i++) {
+      final raw = await _source?.bytes('babble/$voice/${i.toString().padLeft(2, '0')}.ogg');
+      if (raw != null) out.add(raw);
+    }
+    return out;
+  }
+
+  /// The babble voice of the figure playing [role] for [team]: the cast's `voice`, else the role default from
+  /// `tuning.yaml` → `sound.voices`.
+  String voiceOf(int? team, Role role, TuningSoundVoices voices) {
+    final v = pack.member(team, role)?.voice ?? '';
+    if (v.isNotEmpty) return v;
+    return roleVoice(role, voices);
   }
 
   /// A flat image slot such as `board.light` or `props.ball` (9.2).

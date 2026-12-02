@@ -87,6 +87,14 @@ dzungle, ocean, vesmir, dino, hrad, cukrarna, led, zahrada, hrackarna. Týmy a m
 ### 5. Hlasy cs a en
 
 Asi 900 vět na jazyk (texty dodá kódovací session v `i18n/`), jméno souboru = klíč. Model podle licence.
+Dodávka `delivery/voice/<lang>/<key>.ogg` se `SOURCES.yaml` (klíč `./`); kontrola a balení
+`naproti art qa|pack --voice cs`. Které klíče mluví průvodce, vypíše report jako chybějící věty (`specs/art-delivery.md`, Zvuk).
+Nejdřív věty tutoriálu Oveček (`ovecky_t1–t4`, `tutorialDone`) a nápovědy (`hintCapture … hintGeneric`), Sovou.
+
+### 6. Žvatlání
+
+Šest hlasových barev (`maly, velky, pisklavy, brucoun, robot, bublavy`), každá 12 slabik beze smyslu
+`delivery/guides/babble/<voice>/01.ogg … 12.ogg`, 0,06–0,5 s, Ogg. Do té doby žvatlá appka zástupným zvukem z kódu.
 
 ## Stav
 
