@@ -1,6 +1,6 @@
 {
   "id": "farma",
-  "version": 1,
+  "version": 2,
   "density": "2x",
   "teams": {
     "a": {
@@ -129,6 +129,14 @@
     "vrana": "L1"
   },
   "slots": {
+    "audio.capture": "audio/capture.ogg",
+    "audio.flip": "audio/flip.ogg",
+    "audio.goal": "audio/goal.ogg",
+    "audio.music": "audio/music.ogg",
+    "audio.place": "audio/place.ogg",
+    "audio.roll": "audio/roll.ogg",
+    "audio.seesaw": "audio/seesaw.ogg",
+    "audio.win": "audio/win.ogg",
     "board.dark": "board/dark.webp",
     "board.edge": "board/edge.webp",
     "board.light": "board/light.webp",

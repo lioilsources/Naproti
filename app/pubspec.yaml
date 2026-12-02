@@ -47,6 +47,7 @@ flutter:
   uses-material-design: false
   assets:
     - assets/packs/farma/
+    - assets/packs/farma/audio/
     - assets/packs/farma/board/
     - assets/packs/farma/figures/
     - assets/packs/farma/figures/byk/
@@ -79,3 +80,7 @@ flutter:
     - assets/packs/farma/portraits/snek/
     - assets/packs/farma/portraits/vrana/
     - assets/packs/farma/props/
+    - assets/packs/voice-cs/
+    - assets/packs/voice-cs/lines/
+    - assets/packs/voice-en/
+    - assets/packs/voice-en/lines/

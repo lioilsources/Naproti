@@ -1,0 +1,20 @@
+{
+  "lang": "en",
+  "version": 1,
+  "lines": {
+    "guide_capture": "lines/guide_capture.ogg",
+    "hintBlock": "lines/hintBlock.ogg",
+    "hintCapture": "lines/hintCapture.ogg",
+    "hintDevelop": "lines/hintDevelop.ogg",
+    "hintGeneric": "lines/hintGeneric.ogg",
+    "hintRisk": "lines/hintRisk.ogg",
+    "hintSafe": "lines/hintSafe.ogg",
+    "hintScore": "lines/hintScore.ogg",
+    "hintThreat": "lines/hintThreat.ogg",
+    "ovecky_t1": "lines/ovecky_t1.ogg",
+    "ovecky_t2": "lines/ovecky_t2.ogg",
+    "ovecky_t3": "lines/ovecky_t3.ogg",
+    "ovecky_t4": "lines/ovecky_t4.ogg",
+    "tutorialDone": "lines/tutorialDone.ogg"
+  }
+}

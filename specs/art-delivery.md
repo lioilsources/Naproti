@@ -68,6 +68,9 @@ files:
 Klíč je soubor, nebo adresář končící `/`, který kryje všechno pod sebou (platí nejdelší shoda). Licence musí být
 v `licenses` s `commercial: true`.
 
+Licence s povinným uvedením autora (např. CC BY) se v appce uvádí v Titulkách (Galerie → Titulky): jeden klíč
+`credits<Co>` v `i18n/` na odstavec, seznam v `app/lib/src/credits.dart`. Bez záznamu tam balíček do appky nejde.
+
 ## Figurka (`figures/`)
 
 - Celá postava zepředu, mírně shora (~30°), dívá se do kamery, nohy dole uprostřed.

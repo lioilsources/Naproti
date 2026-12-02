@@ -20,6 +20,24 @@ void main() {
         expect(await skin.image(slot), isNotNull, reason: slot);
       }
       expect(skin.pack.slots.keys.where((k) => k.startsWith('board.')), isNotEmpty);
+      final sounds = await skin.sounds();
+      for (final name in ['place', 'capture', 'roll', 'win', 'seesaw', 'flip', 'goal']) {
+        expect(sounds[name], isNotNull, reason: 'audio.$name');
+      }
+    });
+  });
+
+  testWidgets('bundled guide voices cover the guide lines', (tester) async {
+    await tester.runAsync(() async {
+      for (final lang in ['cs', 'en']) {
+        final voice = await VoicePack.open(AssetPackSource('assets/packs/voice-$lang'));
+        expect(voice, isNotNull, reason: lang);
+        expect(voice!.lang, lang);
+        for (final key in ['hintGeneric', 'tutorialDone', 'ovecky_t1']) {
+          expect(voice.has(key), isTrue, reason: '$lang $key');
+          expect(await voice.line(key), isNotNull, reason: '$lang $key');
+        }
+      }
     });
   });
 }
