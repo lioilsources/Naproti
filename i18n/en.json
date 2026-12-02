@@ -125,5 +125,8 @@
   "ovecky_t4": "The wolf has one way out. Close it!",
   "tutorialDone": "Well done! Let's play.",
   "guide_capture": "What a jump!",
-  "galleryTutorial": "Tutorial"
+  "galleryTutorial": "Tutorial",
+  "galleryCredits": "Credits",
+  "galleryBack": "Back",
+  "creditsVoice": "Owl's voice in Czech: Piper voice “Kasandra” by ondrazarici, licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0). English: Kokoro, voice bf_emma."
 }

@@ -125,5 +125,8 @@
   "ovecky_t4": "Vlk má jen jednu cestu ven. Zavři mu ji!",
   "tutorialDone": "Výborně! Jdeme hrát.",
   "guide_capture": "Ten skok se povedl!",
-  "galleryTutorial": "Tutoriál"
+  "galleryTutorial": "Tutoriál",
+  "galleryCredits": "Titulky",
+  "galleryBack": "Zpět",
+  "creditsVoice": "Hlas Sovy v češtině: Piper, hlas „Kasandra“, autor ondrazarici, licence CC BY 4.0 (creativecommons.org/licenses/by/4.0). Angličtina: Kokoro, hlas bf_emma."
 }

@@ -11,6 +11,7 @@ import 'package:tg_pexeso/tg_pexeso.dart';
 
 import 'audio.dart';
 import 'bench.dart';
+import 'credits.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
 final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin skin)> playableGames = {
@@ -131,6 +132,11 @@ class _GalleryState extends State<Gallery> {
                   label: t(MessageKey.galleryBench),
                   on: true,
                   onTap: () => _open((_) => BenchScreen(setup: _setup)),
+                ),
+                _Chip(
+                  label: t(MessageKey.galleryCredits),
+                  on: true,
+                  onTap: () => _open((ctx) => CreditsScreen(locale: widget.locale, onBack: () => Navigator.of(ctx).pop())),
                 ),
               ],
             ),
