@@ -192,5 +192,16 @@
   "trefaExact": "Exact! +2 · you {mine}, other {theirs}",
   "trefaCloser": "Closer! +1 · you {mine}, other {theirs}",
   "trefaLost": "Other player this time · you {mine}, other {theirs}",
-  "trefaTie": "Equally far, nobody scores · {mine} : {theirs}"
+  "trefaTie": "Equally far, nobody scores · {mine} : {theirs}",
+  "krabickaRoll": "Tap the dice to roll!",
+  "krabickaPick": "Flip down tiles that make {need}",
+  "krabickaNoMove": "Nothing to flip, your opponent plays",
+  "krabickaShut": "Box shut!",
+  "krabickaOneDie": "Roll one die",
+  "krabickaTwoDice": "Roll two dice",
+  "krabickaVariant": "Box: {variant}",
+  "krabickaVariantClassic": "1–9, two dice",
+  "krabickaVariantD12": "1–12, d12 die",
+  "krabickaVariantJunior": "1–6, one die",
+  "krabickaHint": "Flip the big numbers first, small ones help at the end."
 }

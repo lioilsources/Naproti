@@ -192,5 +192,16 @@
   "trefaExact": "Přesně! +2 · ty {mine}, soupeř {theirs}",
   "trefaCloser": "Blíž! +1 · ty {mine}, soupeř {theirs}",
   "trefaLost": "Tentokrát soupeř · ty {mine}, soupeř {theirs}",
-  "trefaTie": "Stejně daleko, nikdo nebere · {mine} : {theirs}"
+  "trefaTie": "Stejně daleko, nikdo nebere · {mine} : {theirs}",
+  "krabickaRoll": "Ťukni na kostky a hoď!",
+  "krabickaPick": "Sklop destičky, které dají {need}",
+  "krabickaNoMove": "Nejde nic sklopit, hraje soupeř",
+  "krabickaShut": "Krabička zavřená!",
+  "krabickaOneDie": "Házet jednou kostkou",
+  "krabickaTwoDice": "Házet dvěma kostkami",
+  "krabickaVariant": "Krabička: {variant}",
+  "krabickaVariantClassic": "1–9, dvě kostky",
+  "krabickaVariantD12": "1–12, kostka d12",
+  "krabickaVariantJunior": "1–6, jedna kostka",
+  "krabickaHint": "Sklop nejdřív velká čísla, malá se hodí na konec."
 }
