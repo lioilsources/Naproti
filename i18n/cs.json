@@ -154,5 +154,15 @@
   "zajic_t1": "Psi chodí dopředu nebo do strany, nikdy zpátky.",
   "zajic_t2": "Teď ty. Posuň psa.",
   "zajic_t3": "Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.",
-  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!"
+  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!",
+  "trefaPick": "Cíl {target}: vyber 1 až 3 různé kostky",
+  "trefaRoll": "Cíl {target}: ťukni do tácku a hoď!",
+  "trefaBeat": "Cíl {target}, soupeř má {theirs}: vyber kostky a hoď!",
+  "trefaTarget": "Cíl {target}",
+  "trefaMine": "Cíl {target} · tvůj součet {mine}",
+  "trefaBoth": "Cíl {target} · ty {mine}, soupeř {theirs}",
+  "trefaExact": "Přesně! +2 · ty {mine}, soupeř {theirs}",
+  "trefaCloser": "Blíž! +1 · ty {mine}, soupeř {theirs}",
+  "trefaLost": "Tentokrát soupeř · ty {mine}, soupeř {theirs}",
+  "trefaTie": "Stejně daleko, nikdo nebere · {mine} : {theirs}"
 }

@@ -154,5 +154,15 @@
   "zajic_t1": "Hounds move forward or sideways, never back.",
   "zajic_t2": "Your turn. Move a hound.",
   "zajic_t3": "The hare runs along the lines in every direction. It must slip past the hounds.",
-  "zajic_t4": "The hare has one way out. Close it!"
+  "zajic_t4": "The hare has one way out. Close it!",
+  "trefaPick": "Target {target}: pick 1 to 3 different dice",
+  "trefaRoll": "Target {target}: tap your tray to roll!",
+  "trefaBeat": "Target {target}, the other has {theirs}: pick dice and roll!",
+  "trefaTarget": "Target {target}",
+  "trefaMine": "Target {target} · your sum {mine}",
+  "trefaBoth": "Target {target} · you {mine}, other {theirs}",
+  "trefaExact": "Exact! +2 · you {mine}, other {theirs}",
+  "trefaCloser": "Closer! +1 · you {mine}, other {theirs}",
+  "trefaLost": "Other player this time · you {mine}, other {theirs}",
+  "trefaTie": "Equally far, nobody scores · {mine} : {theirs}"
 }

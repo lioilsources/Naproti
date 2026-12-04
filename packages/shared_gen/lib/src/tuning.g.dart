@@ -486,7 +486,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        trefa = TuningGamesTrefa._(r.sub('trefa'));
 
   final TuningGamesDama dama;
 
@@ -530,6 +531,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesTrefa trefa;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -552,6 +555,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'trefa': trefa.toJson(),
       };
 }
 
@@ -1434,5 +1438,61 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesTrefa {
+  TuningGamesTrefa._(_R r)
+      : goal = r.i('goal'),
+        maxDice = r.i('max_dice'),
+        targetMin = r.i('target_min'),
+        targetMax = r.i('target_max'),
+        pool = r.il('pool'),
+        maxRounds = r.i('max_rounds'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiAwareLevel = r.i('ai_aware_level'),
+        roundPauseMs = r.i('round_pause_ms'),
+        aspect = r.d('aspect');
+
+  /// points to win (specs/games/trefa.md); junior 3
+  int goal;
+
+  /// a roll takes 1..max_dice different dice
+  int maxDice;
+
+  /// the target of a round is drawn from target_min..target_max
+  int targetMin;
+
+  int targetMax;
+
+  /// dice on offer at each edge, ascending
+  List<int> pool;
+
+  /// then more points win, equal = draw
+  int maxRounds;
+
+  /// random pick per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// from this level the second roller plays against the first sum
+  int aiAwareLevel;
+
+  /// both rolls stay on the table before the next target (UI only)
+  int roundPauseMs;
+
+  /// table width / height (UI only)
+  double aspect;
+
+  Map<String, Object> toJson() => {
+        'goal': goal,
+        'max_dice': maxDice,
+        'target_min': targetMin,
+        'target_max': targetMax,
+        'pool': pool,
+        'max_rounds': maxRounds,
+        'ai_error_pct': aiErrorPct,
+        'ai_aware_level': aiAwareLevel,
+        'round_pause_ms': roundPauseMs,
+        'aspect': aspect,
       };
 }

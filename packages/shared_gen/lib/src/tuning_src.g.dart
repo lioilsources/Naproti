@@ -245,6 +245,17 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+  trefa:
+    goal: 5 # points to win (specs/games/trefa.md); junior 3
+    max_dice: 3 # a roll takes 1..max_dice different dice
+    target_min: 2 # the target of a round is drawn from target_min..target_max
+    target_max: 30
+    pool: [4, 6, 8, 10, 12, 20] # dice on offer at each edge, ascending
+    max_rounds: 20 # then more points win, equal = draw
+    ai_error_pct: [100, 45, 20, 8, 0] # random pick per AI level 1..5
+    ai_aware_level: 3 # from this level the second roller plays against the first sum
+    round_pause_ms: 2200 # both rolls stay on the table before the next target (UI only)
+    aspect: 0.72 # table width / height (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].
