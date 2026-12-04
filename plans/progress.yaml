@@ -144,6 +144,32 @@ items:
   - {id: M3-A3, milestone: M3, name: "vektory všech her projdou, soak bez chyb", size: S, status: hotovo,
      started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "naproti vectors check; naproti soak --seeds 20 na 27 tahových hrách bez chyby"}
 
+  # ---------- M4 – Fyzikální a postřeh (scope), plans/M4_FYZIKA.md
+  - {id: M4-S1, milestone: M4, name: "převzetí z GTT: kulicky, cara, kulecnik, bowling, minigolf, sipky, krtek, posuvne, had", size: S, status: hotovo,
+     started: 2026-12-04T05:27, done: 2026-12-04T05:30, evidence: "VENDORED.md (GTT 967a592); gtt_rules_test.dart v devíti tg_*"}
+  - {id: M4-S2, milestone: M4, name: "kulicky: Kuličky (převzato)", size: M, status: todo}
+  - {id: M4-S3, milestone: M4, name: "cara: Čára (převzato)", size: S, status: todo}
+  - {id: M4-S4, milestone: M4, name: "kulecnik: Kulečník (převzato)", size: M, status: todo}
+  - {id: M4-S5, milestone: M4, name: "bowling: Kuželky (převzato)", size: M, status: todo}
+  - {id: M4-S6, milestone: M4, name: "minigolf: Minigolf (převzato)", size: M, status: todo}
+  - {id: M4-S7, milestone: M4, name: "sipky: Šipky (převzato)", size: M, status: todo}
+  - {id: M4-S8, milestone: M4, name: "krtek: Krtek (převzato)", size: S, status: todo}
+  - {id: M4-S9, milestone: M4, name: "posuvne: Posuvné puzzle (převzato)", size: S, status: todo}
+  - {id: M4-S10, milestone: M4, name: "had: Hadi (převzato)", size: M, status: todo}
+  - {id: M4-S11, milestone: M4, name: "soupana: Šoupaná (nová)", size: M, status: todo}
+  - {id: M4-S12, milestone: M4, name: "knofliky: Cvrnkací fotbal (nová)", size: M, status: todo}
+  - {id: M4-S13, milestone: M4, name: "pinkani: Pinkání (nová)", size: M, status: todo}
+  - {id: M4-S14, milestone: M4, name: "petanque: Pétanque (nová)", size: M, status: todo}
+  - {id: M4-S15, milestone: M4, name: "blechy: Blechy (nová)", size: S, status: todo}
+  - {id: M4-S16, milestone: M4, name: "plechovky: Plechovky (nová)", size: M, status: todo}
+  - {id: M4-S17, milestone: M4, name: "kdodriv: Kdo dřív (nová)", size: M, status: todo}
+  - {id: M4-S18, milestone: M4, name: "pretahovana: Přetahovaná (nová)", size: S, status: todo}
+  - {id: M4-S19, milestone: M4, name: "rybky: Rybičky (nová)", size: M, status: todo}
+  # ---------- M4 – Fyzikální a postřeh (acceptance)
+  - {id: M4-A1, milestone: M4, name: "18 her č. 32–50 naproti, solo i loutky", size: M, status: todo}
+  - {id: M4-A2, milestone: M4, name: "fyzika deterministická, náklon až po zastavení těles", size: S, status: todo}
+  - {id: M4-A3, milestone: M4, name: "vektory všech her projdou, soak bez chyb", size: S, status: todo}
+
 counters:
   tests: {total: 637, passing: 637, measured: 2026-12-04T05:21}
   fps:

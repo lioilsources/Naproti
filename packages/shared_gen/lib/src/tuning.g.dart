@@ -570,7 +570,16 @@ class TuningGames {
         rychlik = TuningGamesRychlik._(r.sub('rychlik')),
         kvarteto = TuningGamesKvarteto._(r.sub('kvarteto')),
         machacek = TuningGamesMachacek._(r.sub('machacek')),
-        domino = TuningGamesDomino._(r.sub('domino'));
+        domino = TuningGamesDomino._(r.sub('domino')),
+        kulicky = TuningGamesKulicky._(r.sub('kulicky')),
+        cara = TuningGamesCara._(r.sub('cara')),
+        kulecnik = TuningGamesKulecnik._(r.sub('kulecnik')),
+        bowling = TuningGamesBowling._(r.sub('bowling')),
+        minigolf = TuningGamesMinigolf._(r.sub('minigolf')),
+        sipky = TuningGamesSipky._(r.sub('sipky')),
+        krtek = TuningGamesKrtek._(r.sub('krtek')),
+        posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
+        had = TuningGamesHad._(r.sub('had'));
 
   final TuningGamesDama dama;
 
@@ -636,6 +645,24 @@ class TuningGames {
 
   final TuningGamesDomino domino;
 
+  final TuningGamesKulicky kulicky;
+
+  final TuningGamesCara cara;
+
+  final TuningGamesKulecnik kulecnik;
+
+  final TuningGamesBowling bowling;
+
+  final TuningGamesMinigolf minigolf;
+
+  final TuningGamesSipky sipky;
+
+  final TuningGamesKrtek krtek;
+
+  final TuningGamesPosuvne posuvne;
+
+  final TuningGamesHad had;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -669,6 +696,15 @@ class TuningGames {
         'kvarteto': kvarteto.toJson(),
         'machacek': machacek.toJson(),
         'domino': domino.toJson(),
+        'kulicky': kulicky.toJson(),
+        'cara': cara.toJson(),
+        'kulecnik': kulecnik.toJson(),
+        'bowling': bowling.toJson(),
+        'minigolf': minigolf.toJson(),
+        'sipky': sipky.toJson(),
+        'krtek': krtek.toJson(),
+        'posuvne': posuvne.toJson(),
+        'had': had.toJson(),
       };
 }
 
@@ -2284,5 +2320,531 @@ class TuningGamesDomino {
         'auto_ms': autoMs,
         'round_pause_ms': roundPauseMs,
         'line_cols': lineCols,
+      };
+}
+
+class TuningGamesKulicky {
+  TuningGamesKulicky._(_R r)
+      : rounds = r.i('rounds'),
+        holeR = r.i('hole_r'),
+        holePoints = r.i('hole_points'),
+        closerPoints = r.i('closer_points'),
+        scatter = r.il('scatter'),
+        aiScatter = r.il('ai_scatter'),
+        starMargins = r.il('star_margins'),
+        flickMmPerPx = r.d('flick_mm_per_px'),
+        timeCapS = r.i('time_cap_s');
+
+  int rounds;
+
+  /// mm
+  int holeR;
+
+  int holePoints;
+
+  int closerPoints;
+
+  /// mm per difficulty 1..5 (player)
+  List<int> scatter;
+
+  List<int> aiScatter;
+
+  List<int> starMargins;
+
+  /// swipe length to aim distance (UI only)
+  double flickMmPerPx;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'hole_r': holeR,
+        'hole_points': holePoints,
+        'closer_points': closerPoints,
+        'scatter': scatter,
+        'ai_scatter': aiScatter,
+        'star_margins': starMargins,
+        'flick_mm_per_px': flickMmPerPx,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesCara {
+  TuningGamesCara._(_R r)
+      : rounds = r.i('rounds'),
+        linePoints = r.i('line_points'),
+        roundPoints = r.i('round_points'),
+        scatter = r.il('scatter'),
+        aiScatter = r.il('ai_scatter'),
+        aiAim = r.il('ai_aim'),
+        starMargins = r.il('star_margins'),
+        flickMmPerPx = r.d('flick_mm_per_px'),
+        timeCapS = r.i('time_cap_s');
+
+  int rounds;
+
+  int linePoints;
+
+  int roundPoints;
+
+  List<int> scatter;
+
+  List<int> aiScatter;
+
+  /// mm short of the line
+  List<int> aiAim;
+
+  List<int> starMargins;
+
+  double flickMmPerPx;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'line_points': linePoints,
+        'round_points': roundPoints,
+        'scatter': scatter,
+        'ai_scatter': aiScatter,
+        'ai_aim': aiAim,
+        'star_margins': starMargins,
+        'flick_mm_per_px': flickMmPerPx,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesKulecnik {
+  TuningGamesKulecnik._(_R r)
+      : tableW = r.i('table_w'),
+        tableH = r.i('table_h'),
+        ballR = r.i('ball_r'),
+        pockets = r.il('pockets'),
+        rackDx = r.i('rack_dx'),
+        rackDy = r.i('rack_dy'),
+        rack = r.il('rack'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        eBall = r.i('e_ball'),
+        eCushion = r.i('e_cushion'),
+        maxSteps = r.i('max_steps'),
+        aiCandidates = r.il('ai_candidates'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerBase = r.i('ai_power_base'),
+        aiPowerPerM = r.i('ai_power_per_m'),
+        starLeft = r.il('star_left'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// u = 0.01 mm, portrait table, the player breaks from the bottom
+  int tableW;
+
+  int tableH;
+
+  int ballR;
+
+  /// (x, y, capture radius)
+  List<int> pockets;
+
+  int rackDx;
+
+  int rackDy;
+
+  List<int> rack;
+
+  /// u per step at power 100, 240 steps/s
+  int maxSpeed;
+
+  int dec;
+
+  /// per mille
+  int eBall;
+
+  int eCushion;
+
+  int maxSteps;
+
+  List<int> aiCandidates;
+
+  List<int> aiScatter;
+
+  int aiPowerBase;
+
+  int aiPowerPerM;
+
+  /// AI balls left on the table for 3 and 2 stars
+  List<int> starLeft;
+
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'table_w': tableW,
+        'table_h': tableH,
+        'ball_r': ballR,
+        'pockets': pockets,
+        'rack_dx': rackDx,
+        'rack_dy': rackDy,
+        'rack': rack,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'e_ball': eBall,
+        'e_cushion': eCushion,
+        'max_steps': maxSteps,
+        'ai_candidates': aiCandidates,
+        'ai_scatter': aiScatter,
+        'ai_power_base': aiPowerBase,
+        'ai_power_per_m': aiPowerPerM,
+        'star_left': starLeft,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesBowling {
+  TuningGamesBowling._(_R r)
+      : laneW = r.i('lane_w'),
+        headY = r.i('head_y'),
+        pinDx = r.i('pin_dx'),
+        pinDy = r.i('pin_dy'),
+        ballR = r.i('ball_r'),
+        ballM = r.i('ball_m'),
+        pinR = r.i('pin_r'),
+        pinM = r.i('pin_m'),
+        minSpeed = r.i('min_speed'),
+        maxSpeed = r.i('max_speed'),
+        pinDec = r.i('pin_dec'),
+        ePin = r.i('e_pin'),
+        eWall = r.i('e_wall'),
+        deckY0 = r.i('deck_y0'),
+        deckY1 = r.i('deck_y1'),
+        knock = r.i('knock'),
+        maxSteps = r.i('max_steps'),
+        scatter = r.il('scatter'),
+        starScores = r.il('star_scores'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s');
+
+  /// u = 0.01 mm
+  int laneW;
+
+  int headY;
+
+  int pinDx;
+
+  int pinDy;
+
+  int ballR;
+
+  int ballM;
+
+  int pinR;
+
+  int pinM;
+
+  int minSpeed;
+
+  int maxSpeed;
+
+  int pinDec;
+
+  int ePin;
+
+  int eWall;
+
+  int deckY0;
+
+  int deckY1;
+
+  int knock;
+
+  int maxSteps;
+
+  List<int> scatter;
+
+  List<int> starScores;
+
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'lane_w': laneW,
+        'head_y': headY,
+        'pin_dx': pinDx,
+        'pin_dy': pinDy,
+        'ball_r': ballR,
+        'ball_m': ballM,
+        'pin_r': pinR,
+        'pin_m': pinM,
+        'min_speed': minSpeed,
+        'max_speed': maxSpeed,
+        'pin_dec': pinDec,
+        'e_pin': ePin,
+        'e_wall': eWall,
+        'deck_y0': deckY0,
+        'deck_y1': deckY1,
+        'knock': knock,
+        'max_steps': maxSteps,
+        'scatter': scatter,
+        'star_scores': starScores,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesMinigolf {
+  TuningGamesMinigolf._(_R r)
+      : h1 = r.il('h1'),
+        h2 = r.il('h2'),
+        h3 = r.il('h3'),
+        h4 = r.il('h4'),
+        h5 = r.il('h5'),
+        h6 = r.il('h6'),
+        ballR = r.i('ball_r'),
+        cupR = r.i('cup_r'),
+        cupSpeed = r.i('cup_speed'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        sandDec = r.i('sand_dec'),
+        eWall = r.i('e_wall'),
+        eBumper = r.i('e_bumper'),
+        maxSteps = r.i('max_steps'),
+        maxStrokes = r.i('max_strokes'),
+        scatter = r.il('scatter'),
+        starOver = r.il('star_over'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s');
+
+  /// holes in mm: [w, h, par, sx, sy, cx, cy, nRect, rects.., nCirc, circles.., nSand, rects.., nWater, rects..]
+  List<int> h1;
+
+  List<int> h2;
+
+  List<int> h3;
+
+  List<int> h4;
+
+  List<int> h5;
+
+  List<int> h6;
+
+  /// u = 0.01 mm
+  int ballR;
+
+  int cupR;
+
+  int cupSpeed;
+
+  int maxSpeed;
+
+  int dec;
+
+  int sandDec;
+
+  int eWall;
+
+  int eBumper;
+
+  int maxSteps;
+
+  int maxStrokes;
+
+  List<int> scatter;
+
+  /// strokes over par for 3, 2, 1 stars
+  List<int> starOver;
+
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'h1': h1,
+        'h2': h2,
+        'h3': h3,
+        'h4': h4,
+        'h5': h5,
+        'h6': h6,
+        'ball_r': ballR,
+        'cup_r': cupR,
+        'cup_speed': cupSpeed,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'sand_dec': sandDec,
+        'e_wall': eWall,
+        'e_bumper': eBumper,
+        'max_steps': maxSteps,
+        'max_strokes': maxStrokes,
+        'scatter': scatter,
+        'star_over': starOver,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesSipky {
+  TuningGamesSipky._(_R r)
+      : start = r.i('start'),
+        maxRounds = r.i('max_rounds'),
+        playerScatter = r.i('player_scatter'),
+        aiScatter = r.il('ai_scatter'),
+        starDarts = r.il('star_darts'),
+        playerWobble = r.i('player_wobble'),
+        wobbleHz = r.d('wobble_hz'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  int start;
+
+  int maxRounds;
+
+  /// 0.1 mm
+  int playerScatter;
+
+  List<int> aiScatter;
+
+  List<int> starDarts;
+
+  /// crosshair sway amplitude, 0.1 mm (UI only)
+  int playerWobble;
+
+  double wobbleHz;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'start': start,
+        'max_rounds': maxRounds,
+        'player_scatter': playerScatter,
+        'ai_scatter': aiScatter,
+        'star_darts': starDarts,
+        'player_wobble': playerWobble,
+        'wobble_hz': wobbleHz,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesKrtek {
+  TuningGamesKrtek._(_R r)
+      : holes = r.i('holes'),
+        gameTicks = r.i('game_ticks'),
+        firstSpawn = r.i('first_spawn'),
+        spawnEvery = r.il('spawn_every'),
+        upTicks = r.il('up_ticks'),
+        goldPct = r.i('gold_pct'),
+        bombPct = r.il('bomb_pct'),
+        points = r.i('points'),
+        goldPoints = r.i('gold_points'),
+        bombPenalty = r.i('bomb_penalty'),
+        starScores = r.il('star_scores'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int holes;
+
+  int gameTicks;
+
+  int firstSpawn;
+
+  List<int> spawnEvery;
+
+  List<int> upTicks;
+
+  int goldPct;
+
+  List<int> bombPct;
+
+  int points;
+
+  int goldPoints;
+
+  int bombPenalty;
+
+  List<int> starScores;
+
+  int tickHz;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'holes': holes,
+        'game_ticks': gameTicks,
+        'first_spawn': firstSpawn,
+        'spawn_every': spawnEvery,
+        'up_ticks': upTicks,
+        'gold_pct': goldPct,
+        'bomb_pct': bombPct,
+        'points': points,
+        'gold_points': goldPoints,
+        'bomb_penalty': bombPenalty,
+        'star_scores': starScores,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesPosuvne {
+  TuningGamesPosuvne._(_R r)
+      : shuffleMoves = r.il('shuffle_moves'),
+        timeCapS = r.i('time_cap_s');
+
+  List<int> shuffleMoves;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'shuffle_moves': shuffleMoves,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesHad {
+  TuningGamesHad._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        startInterval = r.il('start_interval'),
+        minInterval = r.il('min_interval'),
+        speedupEvery = r.i('speedup_every'),
+        foodPoints = r.i('food_points'),
+        starScores = r.il('star_scores'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int w;
+
+  int h;
+
+  List<int> startInterval;
+
+  List<int> minInterval;
+
+  int speedupEvery;
+
+  int foodPoints;
+
+  List<int> starScores;
+
+  int tickHz;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'start_interval': startInterval,
+        'min_interval': minInterval,
+        'speedup_every': speedupEvery,
+        'food_points': foodPoints,
+        'star_scores': starScores,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
       };
 }
