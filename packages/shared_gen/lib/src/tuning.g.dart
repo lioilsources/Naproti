@@ -562,7 +562,11 @@ class TuningGames {
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
         desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
-        placacka = TuningGamesPlacacka._(r.sub('placacka'));
+        placacka = TuningGamesPlacacka._(r.sub('placacka')),
+        postreh = TuningGamesPostreh._(r.sub('postreh')),
+        trefa = TuningGamesTrefa._(r.sub('trefa')),
+        krabicka = TuningGamesKrabicka._(r.sub('krabicka')),
+        rychlik = TuningGamesRychlik._(r.sub('rychlik'));
 
   final TuningGamesDama dama;
 
@@ -612,6 +616,14 @@ class TuningGames {
 
   final TuningGamesPlacacka placacka;
 
+  final TuningGamesPostreh postreh;
+
+  final TuningGamesTrefa trefa;
+
+  final TuningGamesKrabicka krabicka;
+
+  final TuningGamesRychlik rychlik;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -637,6 +649,10 @@ class TuningGames {
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
         'placacka': placacka.toJson(),
+        'postreh': postreh.toJson(),
+        'trefa': trefa.toJson(),
+        'krabicka': krabicka.toJson(),
+        'rychlik': rychlik.toJson(),
       };
 }
 
@@ -1703,6 +1719,290 @@ class TuningGamesPlacacka {
         'flip_ms': flipMs,
         'take_ms': takeMs,
         'notice_ms': noticeMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesPostreh {
+  TuningGamesPostreh._(_R r)
+      : order = r.i('order'),
+        orderJunior = r.i('order_junior'),
+        tickHz = r.i('tick_hz'),
+        freezeTicks = r.i('freeze_ticks'),
+        showTicks = r.i('show_ticks'),
+        streak = r.i('streak'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiReactJuniorMs = r.il('ai_react_junior_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiErrorPct = r.il('ai_error_pct'),
+        starPct = r.il('star_pct'),
+        cardShare = r.d('card_share'),
+        symbolScalePct = r.il('symbol_scale_pct'),
+        hintMs = r.i('hint_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// projective plane order: 31 cards and symbols, 6 per card (specs/games/postreh.md)
+  int order;
+
+  /// 13 cards and symbols, 4 per card
+  int orderJunior;
+
+  int tickHz;
+
+  /// a wrong tap stops the seat for 1 s
+  int freezeTicks;
+
+  /// the won card shows before the next middle card turns up
+  int showTicks;
+
+  /// takes in a row for a streak event
+  int streak;
+
+  /// guide reaction time per level 1..5
+  List<int> aiReactMs;
+
+  List<int> aiReactJuniorMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  List<int> aiErrorPct;
+
+  /// lead in % of all middle cards for 3 and 2 stars
+  List<int> starPct;
+
+  /// own card zone in the apron, share of the usable screen height
+  double cardShare;
+
+  /// random symbol size on a card
+  List<int> symbolScalePct;
+
+  /// a hint lights the shared symbol this long
+  int hintMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'order': order,
+        'order_junior': orderJunior,
+        'tick_hz': tickHz,
+        'freeze_ticks': freezeTicks,
+        'show_ticks': showTicks,
+        'streak': streak,
+        'ai_react_ms': aiReactMs,
+        'ai_react_junior_ms': aiReactJuniorMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_error_pct': aiErrorPct,
+        'star_pct': starPct,
+        'card_share': cardShare,
+        'symbol_scale_pct': symbolScalePct,
+        'hint_ms': hintMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesTrefa {
+  TuningGamesTrefa._(_R r)
+      : goal = r.i('goal'),
+        maxDice = r.i('max_dice'),
+        targetMin = r.i('target_min'),
+        targetMax = r.i('target_max'),
+        pool = r.il('pool'),
+        maxRounds = r.i('max_rounds'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiAwareLevel = r.i('ai_aware_level'),
+        roundPauseMs = r.i('round_pause_ms'),
+        aspect = r.d('aspect');
+
+  /// points to win (specs/games/trefa.md); junior 3
+  int goal;
+
+  /// a roll takes 1..max_dice different dice
+  int maxDice;
+
+  /// the target of a round is drawn from target_min..target_max
+  int targetMin;
+
+  int targetMax;
+
+  /// dice on offer at each edge, ascending
+  List<int> pool;
+
+  /// then more points win, equal = draw
+  int maxRounds;
+
+  /// random pick per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// from this level the second roller plays against the first sum
+  int aiAwareLevel;
+
+  /// both rolls stay on the table before the next target (UI only)
+  int roundPauseMs;
+
+  /// table width / height (UI only)
+  double aspect;
+
+  Map<String, Object> toJson() => {
+        'goal': goal,
+        'max_dice': maxDice,
+        'target_min': targetMin,
+        'target_max': targetMax,
+        'pool': pool,
+        'max_rounds': maxRounds,
+        'ai_error_pct': aiErrorPct,
+        'ai_aware_level': aiAwareLevel,
+        'round_pause_ms': roundPauseMs,
+        'aspect': aspect,
+      };
+}
+
+class TuningGamesKrabicka {
+  TuningGamesKrabicka._(_R r)
+      : tiles = r.i('tiles'),
+        dice = r.il('dice'),
+        d12Tiles = r.i('d12_tiles'),
+        d12Dice = r.il('d12_dice'),
+        juniorTiles = r.i('junior_tiles'),
+        juniorDice = r.il('junior_dice'),
+        oneDie = r.b('one_die'),
+        rounds = r.i('rounds'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        flipMs = r.i('flip_ms'),
+        passMs = r.i('pass_ms');
+
+  /// classic box 1..9 with two d6 (specs/games/krabicka.md)
+  int tiles;
+
+  List<int> dice;
+
+  /// variant d12: tiles 1..12, one d12
+  int d12Tiles;
+
+  List<int> d12Dice;
+
+  /// junior: tiles 1..6, one d6
+  int juniorTiles;
+
+  List<int> juniorDice;
+
+  /// roll one die once every tile above 6 is down
+  bool oneDie;
+
+  /// a round = a full turn of A, then of B; lower total wins
+  int rounds;
+
+  /// random action per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// then only full rounds count
+  int timeCapS;
+
+  /// a tile flips down (UI only)
+  int flipMs;
+
+  /// "nothing to shut" notice before the turn passes (UI only)
+  int passMs;
+
+  Map<String, Object> toJson() => {
+        'tiles': tiles,
+        'dice': dice,
+        'd12_tiles': d12Tiles,
+        'd12_dice': d12Dice,
+        'junior_tiles': juniorTiles,
+        'junior_dice': juniorDice,
+        'one_die': oneDie,
+        'rounds': rounds,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'flip_ms': flipMs,
+        'pass_ms': passMs,
+      };
+}
+
+class TuningGamesRychlik {
+  TuningGamesRychlik._(_R r)
+      : ranks = r.i('ranks'),
+        colors = r.i('colors'),
+        hand = r.i('hand'),
+        row = r.i('row'),
+        ranksJunior = r.i('ranks_junior'),
+        handJunior = r.i('hand_junior'),
+        wrap = r.b('wrap'),
+        maxStalls = r.i('max_stalls'),
+        nearWin = r.i('near_win'),
+        streak = r.i('streak'),
+        aiMissPct = r.il('ai_miss_pct'),
+        aiSmartFrom = r.i('ai_smart_from'),
+        aiReactMs = r.il('ai_react_ms'),
+        starMargin = r.i('star_margin'),
+        stallMs = r.i('stall_ms'),
+        bounceMs = r.i('bounce_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// card values 1..ranks in `colors` colours (specs/games/rychlik.md)
+  int ranks;
+
+  int colors;
+
+  /// cards per player: open row + draw pile
+  int hand;
+
+  /// places in the open row
+  int row;
+
+  int ranksJunior;
+
+  int handJunior;
+
+  /// 10 and 1 are neighbours
+  bool wrap;
+
+  /// side flips in a row without a play end the game by count
+  int maxStalls;
+
+  int nearWin;
+
+  int streak;
+
+  /// the AI overlooks its play, per level 1..5
+  List<int> aiMissPct;
+
+  /// from this level the AI prefers chains over random plays
+  int aiSmartFrom;
+
+  /// time after the last change before the AI acts
+  List<int> aiReactMs;
+
+  /// A wins with B holding at least this many cards = 3 stars
+  int starMargin;
+
+  /// nobody can play this long before the table flips the side cards
+  int stallMs;
+
+  /// a refused card shakes this long
+  int bounceMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ranks': ranks,
+        'colors': colors,
+        'hand': hand,
+        'row': row,
+        'ranks_junior': ranksJunior,
+        'hand_junior': handJunior,
+        'wrap': wrap,
+        'max_stalls': maxStalls,
+        'near_win': nearWin,
+        'streak': streak,
+        'ai_miss_pct': aiMissPct,
+        'ai_smart_from': aiSmartFrom,
+        'ai_react_ms': aiReactMs,
+        'star_margin': starMargin,
+        'stall_ms': stallMs,
+        'bounce_ms': bounceMs,
         'time_cap_s': timeCapS,
       };
 }

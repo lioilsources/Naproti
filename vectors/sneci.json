@@ -16,71 +16,469 @@
       "by": "a",
       "op": "pick",
       "snail": 0
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "owner": "a.....",
+      "turn": "b",
+      "plies": 1,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 435756210
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "op": "pick",
       "snail": 1
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "owner": "ab....",
+      "turn": "b",
+      "plies": 2,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 435756210
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "op": "pick",
       "snail": 2
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "owner": "abb...",
+      "turn": "a",
+      "plies": 3,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 435756210
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "pick",
       "snail": 3
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "owner": "abba..",
+      "turn": "a",
+      "plies": 4,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 435756210
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       0,
+       0,
+       1
+      ],
+      "owner": "abba..",
+      "turn": "b",
+      "plies": 5,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 2005365029
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "op": "roll"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      "owner": "abba..",
+      "turn": "a",
+      "plies": 6,
+      "last": 5,
+      "over": false,
+      "winner": "",
+      "rng": 2916098932
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "owner": "abba..",
+      "turn": "b",
+      "plies": 7,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 2657092299
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "op": "roll"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       2
+      ],
+      "owner": "abba..",
+      "turn": "a",
+      "plies": 8,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 1495045943
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       1,
+       1,
+       2,
+       2
+      ],
+      "owner": "abba..",
+      "turn": "b",
+      "plies": 9,
+      "last": 5,
+      "over": false,
+      "winner": "",
+      "rng": 3031976842
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "op": "roll"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       2,
+       1,
+       2,
+       2
+      ],
+      "owner": "abba..",
+      "turn": "a",
+      "plies": 10,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 82049198
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       1,
+       2,
+       1,
+       2,
+       2
+      ],
+      "owner": "abba..",
+      "turn": "a",
+      "plies": 10,
+      "last": 3,
+      "over": true,
+      "winner": "b",
+      "rng": 82049198
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 1,
+     "b": 2
+    },
+    "stars": 1,
+    "plies": 10
+   }
   },
   {
    "name": "ai-full-game-free-snail-finishes",
@@ -94,237 +492,1807 @@
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "owner": ".....a",
+      "turn": "b",
+      "plies": 1,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1697498707
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "owner": "...b.a",
+      "turn": "b",
+      "plies": 2,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1697498707
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "owner": "...bba",
+      "turn": "a",
+      "plies": 3,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1697498707
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 4,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1697498707
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 5,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 1629412512
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       0,
+       0,
+       2,
+       1,
+       1
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 6,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 3956981061
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       0,
+       1,
+       2,
+       1,
+       1
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 7,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 842673404
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       0,
+       2,
+       2,
+       1,
+       1
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 8,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       1,
+       0,
+       2,
+       2,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 9,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 3290041643
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       2,
+       0,
+       2,
+       2,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 10,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 844812660
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       3,
+       0,
+       2,
+       2,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 11,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 1727581326
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       3,
+       0,
+       3,
+       2,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 12,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 2454672506
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       3,
+       2,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 13,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 1623534426
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       3,
+       3,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 14,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 1886337069
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       4,
+       3,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 15,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 2050007192
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       4,
+       4,
+       1,
+       2
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 16,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 2857461417
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       4,
+       4,
+       1,
+       3
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 17,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 1443149963
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       4,
+       5,
+       1,
+       3
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 18,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 3819092001
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        4,
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       5,
+       0,
+       4,
+       5,
+       1,
+       3
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 19,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 545164338
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        4,
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       5,
+       0,
+       5,
+       5,
+       1,
+       3
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 20,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 3471715598
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        4,
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       5,
+       0,
+       5,
+       6,
+       1,
+       3
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 21,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 1655897481
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        5,
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       6,
+       0,
+       5,
+       6,
+       1,
+       3
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 22,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 2642125320
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        5,
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       6,
+       0,
+       5,
+       6,
+       1,
+       4
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 23,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 3462399029
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       6,
+       0,
+       5,
+       6,
+       2,
+       4
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 24,
+      "last": 5,
+      "over": false,
+      "winner": "",
+      "rng": 306097030
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       6,
+       1,
+       5,
+       6,
+       2,
+       4
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 25,
+      "last": 2,
+      "over": false,
+      "winner": "",
+      "rng": 781126657
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       7,
+       1,
+       5,
+       6,
+       2,
+       4
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 26,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 786840390
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        6,
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       7,
+       1,
+       5,
+       6,
+       2,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 27,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        4,
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       7,
+       1,
+       5,
+       6,
+       3,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 28,
+      "last": 5,
+      "over": false,
+      "winner": "",
+      "rng": 3267611380
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       7,
+       1,
+       5,
+       6,
+       4,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 29,
+      "last": 5,
+      "over": false,
+      "winner": "",
+      "rng": 3359633530
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       1,
+       5,
+       6,
+       4,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 30,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4029007650
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       1,
+       6,
+       6,
+       4,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 31,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 1358285570
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        5,
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       1,
+       7,
+       6,
+       4,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 32,
+      "last": 3,
+      "over": false,
+      "winner": "",
+      "rng": 3676964552
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        6,
+        7
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       2,
+       7,
+       6,
+       4,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 33,
+      "last": 2,
+      "over": false,
+      "winner": "",
+      "rng": 3852086545
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       3,
+       7,
+       6,
+       4,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 34,
+      "last": 2,
+      "over": false,
+      "winner": "",
+      "rng": 2805202093
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       3,
+       7,
+       6,
+       5,
+       5
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 35,
+      "last": 5,
+      "over": false,
+      "winner": "",
+      "rng": 3428855614
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        4,
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       3,
+       7,
+       6,
+       5,
+       6
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 36,
+      "last": 6,
+      "over": false,
+      "winner": "",
+      "rng": 4185322589
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        5,
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       3,
+       7,
+       7,
+       5,
+       6
+      ],
+      "owner": "..abba",
+      "turn": "b",
+      "plies": 37,
+      "last": 4,
+      "over": false,
+      "winner": "",
+      "rng": 3629495235
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        6,
+        7
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       4,
+       7,
+       7,
+       5,
+       6
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 38,
+      "last": 2,
+      "over": false,
+      "winner": "",
+      "rng": 2878439029
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "moved",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       8,
+       4,
+       8,
+       7,
+       5,
+       6
+      ],
+      "owner": "..abba",
+      "turn": "a",
+      "plies": 39,
+      "last": 3,
+      "over": true,
+      "winner": "a",
+      "rng": 262936346
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 8,
+     "b": 7
+    },
+    "stars": 3,
+    "plies": 39
+   }
   },
   {
    "name": "short-track-ai",
@@ -338,39 +2306,261 @@
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       2,
+       0,
+       2,
+       2,
+       0,
+       0
+      ],
+      "owner": ".....a",
+      "turn": "b",
+      "plies": 1,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 916629477
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       2,
+       0,
+       2,
+       2,
+       0,
+       0
+      ],
+      "owner": "b....a",
+      "turn": "b",
+      "plies": 2,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 916629477
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       2,
+       0,
+       2,
+       2,
+       0,
+       0
+      ],
+      "owner": "b.b..a",
+      "turn": "a",
+      "plies": 3,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 916629477
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       2,
+       0,
+       2,
+       2,
+       0,
+       0
+      ],
+      "owner": "b.ba.a",
+      "turn": "a",
+      "plies": 4,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 916629477
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "pos": [
+       3,
+       0,
+       2,
+       2,
+       0,
+       0
+      ],
+      "owner": "b.ba.a",
+      "turn": "b",
+      "plies": 5,
+      "last": 1,
+      "over": false,
+      "winner": "",
+      "rng": 697888650
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       4,
+       0,
+       2,
+       2,
+       0,
+       0
+      ],
+      "owner": "b.ba.a",
+      "turn": "b",
+      "plies": 6,
+      "last": 1,
+      "over": true,
+      "winner": "b",
+      "rng": 3110011518
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 2,
+     "b": 4
+    },
+    "stars": 1,
+    "plies": 6
+   }
   },
   {
    "name": "no-head-start-draft-timeout",
@@ -384,32 +2574,187 @@
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "owner": "....a.",
+      "turn": "b",
+      "plies": 1,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "owner": ".b..a.",
+      "turn": "b",
+      "plies": 2,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "owner": ".b..ab",
+      "turn": "a",
+      "plies": 3,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "owner": "ab..ab",
+      "turn": "a",
+      "plies": 4,
+      "last": 0,
+      "over": false,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "pick"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "owner": "ab..ab",
+      "turn": "a",
+      "plies": 4,
+      "last": 0,
+      "over": true,
+      "winner": "draw",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 2,
+    "plies": 4
+   }
   }
  ]
 }

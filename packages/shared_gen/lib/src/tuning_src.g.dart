@@ -279,6 +279,77 @@ games:
     target_junior: 2000 # junior variant: play to 2000 (specs/games/desetitisic.md v2)
     star_margins_junior: [600, 200] # junior lead for 3 and 2 stars
     bust_ms: 1300 # a busted roll stays on the table this long (UI only)
+  placacka:
+    pictures: 8 # different pictures in the deck (specs/games/placacka.md)
+    pictures_junior: 6
+    copies: 4 # copies of each picture
+    ai_false_pct: [15, 10, 6, 3, 0] # false slap on the AI's own flip, per level 1..5
+    ai_react_ms: [1600, 1250, 950, 700, 500] # AI slap delay after a match (UI only)
+    ai_flip_ms: 700 # the AI flips its card (UI only)
+    auto_flip_ms: 0 # 0 = off; else the UI flips for a human who waits this long (UI only)
+    out_ms: 1500 # last chance to slap before an empty seat is out (UI only)
+    flip_ms: 220 # a card flies to the pile (UI only)
+    take_ms: 450 # the pile slides to the taker (UI only)
+    notice_ms: 1200 # "you take it" / "false slap" in the apron (UI only)
+    time_cap_s: 300 # then more face-down cards wins
+  postreh:
+    order: 5 # projective plane order: 31 cards and symbols, 6 per card (specs/games/postreh.md)
+    order_junior: 3 # 13 cards and symbols, 4 per card
+    tick_hz: 10
+    freeze_ticks: 10 # a wrong tap stops the seat for 1 s
+    show_ticks: 8 # the won card shows before the next middle card turns up
+    streak: 3 # takes in a row for a streak event
+    ai_react_ms: [3400, 2700, 2100, 1600, 1200] # guide reaction time per level 1..5
+    ai_react_junior_ms: [2600, 2100, 1600, 1200, 900]
+    ai_jitter_ms: 500 # plus or minus around the reaction time
+    ai_error_pct: [30, 20, 12, 6, 2]
+    star_pct: [40, 15] # lead in % of all middle cards for 3 and 2 stars
+    card_share: 0.22 # own card zone in the apron, share of the usable screen height
+    symbol_scale_pct: [80, 108] # random symbol size on a card
+    hint_ms: 1500 # a hint lights the shared symbol this long
+    time_cap_s: 300
+  trefa:
+    goal: 5 # points to win (specs/games/trefa.md); junior 3
+    max_dice: 3 # a roll takes 1..max_dice different dice
+    target_min: 2 # the target of a round is drawn from target_min..target_max
+    target_max: 30
+    pool: [4, 6, 8, 10, 12, 20] # dice on offer at each edge, ascending
+    max_rounds: 20 # then more points win, equal = draw
+    ai_error_pct: [100, 45, 20, 8, 0] # random pick per AI level 1..5
+    ai_aware_level: 3 # from this level the second roller plays against the first sum
+    round_pause_ms: 2200 # both rolls stay on the table before the next target (UI only)
+    aspect: 0.72 # table width / height (UI only)
+  krabicka:
+    tiles: 9 # classic box 1..9 with two d6 (specs/games/krabicka.md)
+    dice: [6, 6]
+    d12_tiles: 12 # variant d12: tiles 1..12, one d12
+    d12_dice: [12]
+    junior_tiles: 6 # junior: tiles 1..6, one d6
+    junior_dice: [6]
+    one_die: true # roll one die once every tile above 6 is down
+    rounds: 3 # a round = a full turn of A, then of B; lower total wins
+    ai_error_pct: [100, 20, 10, 4, 0] # random action per AI level 1..5
+    time_cap_s: 480 # then only full rounds count
+    flip_ms: 260 # a tile flips down (UI only)
+    pass_ms: 1400 # "nothing to shut" notice before the turn passes (UI only)
+  rychlik:
+    ranks: 10 # card values 1..ranks in `colors` colours (specs/games/rychlik.md)
+    colors: 4
+    hand: 15 # cards per player: open row + draw pile
+    row: 4 # places in the open row
+    ranks_junior: 6
+    hand_junior: 8
+    wrap: true # 10 and 1 are neighbours
+    max_stalls: 20 # side flips in a row without a play end the game by count
+    near_win: 3
+    streak: 4
+    ai_miss_pct: [30, 20, 12, 6, 2] # the AI overlooks its play, per level 1..5
+    ai_smart_from: 3 # from this level the AI prefers chains over random plays
+    ai_react_ms: [2600, 1900, 1400, 1000, 700] # time after the last change before the AI acts
+    star_margin: 6 # A wins with B holding at least this many cards = 3 stars
+    stall_ms: 1500 # nobody can play this long before the table flips the side cards
+    bounce_ms: 350 # a refused card shakes this long
+    time_cap_s: 300
 ''';
 
 /// Tuning parsed from [tuningYaml].

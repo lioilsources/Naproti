@@ -34,51 +34,655 @@
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "target": 23,
+      "round": 0,
+      "turn": "b",
+      "dice": [
+       [
+        8,
+        12,
+        20
+       ],
+       []
+      ],
+      "faces": [
+       [
+        7,
+        4,
+        17
+       ],
+       []
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 0,
+       "dice": [
+        [],
+        []
+       ],
+       "faces": [
+        [],
+        []
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3780729136
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        8,
+        12,
+        20
+       ],
+       "cells": [
+        7,
+        4,
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 10,
+      "round": 1,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 23,
+       "dice": [
+        [
+         8,
+         12,
+         20
+        ],
+        [
+         8,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         7,
+         4,
+         17
+        ],
+        [
+         8,
+         6,
+         4
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1167087202
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        8,
+        12,
+        20
+       ],
+       "cells": [
+        8,
+        6,
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "detail": "tie"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 10,
+      "round": 1,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        4,
+        6,
+        8
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        1,
+        6,
+        4
+       ]
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 23,
+       "dice": [
+        [
+         8,
+         12,
+         20
+        ],
+        [
+         8,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         7,
+         4,
+         17
+        ],
+        [
+         8,
+         6,
+         4
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2279673171
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6,
+        8
+       ],
+       "cells": [
+        1,
+        6,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "target": 3,
+      "round": 2,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 10,
+       "dice": [
+        [
+         20
+        ],
+        [
+         4,
+         6,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         3
+        ],
+        [
+         1,
+         6,
+         4
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3597880651
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        20
+       ],
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "target": 3,
+      "round": 2,
+      "turn": "b",
+      "dice": [
+       [
+        4
+       ],
+       []
+      ],
+      "faces": [
+       [
+        3
+       ],
+       []
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 10,
+       "dice": [
+        [
+         20
+        ],
+        [
+         4,
+         6,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         3
+        ],
+        [
+         1,
+         6,
+         4
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1150559846
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 29,
+      "round": 3,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       2,
+       3
+      ],
+      "last": {
+       "target": 3,
+       "dice": [
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "faces": [
+        [
+         3
+        ],
+        [
+         3
+        ]
+       ],
+       "points": [
+        2,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2542052766
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 29,
+      "round": 3,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        10,
+        12,
+        20
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        4,
+        11,
+        14
+       ]
+      ],
+      "score": [
+       2,
+       3
+      ],
+      "last": {
+       "target": 3,
+       "dice": [
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "faces": [
+        [
+         3
+        ],
+        [
+         3
+        ]
+       ],
+       "points": [
+        2,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3428902453
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        10,
+        12,
+        20
+       ],
+       "cells": [
+        4,
+        11,
+        14
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
-     }
+     },
+     "state": {
+      "target": 29,
+      "round": 4,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       2,
+       5
+      ],
+      "last": {
+       "target": 29,
+       "dice": [
+        [
+         6,
+         8,
+         10
+        ],
+        [
+         10,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         6,
+         3
+        ],
+        [
+         4,
+         11,
+         14
+        ]
+       ],
+       "points": [
+        0,
+        2
+       ]
+      },
+      "over": true,
+      "winner": "b",
+      "rng": 3566256352
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6,
+        8,
+        10
+       ],
+       "cells": [
+        1,
+        6,
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 2,
+     "b": 5
+    },
+    "stars": 1,
+    "rounds": 4
+   }
   },
   {
    "name": "ai-l5-both-exact",
@@ -111,87 +715,1163 @@
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 18,
+      "round": 0,
+      "turn": "b",
+      "dice": [
+       [
+        8,
+        10,
+        12
+       ],
+       []
+      ],
+      "faces": [
+       [
+        7,
+        5,
+        8
+       ],
+       []
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 0,
+       "dice": [
+        [],
+        []
+       ],
+       "faces": [
+        [],
+        []
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        8,
+        10,
+        12
+       ],
+       "cells": [
+        7,
+        5,
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 11,
+      "round": 1,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       1,
+       0
+      ],
+      "last": {
+       "target": 18,
+       "dice": [
+        [
+         8,
+         10,
+         12
+        ],
+        [
+         8,
+         10,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         7,
+         5,
+         8
+        ],
+        [
+         2,
+         1,
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1384496955
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        8,
+        10,
+        12
+       ],
+       "cells": [
+        2,
+        1,
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 11,
+      "round": 1,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        4,
+        6,
+        8
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        3,
+        6,
+        2
+       ]
+      ],
+      "score": [
+       1,
+       0
+      ],
+      "last": {
+       "target": 18,
+       "dice": [
+        [
+         8,
+         10,
+         12
+        ],
+        [
+         8,
+         10,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         7,
+         5,
+         8
+        ],
+        [
+         2,
+         1,
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 490361609
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6,
+        8
+       ],
+       "cells": [
+        3,
+        6,
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 27,
+      "round": 2,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       3,
+       2
+      ],
+      "last": {
+       "target": 11,
+       "dice": [
+        [
+         4,
+         6,
+         8
+        ],
+        [
+         4,
+         6,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         3,
+         7
+        ],
+        [
+         3,
+         6,
+         2
+        ]
+       ],
+       "points": [
+        2,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 4013335487
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        6,
+        8
+       ],
+       "cells": [
+        1,
+        3,
+        7
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 27,
+      "round": 2,
+      "turn": "b",
+      "dice": [
+       [
+        10,
+        12,
+        20
+       ],
+       []
+      ],
+      "faces": [
+       [
+        2,
+        10,
+        20
+       ],
+       []
+      ],
+      "score": [
+       3,
+       2
+      ],
+      "last": {
+       "target": 11,
+       "dice": [
+        [
+         4,
+         6,
+         8
+        ],
+        [
+         4,
+         6,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         3,
+         7
+        ],
+        [
+         3,
+         6,
+         2
+        ]
+       ],
+       "points": [
+        2,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 806719899
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        10,
+        12,
+        20
+       ],
+       "cells": [
+        2,
+        10,
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 6,
+      "round": 3,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       4,
+       2
+      ],
+      "last": {
+       "target": 27,
+       "dice": [
+        [
+         10,
+         12,
+         20
+        ],
+        [
+         10,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         10,
+         20
+        ],
+        [
+         1,
+         1,
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3498974617
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        10,
+        12,
+        20
+       ],
+       "cells": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 6,
+      "round": 3,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        4,
+        6
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        4,
+        1
+       ]
+      ],
+      "score": [
+       4,
+       2
+      ],
+      "last": {
+       "target": 27,
+       "dice": [
+        [
+         10,
+         12,
+         20
+        ],
+        [
+         10,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         10,
+         20
+        ],
+        [
+         1,
+         1,
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1122888036
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6
+       ],
+       "cells": [
+        4,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 8,
+      "round": 4,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       4,
+       2
+      ],
+      "last": {
+       "target": 6,
+       "dice": [
+        [
+         4,
+         6
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         6
+        ],
+        [
+         4,
+         1
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1467393568
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        6
+       ],
+       "cells": [
+        1,
+        6
+       ]
+      },
+      {
+       "type": "missed",
+       "detail": "tie"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 8,
+      "round": 4,
+      "turn": "b",
+      "dice": [
+       [
+        4,
+        8
+       ],
+       []
+      ],
+      "faces": [
+       [
+        2,
+        4
+       ],
+       []
+      ],
+      "score": [
+       4,
+       2
+      ],
+      "last": {
+       "target": 6,
+       "dice": [
+        [
+         4,
+         6
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         6
+        ],
+        [
+         4,
+         1
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3897644995
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        8
+       ],
+       "cells": [
+        2,
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 14,
+      "round": 5,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       4,
+       2
+      ],
+      "last": {
+       "target": 8,
+       "dice": [
+        [
+         4,
+         8
+        ],
+        [
+         4,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         4
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2300786555
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        8
+       ],
+       "cells": [
+        4,
+        2
+       ]
+      },
+      {
+       "type": "missed",
+       "detail": "tie"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 14,
+      "round": 5,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        6,
+        8,
+        10
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        6,
+        3,
+        7
+       ]
+      ],
+      "score": [
+       4,
+       2
+      ],
+      "last": {
+       "target": 8,
+       "dice": [
+        [
+         4,
+         8
+        ],
+        [
+         4,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         4
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3358496546
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6,
+        8,
+        10
+       ],
+       "cells": [
+        6,
+        3,
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 8,
+      "round": 6,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       4,
+       3
+      ],
+      "last": {
+       "target": 14,
+       "dice": [
+        [
+         6,
+         8,
+         10
+        ],
+        [
+         6,
+         8,
+         10
+        ]
+       ],
+       "faces": [
+        [
+         4,
+         6,
+         10
+        ],
+        [
+         6,
+         3,
+         7
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 745014356
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6,
+        8,
+        10
+       ],
+       "cells": [
+        4,
+        6,
+        10
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 8,
+      "round": 6,
+      "turn": "b",
+      "dice": [
+       [
+        4,
+        8
+       ],
+       []
+      ],
+      "faces": [
+       [
+        2,
+        6
+       ],
+       []
+      ],
+      "score": [
+       4,
+       3
+      ],
+      "last": {
+       "target": 14,
+       "dice": [
+        [
+         6,
+         8,
+         10
+        ],
+        [
+         6,
+         8,
+         10
+        ]
+       ],
+       "faces": [
+        [
+         4,
+         6,
+         10
+        ],
+        [
+         6,
+         3,
+         7
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3865335061
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        8
+       ],
+       "cells": [
+        2,
+        6
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "target": 8,
+      "round": 7,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       6,
+       3
+      ],
+      "last": {
+       "target": 8,
+       "dice": [
+        [
+         4,
+         8
+        ],
+        [
+         8
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         6
+        ],
+        [
+         7
+        ]
+       ],
+       "points": [
+        2,
+        0
+       ]
+      },
+      "over": true,
+      "winner": "a",
+      "rng": 4095651254
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 6,
+     "b": 3
+    },
+    "stars": 3,
+    "rounds": 7
+   }
   },
   {
    "name": "junior-goal3-sudden-death",
@@ -224,63 +1904,817 @@
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 19,
+      "round": 0,
+      "turn": "b",
+      "dice": [
+       [
+        8,
+        10,
+        12
+       ],
+       []
+      ],
+      "faces": [
+       [
+        4,
+        7,
+        2
+       ],
+       []
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 0,
+       "dice": [
+        [],
+        []
+       ],
+       "faces": [
+        [],
+        []
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 732977929
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        8,
+        10,
+        12
+       ],
+       "cells": [
+        4,
+        7,
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 6,
+      "round": 1,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       2
+      ],
+      "last": {
+       "target": 19,
+       "dice": [
+        [
+         8,
+         10,
+         12
+        ],
+        [
+         8,
+         10,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         4,
+         7,
+         2
+        ],
+        [
+         2,
+         8,
+         9
+        ]
+       ],
+       "points": [
+        0,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2399833031
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        8,
+        10,
+        12
+       ],
+       "cells": [
+        2,
+        8,
+        9
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 6,
+      "round": 1,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        4,
+        6
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        3,
+        1
+       ]
+      ],
+      "score": [
+       0,
+       2
+      ],
+      "last": {
+       "target": 19,
+       "dice": [
+        [
+         8,
+         10,
+         12
+        ],
+        [
+         8,
+         10,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         4,
+         7,
+         2
+        ],
+        [
+         2,
+         8,
+         9
+        ]
+       ],
+       "points": [
+        0,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 704260116
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6
+       ],
+       "cells": [
+        3,
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 5,
+      "round": 2,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       1,
+       2
+      ],
+      "last": {
+       "target": 6,
+       "dice": [
+        [
+         4,
+         6
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         4
+        ],
+        [
+         3,
+         1
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2542573669
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        6
+       ],
+       "cells": [
+        1,
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 5,
+      "round": 2,
+      "turn": "b",
+      "dice": [
+       [
+        6
+       ],
+       []
+      ],
+      "faces": [
+       [
+        6
+       ],
+       []
+      ],
+      "score": [
+       1,
+       2
+      ],
+      "last": {
+       "target": 6,
+       "dice": [
+        [
+         4,
+         6
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         4
+        ],
+        [
+         3,
+         1
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2491907717
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6
+       ],
+       "detail": "high"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 6,
+      "round": 3,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       2,
+       2
+      ],
+      "last": {
+       "target": 5,
+       "dice": [
+        [
+         6
+        ],
+        [
+         6
+        ]
+       ],
+       "faces": [
+        [
+         6
+        ],
+        [
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1337507061
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 6,
+      "round": 3,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        4,
+        6
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        3,
+        3
+       ]
+      ],
+      "score": [
+       2,
+       2
+      ],
+      "last": {
+       "target": 5,
+       "dice": [
+        [
+         6
+        ],
+        [
+         6
+        ]
+       ],
+       "faces": [
+        [
+         6
+        ],
+        [
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1979503124
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6
+       ],
+       "cells": [
+        3,
+        3
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 12,
+      "round": 4,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       4,
+       4
+      ],
+      "last": {
+       "target": 6,
+       "dice": [
+        [
+         6
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "faces": [
+        [
+         6
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "points": [
+        2,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 907342556
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6
+       ],
+       "detail": "high"
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "exact"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 12,
+      "round": 4,
+      "turn": "b",
+      "dice": [
+       [
+        4,
+        6,
+        8
+       ],
+       []
+      ],
+      "faces": [
+       [
+        4,
+        4,
+        8
+       ],
+       []
+      ],
+      "score": [
+       4,
+       4
+      ],
+      "last": {
+       "target": 6,
+       "dice": [
+        [
+         6
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "faces": [
+        [
+         6
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "points": [
+        2,
+        2
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3356864215
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        6,
+        8
+       ],
+       "cells": [
+        4,
+        4,
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "target": 12,
+      "round": 5,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       5,
+       4
+      ],
+      "last": {
+       "target": 12,
+       "dice": [
+        [
+         4,
+         6,
+         8
+        ],
+        [
+         4,
+         6,
+         8
+        ]
+       ],
+       "faces": [
+        [
+         4,
+         4,
+         8
+        ],
+        [
+         1,
+         2,
+         3
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": true,
+      "winner": "a",
+      "rng": 923268306
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6,
+        8
+       ],
+       "cells": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 4
+    },
+    "stars": 3,
+    "rounds": 5
+   }
   },
   {
    "name": "level1-random-max-rounds-draw",
@@ -313,27 +2747,307 @@
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "target": 18,
+      "round": 0,
+      "turn": "b",
+      "dice": [
+       [
+        20
+       ],
+       []
+      ],
+      "faces": [
+       [
+        3
+       ],
+       []
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 0,
+       "dice": [
+        [],
+        []
+       ],
+       "faces": [
+        [],
+        []
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        20
+       ],
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "target": 7,
+      "round": 1,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 18,
+       "dice": [
+        [
+         20
+        ],
+        [
+         4,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         3
+        ],
+        [
+         3,
+         8
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3895821145
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        12
+       ],
+       "cells": [
+        3,
+        8
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "target": 7,
+      "round": 1,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        4,
+        20
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        3,
+        15
+       ]
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 18,
+       "dice": [
+        [
+         20
+        ],
+        [
+         4,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         3
+        ],
+        [
+         3,
+         8
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1216754474
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        20
+       ],
+       "cells": [
+        3,
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "target": 7,
+      "round": 2,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       1,
+       1
+      ],
+      "last": {
+       "target": 7,
+       "dice": [
+        [
+         4,
+         8,
+         10
+        ],
+        [
+         4,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         4,
+         3,
+         6
+        ],
+        [
+         3,
+         15
+        ]
+       ],
+       "points": [
+        1,
+        0
+       ]
+      },
+      "over": true,
+      "winner": "draw",
+      "rng": 4285479485
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        8,
+        10
+       ],
+       "cells": [
+        4,
+        3,
+        6
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 1,
+     "b": 1
+    },
+    "stars": 2,
+    "rounds": 2
+   }
   },
   {
    "name": "manual-different-dice",
@@ -370,7 +3084,70 @@
        6,
        8
       ]
-     }
+     },
+     "state": {
+      "target": 14,
+      "round": 0,
+      "turn": "b",
+      "dice": [
+       [
+        4,
+        6,
+        8
+       ],
+       []
+      ],
+      "faces": [
+       [
+        2,
+        2,
+        5
+       ],
+       []
+      ],
+      "score": [
+       0,
+       0
+      ],
+      "last": {
+       "target": 0,
+       "dice": [
+        [],
+        []
+       ],
+       "faces": [
+        [],
+        []
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2098155156
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        6,
+        8
+       ],
+       "cells": [
+        2,
+        2,
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -380,7 +3157,86 @@
        12,
        20
       ]
-     }
+     },
+     "state": {
+      "target": 23,
+      "round": 1,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 14,
+       "dice": [
+        [
+         4,
+         6,
+         8
+        ],
+        [
+         10,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         2,
+         5
+        ],
+        [
+         3,
+         8,
+         4
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 344924426
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        10,
+        12,
+        20
+       ],
+       "cells": [
+        3,
+        8,
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -388,7 +3244,78 @@
       "dice": [
        20
       ]
-     }
+     },
+     "state": {
+      "target": 23,
+      "round": 1,
+      "turn": "a",
+      "dice": [
+       [],
+       [
+        20
+       ]
+      ],
+      "faces": [
+       [],
+       [
+        2
+       ]
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 14,
+       "dice": [
+        [
+         4,
+         6,
+         8
+        ],
+        [
+         10,
+         12,
+         20
+        ]
+       ],
+       "faces": [
+        [
+         2,
+         2,
+         5
+        ],
+        [
+         3,
+         8,
+         4
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3849138941
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        20
+       ],
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -397,7 +3324,75 @@
        6,
        12
       ]
-     }
+     },
+     "state": {
+      "target": 20,
+      "round": 2,
+      "turn": "a",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 23,
+       "dice": [
+        [
+         6,
+         12
+        ],
+        [
+         20
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2324260350
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6,
+        12
+       ],
+       "cells": [
+        1,
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "detail": "tie"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -405,15 +3400,156 @@
       "dice": [
        4
       ]
-     }
+     },
+     "state": {
+      "target": 20,
+      "round": 2,
+      "turn": "b",
+      "dice": [
+       [
+        4
+       ],
+       []
+      ],
+      "faces": [
+       [
+        2
+       ],
+       []
+      ],
+      "score": [
+       0,
+       1
+      ],
+      "last": {
+       "target": 23,
+       "dice": [
+        [
+         6,
+         12
+        ],
+        [
+         20
+        ]
+       ],
+       "faces": [
+        [
+         1,
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "points": [
+        0,
+        0
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1625827909
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "target": 7,
+      "round": 3,
+      "turn": "b",
+      "dice": [
+       [],
+       []
+      ],
+      "faces": [
+       [],
+       []
+      ],
+      "score": [
+       0,
+       2
+      ],
+      "last": {
+       "target": 20,
+       "dice": [
+        [
+         4
+        ],
+        [
+         8,
+         10,
+         12
+        ]
+       ],
+       "faces": [
+        [
+         2
+        ],
+        [
+         6,
+         6,
+         11
+        ]
+       ],
+       "points": [
+        0,
+        1
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1936219196
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        8,
+        10,
+        12
+       ],
+       "cells": [
+        6,
+        6,
+        11
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": null
   }
  ]
 }
