@@ -587,7 +587,8 @@ class TuningGames {
         knofliky = TuningGamesKnofliky._(r.sub('knofliky')),
         kdodriv = TuningGamesKdodriv._(r.sub('kdodriv')),
         plechovky = TuningGamesPlechovky._(r.sub('plechovky')),
-        rybky = TuningGamesRybky._(r.sub('rybky'));
+        rybky = TuningGamesRybky._(r.sub('rybky')),
+        petanque = TuningGamesPetanque._(r.sub('petanque'));
 
   final TuningGamesDama dama;
 
@@ -687,6 +688,8 @@ class TuningGames {
 
   final TuningGamesRybky rybky;
 
+  final TuningGamesPetanque petanque;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -737,6 +740,7 @@ class TuningGames {
         'kdodriv': kdodriv.toJson(),
         'plechovky': plechovky.toJson(),
         'rybky': rybky.toJson(),
+        'petanque': petanque.toJson(),
       };
 }
 
@@ -4294,5 +4298,155 @@ class TuningGamesRybky {
         'time_cap_s': timeCapS,
         'catch_ms': catchMs,
         'splash_ms': splashMs,
+      };
+}
+
+class TuningGamesPetanque {
+  TuningGamesPetanque._(_R r)
+      : fieldW = r.i('field_w'),
+        fieldH = r.i('field_h'),
+        ballR = r.i('ball_r'),
+        ballM = r.i('ball_m'),
+        jackR = r.i('jack_r'),
+        jackM = r.i('jack_m'),
+        startInset = r.i('start_inset'),
+        jackJitter = r.i('jack_jitter'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        eBall = r.i('e_ball'),
+        eWall = r.i('e_wall'),
+        maxSteps = r.i('max_steps'),
+        angleMax = r.i('angle_max'),
+        ballsPerSide = r.i('balls_per_side'),
+        target = r.i('target'),
+        maxRounds = r.i('max_rounds'),
+        aiBudget = r.il('ai_budget'),
+        aiAngleStep = r.i('ai_angle_step'),
+        aiPowerStep = r.i('ai_power_step'),
+        aiAngleScatter = r.il('ai_angle_scatter'),
+        aiPowerScatter = r.il('ai_power_scatter'),
+        starOpp = r.il('star_opp'),
+        sampleAngles = r.il('sample_angles'),
+        samplePowers = r.il('sample_powers'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        roundPauseMs = r.i('round_pause_ms'),
+        dragFullShare = r.d('drag_full_share'),
+        dragMinDp = r.d('drag_min_dp'),
+        guideLen = r.i('guide_len');
+
+  /// u = 0.01 mm, portrait field; seat A throws from the bottom edge (y = 0), B from the top
+  int fieldW;
+
+  int fieldH;
+
+  int ballR;
+
+  int ballM;
+
+  int jackR;
+
+  int jackM;
+
+  /// u from the thrower's edge to the centre of a thrown ball
+  int startInset;
+
+  /// u, the jack lies at most this far from the centre on each axis (rules rng)
+  int jackJitter;
+
+  /// u per step at power 100, 240 steps/s
+  int maxSpeed;
+
+  int dec;
+
+  /// per mille
+  int eBall;
+
+  int eWall;
+
+  int maxSteps;
+
+  /// sideways per 1000 forward in the thrower's frame (about 31 degrees)
+  int angleMax;
+
+  int ballsPerSide;
+
+  /// points to win
+  int target;
+
+  /// then the higher score wins
+  int maxRounds;
+
+  /// candidate throws simulated by AI level 1-5
+  List<int> aiBudget;
+
+  /// grid around the throw that stops in front of the jack
+  int aiAngleStep;
+
+  int aiPowerStep;
+
+  /// by AI level 1-5
+  List<int> aiAngleScatter;
+
+  List<int> aiPowerScatter;
+
+  /// B's points at most for 3 and 2 stars after A's win
+  List<int> starOpp;
+
+  /// legalActions sample (soak) ...
+  List<int> sampleAngles;
+
+  /// ... every angle with every power
+  List<int> samplePowers;
+
+  /// UI
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  /// UI: the finished round stays on the field this long
+  int roundPauseMs;
+
+  /// UI: a drag of this share of the field height = power 100
+  double dragFullShare;
+
+  /// UI: shorter drags do not throw
+  double dragMinDp;
+
+  /// u, UI: the aiming line from the start point
+  int guideLen;
+
+  Map<String, Object> toJson() => {
+        'field_w': fieldW,
+        'field_h': fieldH,
+        'ball_r': ballR,
+        'ball_m': ballM,
+        'jack_r': jackR,
+        'jack_m': jackM,
+        'start_inset': startInset,
+        'jack_jitter': jackJitter,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'e_ball': eBall,
+        'e_wall': eWall,
+        'max_steps': maxSteps,
+        'angle_max': angleMax,
+        'balls_per_side': ballsPerSide,
+        'target': target,
+        'max_rounds': maxRounds,
+        'ai_budget': aiBudget,
+        'ai_angle_step': aiAngleStep,
+        'ai_power_step': aiPowerStep,
+        'ai_angle_scatter': aiAngleScatter,
+        'ai_power_scatter': aiPowerScatter,
+        'star_opp': starOpp,
+        'sample_angles': sampleAngles,
+        'sample_powers': samplePowers,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'round_pause_ms': roundPauseMs,
+        'drag_full_share': dragFullShare,
+        'drag_min_dp': dragMinDp,
+        'guide_len': guideLen,
       };
 }

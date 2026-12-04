@@ -68,87 +68,939 @@
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 37520,
+       "y": 78576
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 37117,
+        "y": 69933
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 1,
+      "over": false,
+      "winner": "",
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 42615,
+       "y": 77069
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 37078,
+        "y": 69629
+       },
+       {
+        "by": "b",
+        "x": 33560,
+        "y": 76384
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 2,
+      "over": false,
+      "winner": "",
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 34556,
+       "y": 89902
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 35254,
+        "y": 69241
+       },
+       {
+        "by": "b",
+        "x": 33082,
+        "y": 77257
+       },
+       {
+        "by": "a",
+        "x": 51240,
+        "y": 87389
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": false,
+      "winner": "",
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 49868,
+       "y": 103120
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 39075,
+        "y": 78691
+       },
+       {
+        "by": "b",
+        "x": 6379,
+        "y": 149697
+       },
+       {
+        "by": "a",
+        "x": 51240,
+        "y": 87389
+       },
+       {
+        "by": "a",
+        "x": 27907,
+        "y": 71690
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 4,
+      "over": false,
+      "winner": "",
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 46607,
+       "y": 99991
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 39075,
+        "y": 78691
+       },
+       {
+        "by": "b",
+        "x": 6379,
+        "y": 149697
+       },
+       {
+        "by": "a",
+        "x": 51240,
+        "y": 87389
+       },
+       {
+        "by": "a",
+        "x": 27907,
+        "y": 71690
+       },
+       {
+        "by": "b",
+        "x": 54990,
+        "y": 101891
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 5,
+      "over": false,
+      "winner": "",
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 51105,
+       "y": 92116
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 6,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 46607,
+        "y": 99991
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 39075,
+         "y": 78691
+        },
+        {
+         "by": "b",
+         "x": 6379,
+         "y": 149697
+        },
+        {
+         "by": "a",
+         "x": 51240,
+         "y": 87389
+        },
+        {
+         "by": "a",
+         "x": 27907,
+         "y": 71690
+        },
+        {
+         "by": "b",
+         "x": 54990,
+         "y": 101891
+        },
+        {
+         "by": "b",
+         "x": 47652,
+         "y": 107124
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        4,
+        5
+       ],
+       "detail": "round"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 51105,
+       "y": 92116
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 55591,
+        "y": 98732
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 7,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 46607,
+        "y": 99991
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 39075,
+         "y": 78691
+        },
+        {
+         "by": "b",
+         "x": 6379,
+         "y": 149697
+        },
+        {
+         "by": "a",
+         "x": 51240,
+         "y": 87389
+        },
+        {
+         "by": "a",
+         "x": 27907,
+         "y": 71690
+        },
+        {
+         "by": "b",
+         "x": 54990,
+         "y": 101891
+        },
+        {
+         "by": "b",
+         "x": 47652,
+         "y": 107124
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 35865,
+       "y": 109227
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 56186,
+        "y": 106782
+       },
+       {
+        "by": "a",
+        "x": 55996,
+        "y": 92132
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 8,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 46607,
+        "y": 99991
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 39075,
+         "y": 78691
+        },
+        {
+         "by": "b",
+         "x": 6379,
+         "y": 149697
+        },
+        {
+         "by": "a",
+         "x": 51240,
+         "y": 87389
+        },
+        {
+         "by": "a",
+         "x": 27907,
+         "y": 71690
+        },
+        {
+         "by": "b",
+         "x": 54990,
+         "y": 101891
+        },
+        {
+         "by": "b",
+         "x": 47652,
+         "y": 107124
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 35777,
+       "y": 109576
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 48900,
+        "y": 119521
+       },
+       {
+        "by": "a",
+        "x": 93251,
+        "y": 127858
+       },
+       {
+        "by": "a",
+        "x": 36949,
+        "y": 104116
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 9,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 46607,
+        "y": 99991
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 39075,
+         "y": 78691
+        },
+        {
+         "by": "b",
+         "x": 6379,
+         "y": 149697
+        },
+        {
+         "by": "a",
+         "x": 51240,
+         "y": 87389
+        },
+        {
+         "by": "a",
+         "x": 27907,
+         "y": 71690
+        },
+        {
+         "by": "b",
+         "x": 54990,
+         "y": 101891
+        },
+        {
+         "by": "b",
+         "x": 47652,
+         "y": 107124
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 41094,
+       "y": 81156
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 48900,
+        "y": 119521
+       },
+       {
+        "by": "a",
+        "x": 93251,
+        "y": 127858
+       },
+       {
+        "by": "a",
+        "x": 35111,
+        "y": 23982
+       },
+       {
+        "by": "b",
+        "x": 34393,
+        "y": 97195
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 10,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 46607,
+        "y": 99991
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 39075,
+         "y": 78691
+        },
+        {
+         "by": "b",
+         "x": 6379,
+         "y": 149697
+        },
+        {
+         "by": "a",
+         "x": 51240,
+         "y": 87389
+        },
+        {
+         "by": "a",
+         "x": 27907,
+         "y": 71690
+        },
+        {
+         "by": "b",
+         "x": 54990,
+         "y": 101891
+        },
+        {
+         "by": "b",
+         "x": 47652,
+         "y": 107124
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 41094,
+       "y": 81156
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 48900,
+        "y": 119521
+       },
+       {
+        "by": "a",
+        "x": 93251,
+        "y": 127858
+       },
+       {
+        "by": "a",
+        "x": 35111,
+        "y": 23982
+       },
+       {
+        "by": "b",
+        "x": 34393,
+        "y": 97195
+       },
+       {
+        "by": "a",
+        "x": 33249,
+        "y": 86809
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 11,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 46607,
+        "y": 99991
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 39075,
+         "y": 78691
+        },
+        {
+         "by": "b",
+         "x": 6379,
+         "y": 149697
+        },
+        {
+         "by": "a",
+         "x": 51240,
+         "y": 87389
+        },
+        {
+         "by": "a",
+         "x": 27907,
+         "y": 71690
+        },
+        {
+         "by": "b",
+         "x": 54990,
+         "y": 101891
+        },
+        {
+         "by": "b",
+         "x": 47652,
+         "y": 107124
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 41094,
+       "y": 81156
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 48900,
+        "y": 119521
+       },
+       {
+        "by": "a",
+        "x": 93251,
+        "y": 127858
+       },
+       {
+        "by": "a",
+        "x": 37607,
+        "y": 21964
+       },
+       {
+        "by": "b",
+        "x": 27463,
+        "y": 87007
+       },
+       {
+        "by": "a",
+        "x": 21968,
+        "y": 15887
+       },
+       {
+        "by": "b",
+        "x": 33845,
+        "y": 95658
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 5
+      },
+      "throws": 12,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 41094,
+        "y": 81156
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 48900,
+         "y": 119521
+        },
+        {
+         "by": "a",
+         "x": 93251,
+         "y": 127858
+        },
+        {
+         "by": "a",
+         "x": 37607,
+         "y": 21964
+        },
+        {
+         "by": "b",
+         "x": 27463,
+         "y": 87007
+        },
+        {
+         "by": "a",
+         "x": 21968,
+         "y": 15887
+        },
+        {
+         "by": "b",
+         "x": 33845,
+         "y": 95658
+        }
+       ]
+      },
+      "over": true,
+      "winner": "b",
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        0,
+        3,
+        5
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 5
+    },
+    "stars": 0,
+    "rounds": 2
+   }
   },
   {
    "name": "guides-level-1-both-whole-game",
@@ -215,129 +1067,1490 @@
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 35720,
+       "y": 104096
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 21893,
+        "y": 120648
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 1,
+      "over": false,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 45429,
+       "y": 86872
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 21893,
+        "y": 120648
+       },
+       {
+        "by": "b",
+        "x": 27612,
+        "y": 94298
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 2,
+      "over": false,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 54834,
+       "y": 93426
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 21893,
+        "y": 120648
+       },
+       {
+        "by": "b",
+        "x": 27612,
+        "y": 94298
+       },
+       {
+        "by": "a",
+        "x": 32542,
+        "y": 117582
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": false,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 54834,
+       "y": 93426
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 21893,
+        "y": 120648
+       },
+       {
+        "by": "b",
+        "x": 27612,
+        "y": 94298
+       },
+       {
+        "by": "a",
+        "x": 32542,
+        "y": 117582
+       },
+       {
+        "by": "a",
+        "x": 69887,
+        "y": 127662
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 4,
+      "over": false,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 54834,
+       "y": 93426
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 21893,
+        "y": 120648
+       },
+       {
+        "by": "b",
+        "x": 27612,
+        "y": 94298
+       },
+       {
+        "by": "a",
+        "x": 32542,
+        "y": 117582
+       },
+       {
+        "by": "a",
+        "x": 69887,
+        "y": 127662
+       },
+       {
+        "by": "b",
+        "x": 48416,
+        "y": 109706
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 5,
+      "over": false,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 64493,
+       "y": 92526
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 6,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 54834,
+        "y": 93426
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 21893,
+         "y": 120648
+        },
+        {
+         "by": "b",
+         "x": 27612,
+         "y": 94298
+        },
+        {
+         "by": "a",
+         "x": 32542,
+         "y": 117582
+        },
+        {
+         "by": "a",
+         "x": 69887,
+         "y": 127662
+        },
+        {
+         "by": "b",
+         "x": 48377,
+         "y": 109286
+        },
+        {
+         "by": "b",
+         "x": 48783,
+         "y": 117200
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1,
+        4,
+        5
+       ],
+       "detail": "round"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 88806,
+       "y": 71508
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 64116,
+        "y": 71502
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 7,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 54834,
+        "y": 93426
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 21893,
+         "y": 120648
+        },
+        {
+         "by": "b",
+         "x": 27612,
+         "y": 94298
+        },
+        {
+         "by": "a",
+         "x": 32542,
+         "y": 117582
+        },
+        {
+         "by": "a",
+         "x": 69887,
+         "y": 127662
+        },
+        {
+         "by": "b",
+         "x": 48377,
+         "y": 109286
+        },
+        {
+         "by": "b",
+         "x": 48783,
+         "y": 117200
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 90819,
+       "y": 95057
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 64116,
+        "y": 71502
+       },
+       {
+        "by": "a",
+        "x": 93365,
+        "y": 83681
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 8,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 54834,
+        "y": 93426
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 21893,
+         "y": 120648
+        },
+        {
+         "by": "b",
+         "x": 27612,
+         "y": 94298
+        },
+        {
+         "by": "a",
+         "x": 32542,
+         "y": 117582
+        },
+        {
+         "by": "a",
+         "x": 69887,
+         "y": 127662
+        },
+        {
+         "by": "b",
+         "x": 48377,
+         "y": 109286
+        },
+        {
+         "by": "b",
+         "x": 48783,
+         "y": 117200
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 1808,
+       "y": 57636
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 64116,
+        "y": 71502
+       },
+       {
+        "by": "a",
+        "x": 92604,
+        "y": 48908
+       },
+       {
+        "by": "b",
+        "x": 81124,
+        "y": 62698
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 9,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 54834,
+        "y": 93426
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 21893,
+         "y": 120648
+        },
+        {
+         "by": "b",
+         "x": 27612,
+         "y": 94298
+        },
+        {
+         "by": "a",
+         "x": 32542,
+         "y": 117582
+        },
+        {
+         "by": "a",
+         "x": 69887,
+         "y": 127662
+        },
+        {
+         "by": "b",
+         "x": 48377,
+         "y": 109286
+        },
+        {
+         "by": "b",
+         "x": 48783,
+         "y": 117200
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 1808,
+       "y": 57636
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 64116,
+        "y": 71502
+       },
+       {
+        "by": "a",
+        "x": 92604,
+        "y": 48908
+       },
+       {
+        "by": "b",
+        "x": 81124,
+        "y": 62698
+       },
+       {
+        "by": "a",
+        "x": 16058,
+        "y": 64309
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 10,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 54834,
+        "y": 93426
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 21893,
+         "y": 120648
+        },
+        {
+         "by": "b",
+         "x": 27612,
+         "y": 94298
+        },
+        {
+         "by": "a",
+         "x": 32542,
+         "y": 117582
+        },
+        {
+         "by": "a",
+         "x": 69887,
+         "y": 127662
+        },
+        {
+         "by": "b",
+         "x": 48377,
+         "y": 109286
+        },
+        {
+         "by": "b",
+         "x": 48783,
+         "y": 117200
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 2388,
+       "y": 46096
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 64116,
+        "y": 71502
+       },
+       {
+        "by": "a",
+        "x": 92604,
+        "y": 48908
+       },
+       {
+        "by": "b",
+        "x": 81124,
+        "y": 62698
+       },
+       {
+        "by": "a",
+        "x": 16058,
+        "y": 64309
+       },
+       {
+        "by": "b",
+        "x": 14408,
+        "y": 36522
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 11,
+      "lastRound": {
+       "winner": "b",
+       "points": 3,
+       "jack": {
+        "x": 54834,
+        "y": 93426
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 21893,
+         "y": 120648
+        },
+        {
+         "by": "b",
+         "x": 27612,
+         "y": 94298
+        },
+        {
+         "by": "a",
+         "x": 32542,
+         "y": 117582
+        },
+        {
+         "by": "a",
+         "x": 69887,
+         "y": 127662
+        },
+        {
+         "by": "b",
+         "x": 48377,
+         "y": 109286
+        },
+        {
+         "by": "b",
+         "x": 48783,
+         "y": 117200
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40306,
+       "y": 75033
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 4
+      },
+      "throws": 12,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2388,
+        "y": 46096
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 64116,
+         "y": 71502
+        },
+        {
+         "by": "a",
+         "x": 92604,
+         "y": 48908
+        },
+        {
+         "by": "b",
+         "x": 81124,
+         "y": 62698
+        },
+        {
+         "by": "a",
+         "x": 23716,
+         "y": 172417
+        },
+        {
+         "by": "b",
+         "x": 14408,
+         "y": 36522
+        },
+        {
+         "by": "a",
+         "x": 11994,
+         "y": 64333
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40306,
+       "y": 75033
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 45374,
+        "y": 68429
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 4
+      },
+      "throws": 13,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2388,
+        "y": 46096
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 64116,
+         "y": 71502
+        },
+        {
+         "by": "a",
+         "x": 92604,
+         "y": 48908
+        },
+        {
+         "by": "b",
+         "x": 81124,
+         "y": 62698
+        },
+        {
+         "by": "a",
+         "x": 23716,
+         "y": 172417
+        },
+        {
+         "by": "b",
+         "x": 14408,
+         "y": 36522
+        },
+        {
+         "by": "a",
+         "x": 11994,
+         "y": 64333
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40306,
+       "y": 75033
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 62938,
+        "y": 171565
+       },
+       {
+        "by": "a",
+        "x": 33627,
+        "y": 73719
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 4
+      },
+      "throws": 14,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2388,
+        "y": 46096
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 64116,
+         "y": 71502
+        },
+        {
+         "by": "a",
+         "x": 92604,
+         "y": 48908
+        },
+        {
+         "by": "b",
+         "x": 81124,
+         "y": 62698
+        },
+        {
+         "by": "a",
+         "x": 23716,
+         "y": 172417
+        },
+        {
+         "by": "b",
+         "x": 14408,
+         "y": 36522
+        },
+        {
+         "by": "a",
+         "x": 11994,
+         "y": 64333
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40306,
+       "y": 75033
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 62938,
+        "y": 171565
+       },
+       {
+        "by": "a",
+        "x": 33627,
+        "y": 73719
+       },
+       {
+        "by": "b",
+        "x": 43838,
+        "y": 100222
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 4
+      },
+      "throws": 15,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2388,
+        "y": 46096
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 64116,
+         "y": 71502
+        },
+        {
+         "by": "a",
+         "x": 92604,
+         "y": 48908
+        },
+        {
+         "by": "b",
+         "x": 81124,
+         "y": 62698
+        },
+        {
+         "by": "a",
+         "x": 23716,
+         "y": 172417
+        },
+        {
+         "by": "b",
+         "x": 14408,
+         "y": 36522
+        },
+        {
+         "by": "a",
+         "x": 11994,
+         "y": 64333
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40306,
+       "y": 75033
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 62938,
+        "y": 171565
+       },
+       {
+        "by": "a",
+        "x": 33627,
+        "y": 73719
+       },
+       {
+        "by": "b",
+        "x": 43838,
+        "y": 100222
+       },
+       {
+        "by": "b",
+        "x": 30775,
+        "y": 91088
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 4
+      },
+      "throws": 16,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2388,
+        "y": 46096
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 64116,
+         "y": 71502
+        },
+        {
+         "by": "a",
+         "x": 92604,
+         "y": 48908
+        },
+        {
+         "by": "b",
+         "x": 81124,
+         "y": 62698
+        },
+        {
+         "by": "a",
+         "x": 23716,
+         "y": 172417
+        },
+        {
+         "by": "b",
+         "x": 14408,
+         "y": 36522
+        },
+        {
+         "by": "a",
+         "x": 11994,
+         "y": 64333
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40306,
+       "y": 75033
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 62938,
+        "y": 171565
+       },
+       {
+        "by": "a",
+        "x": 48093,
+        "y": 94095
+       },
+       {
+        "by": "b",
+        "x": 47126,
+        "y": 112921
+       },
+       {
+        "by": "b",
+        "x": 16621,
+        "y": 110816
+       },
+       {
+        "by": "a",
+        "x": 13371,
+        "y": 79612
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 4
+      },
+      "throws": 17,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2388,
+        "y": 46096
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 64116,
+         "y": 71502
+        },
+        {
+         "by": "a",
+         "x": 92604,
+         "y": 48908
+        },
+        {
+         "by": "b",
+         "x": 81124,
+         "y": 62698
+        },
+        {
+         "by": "a",
+         "x": 23716,
+         "y": 172417
+        },
+        {
+         "by": "b",
+         "x": 14408,
+         "y": 36522
+        },
+        {
+         "by": "a",
+         "x": 11994,
+         "y": 64333
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 17815,
+       "y": 104935
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 62938,
+        "y": 171565
+       },
+       {
+        "by": "a",
+        "x": 48093,
+        "y": 94095
+       },
+       {
+        "by": "b",
+        "x": 47126,
+        "y": 112921
+       },
+       {
+        "by": "b",
+        "x": 16606,
+        "y": 110866
+       },
+       {
+        "by": "a",
+        "x": 13371,
+        "y": 79612
+       },
+       {
+        "by": "a",
+        "x": 41261,
+        "y": 89848
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 5
+      },
+      "throws": 18,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 17815,
+        "y": 104935
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 62938,
+         "y": 171565
+        },
+        {
+         "by": "a",
+         "x": 48093,
+         "y": 94095
+        },
+        {
+         "by": "b",
+         "x": 47126,
+         "y": 112921
+        },
+        {
+         "by": "b",
+         "x": 16606,
+         "y": 110866
+        },
+        {
+         "by": "a",
+         "x": 13371,
+         "y": 79612
+        },
+        {
+         "by": "a",
+         "x": 41261,
+         "y": 89848
+        }
+       ]
+      },
+      "over": true,
+      "winner": "b",
+      "rng": 818967331
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 5
+    },
+    "stars": 0,
+    "rounds": 3
+   }
   },
   {
    "name": "guides-level-5-against-level-2-whole-game",
@@ -404,171 +2617,2047 @@
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38569,
+       "y": 83990
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 32173,
+        "y": 86015
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 1,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38569,
+       "y": 83990
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 31373,
+        "y": 85175
+       },
+       {
+        "by": "b",
+        "x": 37680,
+        "y": 90884
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 2,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 32161,
+       "y": 95871
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 30389,
+        "y": 85410
+       },
+       {
+        "by": "b",
+        "x": 35587,
+        "y": 103803
+       },
+       {
+        "by": "a",
+        "x": 39414,
+        "y": 87231
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 32161,
+       "y": 95871
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 18105,
+        "y": 92983
+       },
+       {
+        "by": "b",
+        "x": 26584,
+        "y": 111021
+       },
+       {
+        "by": "a",
+        "x": 78338,
+        "y": 162725
+       },
+       {
+        "by": "a",
+        "x": 35973,
+        "y": 82628
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 4,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 4847,
+       "y": 48792
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 18105,
+        "y": 92983
+       },
+       {
+        "by": "b",
+        "x": 26584,
+        "y": 111021
+       },
+       {
+        "by": "a",
+        "x": 78338,
+        "y": 162725
+       },
+       {
+        "by": "a",
+        "x": 37821,
+        "y": 79386
+       },
+       {
+        "by": "b",
+        "x": 27755,
+        "y": 85134
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 5,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38114,
+       "y": 78982
+      },
+      "balls": [],
+      "turn": "a",
+      "starter": "a",
+      "round": 2,
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "throws": 6,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 4847,
+        "y": 48792
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 18105,
+         "y": 92983
+        },
+        {
+         "by": "b",
+         "x": 26584,
+         "y": 111021
+        },
+        {
+         "by": "a",
+         "x": 78338,
+         "y": 162725
+        },
+        {
+         "by": "a",
+         "x": 8988,
+         "y": 9243
+        },
+        {
+         "by": "b",
+         "x": 27755,
+         "y": 85134
+        },
+        {
+         "by": "b",
+         "x": 46258,
+         "y": 74850
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38114,
+       "y": 78982
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 33925,
+        "y": 74343
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 2,
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "throws": 7,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 4847,
+        "y": 48792
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 18105,
+         "y": 92983
+        },
+        {
+         "by": "b",
+         "x": 26584,
+         "y": 111021
+        },
+        {
+         "by": "a",
+         "x": 78338,
+         "y": 162725
+        },
+        {
+         "by": "a",
+         "x": 8988,
+         "y": 9243
+        },
+        {
+         "by": "b",
+         "x": 27755,
+         "y": 85134
+        },
+        {
+         "by": "b",
+         "x": 46258,
+         "y": 74850
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38114,
+       "y": 78982
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 38479,
+        "y": 58729
+       },
+       {
+        "by": "b",
+        "x": 24177,
+        "y": 75599
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 2,
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "throws": 8,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 4847,
+        "y": 48792
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 18105,
+         "y": 92983
+        },
+        {
+         "by": "b",
+         "x": 26584,
+         "y": 111021
+        },
+        {
+         "by": "a",
+         "x": 78338,
+         "y": 162725
+        },
+        {
+         "by": "a",
+         "x": 8988,
+         "y": 9243
+        },
+        {
+         "by": "b",
+         "x": 27755,
+         "y": 85134
+        },
+        {
+         "by": "b",
+         "x": 46258,
+         "y": 74850
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38114,
+       "y": 78982
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 29524,
+        "y": 71461
+       },
+       {
+        "by": "b",
+        "x": 17841,
+        "y": 81287
+       },
+       {
+        "by": "a",
+        "x": 48579,
+        "y": 62712
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 2,
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "throws": 9,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 4847,
+        "y": 48792
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 18105,
+         "y": 92983
+        },
+        {
+         "by": "b",
+         "x": 26584,
+         "y": 111021
+        },
+        {
+         "by": "a",
+         "x": 78338,
+         "y": 162725
+        },
+        {
+         "by": "a",
+         "x": 8988,
+         "y": 9243
+        },
+        {
+         "by": "b",
+         "x": 27755,
+         "y": 85134
+        },
+        {
+         "by": "b",
+         "x": 46258,
+         "y": 74850
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40721,
+       "y": 24910
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 25495,
+        "y": 68809
+       },
+       {
+        "by": "b",
+        "x": 17841,
+        "y": 81287
+       },
+       {
+        "by": "a",
+        "x": 48579,
+        "y": 62712
+       },
+       {
+        "by": "b",
+        "x": 38675,
+        "y": 68886
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 2,
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "throws": 10,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 4847,
+        "y": 48792
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 18105,
+         "y": 92983
+        },
+        {
+         "by": "b",
+         "x": 26584,
+         "y": 111021
+        },
+        {
+         "by": "a",
+         "x": 78338,
+         "y": 162725
+        },
+        {
+         "by": "a",
+         "x": 8988,
+         "y": 9243
+        },
+        {
+         "by": "b",
+         "x": 27755,
+         "y": 85134
+        },
+        {
+         "by": "b",
+         "x": 46258,
+         "y": 74850
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 40721,
+       "y": 24910
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 25495,
+        "y": 68809
+       },
+       {
+        "by": "b",
+        "x": 17841,
+        "y": 81287
+       },
+       {
+        "by": "a",
+        "x": 48579,
+        "y": 62712
+       },
+       {
+        "by": "b",
+        "x": 25384,
+        "y": 17118
+       },
+       {
+        "by": "b",
+        "x": 41462,
+        "y": 71722
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 2,
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "throws": 11,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 4847,
+        "y": 48792
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 18105,
+         "y": 92983
+        },
+        {
+         "by": "b",
+         "x": 26584,
+         "y": 111021
+        },
+        {
+         "by": "a",
+         "x": 78338,
+         "y": 162725
+        },
+        {
+         "by": "a",
+         "x": 8988,
+         "y": 9243
+        },
+        {
+         "by": "b",
+         "x": 27755,
+         "y": 85134
+        },
+        {
+         "by": "b",
+         "x": 46258,
+         "y": 74850
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 35850,
+       "y": 76644
+      },
+      "balls": [],
+      "turn": "a",
+      "starter": "a",
+      "round": 3,
+      "score": {
+       "a": 4,
+       "b": 0
+      },
+      "throws": 12,
+      "lastRound": {
+       "winner": "a",
+       "points": 3,
+       "jack": {
+        "x": 26187,
+        "y": 50714
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 25495,
+         "y": 68809
+        },
+        {
+         "by": "b",
+         "x": 17841,
+         "y": 81287
+        },
+        {
+         "by": "a",
+         "x": 48579,
+         "y": 62712
+        },
+        {
+         "by": "b",
+         "x": 25384,
+         "y": 17118
+        },
+        {
+         "by": "b",
+         "x": 41462,
+         "y": 71722
+        },
+        {
+         "by": "a",
+         "x": 38276,
+         "y": 29000
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        0,
+        2,
+        5
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36244,
+       "y": 77336
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 32859,
+        "y": 72701
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 3,
+      "score": {
+       "a": 4,
+       "b": 0
+      },
+      "throws": 13,
+      "lastRound": {
+       "winner": "a",
+       "points": 3,
+       "jack": {
+        "x": 26187,
+        "y": 50714
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 25495,
+         "y": 68809
+        },
+        {
+         "by": "b",
+         "x": 17841,
+         "y": 81287
+        },
+        {
+         "by": "a",
+         "x": 48579,
+         "y": 62712
+        },
+        {
+         "by": "b",
+         "x": 25384,
+         "y": 17118
+        },
+        {
+         "by": "b",
+         "x": 41462,
+         "y": 71722
+        },
+        {
+         "by": "a",
+         "x": 38276,
+         "y": 29000
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36244,
+       "y": 77336
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 36007,
+        "y": 66780
+       },
+       {
+        "by": "b",
+        "x": 23958,
+        "y": 74496
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 3,
+      "score": {
+       "a": 4,
+       "b": 0
+      },
+      "throws": 14,
+      "lastRound": {
+       "winner": "a",
+       "points": 3,
+       "jack": {
+        "x": 26187,
+        "y": 50714
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 25495,
+         "y": 68809
+        },
+        {
+         "by": "b",
+         "x": 17841,
+         "y": 81287
+        },
+        {
+         "by": "a",
+         "x": 48579,
+         "y": 62712
+        },
+        {
+         "by": "b",
+         "x": 25384,
+         "y": 17118
+        },
+        {
+         "by": "b",
+         "x": 41462,
+         "y": 71722
+        },
+        {
+         "by": "a",
+         "x": 38276,
+         "y": 29000
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36244,
+       "y": 77336
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 36007,
+        "y": 66780
+       },
+       {
+        "by": "b",
+        "x": 11865,
+        "y": 58767
+       },
+       {
+        "by": "b",
+        "x": 31403,
+        "y": 74773
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 3,
+      "score": {
+       "a": 4,
+       "b": 0
+      },
+      "throws": 15,
+      "lastRound": {
+       "winner": "a",
+       "points": 3,
+       "jack": {
+        "x": 26187,
+        "y": 50714
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 25495,
+         "y": 68809
+        },
+        {
+         "by": "b",
+         "x": 17841,
+         "y": 81287
+        },
+        {
+         "by": "a",
+         "x": 48579,
+         "y": 62712
+        },
+        {
+         "by": "b",
+         "x": 25384,
+         "y": 17118
+        },
+        {
+         "by": "b",
+         "x": 41462,
+         "y": 71722
+        },
+        {
+         "by": "a",
+         "x": 38276,
+         "y": 29000
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36208,
+       "y": 77480
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 37574,
+        "y": 72206
+       },
+       {
+        "by": "b",
+        "x": 11865,
+        "y": 58767
+       },
+       {
+        "by": "b",
+        "x": 22939,
+        "y": 87606
+       },
+       {
+        "by": "a",
+        "x": 37312,
+        "y": 61802
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 3,
+      "score": {
+       "a": 4,
+       "b": 0
+      },
+      "throws": 16,
+      "lastRound": {
+       "winner": "a",
+       "points": 3,
+       "jack": {
+        "x": 26187,
+        "y": 50714
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 25495,
+         "y": 68809
+        },
+        {
+         "by": "b",
+         "x": 17841,
+         "y": 81287
+        },
+        {
+         "by": "a",
+         "x": 48579,
+         "y": 62712
+        },
+        {
+         "by": "b",
+         "x": 25384,
+         "y": 17118
+        },
+        {
+         "by": "b",
+         "x": 41462,
+         "y": 71722
+        },
+        {
+         "by": "a",
+         "x": 38276,
+         "y": 29000
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 2025,
+       "y": 66301
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 45481,
+        "y": 62940
+       },
+       {
+        "by": "b",
+        "x": 12840,
+        "y": 58045
+       },
+       {
+        "by": "b",
+        "x": 22939,
+        "y": 87606
+       },
+       {
+        "by": "a",
+        "x": 28780,
+        "y": 20428
+       },
+       {
+        "by": "b",
+        "x": 29347,
+        "y": 61789
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 3,
+      "score": {
+       "a": 4,
+       "b": 0
+      },
+      "throws": 17,
+      "lastRound": {
+       "winner": "a",
+       "points": 3,
+       "jack": {
+        "x": 26187,
+        "y": 50714
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 25495,
+         "y": 68809
+        },
+        {
+         "by": "b",
+         "x": 17841,
+         "y": 81287
+        },
+        {
+         "by": "a",
+         "x": 48579,
+         "y": 62712
+        },
+        {
+         "by": "b",
+         "x": 25384,
+         "y": 17118
+        },
+        {
+         "by": "b",
+         "x": 41462,
+         "y": 71722
+        },
+        {
+         "by": "a",
+         "x": 38276,
+         "y": 29000
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 57908,
+       "y": 94543
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 4,
+       "b": 1
+      },
+      "throws": 18,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2025,
+        "y": 66301
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 45481,
+         "y": 62940
+        },
+        {
+         "by": "b",
+         "x": 10727,
+         "y": 58306
+        },
+        {
+         "by": "b",
+         "x": 22939,
+         "y": 87606
+        },
+        {
+         "by": "a",
+         "x": 28780,
+         "y": 20428
+        },
+        {
+         "by": "b",
+         "x": 29347,
+         "y": 61789
+        },
+        {
+         "by": "a",
+         "x": 19353,
+         "y": 65669
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 53909,
+       "y": 86660
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 62238,
+        "y": 93973
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 4,
+       "b": 1
+      },
+      "throws": 19,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2025,
+        "y": 66301
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 45481,
+         "y": 62940
+        },
+        {
+         "by": "b",
+         "x": 10727,
+         "y": 58306
+        },
+        {
+         "by": "b",
+         "x": 22939,
+         "y": 87606
+        },
+        {
+         "by": "a",
+         "x": 28780,
+         "y": 20428
+        },
+        {
+         "by": "b",
+         "x": 29347,
+         "y": 61789
+        },
+        {
+         "by": "a",
+         "x": 19353,
+         "y": 65669
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 53240,
+       "y": 86909
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 65556,
+        "y": 101355
+       },
+       {
+        "by": "a",
+        "x": 59294,
+        "y": 87882
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 4,
+       "b": 1
+      },
+      "throws": 20,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2025,
+        "y": 66301
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 45481,
+         "y": 62940
+        },
+        {
+         "by": "b",
+         "x": 10727,
+         "y": 58306
+        },
+        {
+         "by": "b",
+         "x": 22939,
+         "y": 87606
+        },
+        {
+         "by": "a",
+         "x": 28780,
+         "y": 20428
+        },
+        {
+         "by": "b",
+         "x": 29347,
+         "y": 61789
+        },
+        {
+         "by": "a",
+         "x": 19353,
+         "y": 65669
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 53240,
+       "y": 86909
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 65907,
+        "y": 101355
+       },
+       {
+        "by": "a",
+        "x": 64548,
+        "y": 62510
+       },
+       {
+        "by": "b",
+        "x": 57711,
+        "y": 93257
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 4,
+       "b": 1
+      },
+      "throws": 21,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2025,
+        "y": 66301
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 45481,
+         "y": 62940
+        },
+        {
+         "by": "b",
+         "x": 10727,
+         "y": 58306
+        },
+        {
+         "by": "b",
+         "x": 22939,
+         "y": 87606
+        },
+        {
+         "by": "a",
+         "x": 28780,
+         "y": 20428
+        },
+        {
+         "by": "b",
+         "x": 29347,
+         "y": 61789
+        },
+        {
+         "by": "a",
+         "x": 19353,
+         "y": 65669
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 53240,
+       "y": 86909
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 65907,
+        "y": 101355
+       },
+       {
+        "by": "a",
+        "x": 64548,
+        "y": 62510
+       },
+       {
+        "by": "b",
+        "x": 57711,
+        "y": 93257
+       },
+       {
+        "by": "a",
+        "x": 55759,
+        "y": 79932
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 4,
+       "b": 1
+      },
+      "throws": 22,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2025,
+        "y": 66301
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 45481,
+         "y": 62940
+        },
+        {
+         "by": "b",
+         "x": 10727,
+         "y": 58306
+        },
+        {
+         "by": "b",
+         "x": 22939,
+         "y": 87606
+        },
+        {
+         "by": "a",
+         "x": 28780,
+         "y": 20428
+        },
+        {
+         "by": "b",
+         "x": 29347,
+         "y": 61789
+        },
+        {
+         "by": "a",
+         "x": 19353,
+         "y": 65669
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 53240,
+       "y": 86909
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 65907,
+        "y": 101355
+       },
+       {
+        "by": "a",
+        "x": 64548,
+        "y": 62510
+       },
+       {
+        "by": "b",
+        "x": 57958,
+        "y": 92289
+       },
+       {
+        "by": "a",
+        "x": 55759,
+        "y": 79932
+       },
+       {
+        "by": "b",
+        "x": 56042,
+        "y": 100611
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 4,
+       "b": 1
+      },
+      "throws": 23,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 2025,
+        "y": 66301
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 45481,
+         "y": 62940
+        },
+        {
+         "by": "b",
+         "x": 10727,
+         "y": 58306
+        },
+        {
+         "by": "b",
+         "x": 22939,
+         "y": 87606
+        },
+        {
+         "by": "a",
+         "x": 28780,
+         "y": 20428
+        },
+        {
+         "by": "b",
+         "x": 29347,
+         "y": 61789
+        },
+        {
+         "by": "a",
+         "x": 19353,
+         "y": 65669
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 52961,
+       "y": 87158
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 65907,
+        "y": 101355
+       },
+       {
+        "by": "a",
+        "x": 64548,
+        "y": 62510
+       },
+       {
+        "by": "b",
+        "x": 57946,
+        "y": 93287
+       },
+       {
+        "by": "a",
+        "x": 58897,
+        "y": 85084
+       },
+       {
+        "by": "b",
+        "x": 56027,
+        "y": 100671
+       },
+       {
+        "by": "a",
+        "x": 51588,
+        "y": 74743
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 4,
+      "score": {
+       "a": 5,
+       "b": 1
+      },
+      "throws": 24,
+      "lastRound": {
+       "winner": "a",
+       "points": 1,
+       "jack": {
+        "x": 52961,
+        "y": 87158
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 65907,
+         "y": 101355
+        },
+        {
+         "by": "a",
+         "x": 64548,
+         "y": 62510
+        },
+        {
+         "by": "b",
+         "x": 57946,
+         "y": 93287
+        },
+        {
+         "by": "a",
+         "x": 58897,
+         "y": 85084
+        },
+        {
+         "by": "b",
+         "x": 56027,
+         "y": 100671
+        },
+        {
+         "by": "a",
+         "x": 51588,
+         "y": 74743
+        }
+       ]
+      },
+      "over": true,
+      "winner": "a",
+      "rng": 3397992805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "round"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 1
+    },
+    "stars": 3,
+    "rounds": 4
+   }
   },
   {
    "name": "straight-throws-knock-the-jack-then-timeout",
@@ -636,7 +4725,44 @@
       "angle": 0,
       "power": 63
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36440,
+       "y": 103191
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 90255
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 1,
+      "over": false,
+      "winner": "",
+      "rng": 268507140
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -644,7 +4770,49 @@
       "angle": 0,
       "power": 100
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36440,
+       "y": 103191
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 3804
+       },
+       {
+        "by": "b",
+        "x": 50000,
+        "y": 92464
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 2,
+      "over": false,
+      "winner": "",
+      "rng": 268507140
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -652,16 +4820,104 @@
       "angle": 150,
       "power": 60
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36440,
+       "y": 103191
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 3804
+       },
+       {
+        "by": "b",
+        "x": 50000,
+        "y": 92464
+       },
+       {
+        "by": "a",
+        "x": 71071,
+        "y": 105429
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": false,
+      "winner": "",
+      "rng": 268507140
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 36440,
+       "y": 103191
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 3804
+       },
+       {
+        "by": "b",
+        "x": 50000,
+        "y": 92464
+       },
+       {
+        "by": "a",
+        "x": 71071,
+        "y": 105429
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": true,
+      "winner": "draw",
+      "rng": 268507140
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 0,
+    "rounds": 1
+   }
   },
   {
    "name": "short-throw-and-bank-off-the-wall",
@@ -729,7 +4985,44 @@
       "angle": 0,
       "power": 1
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38240,
+       "y": 83815
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 6028
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 1,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -737,44 +5030,388 @@
       "angle": 600,
       "power": 100
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38240,
+       "y": 83815
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 6028
+       },
+       {
+        "by": "b",
+        "x": 30411,
+        "y": 9299
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 2,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 60585,
+       "y": 127079
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 6028
+       },
+       {
+        "by": "b",
+        "x": 30411,
+        "y": 9299
+       },
+       {
+        "by": "a",
+        "x": 24256,
+        "y": 109385
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 60585,
+       "y": 127079
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 6028
+       },
+       {
+        "by": "b",
+        "x": 30411,
+        "y": 9299
+       },
+       {
+        "by": "a",
+        "x": 24256,
+        "y": 109385
+       },
+       {
+        "by": "b",
+        "x": 59050,
+        "y": 136666
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 4,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 25897,
+       "y": 158573
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 50000,
+        "y": 6028
+       },
+       {
+        "by": "b",
+        "x": 30411,
+        "y": 9299
+       },
+       {
+        "by": "a",
+        "x": 24256,
+        "y": 109385
+       },
+       {
+        "by": "b",
+        "x": 59050,
+        "y": 136666
+       },
+       {
+        "by": "a",
+        "x": 79031,
+        "y": 175034
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 5,
+      "over": false,
+      "winner": "",
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38114,
+       "y": 78982
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 6,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 25897,
+        "y": 158573
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 50000,
+         "y": 6028
+        },
+        {
+         "by": "b",
+         "x": 30411,
+         "y": 9299
+        },
+        {
+         "by": "a",
+         "x": 24256,
+         "y": 109385
+        },
+        {
+         "by": "b",
+         "x": 59050,
+         "y": 136666
+        },
+        {
+         "by": "a",
+         "x": 79031,
+         "y": 175034
+        },
+        {
+         "by": "b",
+         "x": 39795,
+         "y": 156343
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        3,
+        5
+       ],
+       "detail": "round"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 38114,
+       "y": 78982
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 6,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 25897,
+        "y": 158573
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 50000,
+         "y": 6028
+        },
+        {
+         "by": "b",
+         "x": 30411,
+         "y": 9299
+        },
+        {
+         "by": "a",
+         "x": 24256,
+         "y": 109385
+        },
+        {
+         "by": "b",
+         "x": 59050,
+         "y": 136666
+        },
+        {
+         "by": "a",
+         "x": 79031,
+         "y": 175034
+        },
+        {
+         "by": "b",
+         "x": 39795,
+         "y": 156343
+        }
+       ]
+      },
+      "over": true,
+      "winner": "b",
+      "rng": 2629261621
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 2
+    },
+    "stars": 0,
+    "rounds": 2
+   }
   },
   {
    "name": "two-rounds-then-timeout",
@@ -841,93 +5478,970 @@
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 22427,
+       "y": 113422
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 40691,
+        "y": 100528
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 1,
+      "over": false,
+      "winner": "",
+      "rng": 805513228
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 22427,
+       "y": 113422
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 40691,
+        "y": 100528
+       },
+       {
+        "by": "b",
+        "x": 24694,
+        "y": 124042
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 2,
+      "over": false,
+      "winner": "",
+      "rng": 805513228
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 12273,
+       "y": 127477
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 40691,
+        "y": 100528
+       },
+       {
+        "by": "b",
+        "x": 24738,
+        "y": 124084
+       },
+       {
+        "by": "a",
+        "x": 21868,
+        "y": 115384
+       }
+      ],
+      "turn": "a",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 3,
+      "over": false,
+      "winner": "",
+      "rng": 805513228
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 7709,
+       "y": 134583
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 40691,
+        "y": 100528
+       },
+       {
+        "by": "b",
+        "x": 29871,
+        "y": 133246
+       },
+       {
+        "by": "a",
+        "x": 12699,
+        "y": 125176
+       },
+       {
+        "by": "a",
+        "x": 22748,
+        "y": 110229
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 4,
+      "over": false,
+      "winner": "",
+      "rng": 805513228
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 14549,
+       "y": 139281
+      },
+      "balls": [
+       {
+        "by": "a",
+        "x": 40691,
+        "y": 100528
+       },
+       {
+        "by": "b",
+        "x": 36357,
+        "y": 46112
+       },
+       {
+        "by": "a",
+        "x": 15378,
+        "y": 124356
+       },
+       {
+        "by": "a",
+        "x": 22748,
+        "y": 110229
+       },
+       {
+        "by": "b",
+        "x": 5575,
+        "y": 126126
+       }
+      ],
+      "turn": "b",
+      "starter": "a",
+      "round": 1,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "throws": 5,
+      "over": false,
+      "winner": "",
+      "rng": 805513228
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 43743,
+       "y": 94265
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 6,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 14549,
+        "y": 139281
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 40691,
+         "y": 100528
+        },
+        {
+         "by": "b",
+         "x": 36357,
+         "y": 46112
+        },
+        {
+         "by": "a",
+         "x": 7883,
+         "y": 96569
+        },
+        {
+         "by": "a",
+         "x": 18675,
+         "y": 69439
+        },
+        {
+         "by": "b",
+         "x": 7774,
+         "y": 131740
+        },
+        {
+         "by": "b",
+         "x": 26259,
+         "y": 113714
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        4,
+        5
+       ],
+       "detail": "round"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 43743,
+       "y": 94265
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 38121,
+        "y": 98208
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 7,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 14549,
+        "y": 139281
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 40691,
+         "y": 100528
+        },
+        {
+         "by": "b",
+         "x": 36357,
+         "y": 46112
+        },
+        {
+         "by": "a",
+         "x": 7883,
+         "y": 96569
+        },
+        {
+         "by": "a",
+         "x": 18675,
+         "y": 69439
+        },
+        {
+         "by": "b",
+         "x": 7774,
+         "y": 131740
+        },
+        {
+         "by": "b",
+         "x": 26259,
+         "y": 113714
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 43743,
+       "y": 94265
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 64683,
+        "y": 128061
+       },
+       {
+        "by": "a",
+        "x": 17492,
+        "y": 164129
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 8,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 14549,
+        "y": 139281
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 40691,
+         "y": 100528
+        },
+        {
+         "by": "b",
+         "x": 36357,
+         "y": 46112
+        },
+        {
+         "by": "a",
+         "x": 7883,
+         "y": 96569
+        },
+        {
+         "by": "a",
+         "x": 18675,
+         "y": 69439
+        },
+        {
+         "by": "b",
+         "x": 7774,
+         "y": 131740
+        },
+        {
+         "by": "b",
+         "x": 26259,
+         "y": 113714
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 43743,
+       "y": 94265
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 63836,
+        "y": 171893
+       },
+       {
+        "by": "a",
+        "x": 17492,
+        "y": 164129
+       },
+       {
+        "by": "a",
+        "x": 70515,
+        "y": 128292
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 9,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 14549,
+        "y": 139281
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 40691,
+         "y": 100528
+        },
+        {
+         "by": "b",
+         "x": 36357,
+         "y": 46112
+        },
+        {
+         "by": "a",
+         "x": 7883,
+         "y": 96569
+        },
+        {
+         "by": "a",
+         "x": 18675,
+         "y": 69439
+        },
+        {
+         "by": "b",
+         "x": 7774,
+         "y": 131740
+        },
+        {
+         "by": "b",
+         "x": 26259,
+         "y": 113714
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 42992,
+       "y": 89161
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 63836,
+        "y": 171893
+       },
+       {
+        "by": "a",
+        "x": 17492,
+        "y": 164129
+       },
+       {
+        "by": "a",
+        "x": 70515,
+        "y": 128292
+       },
+       {
+        "by": "b",
+        "x": 43709,
+        "y": 97598
+       }
+      ],
+      "turn": "a",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 10,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 14549,
+        "y": 139281
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 40691,
+         "y": 100528
+        },
+        {
+         "by": "b",
+         "x": 36357,
+         "y": 46112
+        },
+        {
+         "by": "a",
+         "x": 7883,
+         "y": 96569
+        },
+        {
+         "by": "a",
+         "x": 18675,
+         "y": 69439
+        },
+        {
+         "by": "b",
+         "x": 7774,
+         "y": 131740
+        },
+        {
+         "by": "b",
+         "x": 26259,
+         "y": 113714
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 93295,
+       "y": 45986
+      },
+      "balls": [
+       {
+        "by": "b",
+        "x": 63836,
+        "y": 171893
+       },
+       {
+        "by": "a",
+        "x": 17492,
+        "y": 164129
+       },
+       {
+        "by": "a",
+        "x": 70515,
+        "y": 128292
+       },
+       {
+        "by": "b",
+        "x": 60409,
+        "y": 144756
+       },
+       {
+        "by": "a",
+        "x": 4872,
+        "y": 145939
+       }
+      ],
+      "turn": "b",
+      "starter": "b",
+      "round": 2,
+      "score": {
+       "a": 0,
+       "b": 2
+      },
+      "throws": 11,
+      "lastRound": {
+       "winner": "b",
+       "points": 2,
+       "jack": {
+        "x": 14549,
+        "y": 139281
+       },
+       "balls": [
+        {
+         "by": "a",
+         "x": 40691,
+         "y": 100528
+        },
+        {
+         "by": "b",
+         "x": 36357,
+         "y": 46112
+        },
+        {
+         "by": "a",
+         "x": 7883,
+         "y": 96569
+        },
+        {
+         "by": "a",
+         "x": 18675,
+         "y": 69439
+        },
+        {
+         "by": "b",
+         "x": 7774,
+         "y": 131740
+        },
+        {
+         "by": "b",
+         "x": 26259,
+         "y": 113714
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 64597,
+       "y": 77123
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 12,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 93295,
+        "y": 45986
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 63836,
+         "y": 171893
+        },
+        {
+         "by": "a",
+         "x": 17492,
+         "y": 164129
+        },
+        {
+         "by": "a",
+         "x": 87283,
+         "y": 123948
+        },
+        {
+         "by": "b",
+         "x": 39806,
+         "y": 22868
+        },
+        {
+         "by": "a",
+         "x": 4872,
+         "y": 145939
+        },
+        {
+         "by": "b",
+         "x": 70933,
+         "y": 143156
+        }
+       ]
+      },
+      "over": false,
+      "winner": "",
+      "rng": 999395435
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "detail": "point"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "round"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
      },
-     "state": {}
+     "state": {
+      "jack": {
+       "x": 64597,
+       "y": 77123
+      },
+      "balls": [],
+      "turn": "b",
+      "starter": "b",
+      "round": 3,
+      "score": {
+       "a": 0,
+       "b": 3
+      },
+      "throws": 12,
+      "lastRound": {
+       "winner": "b",
+       "points": 1,
+       "jack": {
+        "x": 93295,
+        "y": 45986
+       },
+       "balls": [
+        {
+         "by": "b",
+         "x": 63836,
+         "y": 171893
+        },
+        {
+         "by": "a",
+         "x": 17492,
+         "y": 164129
+        },
+        {
+         "by": "a",
+         "x": 87283,
+         "y": 123948
+        },
+        {
+         "by": "b",
+         "x": 39806,
+         "y": 22868
+        },
+        {
+         "by": "a",
+         "x": 4872,
+         "y": 145939
+        },
+        {
+         "by": "b",
+         "x": 70933,
+         "y": 143156
+        }
+       ]
+      },
+      "over": true,
+      "winner": "b",
+      "rng": 999395435
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 3
+    },
+    "stars": 0,
+    "rounds": 3
+   }
   }
  ]
 }

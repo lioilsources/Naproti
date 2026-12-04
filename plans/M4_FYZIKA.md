@@ -44,3 +44,28 @@ dlaždice v Galerii; tahové a TF hry i v soaku.
 
 1. Převzetí (S1) a devět převzatých her (S2–S10).
 2. Devět nových her (S11–S19) nad `mg_physics` a vzory převzatých.
+
+## Rozhodnutí v specifikacích (k potvrzení Ol1nem)
+
+Default platí, dokud Ol1n nerozhodne jinak; podrobnosti v `specs/games/<id>.md`.
+
+- **Rozptyl podle sedadla:** u Kuliček, Čáry, Šipek, Minigolfu, Kuželek a Blech mají oba lidé stejný rozptyl,
+  v solo má průvodce rozptyl podle úrovně. Handicap (M5) jen nastaví `scatterA`/`scatterB`.
+- **Kuličky, Čára, Blechy:** dopad určují pravidla z míření a rozptylu, bez fyzikální simulace (tak i GTT).
+- **Kulečník, Knoflíky, Šoupaná, Pétanque, Plechovky:** `mg_physics`; stůl se nenaklání během úderu.
+- **Kuželky:** 5 framů na hráče, střídání po framech.
+- **Minigolf:** míčky se nesrážejí; dráha se otáčí k hráči na tahu.
+- **Šipky:** 101, terč bez čísel, průvodce hlásí součet.
+- **Krtek:** krtek vyleze naráz v obou polovinách ve stejné díře.
+- **Posuvné puzzle:** 3×3 (GTT má 4×4), stejné zamíchání pro oba.
+- **Hadi:** pravidla pro dva hady jsou v adaptéru (GTT má jednoho); srážka čelem = oba narazí.
+- **Šoupaná:** kolo začíná ten, kdo minule bodoval (soupeř má poslední kámen); 3 kola + 1 navíc.
+- **Cvrnkací fotbal:** do 3 gólů, strop 80 cvrnků; bez faulů a brankáře.
+- **Pinkání:** do 7, podání se střídá pevně.
+- **Pétanque:** prasátko kladou pravidla; hází strana, která nedrží bod; do 5 bodů, nejvýš 7 kol.
+- **Blechy:** 6 žetonů a 10 cvrnků; bez squopu (dopad odstrčí žeton).
+- **Plechovky:** pyramida 3-2-1, bonus za všech 6 na 1–2 míčky; 5 kol.
+- **Kdo dřív:** tři druhy výzev (probuzení, najdi zvíře, kuličky), předčasný ťuk = bod soupeři.
+- **Přetahovaná:** nejvýš 2 ťuky za 0,2 s (10 za sekundu); 30 s.
+- **Rybičky:** ťuk na rybku ve své polovině (bez udice); ryby připlouvají ve dvojicích souměrně.
+- U Plácačky, Pinkání, Pétanque a Rybiček jsou pravidla psaná zpaměti a označená OVĚŘ.

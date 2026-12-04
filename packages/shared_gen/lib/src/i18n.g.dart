@@ -299,6 +299,13 @@ enum MessageKey {
   plechovkyPoints('plechovkyPoints'),
   rybkyCatch('rybkyCatch'),
   rybkyTime('rybkyTime'),
+  petanqueAim('petanqueAim'),
+  petanqueBalls('petanqueBalls'),
+  petanqueMine('petanqueMine'),
+  petanqueTheirs('petanqueTheirs'),
+  petanqueRoundWon('petanqueRoundWon'),
+  petanqueRoundLost('petanqueRoundLost'),
+  petanqueRoundTie('petanqueRoundTie'),
   ;
 
   const MessageKey(this.key);
@@ -603,6 +610,13 @@ const Map<String, Map<String, String>> _messages = {
     'plechovkyPoints': 'Body za kolo: {p}',
     'rybkyCatch': 'Chytej rybky na své straně rybníka!',
     'rybkyTime': 'Zbývá {s} s',
+    'petanqueAim': 'Táhni prstem od své hrany k prasátku a pusť.',
+    'petanqueBalls': 'Koule: {n} · kolo {r}',
+    'petanqueMine': 'Tvoje koule je nejblíž!',
+    'petanqueTheirs': 'Nejblíž je soupeř.',
+    'petanqueRoundWon': 'Kolo je tvoje: +{n}',
+    'petanqueRoundLost': 'Kolo pro soupeře: +{n}',
+    'petanqueRoundTie': 'Stejně daleko, nikdo nebodoval.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -899,6 +913,13 @@ const Map<String, Map<String, String>> _messages = {
     'plechovkyPoints': 'Points this round: {p}',
     'rybkyCatch': 'Catch the fish on your side of the pond!',
     'rybkyTime': '{s} s left',
+    'petanqueAim': 'Drag from your edge towards the jack and let go.',
+    'petanqueBalls': 'Balls: {n} · round {r}',
+    'petanqueMine': 'Your ball is the closest!',
+    'petanqueTheirs': 'Your opponent is the closest.',
+    'petanqueRoundWon': 'Your round: +{n}',
+    'petanqueRoundLost': 'Their round: +{n}',
+    'petanqueRoundTie': 'Just as far, nobody scores.',
   },
 };
 
