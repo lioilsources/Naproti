@@ -145,3 +145,6 @@ games:
     ai_error_pct: [60, 45, 30, 15, 0] # per AI level 1..5
     time_cap_s: 300
     ai_think_s: 0.7 # pause before the opponent's move (UI only)
+    aspect: 0.8 # table width / height (UI only)
+    take_ms: 450 # taken matches slide to the taker's edge (UI only)
+    round_pause_ms: 900 # empty table before the next round is laid out (UI only)

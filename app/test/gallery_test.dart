@@ -29,6 +29,7 @@ void main() {
       GameId.hokej,
       GameId.piskvorky,
     ]);
+    expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, GameId.sirky]);
   });
 
   test('every game and world has a name in every locale', () {

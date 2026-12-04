@@ -12,6 +12,7 @@ import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
 import 'package:tg_reversi/tg_reversi.dart';
 import 'package:tg_piskvorky/tg_piskvorky.dart';
+import 'package:tg_sirky/tg_sirky.dart';
 
 import 'audio.dart';
 import 'bench.dart';
@@ -28,6 +29,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.reversi: (setup, onExit, skin) => ReversiGame(setup: setup, onExit: onExit),
   GameId.mlyn: (setup, onExit, skin) => MlynGame(setup: setup, onExit: onExit, skin: skin),
   GameId.piskvorky: (setup, onExit, skin) => PiskvorkyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.sirky: (setup, onExit, skin) => SirkyGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.

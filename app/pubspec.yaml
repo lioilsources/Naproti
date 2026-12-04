@@ -45,6 +45,8 @@ dependencies:
     path: ../packages/tg_mlyn
   tg_piskvorky:
     path: ../packages/tg_piskvorky
+  tg_sirky:
+    path: ../packages/tg_sirky
 
 dev_dependencies:
   flutter_test:
