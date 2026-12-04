@@ -562,5 +562,18 @@
   "domino_comment_blocked_1": "Had je zavřený, nikdo nemůže dál.",
   "domino_comment_nearWin_1": "Poslední kámen v ruce!",
   "domino_comment_nearWin_2": "Už jen jeden kámen!",
-  "domino_comment_won_1": "Domino dohráno! Krásný had."
+  "domino_comment_won_1": "Domino dohráno! Krásný had.",
+  "kostky_t1": "Zajíc hází všemi pěti kostkami. Na tahu máš až tři hody.",
+  "kostky_t2": "Teď ty. Hoď kostkami!",
+  "kostky_t3": "Šestky si nech: ťukni na ně a hoď znovu.",
+  "kostky_t4": "Zapiš hod do tabulky. Tři šestky patří k šestkám.",
+  "kostky_t5": "Pět stejných je poker. To je nejvíc bodů!",
+  "kostky_comment_rolled_special_1": "Páni, to je hod!",
+  "kostky_comment_rolled_special_2": "Tohle se hned zapíše!",
+  "kostky_comment_scored_zero_1": "Škrtnuto. Nevadí, příště!",
+  "kostky_comment_scored_zero_2": "Někdy se kolonka musí obětovat.",
+  "kostky_comment_scored_1": "Zapsáno, tabulka roste.",
+  "kostky_comment_scored_2": "Pěkné body do sbírky!",
+  "kostky_comment_won_1": "Tabulka je plná a máme vítěze!",
+  "kostky_comment_won_2": "Hody dohrány, hurá!"
 }

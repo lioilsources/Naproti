@@ -34,6 +34,13 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.dominoT4, expect: {'by': 'a', 'op': 'play', 'tile': [2, 4]}, highlight: 'legal'),
     TutorialStep(say: MessageKey.dominoT5),
   ]),
+  'kostky': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.kostkyT1, setup: {'seed': 3, 'turn': 'b'}, demo: {'by': 'b', 'keep': [], 'op': 'roll'}),
+    TutorialStep(say: MessageKey.kostkyT2, setup: {'seed': 5, 'turn': 'a'}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kostkyT3, setup: {'dice': [6, 6, 2, 6, 3], 'rolls': 1, 'seed': 7, 'turn': 'a'}, expect: {'by': 'a', 'keep': [0, 1, 3], 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kostkyT4, setup: {'dice': [6, 6, 6, 2, 3], 'rolls': 2, 'seed': 7, 'turn': 'a'}, expect: {'by': 'a', 'cat': 5, 'op': 'score'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kostkyT5, setup: {'dice': [4, 4, 4, 4, 4], 'rolls': 1, 'seed': 9, 'turn': 'a'}, expect: {'by': 'a', 'cat': 11, 'op': 'score'}, highlight: 'legal'),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),

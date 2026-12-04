@@ -5,6 +5,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -12,6 +13,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'court.dart';
 
@@ -54,6 +56,9 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
   ({List<int> rolled, double t0})? _roll;
   late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
 
+  TutorialRun<KostkyV2State, KostkyV2Action>? _tut;
+  bool _tutorialSeen = false;
+
   @override
   void initState() {
     super.initState();
@@ -71,14 +76,90 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.start(KostkyConfig.fromTuning(_s.tuning.games.kostky), roundSeed);
     resetShell(first: first);
+    // Fér hra (8.4 dice): the helped seat rolls more often per turn; the adapter takes it per rules seat.
+    final extra = _s.tuning.handicap.dice.extraRolls;
+    _st = _rules.start(
+      KostkyConfig.fromTuning(_s.tuning.games.kostky),
+      roundSeed,
+      extraRolls: [for (final seat in Seat.values) extra[handicapEdge(phys(seat))]],
+    );
     _hint = null;
     _roll = null;
+    _rollTimer?.cancel();
     _held = List.filled(5, false);
     _court.value = _courtFor(phys(Seat.a));
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['kostky']!, KostkyTutorial(_rules), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      _court.value = 0;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
   }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final prev = tut.state;
+      final a = tut.playDemo();
+      _show(prev, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _held = List.filled(5, false);
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _rollTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// A move by the player: the rules in the game, the tutorial's check during the lesson (a wrong try changes
+  /// nothing, 8.1).
+  void _act(KostkyV2Action a) {
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a);
+      return;
+    }
+    final prev = tut.state;
+    if (!tut.tryMove(a)) return;
+    _show(
+      prev,
+      a,
+      tut.state,
+      then: () =>
+          Future.delayed(const Duration(milliseconds: 600), () => mounted && _tut == tut ? _tutorialNext() : null),
+    );
+  }
+
+  int get _maxRolls => _rules.maxRolls(_st.turn);
 
   @override
   void dispose() {
@@ -102,7 +183,7 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _s.tuning.games.kostky.timeCapS) {
       _apply(const KostkyV2Action.timeout());
       return;
@@ -118,7 +199,14 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
 
   void _apply(KostkyV2Action a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    final next = _rules.apply(prev, a);
+    _show(prev, a, next, then: afterMove);
+    shellEvents(_rules.events(prev, a, next));
+  }
+
+  /// Puts [next] on the table: a roll tumbles for `dice.roll_ms`, then [then] runs.
+  void _show(KostkyV2State prev, KostkyV2Action a, KostkyV2State next, {required VoidCallback then}) {
+    _st = next;
     widget.onState?.call(_st);
     _hint = null;
     if (a.isRoll) {
@@ -131,17 +219,18 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
       _rollTimer = Timer(Duration(milliseconds: _s.tuning.dice.rollMs), () {
         if (!mounted) return;
         setState(() => _roll = null);
-        afterMove();
+        then();
       });
       return;
     }
     if (a.isScore) _s.sound.play('place');
     setState(() => _held = List.filled(5, false));
-    afterMove();
+    then();
   }
 
   void _rollNow(Seat p) {
-    if (_physToMove != p || _busy || _st.rolls >= 3 || !playing) return;
+    if (_physToMove != p || _busy || _st.rolls >= _maxRolls || !playing) return;
+    if (_tut != null && (p != Seat.a || !_tut!.waitsForPlayer)) return;
     final keep = _st.rolls == 0
         ? const <int>[]
         : [
@@ -149,22 +238,23 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
               if (_held[i]) i,
           ];
     if (keep.length == 5) return;
-    _apply(KostkyV2Action.roll(_st.turn, keep));
+    _act(KostkyV2Action.roll(_st.turn, keep));
   }
 
   void _onTable(SeatPointer p, _Court court) {
     if (p.phase != PointerPhase.down) return;
     final hit = court.hit(p.local);
     if (hit == null) return;
-    if (hit.die >= 0 && _st.rolls > 0 && _st.rolls < 3) {
+    if (_tut != null && (p.seat != Seat.a || !_tut!.waitsForPlayer)) return;
+    if (hit.die >= 0 && _st.rolls > 0 && _st.rolls < _maxRolls) {
       setState(() => _held[hit.die] = !_held[hit.die]);
     } else if (hit.cat >= 0 && _st.rolls > 0 && _st.table(_st.turn)[hit.cat] < 0) {
-      _apply(KostkyV2Action.score(_st.turn, hit.cat));
+      _act(KostkyV2Action.score(_st.turn, hit.cat));
     }
   }
 
   void _askHint(Seat p) {
-    if (_busy || !takeHint(p, _physToMove)) return;
+    if (_busy || _tut != null || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(
       _st,
@@ -235,10 +325,24 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer && _roll == null ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final notice = _hint != null && _hint!.seat == p ? _hint!.text : (toMove ? tr(_loc, MessageKey.yourTurn) : null);
-    final canRoll = toMove && !_busy && _st.rolls < 3 && !isGuide(p) && !_held.every((h) => h && _st.rolls > 0);
+    final canRoll = toMove && !_busy && _st.rolls < _maxRolls && !isGuide(p) && !_held.every((h) => h && _st.rolls > 0);
     return Apron(
       turned: _s.mode == SeatMode.naproti && p == Seat.b,
       buttonDp: _t.buttonDp,
@@ -251,10 +355,10 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
         guide: isGuide(p),
         hand: toMove && !isGuide(p)
             ? _RollButton(
-                left: 3 - _st.rolls,
+                left: _maxRolls - _st.rolls,
                 size: _t.buttonDp,
                 onTap: canRoll ? () => _rollNow(p) : null,
-                label: tr(_loc, MessageKey.kostkyRoll, {'n': 3 - _st.rolls}),
+                label: tr(_loc, MessageKey.kostkyRoll, {'n': _maxRolls - _st.rolls}),
               )
             : null,
         hintsLeft: hintBadge(p),

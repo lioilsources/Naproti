@@ -1,6 +1,6 @@
 {
  "module": "kostky",
- "specVersion": 2,
+ "specVersion": 3,
  "$comment": "Contract v2 (specs/games/kostky.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Converted from vectors/gtt/kostky.json plus an AI-vs-AI case (seat A plays the mirrored GTT AI); states recorded by `naproti vectors record --module kostky`.",
  "cases": [
   {
@@ -41788,6 +41788,206 @@
     },
     "stars": 0
    }
+  },
+  {
+   "name": "fair-play-a-two-extra-rolls",
+   "config": {
+    "bonusAt": 63,
+    "bonus": 35,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "starMargins": [
+     60,
+     20
+    ],
+    "extraRollsA": 2
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "keep": []
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "keep": [
+       0
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "keep": [
+       0
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "keep": [
+       0
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "keep": [
+       0,
+       2
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "score",
+      "cat": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "keep": []
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "score",
+      "cat": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "fair-play-b-one-extra-roll",
+   "config": {
+    "bonusAt": 63,
+    "bonus": 35,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "starMargins": [
+     60,
+     20
+    ],
+    "extraRollsB": 1
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "keep": []
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "score",
+      "cat": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "keep": []
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "keep": [
+       1
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "keep": [
+       1
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "keep": [
+       1
+      ]
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "score",
+      "cat": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

@@ -562,5 +562,18 @@
   "domino_comment_blocked_1": "The snake is closed, nobody can go on.",
   "domino_comment_nearWin_1": "Last tile in hand!",
   "domino_comment_nearWin_2": "Just one tile left!",
-  "domino_comment_won_1": "Domino done! What a snake."
+  "domino_comment_won_1": "Domino done! What a snake.",
+  "kostky_t1": "The hare rolls all five dice. You get up to three rolls a turn.",
+  "kostky_t2": "Your turn. Roll the dice!",
+  "kostky_t3": "Keep the sixes: tap them and roll again.",
+  "kostky_t4": "Write it down. Three sixes go to the sixes.",
+  "kostky_t5": "Five the same is poker. That's the most points!",
+  "kostky_comment_rolled_special_1": "Wow, what a roll!",
+  "kostky_comment_rolled_special_2": "That one goes straight in the table!",
+  "kostky_comment_scored_zero_1": "Crossed out. Never mind, next time!",
+  "kostky_comment_scored_zero_2": "Sometimes a box has to go.",
+  "kostky_comment_scored_1": "Written down, the table grows.",
+  "kostky_comment_scored_2": "Nice points for the pile!",
+  "kostky_comment_won_1": "The table is full and we have a winner!",
+  "kostky_comment_won_2": "All rolled out, hooray!"
 }
