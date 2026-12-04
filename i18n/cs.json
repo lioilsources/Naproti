@@ -292,5 +292,12 @@
   "plechovkyClear": "Všechny dole! +{bonus}",
   "plechovkyPoints": "Body za kolo: {p}",
   "rybkyCatch": "Chytej rybky na své straně rybníka!",
-  "rybkyTime": "Zbývá {s} s"
+  "rybkyTime": "Zbývá {s} s",
+  "petanqueAim": "Táhni prstem od své hrany k prasátku a pusť.",
+  "petanqueBalls": "Koule: {n} · kolo {r}",
+  "petanqueMine": "Tvoje koule je nejblíž!",
+  "petanqueTheirs": "Nejblíž je soupeř.",
+  "petanqueRoundWon": "Kolo je tvoje: +{n}",
+  "petanqueRoundLost": "Kolo pro soupeře: +{n}",
+  "petanqueRoundTie": "Stejně daleko, nikdo nebodoval."
 }

@@ -811,3 +811,35 @@ games:
     time_cap_s: 90
     catch_ms: 600 # a caught fish flies to its bank (UI only)
     splash_ms: 450 # a cast into empty water ripples (UI only)
+  petanque:
+    field_w: 100000 # u = 0.01 mm, portrait field; seat A throws from the bottom edge (y = 0), B from the top
+    field_h: 180000
+    ball_r: 3800
+    ball_m: 8
+    jack_r: 1600
+    jack_m: 1
+    start_inset: 6000 # u from the thrower's edge to the centre of a thrown ball
+    jack_jitter: 15000 # u, the jack lies at most this far from the centre on each axis (rules rng)
+    max_speed: 1300 # u per step at power 100, 240 steps/s
+    dec: 4
+    e_ball: 600 # per mille
+    e_wall: 400
+    max_steps: 1500
+    angle_max: 600 # sideways per 1000 forward in the thrower's frame (about 31 degrees)
+    balls_per_side: 3
+    target: 5 # points to win
+    max_rounds: 7 # then the higher score wins
+    ai_budget: [3, 6, 12, 20, 28] # candidate throws simulated by AI level 1-5
+    ai_angle_step: 15 # grid around the throw that stops in front of the jack
+    ai_power_step: 3
+    ai_angle_scatter: [90, 60, 35, 18, 6] # by AI level 1-5
+    ai_power_scatter: [9, 6, 4, 2, 1]
+    star_opp: [1, 3] # B's points at most for 3 and 2 stars after A's win
+    sample_angles: [-200, 0, 200] # legalActions sample (soak) ...
+    sample_powers: [40, 60, 80] # ... every angle with every power
+    steps_per_frame: 4 # UI
+    time_cap_s: 600
+    round_pause_ms: 2200 # UI: the finished round stays on the field this long
+    drag_full_share: 0.5 # UI: a drag of this share of the field height = power 100
+    drag_min_dp: 12.0 # UI: shorter drags do not throw
+    guide_len: 30000 # u, UI: the aiming line from the start point

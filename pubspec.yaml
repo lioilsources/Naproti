@@ -64,5 +64,6 @@ workspace:
   - packages/tg_kdodriv
   - packages/tg_plechovky
   - packages/tg_rybky
+  - packages/tg_petanque
 dev_dependencies:
   flutter_lints: ^6.0.0

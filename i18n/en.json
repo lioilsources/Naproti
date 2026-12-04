@@ -292,5 +292,12 @@
   "plechovkyClear": "All down! +{bonus}",
   "plechovkyPoints": "Points this round: {p}",
   "rybkyCatch": "Catch the fish on your side of the pond!",
-  "rybkyTime": "{s} s left"
+  "rybkyTime": "{s} s left",
+  "petanqueAim": "Drag from your edge towards the jack and let go.",
+  "petanqueBalls": "Balls: {n} · round {r}",
+  "petanqueMine": "Your ball is the closest!",
+  "petanqueTheirs": "Your opponent is the closest.",
+  "petanqueRoundWon": "Your round: +{n}",
+  "petanqueRoundLost": "Their round: +{n}",
+  "petanqueRoundTie": "Just as far, nobody scores."
 }

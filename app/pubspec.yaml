@@ -61,6 +61,8 @@ dependencies:
     path: ../packages/tg_kdodriv
   tg_plechovky:
     path: ../packages/tg_plechovky
+  tg_petanque:
+    path: ../packages/tg_petanque
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:
