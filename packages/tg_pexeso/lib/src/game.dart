@@ -5,12 +5,14 @@ import 'package:card_kit/card_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -99,8 +101,112 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
     _revealing = false;
     _faces.clear();
     _clips.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): a small table over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['pexeso']!, PexesoTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      _syncFaces();
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     _loadSheets();
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<PexesoState, PexesoAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// A demo is about to play, or the player's move is done: taps wait for the next step.
+  bool _demoPending = false;
+
+  /// Plays the guide's demo flip of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    _demoPending = true;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      _demoPending = false;
+      final a = tut.playDemo();
+      _showTutorial(a.card);
+    });
+  }
+
+  /// Shows the tutorial position after a flip of [card]: a mismatched pair stays face up until the next step.
+  void _showTutorial(int card) {
+    final tut = _tut!;
+    setState(() {
+      _st = tut.state;
+      _revealing = _st.open.length == 2;
+      _syncFaces();
+      _s.sound.play('flip');
+      _playClip(card, _st.taken[card] != null ? 'dance' : 'wave');
+    });
+    widget.onState?.call(_st);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _demoPending = false;
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _revealing = _st.open.length == 2;
+      _syncFaces();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  void _tutorialTap(int i) {
+    final tut = _tut!;
+    if (!tut.waitsForPlayer || _demoPending) return;
+    if (tut.tryMove(PexesoAction(_st.turn, i))) {
+      _demoPending = true; // no more taps until the next step
+      _showTutorial(i);
+      Future.delayed(const Duration(milliseconds: 900), () {
+        if (mounted && _tut == tut) _tutorialNext();
+      });
+    } else if (_rules.flippable(_st).contains(i)) {
+      // A wrong try changes nothing: the picture only shakes its head (8.1).
+      setState(() => _playClip(i, 'sad'));
+    }
+  }
+
+  /// Glow of tile [i] (0 = none): the moves a tutorial step expects, or Fér hra (8.4, `handicap.cards`): for the
+  /// helped seat to move, every card already seen and still on the table glows gently (a memory aid).
+  double _glow(int i) {
+    final tut = _tut;
+    if (tut != null) {
+      if (!tut.waitsForPlayer || _demoPending || tut.step.highlight != 'legal') return 0;
+      final adapter = tut.adapter;
+      final a = PexesoAction(_st.turn, i);
+      return adapter.legal(_st).contains(a) && adapter.matches(tut.step.expect, a, _st) ? 1 : 0;
+    }
+    final mover = _physToMove;
+    if (mover == null || isGuide(mover) || _revealing || _st.taken[i] != null || _st.open.contains(i) || !_st.seen.contains(i)) {
+      return 0;
+    }
+    final h = _s.tuning.handicap.cards;
+    final e = handicapEdge(mover);
+    return e > 0 && e >= h.highlightFrom ? h.highlightAlpha[e] : 0;
   }
 
   Future<void> _loadSheets() async {
@@ -155,7 +261,7 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const PexesoAction.timeout());
       return;
@@ -222,17 +328,19 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
 
   void _onTable(SeatPointer p, _PexesoView view) {
     if (p.phase != PointerPhase.down) return;
-    if (_revealing) {
+    if (_revealing && _tut == null) {
       _endReveal(); // a tap skips the reveal (spec: Naproti)
       return;
     }
     final i = view.tileAt(p.local);
-    if (i < 0 || !_rules.flippable(_st).contains(i)) return;
+    if (i < 0) return;
+    if (_tut != null) return _tutorialTap(i);
+    if (!_rules.flippable(_st).contains(i)) return;
     _apply(PexesoAction(_st.turn, i));
   }
 
   void _askHint(Seat p) {
-    if (_revealing || !takeHint(p, _physToMove)) return;
+    if (_tut != null || _revealing || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.flips, seat));
     _hintTimer?.cancel();
@@ -245,7 +353,7 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
-    final (cols, rows) = _size!;
+    final (cols, rows) = (_st.config.cols, _st.config.rows); // the tutorial has its own small table
     return ColoredBox(
       color: const Color(Tokens.colorUiBackground),
       child: LayoutBuilder(
@@ -275,7 +383,9 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: !_revealing && seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer ? Seat.a : null)
+                  : touchFor(_physToMove, busy: !_revealing && seesaw.swinging),
               onTable: (p) => _onTable(p, _view(grid)),
             ),
           );
@@ -296,6 +406,20 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     String? notice;

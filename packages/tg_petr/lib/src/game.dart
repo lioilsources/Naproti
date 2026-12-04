@@ -4,12 +4,14 @@ import 'dart:math' as math;
 import 'package:card_kit/card_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'layout.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -62,7 +64,88 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
     _st = _rules.init({'pairs': _g.pairs, 'aiAvoidPct': _g.aiAvoidPct, 'aiShuffleLevel': _g.aiShuffleLevel}, roundSeed);
     resetShell(first: first);
     _hint = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): fixed hands over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['petr']!, PetrTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<PetrState, PetrAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// A demo is about to play, or the player's move is done: input waits for the next step.
+  bool _tutBusy = false;
+
+  /// Plays the guide's demo move of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    _tutBusy = true;
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      _tutBusy = false;
+      _s.sound.play('flip');
+      tut.playDemo();
+      setState(() => _st = tut.state);
+      widget.onState?.call(_st);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _tutBusy = false;
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's move: in the tutorial it must be the step's move (a wrong try changes nothing), else the game's.
+  void _act(PetrAction a) {
+    final tut = _tut;
+    if (tut == null) return _apply(a);
+    if (!tut.waitsForPlayer || _tutBusy || a.by != Seat.a || !tut.tryMove(a)) return;
+    _tutBusy = true;
+    final prev = _st;
+    _s.sound.play(tut.state.discards(Seat.a).length > prev.discards(Seat.a).length ? 'capture' : 'flip');
+    setState(() => _st = tut.state);
+    widget.onState?.call(_st);
+    Future.delayed(const Duration(milliseconds: 1000), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
+  }
+
+  /// Middle cards that glow in a tutorial step with `highlight: legal`: the draws it expects.
+  Set<int> get _glowDraws {
+    final tut = _tut;
+    if (tut == null || !tut.waitsForPlayer || _tutBusy || tut.step.highlight != 'legal') return const {};
+    return {
+      for (final a in tut.adapter.legal(_st))
+        if (a.op == PetrOp.draw && tut.adapter.matches(tut.step.expect, a, _st)) a.card,
+    };
   }
 
   @override
@@ -79,7 +162,7 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const PetrAction.timeout());
       return;
@@ -122,7 +205,7 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
   void _shuffle(Seat p) {
     final seat = rulesOf(p);
     if (!playing || isGuide(p) || !_rules.canShuffle(_st, seat)) return;
-    _apply(PetrAction.shuffle(seat));
+    _act(PetrAction.shuffle(seat));
   }
 
   void _onTable(SeatPointer p, PetrLayout lay) {
@@ -133,11 +216,11 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
     final n = _st.hand(_st.holder).length;
     final i = lay.fanAt(board, n, reversed: _turned(phys(_st.holder)));
     if (i == null) return;
-    _apply(PetrAction.draw(_st.turn, i));
+    _act(PetrAction.draw(_st.turn, i));
   }
 
   void _askHint(Seat p) {
-    if (!takeHint(p, _physToMove)) return;
+    if (_tut != null || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.draws, seat));
     _hintTimer?.cancel();
@@ -241,6 +324,20 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     String? notice;

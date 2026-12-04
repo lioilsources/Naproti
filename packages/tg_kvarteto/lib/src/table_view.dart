@@ -125,6 +125,16 @@ class _TablePainter extends CustomPainter {
         final r = layout.pickerCard(gi, m);
         final card = layout.groups[gi] * 4 + m;
         g._cards.face(canvas, r, card);
+        final glow = g._glow(card);
+        if (glow > 0) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(r.inflate(r.width * 0.05), Radius.circular(r.width * 0.14)),
+            Paint()
+              ..color = const Color(Tokens.colorBoardHighlight).withValues(alpha: glow)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = r.width * 0.07,
+          );
+        }
         if (g._hint?.card == card) {
           canvas.drawRRect(
             RRect.fromRectAndRadius(r.inflate(r.width * 0.08), Radius.circular(r.width * 0.15)),

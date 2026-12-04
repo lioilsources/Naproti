@@ -27,11 +27,51 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'kvarteto': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.kvartetoT1, setup: {'a': [0, 1, 2, 5], 'b': [3, 4, 8, 9], 'quartets': 3, 'stock': [6, 7, 10, 11], 'turn': 'a'}),
+    TutorialStep(say: MessageKey.kvartetoT2, expect: {'by': 'a', 'quartet': 0}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kvartetoT3, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kvartetoT4, setup: {'a': [0, 5, 9], 'b': [1, 4, 10], 'quartets': 3, 'stock': [3, 7, 11], 'turn': 'b'}, demo: {'by': 'b', 'card': 2}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
+  ]),
+  'petr': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.petrT1, setup: {'a': [1, 4, 6], 'b': [4, 8, 1, 7], 'turn': 'a'}),
+    TutorialStep(say: MessageKey.petrT2, expect: {'by': 'a', 'op': 'draw'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.petrT3, setup: {'a': [2, 8, 5], 'b': [2, 5], 'turn': 'b'}, demo: {'by': 'b', 'card': 1, 'op': 'draw'}),
+    TutorialStep(say: MessageKey.petrT4, expect: {'by': 'a', 'op': 'draw', 'peter': false}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.petrT5, setup: {'a': [3, 8], 'b': [3, 6], 'knows': 'b', 'turn': 'b'}, expect: {'by': 'a', 'op': 'shuffle'}, highlight: 'legal'),
+  ]),
+  'pexeso': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.pexesoT1, setup: {'cards': [0, 1, 2, 3, 2, 0, 3, 1], 'cols': 4, 'open': [4], 'rows': 2, 'seen': [4], 'turn': 'a'}, demo: {'by': 'a', 'card': 2}),
+    TutorialStep(say: MessageKey.pexesoT2, setup: {'cards': [0, 1, 2, 3, 2, 0, 3, 1], 'cols': 4, 'open': [1], 'rows': 2, 'seen': [4, 2, 1], 'taken': ['', '', 'a', '', 'a', '', '', ''], 'turn': 'a'}, demo: {'by': 'a', 'card': 3}),
+    TutorialStep(say: MessageKey.pexesoT3, setup: {'cards': [0, 1, 2, 3, 2, 0, 3, 1], 'cols': 4, 'open': [7], 'rows': 2, 'seen': [4, 2, 1, 3, 7], 'taken': ['', '', 'a', '', 'a', '', '', ''], 'turn': 'a'}, expect: {'by': 'a', 'pair': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.pexesoT4, expect: {'by': 'a'}, highlight: 'legal'),
+  ]),
+  'postreh': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.postrehT1, setup: {'a': 4, 'b': 8, 'deck': [1, 2, 3], 'middle': 0, 'order': 3}, demo: {'by': 'a', 'tap': 'match'}),
+    TutorialStep(say: MessageKey.postrehT2, setup: {'a': 2, 'b': 8, 'deck': [1, 3, 5], 'middle': 7, 'order': 3}, expect: {'by': 'a', 'tap': 'match'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.postrehT3, setup: {'a': 2, 'b': 8, 'deck': [1, 3, 5], 'middle': 7, 'order': 3}, demo: {'by': 'a', 'tap': 'wrong'}),
+    TutorialStep(say: MessageKey.postrehT4, setup: {'a': 5, 'b': 1, 'deck': [3, 6, 9], 'middle': 11, 'order': 3}, expect: {'by': 'a', 'tap': 'match'}),
+  ]),
+  'prebijena': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.prebijenaT1, setup: {'a': [5, 0, 1], 'b': [10, 2, 4]}, demo: {'by': 'b'}),
+    TutorialStep(say: MessageKey.prebijenaT2, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.prebijenaT3, setup: {'a': [3, 0, 7, 1], 'b': [11, 2, 12, 4]}, demo: {'by': 'b'}),
+    TutorialStep(say: MessageKey.prebijenaT4, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.prebijenaT5, demo: {'by': 'b'}, expect: {'by': 'a'}, highlight: 'legal'),
+  ]),
+  'prsi': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.prsiT1, setup: {'a': [2, 17, 27, 12], 'b': [3, 22, 30, 9], 'deck': [1, 14, 15, 19, 20, 21, 23, 25], 'pile': [6], 'turn': 'b'}),
+    TutorialStep(say: MessageKey.prsiT2, demo: {'by': 'b', 'card': 3}),
+    TutorialStep(say: MessageKey.prsiT3, expect: {'by': 'a', 'op': 'play'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.prsiT4, setup: {'a': [17, 12, 27], 'b': [16, 30], 'deck': [1, 14, 15, 19, 20], 'pile': [18], 'turn': 'b'}, demo: {'by': 'b', 'card': 16}),
+    TutorialStep(say: MessageKey.prsiT5, expect: {'by': 'a', 'op': 'draw'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.prsiT6, setup: {'a': [13, 17], 'b': [30, 22], 'deck': [1, 14, 15], 'pile': [4], 'turn': 'a'}, expect: {'by': 'a', 'card': 13}, highlight: 'legal'),
   ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),

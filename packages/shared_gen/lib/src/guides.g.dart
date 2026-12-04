@@ -74,12 +74,51 @@ const guidePools = <GuideId, Map<String, List<MessageKey>>>{
 
 /// A game's own comment lines on top of its guide's pool (content/games/<id>/comments.yaml).
 const gameComments = <GameId, Map<String, List<MessageKey>>>{
+  GameId.kvarteto: {
+    'captured': [MessageKey.kvartetoCommentCaptured1, MessageKey.kvartetoCommentCaptured2],
+    'missed': [MessageKey.kvartetoCommentMissed1, MessageKey.kvartetoCommentMissed2],
+    'nearWin': [MessageKey.kvartetoCommentNearWin1],
+    'scored': [MessageKey.kvartetoCommentScored1, MessageKey.kvartetoCommentScored2],
+    'streak': [MessageKey.kvartetoCommentStreak1],
+  },
   GameId.ovecky: {
     'blocked': [MessageKey.oveckyCommentBlocked1, MessageKey.oveckyCommentBlocked2, MessageKey.oveckyCommentBlocked3],
     'nearWin.a': [MessageKey.oveckyCommentNearWinA1],
     'nearWin.b': [MessageKey.oveckyCommentNearWinB1],
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
+  },
+  GameId.petr: {
+    'matched': [MessageKey.petrCommentMatched1, MessageKey.petrCommentMatched2],
+    'missed.peter': [MessageKey.petrCommentMissedPeter1, MessageKey.petrCommentMissedPeter2, MessageKey.petrCommentMissedPeter3],
+    'moved.shuffle': [MessageKey.petrCommentMovedShuffle1, MessageKey.petrCommentMovedShuffle2],
+    'won': [MessageKey.petrCommentWon1],
+  },
+  GameId.pexeso: {
+    'matched': [MessageKey.pexesoCommentMatched1, MessageKey.pexesoCommentMatched2, MessageKey.pexesoCommentMatched3],
+    'mismatched': [MessageKey.pexesoCommentMismatched1, MessageKey.pexesoCommentMismatched2],
+    'nearWin': [MessageKey.pexesoCommentNearWin1],
+    'streak': [MessageKey.pexesoCommentStreak1, MessageKey.pexesoCommentStreak2],
+  },
+  GameId.postreh: {
+    'matched': [MessageKey.postrehCommentMatched1, MessageKey.postrehCommentMatched2, MessageKey.postrehCommentMatched3],
+    'mismatched': [MessageKey.postrehCommentMismatched1, MessageKey.postrehCommentMismatched2],
+    'nearWin': [MessageKey.postrehCommentNearWin1],
+    'streak': [MessageKey.postrehCommentStreak1, MessageKey.postrehCommentStreak2],
+  },
+  GameId.prebijena: {
+    'captured': [MessageKey.prebijenaCommentCaptured1],
+    'captured.war': [MessageKey.prebijenaCommentCapturedWar1, MessageKey.prebijenaCommentCapturedWar2],
+    'matched': [MessageKey.prebijenaCommentMatched1, MessageKey.prebijenaCommentMatched2, MessageKey.prebijenaCommentMatched3],
+    'streak': [MessageKey.prebijenaCommentStreak1, MessageKey.prebijenaCommentStreak2],
+  },
+  GameId.prsi: {
+    'missed.sevens': [MessageKey.prsiCommentMissedSevens1, MessageKey.prsiCommentMissedSevens2],
+    'moved.ace': [MessageKey.prsiCommentMovedAce1],
+    'moved.queen': [MessageKey.prsiCommentMovedQueen1],
+    'moved.seven': [MessageKey.prsiCommentMovedSeven1, MessageKey.prsiCommentMovedSeven2],
+    'nearWin': [MessageKey.prsiCommentNearWin1],
+    'scored': [MessageKey.prsiCommentScored1],
   },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],

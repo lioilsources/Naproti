@@ -112,6 +112,14 @@ světa × 4 barvy rámečku (9.2). Rub ze slotu `cards`, jinak z kódu (`TilePai
 
 ## Průvodce
 
-Lišák (karty). Tutoriál (M5): podrž ruku a podívej se, ťukni na kartu z čtveřice, kterou máš, hotová čtveřice se
-vyloží. Důvody nápovědy: `score` (AI ví, že soupeř kartu má), `generic`. Handicap (M5, `handicap.cards`): slabšímu
-se ve výběru jemně zvýrazní karty, o kterých se ví, že je soupeř má.
+Lišák (karty). Důvody nápovědy: `score` (AI ví, že soupeř kartu má), `generic`.
+
+- **Tutoriál (8.1)** `content/games/kvarteto/tutorial.yaml`, `KvartetoTutorial`: tři čtveřice, pevné ruce a balíček
+  (`quartets, a, b, stock, turn`). Kroky: kukátko (podrž ruku a podívej se), ťukni na chybějící kartu čtveřice, kterou
+  máš (`expect: {quartet: 0}`), hotová čtveřice se vyloží a ptáš se dál, průvodce se zeptá marně a lízne si.
+  Během tutoriálu není rozlosování, hodiny, AI ani komentáře; zástěra B ukazuje průvodce (`GuideSay`), špatný pokus nic nezmění, krok s `highlight: legal` rozsvítí tahy, které krok čeká.
+- **Komentáře (8.3)** `comments.yaml`: `captured`, `missed`, `scored`, `streak`, `nearWin`.
+- **Fér hra (8.4, `handicap.cards`)**: zvýhodněnému na tahu (`e ≥ highlight_from`) se ve výběru žádosti jemně rozsvítí
+  karty, o kterých z veřejného záznamu `asks` ví, že je soupeř má (`KvartetoKnowledge.has`, paměť `aiMemory[4]`),
+  průhlednost `highlight_alpha[e]`, barva `color.board.highlight`. Záznam je veřejný, výběr tedy nic skrytého
+  neprozradí. Jen UI; verze a vektory beze změny.

@@ -111,5 +111,16 @@ světové sady později (16, otázka 12). Rub karty `card.back` jako ostatní ka
 
 ## Průvodce
 
-Veverka (postřeh). Tutoriál zatím není. Nápovědy `hints_per_game` na sedadlo, nápověda rozsvítí shodu. Handicap (8.4:
-silnějšímu se úloha ukáže o 0,3–1,0 s později) přijde s handicapy v M5.
+Lišák (engine `cards`, `Guide.forGame`). Nápovědy `hints_per_game` na sedadlo, nápověda rozsvítí shodu.
+
+- **Tutoriál (8.1)** `content/games/postreh/tutorial.yaml`, `PostrehTutorial`: malé karty řádu 3, pevné karty z kroku
+  (`order, middle, a, b, deck`). Hra je simultánní: hráč je sedadlo A, průvodce čeká, `legal` dává jen ťuky A
+  (`expect: {by: a, tap: match}`). Kroky: průvodce ukáže shodu, hráč ji najde, průvodce ukáže špatný ťuk (stop), hráč
+  ještě jednou. Tik se v tutoriálu nespouští (`TickLoop` stojí), takže ukázání vyhrané karty ani stop nedobíhá.
+  Během tutoriálu není rozlosování, hodiny, AI ani komentáře; zástěra B ukazuje průvodce (`GuideSay`), špatný pokus nic nezmění, krok s `highlight: legal` rozsvítí tahy, které krok čeká.
+- **Komentáře (8.3)** `comments.yaml`: `matched`, `mismatched`, `streak`, `nearWin`.
+- **Fér hra (8.4, `handicap.postreh`)**: prostřední karta leží uprostřed pro oba, nejde ji skrýt jen jednomu. Silnější
+  sedadlo (soupeř zvýhodněného, `e = handicapEdge(zvýhodněný) > 0`) má proto po každém otočení nové prostřední karty
+  (konec `pause`, nebo nová karta při `pause = 0`) svou kartu ještě `delay_ms[e]` rubem (zaokrouhleno nahoru na tiky)
+  a jeho ťuky se neberou; průvodce v sólu reaguje až po té době. Jen UI, pravidla
+  a vektory beze změny.

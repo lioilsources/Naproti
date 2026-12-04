@@ -1,0 +1,19 @@
+# Postřeh tutorial (NAPROTI_PLAN 8.1, specs/games/postreh.md "Průvodce"). Small cards of order 3 (4 symbols each).
+# setup: order, middle, a, b (card numbers, spec "Balíček"), deck (cards still to come); demo/expect: by, tap
+# (match = the shared symbol, wrong = another one). Both play at once; the player is seat A, the guide waits.
+# `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: postreh_t1               # Your card and the middle card always share one picture. Look, here it is!
+    setup: {order: 3, middle: 0, a: 4, b: 8, deck: [1, 2, 3]}
+    demo: {by: a, tap: match}
+  - say: postreh_t2               # Your turn: find the same picture and tap it on your card.
+    setup: {order: 3, middle: 7, a: 2, b: 8, deck: [1, 3, 5]}
+    expect: {by: a, tap: match}
+    highlight: legal
+  - say: postreh_t3               # Careful: a wrong picture and you wait a little.
+    setup: {order: 3, middle: 7, a: 2, b: 8, deck: [1, 3, 5]}
+    demo: {by: a, tap: wrong}
+  - say: postreh_t4               # Whoever finds it first takes the card. Once more, quickly!
+    setup: {order: 3, middle: 11, a: 5, b: 1, deck: [3, 6, 9]}
+    expect: {by: a, tap: match}

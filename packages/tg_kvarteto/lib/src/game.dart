@@ -3,12 +3,15 @@ import 'dart:math' as math;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'cards.dart';
+import 'knowledge.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -74,7 +77,102 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
     resetShell(first: first);
     _hint = null;
     _ask = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): three quartets over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['kvarteto']!, KvartetoTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<KvartetoState, KvartetoAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// A demo is about to play, or the player's ask is done: input waits for the next step.
+  bool _tutBusy = false;
+
+  /// Plays the guide's demo ask of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    _tutBusy = true;
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      _tutBusy = false;
+      _showAsk(tut.playDemo(), tut.state);
+    });
+  }
+
+  /// Shows an ask of the tutorial: the card and yes or no in the middle.
+  void _showAsk(KvartetoAction a, KvartetoState next) {
+    _s.sound.play(next.asks.last.got ? 'capture' : 'flip');
+    setState(() {
+      _st = next;
+      _ask = (card: a.card, got: next.asks.last.got, by: a.by!);
+    });
+    widget.onState?.call(_st);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _tutBusy = false;
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _ask = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's ask: in the tutorial it must be the step's ask (a wrong try changes nothing), else the game's.
+  void _act(KvartetoAction a) {
+    final tut = _tut;
+    if (tut == null) return _apply(a);
+    if (!tut.waitsForPlayer || _tutBusy || !tut.tryMove(a)) return;
+    _tutBusy = true;
+    _showAsk(a, tut.state);
+    Future.delayed(Duration(milliseconds: _g.askMs), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
+  }
+
+  /// Glow of picker card [card] (0 = none): the asks a tutorial step expects, or Fér hra (8.4, `handicap.cards`):
+  /// for the helped seat to move, the cards the public ask record says the other seat holds.
+  double _glow(int card) {
+    final tut = _tut;
+    if (tut != null) {
+      if (!tut.waitsForPlayer || _tutBusy || tut.step.highlight != 'legal') return 0;
+      final a = KvartetoAction(_st.turn, card);
+      return tut.adapter.legal(_st).contains(a) && tut.adapter.matches(tut.step.expect, a, _st) ? 1 : 0;
+    }
+    final mover = _physToMove;
+    if (mover == null || isGuide(mover)) return 0;
+    final h = _s.tuning.handicap.cards;
+    final e = handicapEdge(mover);
+    if (e <= 0 || e < h.highlightFrom) return 0;
+    final seat = rulesOf(mover);
+    final has = KvartetoKnowledge.fromView(_view(seat), seat, _st.config.aiMemory.last).has;
+    return has.contains(card) && _rules.canAsk(_st, seat, card) ? h.highlightAlpha[e] : 0;
   }
 
   @override
@@ -89,7 +187,7 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const KvartetoAction.timeout());
       return;
@@ -146,11 +244,11 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
     final card = layout.pickerAt(b);
     // A card the mover holds does nothing: the picker must not tell the other seat (Naproti).
     if (card == null || !_rules.canAsk(_st, _st.turn, card)) return;
-    _apply(KvartetoAction(_st.turn, card));
+    _act(KvartetoAction(_st.turn, card));
   }
 
   void _askHint(Seat p) {
-    if (!takeHint(p, _physToMove)) return;
+    if (_tut != null || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.asks.length, seat));
     _hintTimer?.cancel();
@@ -246,6 +344,20 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final notice = _hint?.seat == p
