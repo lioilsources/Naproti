@@ -132,6 +132,16 @@ Tah (id figurky: A `i`, B `4 + i`; `cells` jsou buňky mřížky v souřadnicíc
 
 ## Průvodce
 
-Sova. Tutoriál zatím není (přijde s S8 přes `start`). Důvody nápovědy: `capture` (vyhození), `score` (do cíle),
-`develop` (nasazení), `safe` (útěk z ohrožení), `risk` (cíl v ohrožení), `generic` (hod a ostatní). Handicap `dice`
-(hod navíc, 8.4) zatím není.
+Sova. Důvody nápovědy: `capture` (vyhození), `score` (do cíle), `develop` (nasazení), `safe` (útěk z ohrožení), `risk`
+(cíl v ohrožení), `generic` (hod a ostatní).
+
+- **Tutoriál** (`content/games/clovece/tutorial.yaml`, adaptér `CloveceTutorial`): setup `{a, b, roll, turn}` (postup
+  figurek jako config `start`, `roll` je už hozené číslo, krok je ve fázi `move` a deterministický), demo a expect
+  `{by, piece}`. Kroky: šestka nasadí figurku (ukázka), tvůj tah (zkus), vyhození (zkus), do cíle (zkus). Platí
+  i pro krátkou hru se 2 figurkami.
+- **Komentáře** (`comments.yaml`): `rolled.special`, `captured`, `scored`, `nearWin`, `won`; hra volá
+  `shellEvents(rules.events(…))` po každém hodu a tahu, věta Režiséra jde přes `guideCommentLine`.
+- **Fér hra** (table.md 4.9): katalog řadí hru k enginu `board`, druh je `board`. Ubrat soupeři figurky pravidla
+  nedovolí: vyhrává, kdo má první všechny v cíli, takže by méně figurek soupeři pomohlo. Proto nic navíc (hod navíc
+  z řádku `dice` patří jen enginu `dice`); platí obecné nápovědy bez omezení z `TableShell`. Pravidla beze změny
+  (verze 1).

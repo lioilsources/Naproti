@@ -27,6 +27,12 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'clovece': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.cloveceT1, setup: {'a': [-1, -1, -1, -1], 'b': [-1, -1, -1, -1], 'roll': 6, 'turn': 'a'}, demo: {'by': 'a', 'piece': 0}),
+    TutorialStep(say: MessageKey.cloveceT2, setup: {'a': [0, -1, -1, -1], 'b': [-1, -1, -1, -1], 'roll': 4, 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.cloveceT3, setup: {'a': [3, 12, -1, -1], 'b': [28, -1, -1, -1], 'roll': 5, 'turn': 'a'}, expect: {'by': 'a', 'piece': 0}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.cloveceT4, setup: {'a': [38, 20, 40, -1], 'b': [5, -1, -1, -1], 'roll': 4, 'turn': 'a'}, expect: {'by': 'a', 'piece': 0}, highlight: 'legal'),
+  ]),
   'halma': TutorialScript('sova', [
     TutorialStep(say: MessageKey.halmaT1, setup: {'a': [56], 'b': [63], 'corner': 4, 'size': 8, 'turn': 'a'}, demo: {'by': 'a', 'from': 56, 'to': 49}),
     TutorialStep(say: MessageKey.halmaT2, setup: {'a': [56, 49], 'b': [63], 'corner': 4, 'size': 8, 'turn': 'a'}, expect: {'by': 'a', 'from': 56, 'to': 42}, highlight: 'legal'),

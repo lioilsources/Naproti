@@ -1,0 +1,20 @@
+# Člověče, nezlob se tutorial (NAPROTI_PLAN 8.1, specs/games/clovece.md "Průvodce"). Progress of each figure from its
+# own start: −1 home, 0–39 track, 40–43 goal; B's track is shifted by 20 (B at 28 stands on A's 8).
+# `roll` is the number already thrown. setup: a, b, roll, turn; demo/expect: by, piece. `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: clovece_t1               # A six! A figure leaves home for the start.
+    setup: {a: [-1, -1, -1, -1], b: [-1, -1, -1, -1], roll: 6, turn: a}
+    demo: {by: a, piece: 0}
+  - say: clovece_t2               # Your turn: tap the figure, it walks as many fields as you threw.
+    setup: {a: [0, -1, -1, -1], b: [-1, -1, -1, -1], roll: 4, turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: clovece_t3               # Land on the other player's figure and it goes back home!
+    setup: {a: [3, 12, -1, -1], b: [28, -1, -1, -1], roll: 5, turn: a}
+    expect: {by: a, piece: 0}
+    highlight: legal
+  - say: clovece_t4               # After the round your figure goes into the goal. All of them there and you win!
+    setup: {a: [38, 20, 40, -1], b: [5, -1, -1, -1], roll: 4, turn: a}
+    expect: {by: a, piece: 0}
+    highlight: legal
