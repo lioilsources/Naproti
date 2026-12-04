@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        plechovky = TuningGamesPlechovky._(r.sub('plechovky'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesPlechovky plechovky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'plechovky': plechovky.toJson(),
       };
 }
 
@@ -3183,5 +3187,184 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesPlechovky {
+  TuningGamesPlechovky._(_R r)
+      : fieldW = r.i('field_w'),
+        fieldH = r.i('field_h'),
+        throwY = r.i('throw_y'),
+        laneX = r.il('lane_x'),
+        shelf = r.il('shelf'),
+        canX = r.i('can_x'),
+        canY = r.i('can_y'),
+        canR = r.i('can_r'),
+        ballR = r.i('ball_r'),
+        ballM = r.i('ball_m'),
+        canM = r.i('can_m'),
+        eBody = r.i('e_body'),
+        maxSpeed = r.i('max_speed'),
+        ballDec = r.i('ball_dec'),
+        canDec = r.i('can_dec'),
+        topple = r.i('topple'),
+        maxSteps = r.i('max_steps'),
+        maxAngle = r.i('max_angle'),
+        balls = r.i('balls'),
+        rounds = r.i('rounds'),
+        clearBonus = r.il('clear_bonus'),
+        starPoints = r.il('star_points'),
+        aiTries = r.il('ai_tries'),
+        aiAngleScatter = r.il('ai_angle_scatter'),
+        aiXScatter = r.il('ai_x_scatter'),
+        aiPower = r.il('ai_power'),
+        aiPowerScatter = r.il('ai_power_scatter'),
+        sampleX = r.il('sample_x'),
+        sampleAngles = r.il('sample_angles'),
+        samplePowers = r.il('sample_powers'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        tableAspect = r.d('table_aspect'),
+        throwZone = r.d('throw_zone'),
+        dragFullShare = r.d('drag_full_share'),
+        holdMs = r.i('hold_ms'),
+        toastMs = r.i('toast_ms');
+
+  /// specs/games/plechovky.md; lengths in u (abstract units of the field), the thrower's edge at y = 0
+  int fieldW;
+
+  int fieldH;
+
+  /// the ball starts on this line
+  int throwY;
+
+  /// where along the thrower's edge the ball may start
+  List<int> laneX;
+
+  /// x0, y0, x1, y1; a can whose centre leaves it is off the shelf
+  List<int> shelf;
+
+  /// centre of the pyramid
+  int canX;
+
+  /// the base row
+  int canY;
+
+  int canR;
+
+  int ballR;
+
+  int ballM;
+
+  int canM;
+
+  /// restitution per mille
+  int eBody;
+
+  /// u per step at power 100
+  int maxSpeed;
+
+  int ballDec;
+
+  int canDec;
+
+  /// a can pushed this far from its place has fallen
+  int topple;
+
+  int maxSteps;
+
+  /// degrees either side of straight ahead
+  int maxAngle;
+
+  /// per turn
+  int balls;
+
+  /// turns of each seat
+  int rounds;
+
+  /// added when all six are down after 1, 2, 3 balls
+  List<int> clearBonus;
+
+  /// seat A's points for 3 and 2 stars after a win
+  List<int> starPoints;
+
+  /// throws the guide simulates by level 1-5, the best one is thrown
+  List<int> aiTries;
+
+  /// degrees
+  List<int> aiAngleScatter;
+
+  /// u, the aim point slips sideways
+  List<int> aiXScatter;
+
+  List<int> aiPower;
+
+  List<int> aiPowerScatter;
+
+  /// legalActions sample (soak)
+  List<int> sampleX;
+
+  List<int> sampleAngles;
+
+  List<int> samplePowers;
+
+  /// UI
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  /// UI: width / height of the table
+  double tableAspect;
+
+  /// UI: share of the court at the thrower's edge where a swipe starts
+  double throwZone;
+
+  /// UI: swipe of this share of the court height = power 100
+  double dragFullShare;
+
+  /// UI: the cans stay down this long before the next turn
+  int holdMs;
+
+  /// UI
+  int toastMs;
+
+  Map<String, Object> toJson() => {
+        'field_w': fieldW,
+        'field_h': fieldH,
+        'throw_y': throwY,
+        'lane_x': laneX,
+        'shelf': shelf,
+        'can_x': canX,
+        'can_y': canY,
+        'can_r': canR,
+        'ball_r': ballR,
+        'ball_m': ballM,
+        'can_m': canM,
+        'e_body': eBody,
+        'max_speed': maxSpeed,
+        'ball_dec': ballDec,
+        'can_dec': canDec,
+        'topple': topple,
+        'max_steps': maxSteps,
+        'max_angle': maxAngle,
+        'balls': balls,
+        'rounds': rounds,
+        'clear_bonus': clearBonus,
+        'star_points': starPoints,
+        'ai_tries': aiTries,
+        'ai_angle_scatter': aiAngleScatter,
+        'ai_x_scatter': aiXScatter,
+        'ai_power': aiPower,
+        'ai_power_scatter': aiPowerScatter,
+        'sample_x': sampleX,
+        'sample_angles': sampleAngles,
+        'sample_powers': samplePowers,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'table_aspect': tableAspect,
+        'throw_zone': throwZone,
+        'drag_full_share': dragFullShare,
+        'hold_ms': holdMs,
+        'toast_ms': toastMs,
       };
 }

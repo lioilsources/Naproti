@@ -587,3 +587,42 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  plechovky:
+    # specs/games/plechovky.md; lengths in u (abstract units of the field), the thrower's edge at y = 0
+    field_w: 60000
+    field_h: 100000
+    throw_y: 8000 # the ball starts on this line
+    lane_x: [12000, 48000] # where along the thrower's edge the ball may start
+    shelf: [15000, 78000, 45000, 94000] # x0, y0, x1, y1; a can whose centre leaves it is off the shelf
+    can_x: 30000 # centre of the pyramid
+    can_y: 82000 # the base row
+    can_r: 2600
+    ball_r: 2000
+    ball_m: 3
+    can_m: 1
+    e_body: 500 # restitution per mille
+    max_speed: 1500 # u per step at power 100
+    ball_dec: 2
+    can_dec: 45
+    topple: 1300 # a can pushed this far from its place has fallen
+    max_steps: 400
+    max_angle: 25 # degrees either side of straight ahead
+    balls: 3 # per turn
+    rounds: 5 # turns of each seat
+    clear_bonus: [3, 1, 0] # added when all six are down after 1, 2, 3 balls
+    star_points: [30, 20] # seat A's points for 3 and 2 stars after a win
+    ai_tries: [1, 1, 2, 4, 6] # throws the guide simulates by level 1-5, the best one is thrown
+    ai_angle_scatter: [7, 5, 3, 2, 1] # degrees
+    ai_x_scatter: [6000, 4000, 3000, 2500, 2500] # u, the aim point slips sideways
+    ai_power: [55, 65, 75, 85, 90]
+    ai_power_scatter: [25, 18, 12, 8, 4]
+    sample_x: [20000, 30000, 40000] # legalActions sample (soak)
+    sample_angles: [-10, 0, 10]
+    sample_powers: [40, 85]
+    steps_per_frame: 3 # UI
+    time_cap_s: 420
+    table_aspect: 0.6 # UI: width / height of the table
+    throw_zone: 0.3 # UI: share of the court at the thrower's edge where a swipe starts
+    drag_full_share: 0.45 # UI: swipe of this share of the court height = power 100
+    hold_ms: 900 # UI: the cans stay down this long before the next turn
+    toast_ms: 1500 # UI

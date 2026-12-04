@@ -252,5 +252,11 @@
   "minigolfAim": "Put a finger on your ball, pull back and let go.",
   "minigolfWater": "Splash! One extra stroke.",
   "minigolfHoled": "In the hole!",
-  "minigolfPicked": "Too many strokes, the ball is picked up."
+  "minigolfPicked": "Too many strokes, the ball is picked up.",
+  "plechovkyAim": "Swipe from your edge towards the cans.",
+  "plechovkyRound": "Round {n} of {of} · ball {b} of {balls}",
+  "plechovkyDown": "Knocked down: {n}",
+  "plechovkyMiss": "Missed.",
+  "plechovkyClear": "All down! +{bonus}",
+  "plechovkyPoints": "Points this round: {p}"
 }

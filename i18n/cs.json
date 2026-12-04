@@ -252,5 +252,11 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "plechovkyAim": "Švihni prstem od své hrany k plechovkám.",
+  "plechovkyRound": "Kolo {n} z {of} · míček {b} z {balls}",
+  "plechovkyDown": "Shozeno: {n}",
+  "plechovkyMiss": "Vedle.",
+  "plechovkyClear": "Všechny dole! +{bonus}",
+  "plechovkyPoints": "Body za kolo: {p}"
 }
