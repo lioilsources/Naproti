@@ -27,6 +27,13 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'domino': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.dominoT1, setup: {'a': [[1, 3], [2, 5], [0, 0], [4, 4]], 'b': [[4, 6], [2, 2], [1, 5]], 'boneyard': [[0, 1], [5, 6]], 'line': [[3, 4]], 'turn': 'b'}, demo: {'by': 'b', 'end': 'r', 'op': 'play', 'tile': [4, 6]}),
+    TutorialStep(say: MessageKey.dominoT2, expect: {'by': 'a', 'op': 'play'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.dominoT3, setup: {'a': [[0, 0], [1, 1]], 'b': [[3, 3], [5, 6]], 'boneyard': [[2, 4], [5, 5]], 'line': [[3, 4]], 'turn': 'a'}, expect: {'by': 'a', 'op': 'draw'}),
+    TutorialStep(say: MessageKey.dominoT4, expect: {'by': 'a', 'op': 'play', 'tile': [2, 4]}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.dominoT5),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),

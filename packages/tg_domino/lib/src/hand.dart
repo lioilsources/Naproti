@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -12,10 +13,17 @@ const dominoAspect = 0.5;
 
 /// Paints hand tile [id] (−1 = back) upright in [r] (a card rect of `PeekHand` or a slot of [OpenHand]).
 /// In a `PeekHand` card of [cardAspect] the tile keeps its share of the card width, which narrows while flipping.
-void paintHandTile(DominoPainter painter, Canvas canvas, Rect r, int id, {double? cardAspect}) {
+/// [glow] > 0 lights the tile up gently ("Fér hra", 8.4 cards: a playable tile of the helped seat).
+void paintHandTile(DominoPainter painter, Canvas canvas, Rect r, int id, {double? cardAspect, double glow = 0}) {
   final h = r.height;
   final w = cardAspect == null ? math.min(r.width, h * dominoAspect) : r.width * dominoAspect / cardAspect;
   final t = Rect.fromCenter(center: r.center, width: w, height: h);
+  if (glow > 0 && id >= 0) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(t.inflate(w * 0.12), Radius.circular(w * 0.2)),
+      Paint()..color = const Color(Tokens.colorBoardHighlight).withValues(alpha: glow),
+    );
+  }
   if (id < 0) {
     painter.back(canvas, t);
     return;
@@ -34,6 +42,8 @@ class OpenHand extends StatelessWidget {
     required this.painter,
     this.selected,
     this.onTap,
+    this.glow = const {},
+    this.glowAlpha = 0,
   });
 
   final Seat seat;
@@ -41,6 +51,10 @@ class OpenHand extends StatelessWidget {
   final DominoPainter painter;
   final int? selected;
   final ValueChanged<int>? onTap;
+
+  /// Indices that glow with [glowAlpha] ("Fér hra").
+  final Set<int> glow;
+  final double glowAlpha;
 
   static Rect slot(Size size, int count, int i, {bool lifted = false}) {
     final h = size.height * 0.7;
@@ -81,7 +95,13 @@ class _OpenHandPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     for (var i = 0; i < h.tiles.length; i++) {
-      paintHandTile(h.painter, canvas, OpenHand.slot(size, h.tiles.length, i, lifted: i == h.selected), h.tiles[i]);
+      paintHandTile(
+        h.painter,
+        canvas,
+        OpenHand.slot(size, h.tiles.length, i, lifted: i == h.selected),
+        h.tiles[i],
+        glow: h.glow.contains(i) ? h.glowAlpha : 0,
+      );
     }
   }
 

@@ -549,5 +549,18 @@
   "placacka_comment_mismatched_2": "Too soon! Look carefully.",
   "placacka_comment_mismatched_3": "A slap on nothing, a card gone.",
   "placacka_comment_won_1": "All the cards in one hand!",
-  "placacka_comment_won_2": "Slap, slap, victory!"
+  "placacka_comment_won_2": "Slap, slap, victory!",
+  "domino_t1": "Tiles go on the ends of the snake. The numbers must meet.",
+  "domino_t2": "Your turn. Hold your hand, peek and play a tile with the same number.",
+  "domino_t3": "Nothing fits? You draw a tile from the pile.",
+  "domino_t4": "Now it fits! Play it.",
+  "domino_t5": "The first one out of tiles wins the round.",
+  "domino_comment_matched_1": "That fits nicely!",
+  "domino_comment_matched_2": "The snake grew a little more.",
+  "domino_comment_missed_draw_1": "Nothing fits? Draw one then.",
+  "domino_comment_missed_draw_2": "Digging in the pile…",
+  "domino_comment_blocked_1": "The snake is closed, nobody can go on.",
+  "domino_comment_nearWin_1": "Last tile in hand!",
+  "domino_comment_nearWin_2": "Just one tile left!",
+  "domino_comment_won_1": "Domino done! What a snake."
 }
