@@ -41,3 +41,7 @@ draw:
 missed:             # Hadi a žebříky: a snake slid the figure down
   actor:          {clip: sad, bubble: sweat}
   priority: 6
+comeback:           # Přetahovaná: the side that was far behind takes the lead
+  team_of_actor:  {clip: cheer, bubble: star, max: 2}
+  team_of_victim: {bubble: sweat, max: 1}
+  priority: 6

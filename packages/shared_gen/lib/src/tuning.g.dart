@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        pretahovana = TuningGamesPretahovana._(r.sub('pretahovana'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesPretahovana pretahovana;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'pretahovana': pretahovana.toJson(),
       };
 }
 
@@ -3234,5 +3238,100 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesPretahovana {
+  TuningGamesPretahovana._(_R r)
+      : goal = r.i('goal'),
+        tickHz = r.i('tick_hz'),
+        windowTicks = r.i('window_ticks'),
+        cap = r.i('cap'),
+        gameTicks = r.i('game_ticks'),
+        nearPct = r.i('near_pct'),
+        comebackPct = r.i('comeback_pct'),
+        starPct = r.i('star_pct'),
+        pull = r.il('pull'),
+        aiTapsPerS = r.dl('ai_taps_per_s'),
+        aiJitterPct = r.i('ai_jitter_pct'),
+        timeCapS = r.i('time_cap_s'),
+        tableAspect = r.d('table_aspect'),
+        teamSize = r.i('team_size'),
+        lineShare = r.d('line_share'),
+        figureShare = r.d('figure_share'),
+        ropeEase = r.d('rope_ease'),
+        strain = r.d('strain');
+
+  /// net pulls from the centre to a seat's line (specs/games/pretahovana.md)
+  int goal;
+
+  int tickHz;
+
+  /// taps are settled every 0.2 s
+  int windowTicks;
+
+  /// taps counted per seat and window (10 per second); faster drumming adds nothing
+  int cap;
+
+  /// 30 s, then the closer side wins
+  int gameTicks;
+
+  /// rope this far towards a line raises nearWin
+  int nearPct;
+
+  /// a seat this far behind that takes the lead raises comeback
+  int comebackPct;
+
+  /// a win on time with the rope this far gives 2 stars; over the line 3
+  int starPct;
+
+  /// pull strength per counted tap of seats A and B (handicap later)
+  List<int> pull;
+
+  /// guide tapping rate per level 1..5
+  List<double> aiTapsPerS;
+
+  /// plus or minus around the guide's tap interval
+  int aiJitterPct;
+
+  int timeCapS;
+
+  /// table width / height (UI only)
+  double tableAspect;
+
+  /// figures per team on the rope (UI only)
+  int teamSize;
+
+  /// centre to a line, share of the table height (UI only)
+  double lineShare;
+
+  /// figure height, share of the table height (UI only)
+  double figureShare;
+
+  /// the drawn rope follows the rules' rope by this share per frame (UI only)
+  double ropeEase;
+
+  /// sway in radians of a figure pulling at full rate (UI only)
+  double strain;
+
+  Map<String, Object> toJson() => {
+        'goal': goal,
+        'tick_hz': tickHz,
+        'window_ticks': windowTicks,
+        'cap': cap,
+        'game_ticks': gameTicks,
+        'near_pct': nearPct,
+        'comeback_pct': comebackPct,
+        'star_pct': starPct,
+        'pull': pull,
+        'ai_taps_per_s': aiTapsPerS,
+        'ai_jitter_pct': aiJitterPct,
+        'time_cap_s': timeCapS,
+        'table_aspect': tableAspect,
+        'team_size': teamSize,
+        'line_share': lineShare,
+        'figure_share': figureShare,
+        'rope_ease': ropeEase,
+        'strain': strain,
       };
 }

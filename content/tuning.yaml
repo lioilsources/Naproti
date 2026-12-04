@@ -598,3 +598,22 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  pretahovana:
+    goal: 24 # net pulls from the centre to a seat's line (specs/games/pretahovana.md)
+    tick_hz: 20
+    window_ticks: 4 # taps are settled every 0.2 s
+    cap: 2 # taps counted per seat and window (10 per second); faster drumming adds nothing
+    game_ticks: 600 # 30 s, then the closer side wins
+    near_pct: 75 # rope this far towards a line raises nearWin
+    comeback_pct: 50 # a seat this far behind that takes the lead raises comeback
+    star_pct: 50 # a win on time with the rope this far gives 2 stars; over the line 3
+    pull: [1, 1] # pull strength per counted tap of seats A and B (handicap later)
+    ai_taps_per_s: [2.5, 3.5, 4.5, 5.5, 6.5] # guide tapping rate per level 1..5
+    ai_jitter_pct: 25 # plus or minus around the guide's tap interval
+    time_cap_s: 60
+    table_aspect: 0.55 # table width / height (UI only)
+    team_size: 3 # figures per team on the rope (UI only)
+    line_share: 0.16 # centre to a line, share of the table height (UI only)
+    figure_share: 0.085 # figure height, share of the table height (UI only)
+    rope_ease: 0.2 # the drawn rope follows the rules' rope by this share per frame (UI only)
+    strain: 0.12 # sway in radians of a figure pulling at full rate (UI only)

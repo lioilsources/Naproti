@@ -47,6 +47,10 @@ const reactionTable = <String, ReactionRow>{
     'team_of_victim': ReactionSpec(bubble: 'sweat', max: 1),
     'victim': ReactionSpec(clip: 'sad', then: 'poof'),
   }),
+  'comeback': ReactionRow(6, {
+    'team_of_actor': ReactionSpec(clip: 'cheer', bubble: 'star', max: 2),
+    'team_of_victim': ReactionSpec(bubble: 'sweat', max: 1),
+  }),
   'draw': ReactionRow(9, {
     'team_of_actor': ReactionSpec(clip: 'wave'),
     'team_of_victim': ReactionSpec(clip: 'wave'),
