@@ -103,6 +103,29 @@ items:
   - {id: M2-A2, milestone: M2, name: "vektory všech 15 her projdou", size: S, status: hotovo,
      started: 2026-12-04T03:38, done: 2026-12-04T04:26, evidence: "naproti vectors check; vectors_test v každém tg_*; naproti soak --seeds 50 na 17 hrách"}
 
+  # ---------- M3 – Karty a kostky (scope), plans/M3_KARTY.md
+  - {id: M3-S1, milestone: M3, name: "převzetí z GTT: prsi, prase, desetitisic", size: S, status: hotovo,
+     started: 2026-12-04T04:37, done: 2026-12-04T04:40, evidence: "VENDORED.md (GTT 967a592); gtt_rules_test.dart v tg_prsi, tg_prase, tg_desetitisic"}
+  - {id: M3-S2, milestone: M3, name: "PeekHand a PeekCup (kukátko 4.4)", size: M, status: todo}
+  - {id: M3-S3, milestone: M3, name: "postreh: Postřeh (nová)", size: M, status: todo}
+  - {id: M3-S4, milestone: M3, name: "prebijena: Přebíjená (nová)", size: S, status: todo}
+  - {id: M3-S5, milestone: M3, name: "prsi: Prší (převzato)", size: M, status: todo}
+  - {id: M3-S6, milestone: M3, name: "petr: Černý Petr (nová)", size: M, status: todo}
+  - {id: M3-S7, milestone: M3, name: "kvarteto: Kvarteto (nová)", size: M, status: todo}
+  - {id: M3-S8, milestone: M3, name: "rychlik: Rychlík (nová)", size: M, status: todo}
+  - {id: M3-S9, milestone: M3, name: "placacka: Plácačka (nová)", size: S, status: todo}
+  - {id: M3-S10, milestone: M3, name: "domino: Domino (nová)", size: M, status: todo}
+  - {id: M3-S11, milestone: M3, name: "machacek: Macháček (nová)", size: M, status: todo}
+  - {id: M3-S12, milestone: M3, name: "prase: Prase (převzato)", size: S, status: todo}
+  - {id: M3-S13, milestone: M3, name: "desetitisic: Desetitisíc (převzato)", size: S, status: todo}
+  - {id: M3-S14, milestone: M3, name: "trefa: Trefa (nová, vlastní)", size: M, status: todo}
+  - {id: M3-S15, milestone: M3, name: "sneci: Závod šneků (nová)", size: S, status: todo}
+  - {id: M3-S16, milestone: M3, name: "krabicka: Zavři krabičku (nová)", size: S, status: todo}
+  # ---------- M3 – Karty a kostky (acceptance)
+  - {id: M3-A1, milestone: M3, name: "16 her č. 16–31 naproti, solo i loutky", size: M, status: todo}
+  - {id: M3-A2, milestone: M3, name: "skrytá informace jen přes view; kukátko nic neukáže soupeři", size: S, status: todo}
+  - {id: M3-A3, milestone: M3, name: "vektory všech her projdou, soak bez chyb", size: S, status: todo}
+
 counters:
   tests: {total: 382, passing: 382, measured: 2026-12-04T04:32}
   fps:

@@ -130,25 +130,18 @@ games:
     fast_moves: 15 # a win within this many player moves = 3 stars
     time_cap_s: 480
     ai_think_s: 0.5
-    size_phone: 9 # board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
-    size_junior: 3 # junior variant: 3 × 3 ...
-    line_junior: 3 # ... and three in a row wins
   ctyri:
     ai_depth: [1, 2, 3, 5, 7] # negamax plies per AI level 1..5
     ai_error_pct: [35, 20, 10, 5, 0]
     fast_moves: 12
     time_cap_s: 300
     ai_think_s: 0.5
-    slide_s: 0.4 # a dropped disc slides across the grid (UI)
   reversi:
     ai_depth: [1, 2, 3, 4, 5]
     ai_error_pct: [35, 20, 10, 5, 0]
     star3_margin: 20 # win by this many discs = 3 stars
     time_cap_s: 480
     ai_think_s: 0.5
-    flip_ms: 320 # one disc turning over (UI)
-    flip_stagger_ms: 60 # delay per cell of distance from the placed disc
-    pass_ms: 1400 # the "no move" notice before the pass is played
   sirky:
     start: 15
     min_start: 12
@@ -158,9 +151,6 @@ games:
     ai_error_pct: [60, 45, 30, 15, 0] # per AI level 1..5
     time_cap_s: 300
     ai_think_s: 0.7 # pause before the opponent's move (UI only)
-    aspect: 0.8 # table width / height (UI only)
-    take_ms: 450 # taken matches slide to the taker's edge (UI only)
-    round_pause_ms: 900 # empty table before the next round is laid out (UI only)
   mankala:
     stones: 4 # stones per pit at the start (specs/games/mankala.md)
     stones_junior: 3 # junior variant
@@ -227,3 +217,25 @@ games:
     time_cap_s: 600 # then the lower pip count wins
     move_ms: 320 # a checker slides (UI only)
     pass_ms: 1400 # the "no move" notice before the turn passes on (UI only)
+  prsi:
+    hand: 4
+    rounds_to_win: 3
+    ai_error_pct: [40, 25, 12, 5, 0]
+    time_cap_s: 360
+    ai_think_s: 0.7
+  prase:
+    target: 100
+    max_rounds: 15
+    ai_hold_at: [10, 15, 18, 20, 20]
+    ai_error_pct: [35, 20, 10, 5, 0]
+    star_margins: [40, 15]
+    time_cap_s: 300
+    ai_think_s: 0.6
+  desetitisic:
+    target: 5000
+    max_rounds: 10
+    ai_bank_at: [250, 300, 350, 400, 450]
+    ai_error_pct: [40, 25, 10, 5, 0]
+    star_margins: [1500, 500] # lead for 3 and 2 stars
+    time_cap_s: 420
+    ai_think_s: 0.8

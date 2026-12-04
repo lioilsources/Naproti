@@ -483,7 +483,10 @@ class TuningGames {
         clovece = TuningGamesClovece._(r.sub('clovece')),
         zebriky = TuningGamesZebriky._(r.sub('zebriky')),
         tecky = TuningGamesTecky._(r.sub('tecky')),
-        vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby'));
+        vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
+        prsi = TuningGamesPrsi._(r.sub('prsi')),
+        prase = TuningGamesPrase._(r.sub('prase')),
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
 
   final TuningGamesDama dama;
 
@@ -521,6 +524,12 @@ class TuningGames {
 
   final TuningGamesVrhcaby vrhcaby;
 
+  final TuningGamesPrsi prsi;
+
+  final TuningGamesPrase prase;
+
+  final TuningGamesDesetitisic desetitisic;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -540,6 +549,9 @@ class TuningGames {
         'zebriky': zebriky.toJson(),
         'tecky': tecky.toJson(),
         'vrhcaby': vrhcaby.toJson(),
+        'prsi': prsi.toJson(),
+        'prase': prase.toJson(),
+        'desetitisic': desetitisic.toJson(),
       };
 }
 
@@ -879,10 +891,7 @@ class TuningGamesPiskvorky {
         defensePct = r.il('defense_pct'),
         fastMoves = r.i('fast_moves'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s'),
-        sizePhone = r.i('size_phone'),
-        sizeJunior = r.i('size_junior'),
-        lineJunior = r.i('line_junior');
+        aiThinkS = r.d('ai_think_s');
 
   int size;
 
@@ -898,15 +907,6 @@ class TuningGamesPiskvorky {
 
   double aiThinkS;
 
-  /// board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
-  int sizePhone;
-
-  /// junior variant: 3 × 3 ...
-  int sizeJunior;
-
-  /// ... and three in a row wins
-  int lineJunior;
-
   Map<String, Object> toJson() => {
         'size': size,
         'ai_error_pct': aiErrorPct,
@@ -914,9 +914,6 @@ class TuningGamesPiskvorky {
         'fast_moves': fastMoves,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
-        'size_phone': sizePhone,
-        'size_junior': sizeJunior,
-        'line_junior': lineJunior,
       };
 }
 
@@ -926,8 +923,7 @@ class TuningGamesCtyri {
         aiErrorPct = r.il('ai_error_pct'),
         fastMoves = r.i('fast_moves'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s'),
-        slideS = r.d('slide_s');
+        aiThinkS = r.d('ai_think_s');
 
   /// negamax plies per AI level 1..5
   List<int> aiDepth;
@@ -940,16 +936,12 @@ class TuningGamesCtyri {
 
   double aiThinkS;
 
-  /// a dropped disc slides across the grid (UI)
-  double slideS;
-
   Map<String, Object> toJson() => {
         'ai_depth': aiDepth,
         'ai_error_pct': aiErrorPct,
         'fast_moves': fastMoves,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
-        'slide_s': slideS,
       };
 }
 
@@ -959,10 +951,7 @@ class TuningGamesReversi {
         aiErrorPct = r.il('ai_error_pct'),
         star3Margin = r.i('star3_margin'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s'),
-        flipMs = r.i('flip_ms'),
-        flipStaggerMs = r.i('flip_stagger_ms'),
-        passMs = r.i('pass_ms');
+        aiThinkS = r.d('ai_think_s');
 
   List<int> aiDepth;
 
@@ -975,24 +964,12 @@ class TuningGamesReversi {
 
   double aiThinkS;
 
-  /// one disc turning over (UI)
-  int flipMs;
-
-  /// delay per cell of distance from the placed disc
-  int flipStaggerMs;
-
-  /// the "no move" notice before the pass is played
-  int passMs;
-
   Map<String, Object> toJson() => {
         'ai_depth': aiDepth,
         'ai_error_pct': aiErrorPct,
         'star3_margin': star3Margin,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
-        'flip_ms': flipMs,
-        'flip_stagger_ms': flipStaggerMs,
-        'pass_ms': passMs,
       };
 }
 
@@ -1005,10 +982,7 @@ class TuningGamesSirky {
         roundsToWin = r.i('rounds_to_win'),
         aiErrorPct = r.il('ai_error_pct'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s'),
-        aspect = r.d('aspect'),
-        takeMs = r.i('take_ms'),
-        roundPauseMs = r.i('round_pause_ms');
+        aiThinkS = r.d('ai_think_s');
 
   int start;
 
@@ -1028,15 +1002,6 @@ class TuningGamesSirky {
   /// pause before the opponent's move (UI only)
   double aiThinkS;
 
-  /// table width / height (UI only)
-  double aspect;
-
-  /// taken matches slide to the taker's edge (UI only)
-  int takeMs;
-
-  /// empty table before the next round is laid out (UI only)
-  int roundPauseMs;
-
   Map<String, Object> toJson() => {
         'start': start,
         'min_start': minStart,
@@ -1046,9 +1011,6 @@ class TuningGamesSirky {
         'ai_error_pct': aiErrorPct,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
-        'aspect': aspect,
-        'take_ms': takeMs,
-        'round_pause_ms': roundPauseMs,
       };
 }
 
@@ -1374,5 +1336,103 @@ class TuningGamesVrhcaby {
         'time_cap_s': timeCapS,
         'move_ms': moveMs,
         'pass_ms': passMs,
+      };
+}
+
+class TuningGamesPrsi {
+  TuningGamesPrsi._(_R r)
+      : hand = r.i('hand'),
+        roundsToWin = r.i('rounds_to_win'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  int hand;
+
+  int roundsToWin;
+
+  List<int> aiErrorPct;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'hand': hand,
+        'rounds_to_win': roundsToWin,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesPrase {
+  TuningGamesPrase._(_R r)
+      : target = r.i('target'),
+        maxRounds = r.i('max_rounds'),
+        aiHoldAt = r.il('ai_hold_at'),
+        aiErrorPct = r.il('ai_error_pct'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  int target;
+
+  int maxRounds;
+
+  List<int> aiHoldAt;
+
+  List<int> aiErrorPct;
+
+  List<int> starMargins;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'target': target,
+        'max_rounds': maxRounds,
+        'ai_hold_at': aiHoldAt,
+        'ai_error_pct': aiErrorPct,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesDesetitisic {
+  TuningGamesDesetitisic._(_R r)
+      : target = r.i('target'),
+        maxRounds = r.i('max_rounds'),
+        aiBankAt = r.il('ai_bank_at'),
+        aiErrorPct = r.il('ai_error_pct'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  int target;
+
+  int maxRounds;
+
+  List<int> aiBankAt;
+
+  List<int> aiErrorPct;
+
+  /// lead for 3 and 2 stars
+  List<int> starMargins;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'target': target,
+        'max_rounds': maxRounds,
+        'ai_bank_at': aiBankAt,
+        'ai_error_pct': aiErrorPct,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
       };
 }
