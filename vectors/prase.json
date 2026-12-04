@@ -1,6 +1,6 @@
 {
  "module": "prase",
- "specVersion": 2,
+ "specVersion": 3,
  "$comment": "Contract v2 (specs/games/prase.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream (seat A plays the mirrored GTT AI). States, events and results recorded by `naproti vectors record --module prase`.",
  "cases": [
   {
@@ -11404,6 +11404,192 @@
     },
     "stars": 3
    }
+  },
+  {
+   "name": "fair-play-a-one-extra-roll",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80,
+    "extraRollsA": 1
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "fair-play-b-one-extra-roll-then-bank",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80,
+    "extraRollsB": 1
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "hold"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

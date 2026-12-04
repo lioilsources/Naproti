@@ -1,0 +1,18 @@
+# Domino tutorial (NAPROTI_PLAN 8.1, specs/games/domino.md "Průvodce"). Tiles are pip pairs [x, y]; the player
+# is seat A. setup: a, b (hands), line (left to right, halves matching), boneyard (drawn first to last), turn;
+# demo/expect: by, op (play|draw|pass), tile, end (l|r). `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: domino_t1                # Tiles go on the ends of the snake; the numbers must meet.
+    setup: {a: [[1, 3], [2, 5], [0, 0], [4, 4]], b: [[4, 6], [2, 2], [1, 5]], line: [[3, 4]], boneyard: [[0, 1], [5, 6]], turn: b}
+    demo: {by: b, op: play, tile: [4, 6], end: r}
+  - say: domino_t2                # Your turn: hold your hand, peek, play a tile with the same number.
+    expect: {by: a, op: play}
+    highlight: legal
+  - say: domino_t3                # Nothing fits? You draw a tile.
+    setup: {a: [[0, 0], [1, 1]], b: [[3, 3], [5, 6]], line: [[3, 4]], boneyard: [[2, 4], [5, 5]], turn: a}
+    expect: {by: a, op: draw}
+  - say: domino_t4                # Now it fits. Play it!
+    expect: {by: a, op: play, tile: [2, 4]}
+    highlight: legal
+  - say: domino_t5                # The first with no tiles wins the round.

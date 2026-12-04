@@ -1,0 +1,25 @@
+# Kostkový poker tutorial (NAPROTI_PLAN 8.1, specs/games/kostky.md "Průvodce"). The player is seat A.
+# setup: turn (a|b), dice (five fixed values), rolls (made this turn), seed (the next rolls); demo/expect: by,
+# op (roll|score), keep (held dice indices), cat (0–12: ones … sixes, three, four, full house, small and large
+# straight, poker, chance). `say` is an i18n key and a voice file.
+guide: zajic
+steps:
+  - say: kostky_t1                # The hare rolls all five dice; up to three rolls a turn.
+    setup: {turn: b, seed: 3}
+    demo: {by: b, op: roll, keep: []}
+  - say: kostky_t2                # Your turn: roll!
+    setup: {turn: a, seed: 5}
+    expect: {by: a, op: roll}
+    highlight: legal
+  - say: kostky_t3                # Keep the sixes: tap them, then roll again.
+    setup: {turn: a, dice: [6, 6, 2, 6, 3], rolls: 1, seed: 7}
+    expect: {by: a, op: roll, keep: [0, 1, 3]}
+    highlight: legal
+  - say: kostky_t4                # Write the roll down: three sixes go to the sixes.
+    setup: {turn: a, dice: [6, 6, 6, 2, 3], rolls: 2, seed: 7}
+    expect: {by: a, op: score, cat: 5}
+    highlight: legal
+  - say: kostky_t5                # Five the same is poker: the most points!
+    setup: {turn: a, dice: [4, 4, 4, 4, 4], rolls: 1, seed: 9}
+    expect: {by: a, op: score, cat: 11}
+    highlight: legal

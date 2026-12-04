@@ -1,0 +1,20 @@
+# Prase tutorial (NAPROTI_PLAN 8.1, specs/games/prase.md "Průvodce"). The player is seat A.
+# setup: turn (a|b), a, b (banked points), turnScore, die (on the tray), seed (the next rolls: seed 1 rolls a 4,
+# seed 2 a one); demo/expect: by, op (roll|hold). `say` is an i18n key and a voice file.
+guide: zajic
+steps:
+  - say: prase_t1                 # Roll: the dots add to this turn's gain.
+    setup: {turn: a, seed: 1}
+    expect: {by: a, op: roll}
+    highlight: legal
+  - say: prase_t2                 # Write the points down so you keep them.
+    setup: {turn: a, turnScore: 9, die: 5, seed: 1}
+    expect: {by: a, op: hold}
+    highlight: legal
+  - say: prase_t3                 # Watch out for the one: the turn's gain is lost.
+    setup: {turn: b, b: 20, turnScore: 12, die: 6, seed: 2}
+    demo: {by: b, op: roll}
+  - say: prase_t4                 # The first to the end of the track wins. Write it down!
+    setup: {turn: a, a: 92, b: 60, turnScore: 10, die: 4, seed: 1}
+    expect: {by: a, op: hold}
+    highlight: legal

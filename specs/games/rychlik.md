@@ -118,6 +118,16 @@ Figurky nejsou; živé obrázky nemají číselné karty (7.5).
 
 ## Průvodce
 
-Lišák (karty). Tutoriál (M5): přilož o jedna víc nebo míň, 10 a 1 jsou sousedé, když nikdo nemůže, stůl otočí.
-Důvody nápovědy: `develop` (řetěz), `block` (soupeř pak na hromádku nemá), `generic`. Handicap (M5, 8.4 cards):
-slabšímu se hratelné karty jemně zvýrazní.
+Lišák (karty, `specs/guides.md`).
+
+- **Tutoriál** (`content/games/rychlik/tutorial.yaml`, `RychlikTutorial`): 5 kroků nad skutečnými pravidly; hráč je
+  sedadlo A, Lišák mluví v zástěře B. 1) ukázka: o jedna víc nebo míň, 2) přilož sám, 3) 10 a 1 jsou sousedé,
+  4) zaseknutý stůl otočí boční karty (ukázka `flip`), 5) zase můžeš, kdo se první zbaví karet, vyhrává. Karty
+  v `setup` jsou hodnoty 1–10 (barva podle místa). Během tutoriálu neběží AI, zaseknutí ani časový strop.
+- **Komentáře** (`comments.yaml`): `streak`, `nearWin`, `blocked.shuffle`, `blocked`, `won`; UI po každém kroku
+  pravidel volá `shellEvents`.
+- Důvody nápovědy: `develop` (řetěz), `block` (soupeř pak na hromádku nemá), `generic`.
+- **Fér hra** (8.4): simultánní karetní hra je druh `postreh` (`handicapKindOf`), ne `cards`. **Silnější** sedadlo
+  vidí každou novou vrchní kartu o `handicap.postreh.delay_ms[e]` později: jeho vyložení do té doby od poslední
+  změny vrchů UI podrží a uplatní až po prodlevě (sedí-li karta pak ještě, jinak zatřese); průvodce jako silnější
+  reaguje o tutéž dobu později. Pravidla ani vektory se nemění (rozhoduje jen pořadí akcí, „Souběh“).

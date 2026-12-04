@@ -85,7 +85,7 @@ class _CourtPainter extends CustomPainter {
         final rolling = roll != null && roll.rolled.contains(i);
         final f = rolling ? rollFrame(DieType.d6, st.dice[i], rollT, seed: i + st.round * 5) : null;
         final at = c.dieAt(i) - Offset(0, (f?.lift ?? 0) * c.die * 0.5);
-        final held = (g._held[i] && st.rolls < 3 && roll == null) || (hintKeep?.contains(i) ?? false);
+        final held = (g._held[i] && st.rolls < g._maxRolls && roll == null) || (hintKeep?.contains(i) ?? false);
         g._dice.paint(
           canvas,
           at,

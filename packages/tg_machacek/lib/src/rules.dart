@@ -1,6 +1,6 @@
 import 'package:table_api/table_api.dart';
 
-/// Macháček, specs/games/machacek.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Macháček, specs/games/machacek.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 /// Every claim from lowest to highest (spec "Stav"): 31 … 65, doubles 11 … 66, then 21.
 const machacekOrder = [31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65, 11, 22, 33, 44, 55, 66, 21];
@@ -35,6 +35,8 @@ class MachacekConfig {
     this.aiErrorPct = const [40, 25, 12, 5, 0],
     this.aiBluffPct = const [0, 10, 15, 20, 25],
     this.aiDoubtPermille = const [300, 380, 440, 500, 540],
+    this.extraRollsA = 0,
+    this.extraRollsB = 0,
   });
 
   factory MachacekConfig.fromJson(Map<String, Object?> j) {
@@ -47,10 +49,18 @@ class MachacekConfig {
       aiErrorPct: l('aiErrorPct', d.aiErrorPct),
       aiBluffPct: l('aiBluffPct', d.aiBluffPct),
       aiDoubtPermille: l('aiDoubtPermille', d.aiDoubtPermille),
+      extraRollsA: j['extraRollsA'] as int? ?? 0,
+      extraRollsB: j['extraRollsB'] as int? ?? 0,
     );
   }
 
   final int lives, machacekLoss, starLives;
+
+  /// Extra rolls per held cup of seats A and B ("Fér hra", spec "Config"); 0 without handicap.
+  final int extraRollsA, extraRollsB;
+
+  int extraRolls(Seat s) => s == Seat.a ? extraRollsA : extraRollsB;
+  bool get hasExtraRolls => extraRollsA > 0 || extraRollsB > 0;
   final List<int> aiErrorPct, aiBluffPct, aiDoubtPermille;
 
   Map<String, Object?> toJson() => {
@@ -60,6 +70,8 @@ class MachacekConfig {
     'aiErrorPct': aiErrorPct,
     'aiBluffPct': aiBluffPct,
     'aiDoubtPermille': aiDoubtPermille,
+    if (extraRollsA > 0) 'extraRollsA': extraRollsA,
+    if (extraRollsB > 0) 'extraRollsB': extraRollsB,
   };
 }
 
@@ -77,10 +89,17 @@ class MachacekState {
     required this.turns,
     required this.winner,
     required this.rng,
+    this.rerolls = 0,
   });
 
   final MachacekConfig config;
   final int livesA, livesB;
+
+  /// Extra rolls the holder has used on this cup ("Fér hra"); the cup passing on or a new round clears it.
+  final int rerolls;
+
+  /// The holder may still roll again instead of claiming.
+  bool get canReroll => phase == MachacekPhase.claim && rerolls < config.extraRolls(holder);
 
   /// Who has the cup.
   final Seat holder;
@@ -115,6 +134,7 @@ class MachacekState {
     Seat? Function()? loser,
     Seat? Function()? winner,
     int? rng,
+    int? rerolls,
   }) => MachacekState(
     config: config,
     livesA: livesA ?? this.livesA,
@@ -128,6 +148,7 @@ class MachacekState {
     turns: turns + 1,
     winner: winner == null ? this.winner : winner(),
     rng: rng ?? this.rng,
+    rerolls: rerolls ?? this.rerolls,
   );
 }
 
@@ -182,7 +203,7 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
   @override
   String get id => 'machacek';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -219,6 +240,7 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
       MachacekPhase.roll => [MachacekAction(seat, MachacekOp.roll)],
       MachacekPhase.claim => [
         for (final c in machacekOrder.skip(rankOf(s.claim) + 1)) MachacekAction(seat, MachacekOp.claim, c),
+        if (s.canReroll) MachacekAction(seat, MachacekOp.roll),
       ],
       MachacekPhase.answer => [MachacekAction(seat, MachacekOp.believe), MachacekAction(seat, MachacekOp.doubt)],
       MachacekPhase.over => const [],
@@ -238,6 +260,10 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
         final r = Prng(s.rng);
         final d1 = 1 + r.nextInt(6);
         final d2 = 1 + r.nextInt(6);
+        if (s.phase == MachacekPhase.claim) {
+          // An extra roll ("Fér hra"): new dice under the same cup, the claim to beat stays.
+          return s.copy(roll: codeOf(d1, d2), rng: r.state, rerolls: s.rerolls + 1);
+        }
         final fresh = s.outcome.isNotEmpty;
         return s.copy(
           phase: MachacekPhase.claim,
@@ -251,7 +277,7 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
         return s.copy(phase: MachacekPhase.answer, claim: a.v);
       case MachacekOp.believe:
         if (s.claim == 21) return _lose(s, a.by!, 1, 'gave');
-        return s.copy(holder: a.by, phase: MachacekPhase.roll, roll: 0);
+        return s.copy(holder: a.by, phase: MachacekPhase.roll, roll: 0, rerolls: 0);
       case MachacekOp.doubt:
         final honest = rankOf(s.roll) >= rankOf(s.claim);
         if (honest) return _lose(s, a.by!, s.claim == 21 ? s.config.machacekLoss : 1, 'true');
@@ -273,6 +299,7 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
       outcome: outcome,
       loser: () => seat,
       winner: end ? () => seat.other : null,
+      rerolls: 0,
     );
   }
 
@@ -283,15 +310,25 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
   @override
   MachacekAction aiAction(MachacekState s, Seat seat, int level, Prng ai) {
     if (toMove(s) != seat) throw IllegalAction(id, {'by': seat.id, 'level': level});
-    return decide(view(s, seat), seat, level, ai, s.config);
+    return decide(view(s, seat), seat, level, ai, s.config, reroll: s.canReroll);
   }
 
-  /// The AI's choice from the seat's view only (spec "AI"), so it never sees the other seat's dice.
-  static MachacekAction decide(Map<String, Object?> v, Seat seat, int level, Prng ai, MachacekConfig c) {
+  /// The AI's choice from the seat's view only (spec "AI"), so it never sees the other seat's dice. With an extra
+  /// roll left ([reroll]) a roll that does not beat the claim is rolled again, without using [ai].
+  static MachacekAction decide(
+    Map<String, Object?> v,
+    Seat seat,
+    int level,
+    Prng ai,
+    MachacekConfig c, {
+    bool reroll = false,
+  }) {
     final phase = MachacekPhase.values.byName(v['phase'] as String);
     final claim = v['claim'] as int;
     final err = c.aiErrorPct[level - 1];
     switch (phase) {
+      case MachacekPhase.claim when reroll && rankOf(v['roll'] as int) <= rankOf(claim):
+        return MachacekAction(seat, MachacekOp.roll);
       case MachacekPhase.claim:
         final legal = machacekOrder.skip(rankOf(claim) + 1).toList();
         if (ai.nextInt(100) < err) return MachacekAction(seat, MachacekOp.claim, legal[ai.nextInt(legal.length)]);
@@ -322,7 +359,7 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
     final by = a.by!;
     switch (a.op) {
       case MachacekOp.roll:
-        return [GameEvent(GameEventType.rolled, seat: by)];
+        return [GameEvent(GameEventType.rolled, seat: by, detail: prev.phase == MachacekPhase.claim ? 'again' : '')];
       case MachacekOp.claim:
         return [
           GameEvent(GameEventType.moved, seat: by, detail: '${a.v}'),
@@ -388,5 +425,6 @@ class MachacekRules extends TableRules<MachacekState, MachacekAction, MachacekRe
     'turns': s.turns,
     'winner': s.over ? (s.winner?.id ?? 'draw') : '',
     'rng': s.rng,
+    if (s.config.hasExtraRolls) 'rerolls': s.rerolls,
   };
 }

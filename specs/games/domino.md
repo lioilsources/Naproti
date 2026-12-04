@@ -110,5 +110,15 @@ kartičky (`card_kit`). Barvy `color.domino`.
 
 ## Průvodce
 
-Tutoriál zatím není (kroky: přidrž ruku, přilož kámen, lízni si). Nápověda zvýrazní kámen v ruce a konec hada.
-Handicap (8.4 cards): hratelné kameny se slabšímu jemně zvýrazní — zatím ne.
+Lišák (karty, `specs/guides.md`).
+
+- **Tutoriál** (`content/games/domino/tutorial.yaml`, `DominoTutorial`): 5 kroků nad skutečnými pravidly; hráč je
+  sedadlo A, Lišák mluví v zástěře B. 1) ukázka: Lišák přiloží ke konci hada, 2) přidrž ruku a přilož kámen se
+  stejným číslem, 3) nic nesedí: lízneš si (jako ve hře sám po `auto_ms`), 4) líznutý kámen přilož, 5) kdo se první
+  zbaví kamenů, vyhrává kolo. Kameny v `setup` jsou dvojice ok `[x, y]`. Během tutoriálu nehraje AI.
+- **Komentáře** (`comments.yaml`): `matched`, `missed.draw`, `blocked`, `nearWin`, `won`; UI po každém kroku
+  pravidel volá `shellEvents`.
+- Nápověda zvýrazní kámen v ruce a konec hada.
+- **Fér hra** (8.4 cards): od `e ≥ handicap.cards.highlight_from` se zvýhodněnému na tahu hratelné kameny v ruce
+  jemně podsvítí (`color.board.highlight`, průhlednost `highlight_alpha[e]`): v kukátku jen během odkrytí (líc
+  kreslí hra), v otevřené ruce juniora pořád. Jen UI; pravidla ani vektory se nemění.

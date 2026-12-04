@@ -1,6 +1,6 @@
 {
  "module": "machacek",
- "specVersion": 1,
+ "specVersion": 2,
  "$comment": "specs/games/machacek.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module machacek`.",
  "cases": [
   {
@@ -1861,6 +1861,216 @@
     "stars": 2,
     "turns": 42
    }
+  },
+  {
+   "name": "fair-play-a-rolls-again",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ],
+    "extraRollsA": 1
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 41
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "believe"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "claim",
+      "v": 61
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "believe"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 62
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "doubt"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "fair-play-b-ai-rolls-again",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ],
+    "extraRollsB": 2
+   },
+   "seed": 14,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 65
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "believe"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

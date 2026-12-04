@@ -5,12 +5,14 @@ import 'package:card_kit/card_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -65,6 +67,15 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
   /// A short apron notice per physical seat until a frame time.
   final Map<Seat, ({MessageKey key, double until})> _notice = {};
 
+  /// Frame time of the last flip: "Fér hra" (postřeh) counts the stronger seat's delay from it.
+  double _flipAt = 0;
+
+  /// A slap of the stronger seat waiting for its delay (Fér hra).
+  Timer? _heldSlap;
+
+  TutorialRun<PlacackaState, PlacackaAction>? _tut;
+  bool _tutorialSeen = false;
+
   @override
   void initState() {
     super.initState();
@@ -87,12 +98,74 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
     }, roundSeed);
     resetShell(first: first);
     _next?.cancel();
+    _heldSlap?.cancel();
     _fly = null;
     _take = null;
+    _flipAt = _frame.value;
     _notice.clear();
     _loadSheets();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['placacka']!, PlacackaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
   }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut) return;
+      final prev = tut.state;
+      final a = tut.playDemo();
+      _present(prev, a, tut.state, _rules.events(prev, a, tut.state));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _fly = null;
+      _take = null;
+      _notice.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's try in the tutorial: the expected action plays, anything else changes nothing (8.1).
+  void _tutorialTry(PlacackaAction a) {
+    final tut = _tut!;
+    final prev = tut.state;
+    if (!tut.tryMove(a)) return;
+    _present(prev, a, tut.state, _rules.events(prev, a, tut.state));
+    Future.delayed(const Duration(milliseconds: 900), () => mounted && _tut == tut ? _tutorialNext() : null);
+  }
+
+  /// "Fér hra" (postřeh, specs/table.md 4.9): the stronger physical seat's slap counts this much later.
+  int _delayFor(Seat physSeat) => _s.tuning.handicap.postreh.delayMs[handicapEdge(physSeat.other)];
 
   Future<void> _loadSheets() async {
     final skin = widget.skin;
@@ -109,6 +182,7 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
   void dispose() {
     disposeShell();
     _next?.cancel();
+    _heldSlap?.cancel();
     _noticeTimer?.cancel();
     _ticker.dispose();
     _frame.dispose();
@@ -121,14 +195,14 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
   @override
   void afterMove() {
     _next?.cancel();
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     seesaw.swingTo(null);
     if (!playing) return;
     final guide = _guide;
     final turn = _st.turn;
     final empty = _st.stackOf(turn).isEmpty;
     if (guide != null && (_st.match || turn == guide)) {
-      final ms = _st.match ? _g.aiReactMs[_s.aiLevel - 1] : (empty ? _g.outMs : _g.aiFlipMs);
+      final ms = _st.match ? _g.aiReactMs[_s.aiLevel - 1] + _delayFor(phys(guide)) : (empty ? _g.outMs : _g.aiFlipMs);
       _later(ms, () => _apply(_rules.aiAction(_st, guide, _s.aiLevel, _ai[guide]!)));
     } else if (turn != guide && empty) {
       _later(_g.outMs, () => _apply(PlacackaAction.flip(turn)));
@@ -149,15 +223,24 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
     if (_st.over || (a.by != null && !_rules.legalActions(_st, a.by!).contains(a))) return;
     final prev = _st;
     final next = _rules.apply(prev, a);
+    final events = _rules.events(prev, a, next);
+    _present(prev, a, next, events);
+    shellEvents(events);
+    afterMove();
+  }
+
+  /// Shows a rules step: the flip flies, the pile slides to the taker, sounds and apron notices.
+  void _present(PlacackaState prev, PlacackaAction a, PlacackaState next, List<GameEvent> events) {
     final now = _frame.value;
     setState(() {
       _st = next;
-      for (final e in _rules.events(prev, a, next)) {
+      for (final e in events) {
         final p = e.seat == null ? null : phys(e.seat!);
         switch (e.type) {
           case GameEventType.moved:
             _s.sound.play('flip');
             _fly = (by: e.seat!, t0: now);
+            _flipAt = now;
           case GameEventType.matched:
             _s.sound.play('capture');
             _take = (by: e.seat!, cards: prev.pile, pileBy: prev.pileBy, t0: now);
@@ -174,17 +257,34 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
       _noticeTimer?.cancel();
       _noticeTimer = Timer(Duration(milliseconds: _g.noticeMs + 50), () => mounted ? setState(() {}) : null);
     }
-    afterMove();
   }
 
   void _onTable(SeatPointer p, _PlacackaView view) {
     if (p.phase != PointerPhase.down || !playing || _st.over || isGuide(p.seat)) return;
     final seat = rulesOf(p.seat);
     final r = view.toRules(p.local);
+    if (_tut != null) {
+      if (p.seat != Seat.a || !_tut!.waitsForPlayer) return;
+      if (view.stackZone(seat).contains(r)) {
+        _tutorialTry(PlacackaAction.flip(seat));
+      } else if (view.slapZone.contains(r)) {
+        _tutorialTry(PlacackaAction.slap(seat));
+      }
+      return;
+    }
     if (view.stackZone(seat).contains(r)) {
       if (_st.turn == seat) _apply(PlacackaAction.flip(seat));
     } else if (view.slapZone.contains(r)) {
-      _apply(PlacackaAction.slap(seat));
+      final wait = _flipAt + _delayFor(p.seat) / 1000 - _frame.value;
+      if (wait <= 0) {
+        _apply(PlacackaAction.slap(seat));
+      } else if (_heldSlap?.isActive != true) {
+        // Fér hra: the stronger seat's slap counts only after its delay, and only on the same pile.
+        final at = _st;
+        _heldSlap = Timer(Duration(milliseconds: (wait * 1000).ceil()), () {
+          if (mounted && playing && identical(_st, at)) _apply(PlacackaAction.slap(seat));
+        });
+      }
     }
   }
 
@@ -227,6 +327,20 @@ class _PlacackaGameState extends State<PlacackaGame> with TickerProviderStateMix
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final myTurn = playing && !_st.over && _st.turn == rulesSeat;
     final n = _notice[p];

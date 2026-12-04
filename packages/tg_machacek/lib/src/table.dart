@@ -44,6 +44,12 @@ class MachacekTableLayout {
 
   Rect get rollButton => Rect.fromCenter(center: zone.center, width: zone.height * 0.8, height: zone.height * 0.8);
 
+  /// A small cup in the owner's right corner beside the hearts: roll again instead of claiming ("Fér hra").
+  Rect get rerollButton {
+    final side = math.min(_w * 0.1, _h * 0.09);
+    return Rect.fromCenter(center: Offset(_w * 0.94, livesBand.center.dy), width: side, height: side);
+  }
+
   double get _answerSide => math.min(zone.height * 0.8, zone.width * 0.36);
   Rect get believeButton => Rect.fromCenter(
     center: Offset(zone.left + zone.width * 0.27, zone.center.dy),
@@ -79,6 +85,7 @@ class MachacekScene {
     required this.controls,
     required this.rolling,
     required this.hint,
+    this.reroll = false,
   });
 
   final Map<String, Object?> view;
@@ -94,6 +101,9 @@ class MachacekScene {
   /// Seconds since the cup started shaking, or null.
   final double? rolling;
   final MachacekAction? hint;
+
+  /// The holder to move may roll again ("Fér hra"): the small cup is drawn for [controls].
+  final bool reroll;
 }
 
 class MachacekTablePainter extends CustomPainter {
@@ -141,6 +151,7 @@ class MachacekTablePainter extends CustomPainter {
             final hinted = s.hint?.op == MachacekOp.claim && s.hint?.v == machacekOrder[r];
             put(cell.center, (c) => _cell(c, cell.size, machacekOrder[r], r > over, hinted));
           }
+          if (s.reroll) put(l.rerollButton.center, (c) => _cup(c, l.rerollButton.width, 0));
         case 'answer':
           final b = l.believeButton, d = l.doubtButton;
           put(b.center, (c) => _answer(c, b.width, true, s.hint?.op == MachacekOp.believe));
