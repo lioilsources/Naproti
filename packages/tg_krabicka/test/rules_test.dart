@@ -109,7 +109,9 @@ void main() {
       <int>[],
       [1, 2, 3, 4, 5, 6, 7, 8, 9],
     ]);
-    expect((m.turn, m.score, m.shut), (Seat.b, [3, 5], [1, 0]));
+    expect(m.turn, Seat.b);
+    expect(m.score, [3, 5]);
+    expect(m.shut, [1, 0]);
     expect(types(last, b, m), [GameEventType.moved, GameEventType.scored, GameEventType.turnPassed]);
     expect(rules.events(last, b, m)[1].detail, 'shut');
     expect(() => rules.apply(s, KrabickaAction.shut(Seat.a, const [7, 2])), throwsA(isA<IllegalAction>()));
