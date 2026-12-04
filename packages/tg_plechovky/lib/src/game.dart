@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -12,6 +13,7 @@ import 'package:table_kit/table_kit.dart';
 import 'config.dart';
 import 'rules.dart';
 import 'throw.dart';
+import 'tutorial.dart';
 
 part 'field.dart';
 
@@ -95,13 +97,85 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
 
   void _start({required bool first}) {
     resetShell(first: first);
-    _st = _rules.start(PlechovkyConfig.fromTuning(_g));
+    _st = _rules.init({...plechovkyConfigJson(_g), 'targetScale': _targetScale}, roundSeed);
     _anim = null;
     _aim = null;
     _hint = null;
     _toast = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['plechovky']!, PlechovkyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     _court.value = _courtFor(phys(Seat.a));
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, sport): the helped seat throws a bigger ball (rules `targetScale`, per mille of `ballR`) ...
+  Map<String, int> get _targetScale => {
+    for (final s in Seat.values) s.id: (_s.tuning.handicap.sport.targetScale[handicapEdge(phys(s))] * 1000).round(),
+  };
+
+  /// ... and sees a longer arrow.
+  double _aimScale(Seat rulesSeat) => _s.tuning.handicap.sport.aimScale[handicapEdge(phys(rulesSeat))];
+
+  TutorialRun<PlechovkyState, PlechovkyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// After the tutorial's ball: what comes next (the step's own flow, not the game's).
+  VoidCallback? _tutorialThen;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _aim = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      _tutorialThen = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's ball in the tutorial: played when the step accepts it, otherwise nothing changes (8.1).
+  void _tutorialThrow(PlechovkyAction a) {
+    final tut = _tut!;
+    final before = tut.state;
+    if (!tut.tryMove(a)) {
+      _s.sound.play('flip');
+      return;
+    }
+    _show(before, a, tut.state, then: () => Future.delayed(const Duration(milliseconds: 600), _tutorialNext));
   }
 
   @override
@@ -123,10 +197,12 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
 
   @override
   void afterMove() {
-    if (!mounted || _anim != null || finishIfOver(_st.over)) return;
+    if (!mounted || _anim != null || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
-      _st = _rules.apply(_st, const PlechovkyAction.timeout());
+      final prev = _st;
+      _st = _rules.apply(prev, const PlechovkyAction.timeout());
       widget.onState?.call(_st);
+      shellEvents(_rules.events(prev, const PlechovkyAction.timeout(), _st));
       afterMove();
       return;
     }
@@ -139,13 +215,21 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
 
   void _throw(PlechovkyAction a) {
     final before = _st;
+    final next = _rules.apply(before, a);
+    shellEvents(_rules.events(before, a, next));
+    _show(before, a, next);
+  }
+
+  /// Plays the ball [a] from [before] with the state already [next]; [then] replaces the game flow (tutorial).
+  void _show(PlechovkyState before, PlechovkyAction a, PlechovkyState next, {VoidCallback? then}) {
     final steps = <List<_Pos>>[];
     final out = _rules.simulate(
       before,
       a,
       onStep: (bodies) => steps.add([for (final b in bodies) (x: b.x, y: b.y, on: b.on)]),
     );
-    _st = _rules.apply(before, a);
+    _tutorialThen = then;
+    _st = next;
     widget.onState?.call(_st);
     _s.sound.play('place');
     seesaw.swingTo(null);
@@ -172,6 +256,12 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
     }
     if (shown < a.steps.length + hold) return;
     setState(() => _anim = null);
+    final then = _tutorialThen;
+    if (then != null) {
+      _tutorialThen = null;
+      then();
+      return;
+    }
     afterMove();
   }
 
@@ -206,7 +296,12 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
         if (a == null || a.pointer != p.pointer) return;
         final action = _fromSwipe(f, a.down, at);
         setState(() => _aim = null);
-        if (action != null && _rules.isLegal(_st, _st.turn, action)) _throw(action);
+        if (action == null || !_rules.isLegal(_st, _st.turn, action)) return;
+        if (_tut != null) {
+          if (_tut!.waitsForPlayer) _tutorialThrow(action);
+        } else {
+          _throw(action);
+        }
       case PointerPhase.cancel:
         if (_aim?.pointer == p.pointer) setState(() => _aim = null);
     }
@@ -287,6 +382,20 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final shown = _anim?.before ?? _st;

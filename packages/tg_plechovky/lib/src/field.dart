@@ -140,7 +140,7 @@ class _FieldPainter extends CustomPainter {
       at = v.p(x, c.throwY);
     }
     if (at == null) return;
-    final r = math.max(4.0, v.k * c.ballR);
+    final r = math.max(4.0, v.k * c.ballROf(a?.before.turn ?? g._st.turn));
     final img = g._ballImage;
     canvas.drawCircle(at + Offset(r * 0.25, r * 0.3), r, _fill(Tokens.colorFigureShadow));
     if (img != null) {
@@ -161,9 +161,11 @@ class _FieldPainter extends CustomPainter {
       ..strokeWidth = math.max(2, f.size.width * 0.012)
       ..strokeCap = StrokeCap.round;
     final full = f.size.height * g._g.dragFullShare;
+    // Fér hra (8.4): the helped thrower's arrow is longer (× `aim_scale`).
+    final scale = g._aimScale(g._st.turn);
     void arrow(int x, int deg, int power) {
       final from = v.p(x, c.throwY);
-      final end = from + f.dir(deg) * (full * power / 100);
+      final end = from + f.dir(deg) * (full * power / 100 * scale);
       canvas.drawLine(from, end, paint);
       canvas.drawCircle(end, paint.strokeWidth * 1.6, paint);
     }

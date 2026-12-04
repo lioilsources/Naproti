@@ -1,6 +1,6 @@
 # Šoupaná
 
-**version: 1** · engine `flick` · tahy `turns` (TF) · vektory `vectors/soupana.json`
+**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/soupana.json`
 
 ## Účel
 
@@ -18,12 +18,14 @@ střídá. Zjednodušeno proti curlingu: žádné zametání, žádná ochranná
 
 `content/tuning.yaml` → `games.soupana`; ve vektoru `{rounds, stones, extraEnds, fieldW, fieldH, zoneY, startY,
 stoneR, houseR, maxSpeed, dec, eStone, maxSteps, angleMax, starMargin, aiCandidates, aiScatterAngle,
-aiScatterPower, aiHitPower, sampleAngles, samplePowers}` (default = tuning). Jednotka `u` = 0,01 mm.
+aiScatterPower, aiHitPower, sampleAngles, samplePowers, targetScale}` (default = tuning). Jednotka `u` = 0,01 mm.
 
 - Hřiště `fieldW × fieldH` (36 000 × 64 000 u) souměrné kolem terče v (0, 0); A sedí dole (záporné y).
 - Hrací pás `|y| ≤ zoneY` (20 000); kámen, který skončí mimo pás nebo vyjede z hřiště, jde pryč.
 - Kámen sedadla startuje v `(0, −startY)` u A a `(0, +startY)` u B (27 000), poloměr `stoneR` 1 500.
 - Terč `houseR` 9 000; kroužky `rings` kreslí jen UI.
+- `targetScale: {a, b}` (Fér hra, 8.4): terč pro kameny sedadla v promile `houseR` (chybí = 1000). Dosadí ho UI
+  z `handicap.flick.target_scale`; ve vektorech default 1000.
 - Pouze UI: `rings`, `steps_per_frame`, `time_cap_s`, `drag_full_share`, `drag_min_dp`, `end_show_ms`.
 
 Telefon i tablet stejné hřiště (poměr 9 : 16). Junior varianta není potřeba.
@@ -58,7 +60,7 @@ s `id = thrown` na startu házejícího. `fwd` = +1 u A, −1 u B. Rychlost
 
 Po hodu `thrown += 1`. Po hodu číslo `2 × stones` se kolo boduje:
 
-**Bodování:** kámen je v terči, když `x² + y² ≤ (houseR + stoneR)²`. Sedadlo s nejbližším kamenem v terči získá
+**Bodování:** kámen je v terči, když `x² + y² ≤ (h + stoneR)²`, `h = trunc(houseR × targetScale[sedadlo kamene], 1000)`. Sedadlo s nejbližším kamenem v terči získá
 bod za každý svůj kámen v terči bližší než nejbližší soupeřův v terči (nemá-li soupeř v terči nic, za všechny své
 v terči). Nikdo v terči nebo shodná nejmenší vzdálenost obou → 0 : 0.
 
@@ -116,5 +118,21 @@ L0 kreslí kód: led, kroužky terče, kameny v barvách týmů s úchytem. Svě
 
 ## Průvodce
 
-Tutoriál zatím není. Důvody nápovědy: `capture` (hod vyrazí soupeřův kámen), `score` (po hodu by sedadlo bodovalo),
-jinak `generic`; nápověda ukáže zelenou čáru hodu. Handicap: rozptyl úrovně (`aiScatterAngle`, `aiScatterPower`).
+Bobr (flick). **Tutoriál** `content/games/soupana/tutorial.yaml` (`SoupanaTutorial`, skutečná pravidla): 1) Bobr
+šoupne kámen doprostřed terče, 2) „zkus to“ (jakýkoli hod A), 3) kameny se strkají, bod má nejbližší (ukázka hodu B,
+který postrčí kámen A), 4) soupeřův kámen je v terči: hod A musí skončit v terči (`house: true`). `setup`
+`{a, b: [[x, y]], starter, thrown}` (id podle pořadí hodu, začínající má sudá), `demo {by, angle, power}`. Hod je spojitý:
+`legal` vrací vzorek pravidel, ale `contains` se ptá `isLegal`, takže projde každý skutečný hod dítěte.
+
+**Komentáře** `content/games/soupana/comments.yaml`: `captured`, `scored.end`, `missed`, `won`, `draw`.
+
+Důvody nápovědy: `capture` (hod vyrazí soupeřův kámen), `score` (po hodu by sedadlo bodovalo), jinak `generic`;
+nápověda ukáže zelenou čáru hodu. AI se liší rozptylem úrovně (`aiScatterAngle`, `aiScatterPower`).
+
+**Fér hra** (8.4, `flick`, rozdíl `e = handicapEdge`): zvýhodněný má terč × `target_scale[e]` (`targetScale`, jen pro
+jeho kameny; okraj jeho terče kreslí UI v barvě týmu) a mířicí čáru × `aim_scale[e]` (čára pokračuje za kroužkem
+dojezdu, který zůstává na skutečném místě).
+
+## Změny
+
+- 2: `targetScale` (Fér hra): terč podle sedadla kamene. Nový vektor `fair-play-bigger-target`.

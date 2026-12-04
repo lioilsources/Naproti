@@ -4239,6 +4239,93 @@
      ]
     ]
    }
+  },
+  {
+   "name": "fair-play-bigger-target",
+   "config": {
+    "rounds": 1,
+    "stones": 2,
+    "extraEnds": 1,
+    "fieldW": 36000,
+    "fieldH": 64000,
+    "zoneY": 20000,
+    "startY": 27000,
+    "stoneR": 1500,
+    "houseR": 9000,
+    "maxSpeed": 700,
+    "dec": 3,
+    "eStone": 900,
+    "maxSteps": 4000,
+    "angleMax": 400,
+    "starMargin": 3,
+    "aiCandidates": [
+     4,
+     8,
+     14,
+     20,
+     28
+    ],
+    "aiScatterAngle": [
+     120,
+     70,
+     35,
+     15,
+     4
+    ],
+    "aiScatterPower": [
+     14,
+     9,
+     5,
+     3,
+     1
+    ],
+    "aiHitPower": 18,
+    "sampleAngles": [
+     -200,
+     0,
+     200
+    ],
+    "samplePowers": [
+     45,
+     57,
+     70
+    ],
+    "targetScale": {
+     "a": 1000,
+     "b": 1500
+    }
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "angle": 0,
+      "power": 30
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "angle": 0,
+      "power": 42
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "angle": 0,
+      "power": 30
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "angle": 0,
+      "power": 42
+     }
+    }
+   ]
   }
  ]
 }

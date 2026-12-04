@@ -31,11 +31,14 @@ class PetanqueConfig {
     required this.starOpp,
     required this.sampleAngles,
     required this.samplePowers,
+    this.targetA = 1000,
+    this.targetB = 1000,
   });
 
   factory PetanqueConfig.fromJson(Map<String, Object?> j) {
     int i(String k) => j[k] as int;
     List<int> l(String k) => List.unmodifiable((j[k] as List).cast<int>());
+    final ts = (j['targetScale'] as Map?) ?? const {};
     return PetanqueConfig(
       fieldW: i('fieldW'),
       fieldH: i('fieldH'),
@@ -62,12 +65,19 @@ class PetanqueConfig {
       starOpp: l('starOpp'),
       sampleAngles: l('sampleAngles'),
       samplePowers: l('samplePowers'),
+      targetA: ts['a'] as int? ?? 1000,
+      targetB: ts['b'] as int? ?? 1000,
     );
   }
 
   final int fieldW, fieldH, ballR, ballM, jackR, jackM, startInset, jackJitter, maxSpeed, dec, eBall, eWall;
   final int maxSteps, angleMax, ballsPerSide, target, maxRounds, aiAngleStep, aiPowerStep;
   final List<int> aiBudget, aiAngleScatter, aiPowerScatter, starOpp, sampleAngles, samplePowers;
+
+  /// Fér hra (8.4): how big the jack zone is for each seat's balls, per mille (`targetScale: {a, b}`).
+  final int targetA, targetB;
+
+  int targetOf(Seat seat) => seat == Seat.a ? targetA : targetB;
 
   /// Where [seat]'s ball starts: the middle of its own edge.
   Pt start(Seat seat) => seat == Seat.a ? (x: fieldW ~/ 2, y: startInset) : (x: fieldW ~/ 2, y: fieldH - startInset);
@@ -119,7 +129,26 @@ class PBall {
 /// Squared distance of a ball centre from the jack centre.
 int dist2(PBall b, Pt jack) => (b.x - jack.x) * (b.x - jack.x) + (b.y - jack.y) * (b.y - jack.y);
 
-/// The closest distance² of [seat]'s balls; null when it has none on the field.
+/// The distance of [b] as the scoring sees it (Fér hra): `dist2 · s(other seat)²`, i.e. d²/s(own)² scaled by the
+/// product of both squares, so that a seat with a bigger jack zone counts as closer. Same order and ties as `dist2`
+/// when both scales are equal.
+int scoreDist(PetanqueConfig c, PBall b, Pt jack) {
+  final o = c.targetOf(b.by.other);
+  return dist2(b, jack) * o * o;
+}
+
+/// The closest scoring distance ([scoreDist]) of [seat]'s balls; null when it has none on the field.
+int? bestScore(PetanqueConfig c, List<PBall> balls, Pt jack, Seat seat) {
+  int? m;
+  for (final b in balls) {
+    if (b.by != seat) continue;
+    final d = scoreDist(c, b, jack);
+    if (m == null || d < m) m = d;
+  }
+  return m;
+}
+
+/// The closest distance² of [seat]'s balls; null when it has none on the field (AI, raw distances).
 int? best(List<PBall> balls, Pt jack, Seat seat) {
   int? m;
   for (final b in balls) {
@@ -130,22 +159,22 @@ int? best(List<PBall> balls, Pt jack, Seat seat) {
   return m;
 }
 
-/// The side holding the point (its ball is strictly the closest); null on a tie or an empty field.
-Seat? holder(List<PBall> balls, Pt jack) {
-  final a = best(balls, jack, Seat.a), b = best(balls, jack, Seat.b);
+/// The side holding the point (its ball is strictly the closest by [scoreDist]); null on a tie or an empty field.
+Seat? holder(PetanqueConfig c, List<PBall> balls, Pt jack) {
+  final a = bestScore(c, balls, jack, Seat.a), b = bestScore(c, balls, jack, Seat.b);
   if (a == null) return b == null ? null : Seat.b;
   if (b == null || a < b) return Seat.a;
   return b < a ? Seat.b : null;
 }
 
 /// Indexes of the holder's balls strictly closer than the other side's best (all of them when it has none).
-List<int> pointBalls(List<PBall> balls, Pt jack) {
-  final h = holder(balls, jack);
+List<int> pointBalls(PetanqueConfig c, List<PBall> balls, Pt jack) {
+  final h = holder(c, balls, jack);
   if (h == null) return const [];
-  final other = best(balls, jack, h.other);
+  final other = bestScore(c, balls, jack, h.other);
   return [
     for (var i = 0; i < balls.length; i++)
-      if (balls[i].by == h && (other == null || dist2(balls[i], jack) < other)) i,
+      if (balls[i].by == h && (other == null || scoreDist(c, balls[i], jack) < other)) i,
   ];
 }
 

@@ -2,7 +2,7 @@ import 'package:mg_physics/mg_physics.dart';
 
 import 'config.dart';
 
-/// The throw of specs/games/plechovky.md v1 ("Průběh"): integer angles, the simulation over mg_physics and the
+/// The throw of specs/games/plechovky.md v2 ("Průběh"): integer angles, the simulation over mg_physics and the
 /// fall of the cans. Pure Dart: no Flutter here.
 
 /// One can of the pyramid: where it is and whether it still stands.
@@ -38,17 +38,18 @@ int cosDeg(int deg) => sinDeg(90 + deg);
 typedef ThrowOut = ({List<Can> cans, List<int> down, bool out});
 
 /// Simulates one ball from (x, throwY) into [cans]. [onStep] (UI) sees the bodies after every step: index 0 is
-/// the ball, 1–6 the cans.
+/// the ball, 1–6 the cans. [ballR] is the thrower's ball radius (Fér hra), `c.ballR` by default.
 ThrowOut simulateThrow(
   PlechovkyConfig c,
   List<Can> cans,
   int x,
   int angle,
   int power, {
+  int? ballR,
   void Function(List<Body> bodies)? onStep,
 }) {
   final v = throwVelocity(c, angle, power);
-  final ball = Body(x: x, y: c.throwY, vx: v.vx, vy: v.vy, r: c.ballR, m: c.ballM);
+  final ball = Body(x: x, y: c.throwY, vx: v.vx, vy: v.vy, r: ballR ?? c.ballR, m: c.ballM);
   final bodies = [ball, for (final k in cans) Body(x: k.x, y: k.y, r: c.canR, m: c.canM, on: k.up)];
   final s = c.shelf;
   final world = World(

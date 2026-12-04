@@ -1,6 +1,6 @@
 # Cvrnkací fotbal
 
-**version: 1** · engine `flick` · tahy `turns` (TF) · vektory `vectors/knofliky.json`
+**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/knofliky.json`
 
 ## Účel
 
@@ -17,11 +17,14 @@ bez faulů a bez brankáře; hraje se do 3 gólů.
 
 `content/tuning.yaml` → `games.knofliky`. Ve vektoru `{w, h, buttonR, ballR, buttonM, ballM, goalHalf, goalDepth,
 maxSpeed, buttonDec, ballDec, eBody, eWall, maxSteps, goals, maxFlicks, start, aiBudget, aiPowers, aiScatter,
-aiPowerScatter, samplePowers, starMargins}` (u = 0,01 mm, rychlost v u za krok).
+aiPowerScatter, samplePowers, starMargins, targetScale}` (u = 0,01 mm, rychlost v u za krok).
 
 - Hřiště `w × h` (60 000 × 96 000), branka A na čáře `y = 0` (u hrany A), branka B na `y = h`. Ústí branky
   `|x − w/2| ≤ goalHalf`, za čárou síť hloubky `goalDepth` (víc než poloměr míčku, míň než průměr knoflíku:
   knoflík do sítě nevjede celý).
+- `targetScale` `{a, b}` (promile, chybí = 1000; Fér hra 8.4): branka, na kterou útočí sedadlo X, má ústí
+  `goalHalf · targetScale[X] / 1000` (trunc). Branka u čáry `y = h` (brání B) podle `a`, branka u `y = 0` podle `b`.
+  Stěny ze „Cvrnk“ se staví podle šířky každého ústí zvlášť.
 - `start`: tři knoflíky A při výkopu `(x, y)`; knoflíky B jsou otočené o 180° kolem středu `(w − x, h − y)`.
   Míček při výkopu ve středu `(w/2, h/2)`.
 - Jen pro UI: `steps_per_frame` (2 kroky na snímek při 60 snímcích/s), `time_cap_s`, `drag_full_share`,
@@ -113,6 +116,22 @@ týmu A a B (9.2). Míček a tráva jsou tokeny `knofliky.*`.
 
 ## Průvodce
 
-Sportovec (flick). Tutoriál zatím není (S-položka tutoriálů): ukázat výběr knoflíku, tah dozadu, gól. Důvody
-nápovědy: `score` (cvrnk dá gól), `threat` (míček skončí blízko soupeřovy branky, do h/3), `safe` (míček odejde
-z vlastní poloviny), jinak `generic`. Handicap (8.4, M5): větší branka soupeře pro slabšího.
+Bobr (flick). Důvody nápovědy: `score` (cvrnk dá gól), `threat` (míček skončí blízko soupeřovy branky, do h/3),
+`safe` (míček odejde z vlastní poloviny), jinak `generic`.
+
+**Tutoriál** (`content/games/knofliky/tutorial.yaml`, `KnoflikyTutorial`, 4 kroky nad skutečnými pravidly; setup
+`{a, b, ball, turn}`, co chybí, stojí jako při výkopu): 1) Bobr cvrnkne z výkopu knoflíkem 0 rovně na míček;
+2) „zkus to“ – jakýkoli cvrnk A; 3) míček u soupeřovy branky, Bobr dá gól; 4) totéž hráč: `expect {by: a, hit: ball}`
+= cvrnk musí míčkem pohnout. Cvrnk je spojitý: `legal` vrací vzorek pravidel, ale `contains` se ptá `isLegal`, takže
+platí každý skutečný cvrnk dítěte.
+
+**Komentáře** (`content/games/knofliky/comments.yaml`): `scored`, `scored.own`, `nearWin`, `missed`, `won`, `draw`;
+hra po každém cvrnku volá `shellEvents(events)`.
+
+**Fér hra** (8.4, `handicap.flick`, `e = handicapEdge` fyzického sedadla): branka, na kterou útočí zvýhodněný,
+je širší (`targetScale` = `target_scale[e]` × 1000, kreslí se tak široká, jak ji hrají pravidla) a jeho mířicí
+čára (tah i nápověda) je delší × `aim_scale[e]`.
+
+## Změny
+
+- 2: config `targetScale` (širší branka pro zvýhodněného, Fér hra), tutoriál a komentáře průvodce.

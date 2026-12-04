@@ -69,6 +69,19 @@ class _FieldPainter extends CustomPainter {
       canvas.drawCircle(f.p(0, 0), k * g.rings[i], Paint()..color = Color(ringColors[i % ringColors.length]));
     }
     canvas.drawLine(f.p(-f.halfW, 0), f.p(f.halfW, 0), line..strokeWidth = math.max(1, k * 150));
+    // Fér hra (8.4): a seat with a bigger target sees its edge in its team colour.
+    for (final (seat, color) in [(Seat.a, Tokens.colorTeamADark), (Seat.b, Tokens.colorTeamBDark)]) {
+      final r = s._c.houseOf(seat);
+      if (r == g.houseR) continue;
+      canvas.drawCircle(
+        f.p(0, 0),
+        k * r,
+        Paint()
+          ..color = Color(color)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(2, k * 300),
+      );
+    }
     // Each seat's start mark in its team colour.
     for (final (seat, color) in [(Seat.a, Tokens.colorTeamADark), (Seat.b, Tokens.colorTeamBDark)]) {
       final o = f.p(0, seat == Seat.a ? -g.startY : g.startY);
@@ -123,16 +136,18 @@ class _FieldPainter extends CustomPainter {
     }
   }
 
-  /// A dashed line from the thrower's start along the throw, as long as its free slide (collisions not shown).
+  /// A dashed line from the thrower's start along the throw; the ring marks its free slide (collisions not shown).
+  /// Fér hra (8.4): the helped seat's line runs on past the ring (× `aim_scale`), which makes aiming easier.
   void _aim(Canvas canvas, SoupanaAction a, int color, double k) {
     final g = f.g;
     final fwd = a.by == Seat.a ? 1.0 : -1.0;
     final from = Offset(0, -fwd * g.startY);
     final dir = Offset(fwd * a.angle / 1000, fwd);
     final len = freeSlide(s._c, a.power).toDouble();
-    var to = from + dir / dir.distance * len;
-    to = Offset(to.dx.clamp(-f.halfW, f.halfW), to.dy.clamp(-f.halfH, f.halfH));
-    final pa = f.p(from.dx, from.dy), pb = f.p(to.dx, to.dy);
+    Offset clampF(Offset o) => Offset(o.dx.clamp(-f.halfW, f.halfW), o.dy.clamp(-f.halfH, f.halfH));
+    final stop = clampF(from + dir / dir.distance * len);
+    final to = clampF(from + dir / dir.distance * len * s._aimScale(a.by!));
+    final pa = f.p(from.dx, from.dy), pb = f.p(to.dx, to.dy), ps = f.p(stop.dx, stop.dy);
     final paint = Paint()
       ..color = Color(color)
       ..strokeWidth = math.max(2, k * 400)
@@ -145,7 +160,7 @@ class _FieldPainter extends CustomPainter {
       canvas.drawLine(pa + step * t, pa + step * math.min(total, t + dash), paint);
     }
     canvas.drawCircle(
-      pb,
+      ps,
       k * g.stoneR,
       Paint()
         ..color = Color(color)

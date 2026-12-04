@@ -1,7 +1,8 @@
 import 'package:mg_physics/mg_physics.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart' show Seat;
 
-/// specs/games/knofliky.md version 1: the pitch, integer angles and one flick through `mg_physics`
+/// specs/games/knofliky.md version 2: the pitch, integer angles and one flick through `mg_physics`
 /// (specs/games/fyzika.gtt.md). Pure Dart: no Flutter here.
 
 /// round(sin(k°) · 10000) for k = 0..90.
@@ -80,11 +81,14 @@ class KnoflikyConfig {
     required this.aiPowerScatter,
     required this.samplePowers,
     required this.starMargins,
+    this.targetA = 1000,
+    this.targetB = 1000,
   });
 
   factory KnoflikyConfig.fromJson(Map<String, Object?> j) {
     int i(String k) => j[k] as int;
     List<int> l(String k) => List.unmodifiable((j[k] as List).cast<int>());
+    final ts = (j['targetScale'] as Map?) ?? const {};
     return KnoflikyConfig(
       w: i('w'),
       h: i('h'),
@@ -109,6 +113,8 @@ class KnoflikyConfig {
       aiPowerScatter: l('aiPowerScatter'),
       samplePowers: l('samplePowers'),
       starMargins: l('starMargins'),
+      targetA: ts['a'] as int? ?? 1000,
+      targetB: ts['b'] as int? ?? 1000,
     );
   }
 
@@ -119,7 +125,13 @@ class KnoflikyConfig {
   final List<int> start;
   final List<int> aiBudget, aiPowers, aiScatter, aiPowerScatter, samplePowers, starMargins;
 
+  /// Fér hra (8.4): the goal each seat attacks, in per mille of `goalHalf` (`targetScale: {a, b}`).
+  final int targetA, targetB;
+
   int get mid => w ~/ 2;
+
+  /// Half the mouth of the goal [defender] guards: `goalHalf` scaled by its attacker's `targetScale`.
+  int goalHalfOf(Seat defender) => goalHalf * (defender == Seat.a ? targetB : targetA) ~/ 1000;
 
   /// Bodies at kickoff: A's buttons 0–2, B's 3–5, the ball 6 in the centre.
   List<P> get kickoff => [
@@ -180,18 +192,21 @@ const ballIndex = 6;
 /// The outcome of one flick: bodies at rest and whose goal the ball fell in ('' none, 'a' = A's goal, so B scores).
 typedef FlickOutcome = ({List<P> bodies, String into, int steps});
 
-/// Walls in the spec's order: sides, end walls beside the mouths, the backs of the goals.
+/// Walls in the spec's order: sides, end walls beside the mouths, the backs of the goals. Each mouth has its own
+/// width (Fér hra, `goalHalfOf`).
 List<Static> statics(KnoflikyConfig c) {
-  final t = c.w, w = c.w, h = c.h, l = c.mid - c.goalHalf, r = c.mid + c.goalHalf, e = c.eWall;
+  final t = c.w, w = c.w, h = c.h, e = c.eWall;
+  final la = c.mid - c.goalHalfOf(Seat.a), ra = c.mid + c.goalHalfOf(Seat.a);
+  final lb = c.mid - c.goalHalfOf(Seat.b), rb = c.mid + c.goalHalfOf(Seat.b);
   return [
     RectStatic(-t, -t, 0, h + t, e),
     RectStatic(w, -t, w + t, h + t, e),
-    RectStatic(-t, -t, l, 0, e),
-    RectStatic(r, -t, w + t, 0, e),
-    RectStatic(l, -t, r, -c.goalDepth, e),
-    RectStatic(-t, h, l, h + t, e),
-    RectStatic(r, h, w + t, h + t, e),
-    RectStatic(l, h + c.goalDepth, r, h + t, e),
+    RectStatic(-t, -t, la, 0, e),
+    RectStatic(ra, -t, w + t, 0, e),
+    RectStatic(la, -t, ra, -c.goalDepth, e),
+    RectStatic(-t, h, lb, h + t, e),
+    RectStatic(rb, h, w + t, h + t, e),
+    RectStatic(lb, h + c.goalDepth, rb, h + t, e),
   ];
 }
 

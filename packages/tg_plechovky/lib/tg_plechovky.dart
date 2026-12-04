@@ -5,3 +5,4 @@ export 'src/config.dart';
 export 'src/game.dart';
 export 'src/rules.dart';
 export 'src/throw.dart';
+export 'src/tutorial.dart';

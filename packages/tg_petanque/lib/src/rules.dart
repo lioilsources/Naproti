@@ -4,7 +4,7 @@ import 'package:table_api/table_api.dart';
 import 'ai.dart';
 import 'field.dart';
 
-/// Pétanque, specs/games/petanque.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Pétanque, specs/games/petanque.md version 2. Pure Dart: no Flutter here (a test checks it).
 /// Rules count in seat A's frame: x right, y up, A throws from y = 0, B from y = fieldH.
 
 /// A finished round as it lay on the field when the last ball stopped.
@@ -134,7 +134,7 @@ Seat nextThrower(PetanqueConfig c, List<PBall> balls, Pt jack, Seat last) {
   int left(Seat s) => c.ballsPerSide - balls.where((b) => b.by == s).length;
   if (left(Seat.a) == 0) return Seat.b;
   if (left(Seat.b) == 0) return Seat.a;
-  final h = holder(balls, jack);
+  final h = holder(c, balls, jack);
   return h == null ? last.other : h.other;
 }
 
@@ -142,7 +142,7 @@ class PetanqueRules extends TableRules<PetanqueState, PetanqueAction, PetanqueRe
   @override
   String get id => 'petanque';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -219,8 +219,8 @@ class PetanqueRules extends TableRules<PetanqueState, PetanqueAction, PetanqueRe
       );
     }
     // The round ends: the holder scores one point per ball closer than the other side's best.
-    final w = holder(out.balls, out.jack);
-    final pts = pointBalls(out.balls, out.jack).length;
+    final w = holder(c, out.balls, out.jack);
+    final pts = pointBalls(c, out.balls, out.jack).length;
     final round = PetanqueRound(winner: w, points: pts, jack: out.jack, balls: List.unmodifiable(out.balls));
     final a = s.scoreA + (w == Seat.a ? pts : 0), b = s.scoreB + (w == Seat.b ? pts : 0);
     if (a >= c.target || b >= c.target || s.round >= c.maxRounds) {
@@ -308,14 +308,14 @@ class PetanqueRules extends TableRules<PetanqueState, PetanqueAction, PetanqueRe
       final f = afterThrow(prev, next);
       final i = f.balls.length - 1;
       out.add(
-        holder(f.balls, f.jack) == by
+        holder(prev.config, f.balls, f.jack) == by
             ? GameEvent(GameEventType.moved, seat: by, pieces: [i], detail: 'point')
             : GameEvent(GameEventType.missed, seat: by, pieces: [i]),
       );
       final ended = next.lastRound != prev.lastRound;
       final w = next.lastRound?.winner;
       if (ended && w != null) {
-        out.add(GameEvent(GameEventType.scored, seat: w, pieces: pointBalls(f.balls, f.jack), detail: 'round'));
+        out.add(GameEvent(GameEventType.scored, seat: w, pieces: pointBalls(prev.config, f.balls, f.jack), detail: 'round'));
         final need = next.config.target - 1;
         if (!next.over && prev.score(w) < need && next.score(w) >= need) {
           out.add(GameEvent(GameEventType.nearWin, seat: w));
@@ -340,7 +340,7 @@ class PetanqueRules extends TableRules<PetanqueState, PetanqueAction, PetanqueRe
     final next = apply(s, action);
     if (next.over) return next.winner == by ? HintReason.score : HintReason.generic;
     final f = afterThrow(s, next);
-    return holder(f.balls, f.jack) == by ? HintReason.score : HintReason.generic;
+    return holder(s.config, f.balls, f.jack) == by ? HintReason.score : HintReason.generic;
   }
 
   @override

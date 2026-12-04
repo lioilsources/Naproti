@@ -3,7 +3,7 @@ import 'package:table_api/table_api.dart';
 
 import 'pitch.dart';
 
-/// Cvrnkací fotbal, specs/games/knofliky.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Cvrnkací fotbal, specs/games/knofliky.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 class KnoflikyState {
   const KnoflikyState({
@@ -82,7 +82,7 @@ class KnoflikyRules extends TableRules<KnoflikyState, KnoflikyAction, KnoflikyRe
   @override
   String get id => 'knofliky';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 

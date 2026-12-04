@@ -1,0 +1,18 @@
+# Cvrnkací fotbal tutorial (NAPROTI_PLAN 8.1, specs/games/knofliky.md "Průvodce"). Units u, A's frame: A's goal
+# line y = 0, B's y = h. setup: a, b ([[x, y] ×3] buttons), ball [x, y], turn (a missing part stays at kickoff);
+# demo: by, piece, angle (tenths of a degree, 900 = towards B), power; expect: by, hit (ball = the flick must move
+# the ball). `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: knofliky_t1              # Put a finger on your button, pull back and let go.
+    setup: {turn: a}
+    demo: {by: a, piece: 0, angle: 900, power: 80}
+  - say: knofliky_t2              # Your turn: flick a button.
+    setup: {turn: a}
+    expect: {by: a}
+  - say: knofliky_t3              # The ball in the other goal is a goal.
+    setup: {a: [[30000, 80000], [16000, 34000], [44000, 34000]], b: [[12000, 82000], [48000, 82000], [30000, 60000]], ball: [30000, 88000], turn: a}
+    demo: {by: a, piece: 0, angle: 900, power: 50}
+  - say: knofliky_t4              # Now you: hit the ball towards the goal.
+    setup: {a: [[30000, 80000], [16000, 34000], [44000, 34000]], b: [[12000, 82000], [48000, 82000], [30000, 60000]], ball: [30000, 88000], turn: a}
+    expect: {by: a, hit: ball}

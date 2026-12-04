@@ -1,5 +1,5 @@
 name: tg_knofliky
-description: Cvrnkací fotbal (specs/games/knofliky.md v1). Pure rules in lib/src/rules.dart and lib/src/pitch.dart, UI in lib/src/game.dart.
+description: Cvrnkací fotbal (specs/games/knofliky.md v2). Pure rules in lib/src/rules.dart and lib/src/pitch.dart, UI in lib/src/game.dart.
 version: 0.1.0
 publish_to: none
 resolution: workspace
@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  guide_kit:
+    path: ../guide_kit
   mg_physics:
     path: ../mg_physics
   shared_gen:

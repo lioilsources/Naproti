@@ -1,0 +1,8 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key knofliky_comment_<label>_<n>.
+scored: 2
+scored.own: 1
+nearWin: 1
+missed: 2
+won: 1
+draw: 1

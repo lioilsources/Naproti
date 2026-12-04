@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -9,6 +10,7 @@ import 'package:table_kit/table_kit.dart';
 import 'config.dart';
 import 'rules.dart';
 import 'slide.dart';
+import 'tutorial.dart';
 
 part 'field.dart';
 
@@ -70,15 +72,87 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.init(soupanaConfigJson(_g), roundSeed);
     resetShell(first: first);
+    _st = _rules.init({...soupanaConfigJson(_g), 'targetScale': _targetScale}, roundSeed);
     _playback.cancel();
     _endTimer?.cancel();
     _shown = null;
     _drag = null;
     _hint = null;
     _endNote = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['soupana']!, SoupanaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, flick): the helped seat's target is bigger (rules `targetScale`, per mille of `houseR`) ...
+  Map<String, int> get _targetScale => {
+    for (final s in Seat.values) s.id: (_s.tuning.handicap.flick.targetScale[handicapEdge(phys(s))] * 1000).round(),
+  };
+
+  /// ... and its aim line longer.
+  double _aimScale(Seat rulesSeat) => _s.tuning.handicap.flick.aimScale[handicapEdge(phys(rulesSeat))];
+
+  TutorialRun<SoupanaState, SoupanaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _play(before, a, tut.state, () => setState(() => _shown = null));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _playback.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's throw in the tutorial: played when the step accepts it, otherwise nothing changes (8.1).
+  void _tutorialThrow(SoupanaAction a) {
+    final tut = _tut!;
+    final before = tut.state;
+    if (!tut.tryMove(a)) {
+      _s.sound.play('flip');
+      return;
+    }
+    _play(before, a, tut.state, () {
+      setState(() => _shown = null);
+      Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+    });
   }
 
   @override
@@ -97,7 +171,7 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const SoupanaAction.timeout());
       return;
@@ -111,17 +185,34 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
 
   void _apply(SoupanaAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
+    final next = _rules.apply(prev, a);
     _hintTimer?.cancel();
     _hint = null;
     _drag = null;
-    final by = a.by;
-    if (by == null) {
+    if (a.by == null) {
+      _st = next;
+      widget.onState?.call(_st);
       setState(() {});
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    final out = _rules.throwOf(prev, a);
+    _play(prev, a, next, () {
+      if (_st.ends.length > prev.ends.length) {
+        _showEnd([for (final st in out.stones) (x: st.x, y: st.y, seat: st.seat)], endScore(prev.config, out.stones));
+      } else {
+        setState(() => _shown = null);
+        afterMove();
+      }
+    });
+  }
+
+  /// Plays the throw [a] from [prev] step by step, then [then] with the state already [next].
+  void _play(SoupanaState prev, SoupanaAction a, SoupanaState next, VoidCallback then) {
+    final by = a.by!;
+    _st = next;
+    widget.onState?.call(_st);
     _s.sound.play('place');
     // Record the throw's frames; the table stays where it is until every stone stops (4.8).
     final seats = [for (final st in prev.stones) st.seat, by];
@@ -153,13 +244,7 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
       () {
         if (!mounted) return;
         if (knocked) _s.sound.play('capture');
-        final last = [for (final st in out.stones) (x: st.x, y: st.y, seat: st.seat)];
-        if (_st.ends.length > prev.ends.length) {
-          _showEnd(last, endScore(prev.config, out.stones));
-        } else {
-          setState(() => _shown = null);
-          afterMove();
-        }
+        then();
       },
     );
   }
@@ -209,7 +294,12 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
         if (d == null || d.pointer != p.pointer) return;
         final a = _throwOf((pointer: d.pointer, down: d.down, now: at), _st.turn, f);
         setState(() => _drag = null);
-        if (a != null) _apply(a);
+        if (a == null) return;
+        if (_tut != null) {
+          if (_tut!.waitsForPlayer) _tutorialThrow(a);
+        } else {
+          _apply(a);
+        }
       case PointerPhase.cancel:
         if (d != null && d.pointer == p.pointer) setState(() => _drag = null);
     }
@@ -284,6 +374,20 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
       : tr(locale, MessageKey.soupanaEnd, {'n': _st.round, 'of': _g.rounds});
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     final String notice;
