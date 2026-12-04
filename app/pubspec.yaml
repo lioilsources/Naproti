@@ -101,6 +101,8 @@ dependencies:
     path: ../packages/tg_cara
   tg_krtek:
     path: ../packages/tg_krtek
+  tg_sipky:
+    path: ../packages/tg_sipky
 
 dev_dependencies:
   flutter_test:

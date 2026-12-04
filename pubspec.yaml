@@ -52,5 +52,6 @@ workspace:
   - packages/tg_cara
   - packages/tg_kulecnik
   - packages/tg_krtek
+  - packages/tg_sipky
 dev_dependencies:
   flutter_lints: ^6.0.0

@@ -243,5 +243,9 @@
   "kulecnikFoul": "Faul! Hraje soupeř.",
   "kulecnikAim": "Táhni prstem po stole: směr a síla.",
   "krtekWhack": "Bouchni krtka, bombu nech být!",
-  "krtekTime": "Zbývá {s} s"
+  "krtekTime": "Zbývá {s} s",
+  "sipkyFlick": "Táhni prstem od své hrany nahoru a pusť.",
+  "sipkySum": "{darts} = {sum}. Zbývá {left}.",
+  "sipkyBust": "Přehozeno! Zpátky na {left}.",
+  "sipkyFinish": "Přesně {left} a máš vyhráno!"
 }

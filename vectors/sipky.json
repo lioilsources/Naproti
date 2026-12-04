@@ -1,0 +1,1000 @@
+{
+ "module": "sipky",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/sipky.md v2): 101, seats a/b, per-seat scatter in the config. AI steps are {by: a|b, level}. States, events and results are recorded by `naproti vectors record --module sipky`.",
+ "cases": [
+  {
+   "name": "two-people-smart-101",
+   "config": {
+    "start": 101,
+    "maxRounds": 15,
+    "scatterA": 60,
+    "scatterB": 60,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 42,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -605,
+      "y": -833
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-bull-vs-b-t20",
+   "config": {
+    "start": 101,
+    "maxRounds": 15,
+    "scatterA": 60,
+    "scatterB": 60,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-t20-vs-guide-level-1",
+   "config": {
+    "start": 101,
+    "maxRounds": 15,
+    "scatterA": 60,
+    "scatterB": 420,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 1234,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-vs-guide-level-5",
+   "config": {
+    "start": 101,
+    "maxRounds": 15,
+    "scatterA": 60,
+    "scatterB": 100,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 2026,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 177,
+      "y": 546
+     }
+    }
+   ]
+  },
+  {
+   "name": "guide-level-3-both-seats",
+   "config": {
+    "start": 101,
+    "maxRounds": 15,
+    "scatterA": 210,
+    "scatterB": 210,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "max-rounds-wild-throws",
+   "config": {
+    "start": 101,
+    "maxRounds": 2,
+    "scatterA": 60,
+    "scatterB": 60,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 1200,
+      "y": -600
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 1050,
+      "y": -300
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 900,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 750,
+      "y": 300
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 600,
+      "y": 600
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 450,
+      "y": -600
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 300,
+      "y": -300
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 150,
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 300
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -150,
+      "y": 600
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -300,
+      "y": -600
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -450,
+      "y": -300
+     }
+    }
+   ]
+  },
+  {
+   "name": "timeout-mid-game",
+   "config": {
+    "start": 101,
+    "maxRounds": 15,
+    "scatterA": 420,
+    "scatterB": 420,
+    "starDarts": [
+     6,
+     12
+    ]
+   },
+   "seed": 99,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 1030
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}

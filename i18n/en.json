@@ -243,5 +243,9 @@
   "kulecnikFoul": "Foul! Your opponent plays.",
   "kulecnikAim": "Drag on the table: direction and power.",
   "krtekWhack": "Whack the moles, leave the bombs!",
-  "krtekTime": "{s} s left"
+  "krtekTime": "{s} s left",
+  "sipkyFlick": "Drag up from your edge and let go.",
+  "sipkySum": "{darts} = {sum}. {left} to go.",
+  "sipkyBust": "Bust! Back to {left}.",
+  "sipkyFinish": "Exactly {left} and you win!"
 }
