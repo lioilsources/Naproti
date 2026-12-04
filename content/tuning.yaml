@@ -123,6 +123,7 @@ games:
     fast_moves: 12
     time_cap_s: 300
     ai_think_s: 0.5
+    slide_s: 0.4 # a dropped disc slides across the grid (UI)
   reversi:
     ai_depth: [1, 2, 3, 4, 5]
     ai_error_pct: [35, 20, 10, 5, 0]

@@ -18,7 +18,7 @@ void main() {
     expect(gameCatalog, hasLength(50));
     expect(find.text(tr('cs', MessageKey.gameDama)), findsOneWidget);
     expect(find.text(tr('cs', MessageKey.gamePexeso)), findsOneWidget);
-    expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej]);
+    expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, GameId.ctyri]);
   });
 
   test('every game and world has a name in every locale', () {
