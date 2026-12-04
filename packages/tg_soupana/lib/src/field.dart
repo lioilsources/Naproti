@@ -56,13 +56,24 @@ class _FieldPainter extends CustomPainter {
     for (final y in [-g.zoneY, g.zoneY]) {
       canvas.drawLine(f.p(-f.halfW, y), f.p(f.halfW, y), line);
     }
-    canvas.drawRRect(
-      rr,
-      Paint()
-        ..color = const Color(Tokens.colorSoupanaEdge)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(3, k * 600),
-    );
+    final edgeImg = s._edgeImg;
+    if (edgeImg != null) {
+      // The rim as a band of the world's edge texture.
+      final band = math.max(6.0, k * 1200);
+      final rim = Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRRect(rr.inflate(band / 2))
+        ..addRRect(rr.deflate(band / 2));
+      paintTexture(canvas, edgeImg, rr.outerRect.inflate(band / 2), tileDp: field.width / 3, path: rim);
+    } else {
+      canvas.drawRRect(
+        rr,
+        Paint()
+          ..color = const Color(Tokens.colorSoupanaEdge)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(3, k * 600),
+      );
+    }
     // The target: rings from the outside in.
     const ringColors = [Tokens.colorSoupanaRing0, Tokens.colorSoupanaRing1, Tokens.colorSoupanaRing2];
     for (var i = 0; i < g.rings.length; i++) {
@@ -107,9 +118,20 @@ class _FieldPainter extends CustomPainter {
     for (final st in shown) {
       _stone(canvas, f.p(st.x, st.y), st.seat, k);
     }
-    // The next stone waits on its start mark.
+    // The next stone waits on its start mark, the team's thrower crouching behind it.
     if (s._shown == null && !s._st.over && s.phase == TablePhase.play) {
       final seat = s._st.turn;
+      final thrower = s._throwers[seat == Seat.a ? 0 : 1];
+      if (thrower != null) {
+        final a = seat == Seat.a;
+        paintFigure(
+          canvas,
+          thrower,
+          f.p(0, a ? -f.halfH : f.halfH),
+          k * (f.halfH - g.startY + g.stoneR) * 1.3,
+          angle: a ? 0 : math.pi,
+        );
+      }
       _stone(canvas, f.p(0, seat == Seat.a ? -g.startY : g.startY), seat, k);
     }
     canvas.restore();
@@ -174,6 +196,8 @@ class _FieldPainter extends CustomPainter {
     final a = seat == Seat.a;
     canvas.drawCircle(at, r, Paint()..color = const Color(Tokens.colorSoupanaStoneEdge));
     canvas.drawCircle(at, r * 0.86, Paint()..color = Color(a ? Tokens.colorTeamA : Tokens.colorTeamB));
+    final img = s._stoneImg;
+    if (img != null) paintProp(canvas, img, Rect.fromCircle(center: at, radius: r * 0.8));
     // The handle, in the team's dark colour.
     canvas.drawRRect(
       RRect.fromRectAndRadius(Rect.fromCenter(center: at, width: r * 0.9, height: r * 0.34), Radius.circular(r * 0.17)),

@@ -1,7 +1,12 @@
+import 'dart:io';
+
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_had/tg_had.dart';
 
@@ -14,7 +19,7 @@ int seedWhereAStarts() {
 }
 
 /// Pumps through the draw (rules seat A at the bottom) and a few snake steps.
-Future<HadV2State Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<HadV2State Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -25,7 +30,7 @@ Future<HadV2State Function()> start(WidgetTester tester, SeatMode mode) async {
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: HadGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: HadGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -53,7 +58,43 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
+/// The Farma pack from the repo with its art decoded up front (real I/O), so the game's own loads answer from the
+/// skin's cache inside the test's fake time.
+Future<Skin> farma(WidgetTester tester) async => (await tester.runAsync(() async {
+  final skin = await Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')));
+  for (final slot in skin.pack.slots.keys) {
+    if (slot.startsWith('board.') || slot.startsWith('props.')) await skin.image(slot);
+  }
+  for (final team in [0, 1]) {
+    for (final role in Role.values) {
+      await skin.figure(team, role);
+    }
+  }
+  return skin;
+}))!;
+
+/// World images the game draws (its @visibleForTesting `worldArt`).
+int worldArt(WidgetTester tester) => (tester.state(find.byType(HadGame)) as dynamic).worldArt as int;
+
 void main() {
+  testWidgets('world pack: both apron pads steer at once, each relative to its player', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(worldArt(tester), greaterThan(0));
+    final pa = tester.getCenter(find.byKey(const ValueKey('had-pad-a')));
+    final pb = tester.getCenter(find.byKey(const ValueKey('had-pad-b')));
+    final a = await tester.startGesture(pa - const Offset(15, 0));
+    final b = await tester.startGesture(pb + const Offset(15, 0));
+    // A swipes to its right (screen right); B swipes to its own right, which is screen left.
+    await a.moveTo(pa + const Offset(15, 0));
+    await b.moveTo(pb - const Offset(15, 0));
+    await settle(tester);
+    expect(st().a.next, 1);
+    expect(st().b!.next, 3);
+    await a.up();
+    await b.up();
+  });
+
   testWidgets('naproti: both apron pads steer at once, each relative to its player', (tester) async {
     final st = await start(tester, SeatMode.naproti);
     final pa = tester.getCenter(find.byKey(const ValueKey('had-pad-a')));

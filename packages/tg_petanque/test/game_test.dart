@@ -1,7 +1,12 @@
+import 'dart:io';
+
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_petanque/tg_petanque.dart';
 
@@ -14,7 +19,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<PetanqueState Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<PetanqueState Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -32,7 +37,7 @@ Future<PetanqueState Function()> start(WidgetTester tester, SeatMode mode) async
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: PetanqueGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: PetanqueGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -70,7 +75,46 @@ Future<void> pumpFrames(WidgetTester tester, int n) async {
   }
 }
 
+/// The Farma pack from the repo with its art decoded up front (real I/O), so the game's own loads answer from the
+/// skin's cache inside the test's fake time.
+Future<Skin> farma(WidgetTester tester) async => (await tester.runAsync(() async {
+  final skin = await Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')));
+  for (final slot in skin.pack.slots.keys) {
+    if (slot.startsWith('board.') || slot.startsWith('props.')) await skin.image(slot);
+  }
+  for (final team in [0, 1]) {
+    for (final role in Role.values) {
+      await skin.figure(team, role);
+    }
+  }
+  return skin;
+}))!;
+
+/// World images the game draws (its @visibleForTesting `worldArt`).
+int worldArt(WidgetTester tester) => (tester.state(find.byType(PetanqueGame)) as dynamic).worldArt as int;
+
 void main() {
+  testWidgets('world pack: A throws up from the bottom edge, then B throws down from the top', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(worldArt(tester), greaterThan(0));
+    expect(st().throws, 0);
+    expect(st().turn, Seat.a);
+    final t = tableRect();
+    // A drag towards A's own edge does not throw.
+    await drag(tester, t.center, 120);
+    expect(st().throws, 0);
+    await drag(tester, t.bottomCenter - Offset(0, t.height * 0.1), -120);
+    expect(st().throws, 1);
+    expect(st().balls.single.by, Seat.a);
+    // A holds the point, so B throws next once the ball rests.
+    expect(st().turn, Seat.b);
+    await pumpFrames(tester, 200);
+    await drag(tester, t.topCenter + Offset(0, t.height * 0.1), 120);
+    expect(st().throws, 2);
+    await pumpFrames(tester, 200);
+  });
+
   testWidgets('naproti: A throws up from the bottom edge, then B throws down from the top', (tester) async {
     final st = await start(tester, SeatMode.naproti);
     expect(st().throws, 0);

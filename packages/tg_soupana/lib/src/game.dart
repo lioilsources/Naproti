@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -11,6 +14,7 @@ import 'config.dart';
 import 'rules.dart';
 import 'slide.dart';
 import 'tutorial.dart';
+import 'world_art.dart';
 
 part 'field.dart';
 
@@ -18,10 +22,13 @@ part 'field.dart';
 /// each seat slides its stones from its own edge by dragging towards the middle. The throw plays out step by step;
 /// the table tilts to the next thrower only after every stone has stopped (4.8).
 class SoupanaGame extends StatefulWidget {
-  const SoupanaGame({super.key, required this.setup, required this.onExit, this.onState});
+  const SoupanaGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (rim, stones, the thrower); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(SoupanaState state)? onState;
 
   @override
@@ -61,11 +68,42 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
   String? _endNote;
   Timer? _hintTimer, _endTimer;
 
+  /// World art (specs/pack.md): the rim, the stones and the thrower of each team behind its start mark.
+  ui.Image? _edgeImg, _stoneImg;
+  final Map<int, SpriteSheet> _throwers = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_edgeImg, _stoneImg].nonNulls.length + _throwers.length;
+
+  /// The thrower's role in the world's cast.
+  static const _throwerRole = Role.heavy;
+
   @override
   void initState() {
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final edge = await skin.image('board.edge');
+    final stone = await skin.image('props.stone');
+    final throwers = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, _throwerRole);
+      if (sheet != null) throwers[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _edgeImg = edge;
+      _stoneImg = stone;
+      _throwers.addAll(throwers);
+    });
   }
 
   @override
