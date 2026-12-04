@@ -10,7 +10,6 @@ import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
-import 'pack_paint.dart';
 import 'rules.dart';
 import 'table_view.dart';
 import 'tutorial.dart';

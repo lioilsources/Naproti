@@ -23,7 +23,7 @@ class _PitchPainter extends CustomPainter {
     final rim = RRect.fromRectAndRadius(outer, Radius.circular(view.k * rail));
     final edgeImg = g._edgeImg;
     if (edgeImg != null) {
-      paintTexture(canvas, edgeImg, outer, tileDp: outer.width / 2, rrect: rim);
+      paintTexture(canvas, edgeImg, outer, tile: outer.width / 2, rrect: rim);
     } else {
       canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorKnoflikyEdge));
     }

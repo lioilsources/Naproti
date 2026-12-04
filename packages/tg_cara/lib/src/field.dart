@@ -55,12 +55,12 @@ class _FieldPainter extends CustomPainter {
     final rim = RRect.fromRectAndRadius(field.inflate(v.k * 6), Radius.circular(v.k * 14));
     final edgeArt = g._edgeArt, fieldArt = g._fieldArt;
     if (edgeArt != null) {
-      paintTexture(canvas, edgeArt, rim, tile: field.shortestSide / 3);
+      paintTexture(canvas, edgeArt, rim.outerRect, rrect: rim, tile: field.shortestSide / 3);
     } else {
       canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorBoardEdge));
     }
     if (fieldArt != null) {
-      paintTexture(canvas, fieldArt, RRect.fromRectAndRadius(field, Radius.zero));
+      paintTexture(canvas, fieldArt, field);
     } else {
       canvas.drawRect(field, Paint()..color = const Color(Tokens.colorBoardLight));
     }
@@ -75,7 +75,7 @@ class _FieldPainter extends CustomPainter {
     final lineArt = g._lineArt;
     if (lineArt != null) {
       final strip = Rect.fromCenter(center: v.p(w / 2, f.half), width: field.width, height: lineW * 1.6);
-      paintTexture(canvas, lineArt, RRect.fromRectAndRadius(strip, Radius.zero), tile: strip.height * 2);
+      paintTexture(canvas, lineArt, strip, tile: strip.height * 2);
     } else {
       canvas.drawLine(
         v.p(0, f.half),
@@ -88,7 +88,7 @@ class _FieldPainter extends CustomPainter {
     // Each team's thrower stands in a corner of its edge, facing its own seat (rules A = team 0 at the bottom).
     for (final (team, x, y, facing) in [(0, w * 0.1, 18.0, 0.0), (1, w * 0.9, h - 18, math.pi)]) {
       final sheet = g._throwers[team];
-      if (sheet != null) paintFigure(canvas, sheet, v.p(x, y), v.k * 60, facing: facing);
+      if (sheet != null) paintFigure(canvas, sheet, v.p(x, y), v.k * 60, angle: facing, shadow: true);
     }
 
     final st = g._st;

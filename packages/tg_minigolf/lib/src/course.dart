@@ -38,7 +38,7 @@ class _CoursePainter extends CustomPainter {
     final table = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
     final tableImg = g._tableImg;
     if (tableImg != null) {
-      paintTexture(canvas, tableImg, Offset.zero & size, tileDp: size.width / 2, rrect: table);
+      paintTexture(canvas, tableImg, Offset.zero & size, tile: size.width / 2, rrect: table);
     } else {
       canvas.drawRRect(table, _fill(Tokens.colorBoardLight));
     }
@@ -48,7 +48,7 @@ class _CoursePainter extends CustomPainter {
     final lane = Rect.fromPoints(v.p(0, 0), v.p(h.w, h.h));
     final edgeImg = g._edgeImg;
     if (edgeImg != null) {
-      paintTexture(canvas, edgeImg, lane.inflate(v.k * 6000), tileDp: size.width / 3);
+      paintTexture(canvas, edgeImg, lane.inflate(v.k * 6000), tile: size.width / 3);
     } else {
       canvas.drawRect(lane.inflate(v.k * 6000), _fill(Tokens.colorMinigolfEdge));
     }

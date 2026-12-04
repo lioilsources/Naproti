@@ -13,7 +13,6 @@ import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'card_face.dart';
-import 'pack_paint.dart';
 import 'rules.dart';
 import 'tutorial.dart';
 

@@ -12,7 +12,6 @@ import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'layout.dart';
-import 'pack_paint.dart';
 import 'rules.dart';
 import 'tutorial.dart';
 
@@ -402,7 +401,7 @@ void paintPetrCard(TilePainter tiles, Canvas canvas, Rect r, int card, {PetrArt?
     // The figure stands on the bottom of the card, scaled to fit inside the frame.
     final h = math.min(r.height * 0.86, r.width * 0.84 * peter.height / peter.width);
     final w = h * peter.width / peter.height;
-    paintCover(canvas, peter, Rect.fromLTWH(r.center.dx - w / 2, r.bottom - h - r.height * 0.06, w, h));
+    paintCover(canvas, peter, Rect.fromLTWH(r.center.dx - w / 2, r.bottom - h - r.height * 0.06, w, h), keepTop: true);
   } else {
     canvas.save();
     canvas.translate(r.center.dx - cell / 2, r.bottom - cell - r.height * 0.06);

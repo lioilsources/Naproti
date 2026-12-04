@@ -12,7 +12,6 @@ import 'package:table_kit/table_kit.dart';
 
 import 'cards.dart';
 import 'knowledge.dart';
-import 'pack_paint.dart';
 import 'rules.dart';
 import 'tutorial.dart';
 

@@ -14,7 +14,6 @@ import 'config.dart';
 import 'rules.dart';
 import 'slide.dart';
 import 'tutorial.dart';
-import 'world_art.dart';
 
 part 'field.dart';
 

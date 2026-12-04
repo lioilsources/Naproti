@@ -3,10 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
-
-import 'art.dart';
 
 /// Where the puzzles sit on the table (specs/games/posuvne.md "Naproti"): physical seat A in the bottom half,
 /// B in the top half. A [turned] B (mode naproti) is drawn as the bottom board under `SeatTransform`, so it faces
@@ -110,7 +109,7 @@ void paintPosuvneBoard(
   final radius = Radius.circular(cell * 0.08);
   final rim = RRect.fromRectAndRadius(board.inflate(pad * 2), Radius.circular(cell * 0.12));
   if (frame != null) {
-    paintTexture(canvas, frame, rim, tile: cell);
+    paintTexture(canvas, frame, rim.outerRect, rrect: rim, tile: cell);
   } else {
     canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorPosuvneFrame));
   }

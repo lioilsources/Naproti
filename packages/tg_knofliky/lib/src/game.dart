@@ -13,7 +13,6 @@ import 'package:table_kit/table_kit.dart';
 import 'pitch.dart';
 import 'rules.dart';
 import 'tutorial.dart';
-import 'world_art.dart';
 
 part 'pitch_painter.dart';
 

@@ -11,8 +11,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  figure_kit:
-    path: ../figure_kit
   skin_kit:
     path: ../skin_kit
   guide_kit:

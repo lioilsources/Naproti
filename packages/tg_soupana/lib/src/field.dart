@@ -64,7 +64,7 @@ class _FieldPainter extends CustomPainter {
         ..fillType = PathFillType.evenOdd
         ..addRRect(rr.inflate(band / 2))
         ..addRRect(rr.deflate(band / 2));
-      paintTexture(canvas, edgeImg, rr.outerRect.inflate(band / 2), tileDp: field.width / 3, path: rim);
+      paintTexture(canvas, edgeImg, rr.outerRect.inflate(band / 2), tile: field.width / 3, path: rim);
     } else {
       canvas.drawRRect(
         rr,

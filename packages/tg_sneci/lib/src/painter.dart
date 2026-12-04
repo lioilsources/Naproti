@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/rendering.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
-import 'art.dart';
 import 'board.dart';
 import 'rules.dart';
 
@@ -103,12 +103,12 @@ class SneciTablePainter extends CustomPainter {
     final ground = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, s, s), Radius.circular(r * 2));
     final edgeArt = art?.edge, tableArt = art?.table;
     if (edgeArt != null) {
-      paintTexture(canvas, edgeArt, rim, tile: s / 3);
+      paintTexture(canvas, edgeArt, rim.outerRect, rrect: rim, tile: s / 3);
     } else {
       canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorBoardEdge));
     }
     if (tableArt != null) {
-      paintTexture(canvas, tableArt, ground);
+      paintTexture(canvas, tableArt, ground.outerRect, rrect: ground);
     } else {
       canvas.drawRRect(ground, Paint()..color = const Color(Tokens.colorSneciGround));
     }
@@ -239,7 +239,7 @@ class SneciTablePainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = u * 0.04,
     );
-    paintFigure(canvas, sheet, feet, u * 0.8);
+    paintFigure(canvas, sheet, feet, u * 0.8, shadow: true);
     final team = ownerTeam[i];
     if (team != null) {
       final mark = c + Offset(-u * 0.36, -u * 0.3);

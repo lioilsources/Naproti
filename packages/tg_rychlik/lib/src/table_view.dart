@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 
-import 'pack_paint.dart';
 import 'rules.dart';
 
 /// Where things lie on the table in rules coordinates (seat A at the bottom), specs/games/rychlik.md "Naproti":

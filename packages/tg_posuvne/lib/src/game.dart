@@ -10,7 +10,6 @@ import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
-import 'art.dart';
 import 'board.dart';
 import 'solver.dart';
 import 'table_rules.dart';
@@ -367,7 +366,7 @@ class _TablePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final table = g._tableArt;
-    if (table != null) paintTexture(canvas, table, RRect.fromRectAndRadius(Offset.zero & size, Radius.zero));
+    if (table != null) paintTexture(canvas, table, Offset.zero & size);
     final line = Paint()
       ..color = const Color(Tokens.colorUiApron)
       ..strokeWidth = math.max(2, size.width * 0.01);

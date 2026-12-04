@@ -27,7 +27,7 @@ class _FieldPainter extends CustomPainter {
     );
     final edgeImg = g._edgeImg;
     if (edgeImg != null) {
-      paintTexture(canvas, edgeImg, outer, tileDp: outer.width / 2, rrect: RRect.fromRectAndRadius(outer, round));
+      paintTexture(canvas, edgeImg, outer, tile: outer.width / 2, rrect: RRect.fromRectAndRadius(outer, round));
     } else {
       canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorPetanqueBoard));
     }

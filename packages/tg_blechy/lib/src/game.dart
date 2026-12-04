@@ -15,7 +15,6 @@ import 'config.dart';
 import 'model.dart';
 import 'rules.dart';
 import 'tutorial.dart';
-import 'world_art.dart';
 
 part 'field.dart';
 

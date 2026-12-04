@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/painting.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 
-import 'pack_paint.dart';
 import 'rules.dart';
 
 /// The hand as the owner sees it: by suit, then by rank (card ids already sort that way).
@@ -127,7 +127,7 @@ class PrsiCardPainter {
       final frame = RRect.fromRectAndRadius(r.inflate(u * 0.12), Radius.circular(u * 0.08));
       canvas.save();
       canvas.clipRRect(frame);
-      paintCover(canvas, art, frame.outerRect);
+      paintCover(canvas, art, frame.outerRect, keepTop: true);
       canvas.restore();
       canvas.drawRRect(
         frame,

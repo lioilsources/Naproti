@@ -111,6 +111,7 @@ class _PilePainter extends CustomPainter {
         img,
         Rect.fromCenter(center: Offset.zero, width: w2, height: h),
         opacity: alpha,
+        keepTop: true,
       );
       canvas.restore();
       return;

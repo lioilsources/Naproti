@@ -41,12 +41,12 @@ class _FieldPainter extends CustomPainter {
     final rim = RRect.fromRectAndRadius(field.inflate(v.k * 6), Radius.circular(v.k * 14));
     final edgeImg = g._edgeImg, lightImg = g._lightImg;
     if (edgeImg != null) {
-      paintTexture(canvas, edgeImg, rim.outerRect, tileDp: field.width / 2, rrect: rim);
+      paintTexture(canvas, edgeImg, rim.outerRect, tile: field.width / 2, rrect: rim);
     } else {
       canvas.drawRRect(rim, _fill(Tokens.colorBoardEdge));
     }
     if (lightImg != null) {
-      paintTexture(canvas, lightImg, field, tileDp: field.width / 3);
+      paintTexture(canvas, lightImg, field, tile: field.width / 3);
     } else {
       canvas.drawRect(field, _fill(Tokens.colorBoardLight));
     }
