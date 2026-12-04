@@ -45,6 +45,21 @@ func TestMergeTuningCopiesBlock(t *testing.T) {
 	}
 }
 
+func TestMergeTuningKeepsLocalKeys(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "tuning.yaml")
+	if err := os.WriteFile(p, []byte("games:\n  dama:\n    quiet_limit: 40\n    flip_ms: 320\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gtt := []byte("minigames:\n  dama:\n    quiet_limit: 50\n")
+	if err := MergeTuning(p, gtt, []string{"dama"}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(p)
+	if s := string(b); !strings.Contains(s, "quiet_limit: 50") || !strings.Contains(s, "flip_ms: 320") {
+		t.Fatalf("a re-vendor must update GTT keys and keep ours:\n%s", s)
+	}
+}
+
 func TestManifestHasNoLocalPaths(t *testing.T) {
 	md := Manifest("95f260d0000000", []string{"dama"}, []Entry{{From: "a", To: "b", SHA256: strings.Repeat("ab", 32)}})
 	if !strings.Contains(md, "`95f260d0000000`") || !strings.Contains(md, "| `a` | `b` |") {

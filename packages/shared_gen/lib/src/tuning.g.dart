@@ -567,7 +567,10 @@ class TuningGames {
         postreh = TuningGamesPostreh._(r.sub('postreh')),
         trefa = TuningGamesTrefa._(r.sub('trefa')),
         krabicka = TuningGamesKrabicka._(r.sub('krabicka')),
-        rychlik = TuningGamesRychlik._(r.sub('rychlik'));
+        rychlik = TuningGamesRychlik._(r.sub('rychlik')),
+        kvarteto = TuningGamesKvarteto._(r.sub('kvarteto')),
+        machacek = TuningGamesMachacek._(r.sub('machacek')),
+        domino = TuningGamesDomino._(r.sub('domino'));
 
   final TuningGamesDama dama;
 
@@ -627,6 +630,12 @@ class TuningGames {
 
   final TuningGamesRychlik rychlik;
 
+  final TuningGamesKvarteto kvarteto;
+
+  final TuningGamesMachacek machacek;
+
+  final TuningGamesDomino domino;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -657,6 +666,9 @@ class TuningGames {
         'trefa': trefa.toJson(),
         'krabicka': krabicka.toJson(),
         'rychlik': rychlik.toJson(),
+        'kvarteto': kvarteto.toJson(),
+        'machacek': machacek.toJson(),
+        'domino': domino.toJson(),
       };
 }
 
@@ -1092,7 +1104,10 @@ class TuningGamesPiskvorky {
         defensePct = r.il('defense_pct'),
         fastMoves = r.i('fast_moves'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        sizePhone = r.i('size_phone'),
+        sizeJunior = r.i('size_junior'),
+        lineJunior = r.i('line_junior');
 
   int size;
 
@@ -1108,6 +1123,15 @@ class TuningGamesPiskvorky {
 
   double aiThinkS;
 
+  /// board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
+  int sizePhone;
+
+  /// junior variant: 3 × 3 ...
+  int sizeJunior;
+
+  /// ... and three in a row wins
+  int lineJunior;
+
   Map<String, Object> toJson() => {
         'size': size,
         'ai_error_pct': aiErrorPct,
@@ -1115,6 +1139,9 @@ class TuningGamesPiskvorky {
         'fast_moves': fastMoves,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'size_phone': sizePhone,
+        'size_junior': sizeJunior,
+        'line_junior': lineJunior,
       };
 }
 
@@ -1124,7 +1151,8 @@ class TuningGamesCtyri {
         aiErrorPct = r.il('ai_error_pct'),
         fastMoves = r.i('fast_moves'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        slideS = r.d('slide_s');
 
   /// negamax plies per AI level 1..5
   List<int> aiDepth;
@@ -1137,12 +1165,16 @@ class TuningGamesCtyri {
 
   double aiThinkS;
 
+  /// a dropped disc slides across the grid (UI)
+  double slideS;
+
   Map<String, Object> toJson() => {
         'ai_depth': aiDepth,
         'ai_error_pct': aiErrorPct,
         'fast_moves': fastMoves,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'slide_s': slideS,
       };
 }
 
@@ -1152,7 +1184,10 @@ class TuningGamesReversi {
         aiErrorPct = r.il('ai_error_pct'),
         star3Margin = r.i('star3_margin'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        flipMs = r.i('flip_ms'),
+        flipStaggerMs = r.i('flip_stagger_ms'),
+        passMs = r.i('pass_ms');
 
   List<int> aiDepth;
 
@@ -1165,12 +1200,24 @@ class TuningGamesReversi {
 
   double aiThinkS;
 
+  /// one disc turning over (UI)
+  int flipMs;
+
+  /// delay per cell of distance from the placed disc
+  int flipStaggerMs;
+
+  /// the "no move" notice before the pass is played
+  int passMs;
+
   Map<String, Object> toJson() => {
         'ai_depth': aiDepth,
         'ai_error_pct': aiErrorPct,
         'star3_margin': star3Margin,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'flip_ms': flipMs,
+        'flip_stagger_ms': flipStaggerMs,
+        'pass_ms': passMs,
       };
 }
 
@@ -1183,7 +1230,10 @@ class TuningGamesSirky {
         roundsToWin = r.i('rounds_to_win'),
         aiErrorPct = r.il('ai_error_pct'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        aspect = r.d('aspect'),
+        takeMs = r.i('take_ms'),
+        roundPauseMs = r.i('round_pause_ms');
 
   int start;
 
@@ -1203,6 +1253,15 @@ class TuningGamesSirky {
   /// pause before the opponent's move (UI only)
   double aiThinkS;
 
+  /// table width / height (UI only)
+  double aspect;
+
+  /// taken matches slide to the taker's edge (UI only)
+  int takeMs;
+
+  /// empty table before the next round is laid out (UI only)
+  int roundPauseMs;
+
   Map<String, Object> toJson() => {
         'start': start,
         'min_start': minStart,
@@ -1212,6 +1271,9 @@ class TuningGamesSirky {
         'ai_error_pct': aiErrorPct,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'aspect': aspect,
+        'take_ms': takeMs,
+        'round_pause_ms': roundPauseMs,
       };
 }
 
@@ -2069,5 +2131,158 @@ class TuningGamesRychlik {
         'stall_ms': stallMs,
         'bounce_ms': bounceMs,
         'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesKvarteto {
+  TuningGamesKvarteto._(_R r)
+      : quartets = r.i('quartets'),
+        quartetsJunior = r.i('quartets_junior'),
+        hand = r.i('hand'),
+        handJunior = r.i('hand_junior'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiMemory = r.il('ai_memory'),
+        star3Margin = r.i('star3_margin'),
+        timeCapS = r.i('time_cap_s'),
+        askMs = r.i('ask_ms'),
+        handShare = r.d('hand_share');
+
+  /// quartets of 4 cards in the deck (specs/games/kvarteto.md)
+  int quartets;
+
+  /// junior variant: 24 cards
+  int quartetsJunior;
+
+  /// cards dealt to each seat, the rest is the stock
+  int hand;
+
+  int handJunior;
+
+  /// random ask per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// last public asks the AI remembers, per level 1..5 (older ones mislead)
+  List<int> aiMemory;
+
+  /// win by this many quartets = 3 stars
+  int star3Margin;
+
+  /// then more quartets wins
+  int timeCapS;
+
+  /// the asked card stays in the middle this long (UI only)
+  int askMs;
+
+  /// each hand strip at the table edge, share of the table height (UI only)
+  double handShare;
+
+  Map<String, Object> toJson() => {
+        'quartets': quartets,
+        'quartets_junior': quartetsJunior,
+        'hand': hand,
+        'hand_junior': handJunior,
+        'ai_error_pct': aiErrorPct,
+        'ai_memory': aiMemory,
+        'star3_margin': star3Margin,
+        'time_cap_s': timeCapS,
+        'ask_ms': askMs,
+        'hand_share': handShare,
+      };
+}
+
+class TuningGamesMachacek {
+  TuningGamesMachacek._(_R r)
+      : lives = r.i('lives'),
+        machacekLoss = r.i('machacek_loss'),
+        starLives = r.i('star_lives'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiBluffPct = r.il('ai_bluff_pct'),
+        aiDoubtPermille = r.il('ai_doubt_permille'),
+        timeCapS = r.i('time_cap_s'),
+        revealMs = r.i('reveal_ms');
+
+  /// lives per seat (specs/games/machacek.md)
+  int lives;
+
+  /// doubting a true 21 costs this many lives
+  int machacekLoss;
+
+  /// seat A wins with at least this many lives left = 3 stars
+  int starLives;
+
+  /// random claim or answer per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// could tell the truth, lies one step higher anyway
+  List<int> aiBluffPct;
+
+  /// doubt when a roll beats the claim less often (per mille of 36)
+  List<int> aiDoubtPermille;
+
+  /// then more lives win
+  int timeCapS;
+
+  /// the lifted cup stays shown this long (UI only)
+  int revealMs;
+
+  Map<String, Object> toJson() => {
+        'lives': lives,
+        'machacek_loss': machacekLoss,
+        'star_lives': starLives,
+        'ai_error_pct': aiErrorPct,
+        'ai_bluff_pct': aiBluffPct,
+        'ai_doubt_permille': aiDoubtPermille,
+        'time_cap_s': timeCapS,
+        'reveal_ms': revealMs,
+      };
+}
+
+class TuningGamesDomino {
+  TuningGamesDomino._(_R r)
+      : hand = r.i('hand'),
+        targetRounds = r.i('target_rounds'),
+        targetRoundsJunior = r.i('target_rounds_junior'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        moveMs = r.i('move_ms'),
+        autoMs = r.i('auto_ms'),
+        roundPauseMs = r.i('round_pause_ms'),
+        lineCols = r.i('line_cols');
+
+  /// tiles dealt to each player (specs/games/domino.md)
+  int hand;
+
+  /// rounds won to win the game
+  int targetRounds;
+
+  /// junior variant with open tiles
+  int targetRoundsJunior;
+
+  List<int> aiErrorPct;
+
+  int timeCapS;
+
+  /// a played tile pops onto the line
+  int moveMs;
+
+  /// a player with no fitting tile draws or passes by itself after this long
+  int autoMs;
+
+  /// the finished round stays on the table this long
+  int roundPauseMs;
+
+  /// the line snakes in this many half-tile cells across the table
+  int lineCols;
+
+  Map<String, Object> toJson() => {
+        'hand': hand,
+        'target_rounds': targetRounds,
+        'target_rounds_junior': targetRoundsJunior,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'move_ms': moveMs,
+        'auto_ms': autoMs,
+        'round_pause_ms': roundPauseMs,
+        'line_cols': lineCols,
       };
 }
