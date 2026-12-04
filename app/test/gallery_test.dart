@@ -28,6 +28,7 @@ void main() {
       GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.sachy,
       GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, //
       GameId.tecky,
+      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.vrhcaby,
     });
   });
 

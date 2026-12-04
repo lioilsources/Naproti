@@ -147,5 +147,8 @@
   "zebrikyDie": "Kostka: {die}",
   "zebrikyHint": "Ťukni na svou kostku, tvoje figurka půjde sama.",
   "teckyConfirm": "Ťukni ještě jednou a nakreslíš čáru",
-  "teckyAgain": "Čtvereček! Hraješ ještě jednou"
+  "teckyAgain": "Čtvereček! Hraješ ještě jednou",
+  "vrhcabyRoll": "Hoď kostkami",
+  "vrhcabyPick": "Ťukni na kámen, pak kam půjde",
+  "vrhcabyNoMove": "Nemáš tah, hraje soupeř"
 }

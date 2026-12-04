@@ -147,5 +147,8 @@
   "zebrikyDie": "Die: {die}",
   "zebrikyHint": "Tap your die, your figure walks by itself.",
   "teckyConfirm": "Tap again to draw the line",
-  "teckyAgain": "A box! Play once more"
+  "teckyAgain": "A box! Play once more",
+  "vrhcabyRoll": "Roll the dice",
+  "vrhcabyPick": "Tap a checker, then where it goes",
+  "vrhcabyNoMove": "No move, the other player goes"
 }

@@ -213,3 +213,10 @@ games:
     line_ms: 220 # a new line grows, then the figure hops in (UI only)
     figure_box: 0.7 # figure height as a share of a box (UI only)
     margin_box: 0.4 # free border around the dots, in boxes (UI only)
+  vrhcaby:
+    ai_error_pct: [40, 20, 8, 0, 0] # random step per AI level 1..5 (specs/games/vrhcaby.md)
+    ai_replies: [0, 0, 0, 2, 5] # best candidates checked against all opponent rolls
+    ai_nodes: 20000 # evaluations per step
+    time_cap_s: 600 # then the lower pip count wins
+    move_ms: 320 # a checker slides (UI only)
+    pass_ms: 1400 # the "no move" notice before the turn passes on (UI only)
