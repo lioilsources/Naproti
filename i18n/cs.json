@@ -274,5 +274,15 @@
   "knoflikyAim": "Vyber svůj knoflík, táhni prstem dozadu a pusť.",
   "knoflikyGoal": "Gól!",
   "knoflikyOwnGoal": "Vlastní gól!",
-  "knoflikyTo": "Hraje se do {n} gólů"
+  "knoflikyTo": "Hraje se do {n} gólů",
+  "kdodrivWake": "Pst, spí! Až se probudí, ťukni na ni.",
+  "kdodrivFind": "Najdi stejné zvíře!",
+  "kdodrivCount": "Kolik je kuliček?",
+  "kdodrivPoint": "Bod pro tebe!",
+  "kdodrivEarly": "Moc brzy! Bod má soupeř.",
+  "kdodrivWrong": "Vedle! Bod má soupeř.",
+  "kdodrivLost": "Soupeř byl rychlejší.",
+  "kdodrivNobody": "Nikdo to nestihl.",
+  "kdodrivRound": "Kolo {n} z {m}",
+  "kdodrivExtra": "Rozhoduje další kolo!"
 }

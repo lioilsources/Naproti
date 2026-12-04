@@ -274,5 +274,15 @@
   "knoflikyAim": "Pick your button, pull back and let go.",
   "knoflikyGoal": "Goal!",
   "knoflikyOwnGoal": "Own goal!",
-  "knoflikyTo": "First to {n} goals"
+  "knoflikyTo": "First to {n} goals",
+  "kdodrivWake": "Shh, asleep! Tap it once it wakes up.",
+  "kdodrivFind": "Find the same animal!",
+  "kdodrivCount": "How many marbles?",
+  "kdodrivPoint": "A point for you!",
+  "kdodrivEarly": "Too early! The point goes over.",
+  "kdodrivWrong": "Missed! The point goes over.",
+  "kdodrivLost": "The other one was faster.",
+  "kdodrivNobody": "Nobody made it.",
+  "kdodrivRound": "Round {n} of {m}",
+  "kdodrivExtra": "One more round decides!"
 }

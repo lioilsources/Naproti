@@ -12,6 +12,7 @@ import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_desetitisic/tg_desetitisic.dart' show DesetitisicGame;
 import 'package:tg_domino/tg_domino.dart' show DominoGame;
 import 'package:tg_had/tg_had.dart' show HadGame;
+import 'package:tg_kdodriv/tg_kdodriv.dart' show KdodrivGame;
 import 'package:tg_halma/tg_halma.dart' show HalmaGame;
 import 'package:tg_hokej/tg_hokej.dart';
 import 'package:tg_knofliky/tg_knofliky.dart' show KnoflikyGame;
@@ -102,6 +103,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.soupana: (setup, onExit, skin) => SoupanaGame(setup: setup, onExit: onExit),
   GameId.blechy: (setup, onExit, skin) => BlechyGame(setup: setup, onExit: onExit),
   GameId.knofliky: (setup, onExit, skin) => KnoflikyGame(setup: setup, onExit: onExit),
+  GameId.kdodriv: (setup, onExit, skin) => KdodrivGame(setup: setup, onExit: onExit, skin: skin),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.
