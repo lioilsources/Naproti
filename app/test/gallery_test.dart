@@ -57,6 +57,7 @@ void main() {
       GameId.kulecnik,
       GameId.krtek,
       GameId.sipky,
+      GameId.minigolf,
     });
   });
 

@@ -247,5 +247,10 @@
   "sipkyFlick": "Táhni prstem od své hrany nahoru a pusť.",
   "sipkySum": "{darts} = {sum}. Zbývá {left}.",
   "sipkyBust": "Přehozeno! Zpátky na {left}.",
-  "sipkyFinish": "Přesně {left} a máš vyhráno!"
+  "sipkyFinish": "Přesně {left} a máš vyhráno!",
+  "minigolfHole": "Jamka {n} · par {par} · rány {s}",
+  "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
+  "minigolfWater": "Šplouch! Rána navíc.",
+  "minigolfHoled": "V jamce!",
+  "minigolfPicked": "Moc ran, míček se zvedá."
 }

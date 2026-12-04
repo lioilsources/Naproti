@@ -47,6 +47,8 @@ dependencies:
     path: ../packages/tg_hokej
   tg_kulecnik:
     path: ../packages/tg_kulecnik
+  tg_minigolf:
+    path: ../packages/tg_minigolf
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:

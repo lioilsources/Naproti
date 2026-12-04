@@ -247,5 +247,10 @@
   "sipkyFlick": "Drag up from your edge and let go.",
   "sipkySum": "{darts} = {sum}. {left} to go.",
   "sipkyBust": "Bust! Back to {left}.",
-  "sipkyFinish": "Exactly {left} and you win!"
+  "sipkyFinish": "Exactly {left} and you win!",
+  "minigolfHole": "Hole {n} · par {par} · strokes {s}",
+  "minigolfAim": "Put a finger on your ball, pull back and let go.",
+  "minigolfWater": "Splash! One extra stroke.",
+  "minigolfHoled": "In the hole!",
+  "minigolfPicked": "Too many strokes, the ball is picked up."
 }
