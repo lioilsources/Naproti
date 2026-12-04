@@ -224,5 +224,9 @@
   "machacek_answer": "Believe it? Tick yes, cross no",
   "machacek_wait": "The other player announces",
   "machacek_true": "True!",
-  "machacek_lie": "A lie!"
+  "machacek_lie": "A lie!",
+  "dominoEnd": "The tile fits both ends. Tap the table where it goes.",
+  "dominoDraw": "Nowhere to play. You draw.",
+  "dominoPass": "Nowhere to play and the pile is empty.",
+  "dominoNoFit": "This tile fits nowhere."
 }

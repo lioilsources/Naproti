@@ -89,6 +89,8 @@ dependencies:
     path: ../packages/tg_kvarteto
   tg_machacek:
     path: ../packages/tg_machacek
+  tg_domino:
+    path: ../packages/tg_domino
 
 dev_dependencies:
   flutter_test:

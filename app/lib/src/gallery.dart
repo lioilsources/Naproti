@@ -7,6 +7,7 @@ import 'package:tg_clovece/tg_clovece.dart' show CloveceGame;
 import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_desetitisic/tg_desetitisic.dart' show DesetitisicGame;
+import 'package:tg_domino/tg_domino.dart' show DominoGame;
 import 'package:tg_halma/tg_halma.dart' show HalmaGame;
 import 'package:tg_hokej/tg_hokej.dart';
 import 'package:tg_kostky/tg_kostky.dart';
@@ -72,6 +73,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.prsi: (setup, onExit, skin) => PrsiGame(setup: setup, onExit: onExit),
   GameId.kvarteto: (setup, onExit, skin) => KvartetoGame(setup: setup, onExit: onExit),
   GameId.machacek: (setup, onExit, skin) => MachacekGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.domino: (setup, onExit, skin) => DominoGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.

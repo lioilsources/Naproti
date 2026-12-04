@@ -224,5 +224,9 @@
   "machacek_answer": "Věříš? Fajfka ano, křížek ne",
   "machacek_wait": "Soupeř hlásí",
   "machacek_true": "Pravda!",
-  "machacek_lie": "Lež!"
+  "machacek_lie": "Lež!",
+  "dominoEnd": "Kámen se hodí na oba konce. Ťukni na stole, kam ho dáš.",
+  "dominoDraw": "Nemáš kam hrát. Lížeš si.",
+  "dominoPass": "Nemáš kam hrát a hromádka je prázdná.",
+  "dominoNoFit": "Tenhle kámen se nikam nehodí."
 }
