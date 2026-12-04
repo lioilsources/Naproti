@@ -6,8 +6,8 @@ import 'table_rules.dart';
 /// One game of Dáma at the table, without UI: history for undo, the selection of a multi-step path,
 /// AI streams per seat. Seats here are rules seats; the widget maps them to physical edges.
 class DamaSession {
-  DamaSession({required this.config, required this.seed}) : rules = DamaTable() {
-    state = rules.start(config, seed);
+  DamaSession({required this.config, required this.seed, int fewerA = 0, int fewerB = 0}) : rules = DamaTable() {
+    state = rules.start(config, seed, fewerA: fewerA, fewerB: fewerB);
     ai = {for (final s in Seat.values) s: seatAiPrng(seed, s)};
   }
 
@@ -22,6 +22,18 @@ class DamaSession {
   /// Squares of the path picked so far by the seat to move.
   List<int> partial = const [];
   List<int> lastMove = const [];
+
+  /// Asked before a tapped move is played (the guide's tutorial, 8.1); false drops the move.
+  bool Function(DamaV2Action action)? accept;
+
+  /// Starts over from [s] (a tutorial step): no history, nothing picked.
+  void resetTo(DamaV2State s) {
+    state = s;
+    history.clear();
+    eventLog.clear();
+    partial = const [];
+    lastMove = const [];
+  }
 
   Seat? get toMove => rules.toMove(state);
   DamaV2Result? get result => rules.result(state);
@@ -67,11 +79,19 @@ class DamaSession {
       for (final a in legal)
         if (_startsWith(a.path, partial)) a,
     ];
-    if (c.length == 1 && partial.length > 1) return play(c.single);
+    if (c.length == 1 && partial.length > 1) return _commit(c.single);
     for (final a in c) {
-      if (a.path.length == partial.length) return play(a);
+      if (a.path.length == partial.length) return _commit(a);
     }
     return null;
+  }
+
+  List<GameEvent>? _commit(DamaV2Action a) {
+    if (accept != null && !accept!(a)) {
+      partial = const [];
+      return null;
+    }
+    return play(a);
   }
 
   List<GameEvent> play(DamaV2Action a) {
@@ -113,7 +133,7 @@ class DamaSession {
     lastMove = const [];
   }
 
-  void timeout() => play(const DamaV2Action.timeout());
+  List<GameEvent> timeout() => play(const DamaV2Action.timeout());
 
   /// Giving up: the other seat wins (UI only; rules do not know resignations).
   Seat resign(Seat seat) => seat.other;

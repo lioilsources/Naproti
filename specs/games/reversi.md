@@ -85,12 +85,19 @@ Vynechání dává jen `turnPassed` (sedadlo soupeře) s `detail: "pass"`, nebo 
 
 ## Průvodce
 
-Tutoriál (M5): položení a sevření, otočení více řad, vynechání, rohy. Důvody nápovědy (`explain`):
+Sova (`specs/guides.md`). Pravidla ani verze se kvůli průvodci nemění.
 
-- `safe` – tah do rohu (žeton v rohu už nikdo neotočí),
-- `block` – soupeř po tahu nemá kam táhnout,
-- `risk` – tah soupeři otevře roh, který předtím vzít nemohl,
-- `capture` – tah otočí aspoň 3 žetony,
-- `generic` – jinak (a u vynechání).
-
-Handicap (M5): nápovědy bez limitu, vrácení tahu bez potvrzení.
+- **Tutoriál** (`content/games/reversi/tutorial.yaml`, `ReversiTutorial`): 5 kroků nad skutečnými pravidly.
+  1 ukázka sevření a otočení, 2 hráč táhne na svítící pole, 3 ukázka otočení celé řady, 4 hráč otočí dvě řady
+  jedním tahem, 5 hráč vezme roh. `setup {a, b, turn}`, `demo {by, at}`, `expect {by, at}`. Vynechání tahu
+  tutoriál neukazuje (přijde samo a hra ho ohlásí).
+- **Nápověda** (`explain`):
+  - `safe` – tah do rohu (žeton v rohu už nikdo neotočí),
+  - `block` – soupeř po tahu nemá kam táhnout,
+  - `risk` – tah soupeři otevře roh, který předtím vzít nemohl,
+  - `capture` – tah otočí aspoň 3 žetony,
+  - `generic` – jinak (a u vynechání).
+- **Komentáře** (`content/games/reversi/comments.yaml`): `captured`, `turnPassed.pass` (vynechání), `won`, `draw`;
+  věty Režiséra jdou přes `guideCommentLine`.
+- **Fér hra** (`specs/table.md` 4.9): nápovědy bez limitu a vrácení bez potvrzení dělá shell. Méně kamenů soupeře
+  **nedává smysl**: začíná se pevnou čtveřicí uprostřed a kamenů se nedochází, takže od rozdílu 2 se nic navíc nemění.

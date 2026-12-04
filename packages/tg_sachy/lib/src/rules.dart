@@ -18,6 +18,25 @@ const juniorStart =
     'PPPPP'
     'RNBQK';
 
+/// Fér hra (specs/games/sachy.md "Průvodce"): columns of the back-row pieces a seat starts without, in order:
+/// the knight on the b-file, then the rook on the a-file (classic knight and rook odds; same columns on the junior board).
+const oddsColumns = [1, 0];
+
+/// The standard start (full or junior) without [fewerA] pieces of seat A and [fewerB] of seat B (at most
+/// [oddsColumns].length each), as a `start` board for [SachyConfig.start]. The rules stay as they are: a missing rook
+/// simply has no castling right.
+String oddsStart({required bool junior, int fewerA = 0, int fewerB = 0}) {
+  final b = (junior ? juniorStart : fullStart).split('');
+  final lastRow = b.length - (junior ? 5 : 8);
+  for (var k = 0; k < fewerB.clamp(0, oddsColumns.length); k++) {
+    b[oddsColumns[k]] = '.';
+  }
+  for (var k = 0; k < fewerA.clamp(0, oddsColumns.length); k++) {
+    b[lastRow + oddsColumns[k]] = '.';
+  }
+  return b.join();
+}
+
 class SachyConfig {
   const SachyConfig({
     this.junior = false,

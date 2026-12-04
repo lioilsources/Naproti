@@ -25,6 +25,18 @@ class CtyriSession {
   /// The winning four once the game is won.
   List<int> line = const [];
 
+  /// Asked before a dropped disc is played (the guide's tutorial, 8.1); false drops the move.
+  bool Function(CtyriV2Action action)? accept;
+
+  /// Starts over from [s] (a tutorial step): no history, no last drop.
+  void resetTo(CtyriV2State s) {
+    state = s;
+    history.clear();
+    eventLog.clear();
+    lastCell = -1;
+    line = const [];
+  }
+
   Seat? get toMove => rules.toMove(state);
   CtyriV2Result? get result => rules.result(state);
 
@@ -35,7 +47,9 @@ class CtyriSession {
   List<GameEvent>? drop(int col) {
     final seat = toMove;
     if (seat == null || !openCols.contains(col)) return null;
-    return play(CtyriV2Action(seat, col));
+    final a = CtyriV2Action(seat, col);
+    if (accept != null && !accept!(a)) return null;
+    return play(a);
   }
 
   List<GameEvent> play(CtyriV2Action a) {
@@ -74,5 +88,5 @@ class CtyriSession {
     line = const [];
   }
 
-  void timeout() => play(const CtyriV2Action.timeout());
+  List<GameEvent> timeout() => play(const CtyriV2Action.timeout());
 }

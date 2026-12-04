@@ -92,5 +92,15 @@ Pořadí v jednom tahu (7.3):
 
 ## Průvodce
 
-Sova. Tutoriál (M5): položit kámen, řada pěti, blokovat. Důvody nápovědy: `block` (soupeř by tím polem vyhrál),
-`threat` (po tahu máš vítězné pole), `generic` (vítězný tah a ostatní). Handicap (M5): nápovědy bez limitu.
+Sova (`specs/guides.md`). Pravidla ani verze se kvůli průvodci nemění.
+
+- **Tutoriál** (`content/games/piskvorky/tutorial.yaml`, `PiskvorkyTutorial`): 5 kroků nad skutečnými pravidly
+  (pět v řadě). 1 ukázka položení kamene, 2 hráč položí kámen, 3 ukázka pětice, 4 hráč dokončí pětici, 5 hráč
+  zablokuje soupeřovu čtveřici. Pole jsou `[řádek, sloupec]` prostředních 9 × 9 polí desky (řádek 0 u B), takže
+  stejný skript platí pro `size_phone` (9) i `size` (15). `setup {a, b, turn}`, `demo {by, at}`, `expect {by, at,
+  wins}`. Junior (3 × 3, tři v řadě) tutoriál nemá. V tutoriálu `PiskvorkySession.accept` pustí jen tah, který krok čeká.
+- **Nápověda**: `block` (soupeř by tím polem vyhrál), `threat` (po tahu máš vítězné pole), `generic` (vítězný tah
+  a ostatní).
+- **Komentáře** (`content/games/piskvorky/comments.yaml`): `blocked`, `nearWin`, `won`, `draw`.
+- **Fér hra** (`specs/table.md` 4.9): nápovědy bez limitu a vrácení bez potvrzení dělá shell. Méně kamenů soupeře
+  **nedává smysl**: hra začíná prázdnou deskou, kamenů je neomezeně, takže od rozdílu 2 se nic navíc nemění.

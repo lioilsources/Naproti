@@ -1,0 +1,25 @@
+# Dáma tutorial (NAPROTI_PLAN 8.1, specs/games/dama.md "Průvodce"). Squares 0–31: dark squares by rows from seat B's
+# side. setup: a/A men/kings of seat A, b/B of seat B, turn; demo: by, path; expect: by, from, to, capture.
+guide: sova
+steps:
+  - say: dama_t1                  # Men go one square diagonally forward.
+    setup: {a: [22], b: [1], turn: a}
+    demo: {by: a, path: [22, 18]}
+  - say: dama_t2                  # Your turn: move your man.
+    setup: {a: [22], b: [1], turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: dama_t3                  # Jump over the other's piece: it is taken. Taking is a must.
+    setup: {a: [22], b: [18, 0], turn: a}
+    demo: {by: a, path: [22, 15]}
+  - say: dama_t4                  # Jump twice in one move!
+    setup: {a: [29], b: [25, 18, 0], turn: a}
+    expect: {by: a, from: 29, to: 15, capture: true}
+    highlight: legal
+  - say: dama_t5                  # Reach the far row: the man becomes a king.
+    setup: {a: [5], b: [31], turn: a}
+    expect: {by: a, from: 5}
+    highlight: legal
+  - say: dama_t6                  # A king glides far along the diagonal.
+    setup: {A: [30], b: [3], turn: a}
+    demo: {by: a, path: [30, 12]}

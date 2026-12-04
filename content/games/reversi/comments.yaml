@@ -1,0 +1,6 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key reversi_comment_<label>_<n>.
+captured: 3
+turnPassed.pass: 2
+won: 2
+draw: 1

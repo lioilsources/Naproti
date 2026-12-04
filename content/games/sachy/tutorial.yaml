@@ -1,0 +1,22 @@
+# Šachy tutorial (NAPROTI_PLAN 8.1, specs/games/sachy.md "Průvodce"), full board only. setup: fen (board part,
+# rows from seat B's side; seat A = white to move); demo: by, from, to; expect: by, from, to, piece. Squares: e2 etc.
+guide: sova
+steps:
+  - say: sachy_t1                 # Each piece moves its own way. The rook goes straight.
+    setup: {fen: 4k3/8/8/8/8/8/8/R3K3}
+    demo: {by: a, from: a1, to: a5}
+  - say: sachy_t2                 # The bishop goes slanted. Try it!
+    setup: {fen: 4k3/p7/8/8/8/8/8/2B1K3}
+    expect: {by: a, piece: B}
+    highlight: legal
+  - say: sachy_t3                 # The knight jumps in an L and may jump over pieces.
+    setup: {fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR}
+    demo: {by: a, from: g1, to: f3}
+  - say: sachy_t4                 # A pawn goes straight but takes slanted. Take!
+    setup: {fen: 4k3/8/8/3p4/4P3/8/8/4K3}
+    expect: {by: a, from: e4, to: d5}
+    highlight: legal
+  - say: sachy_t5                 # Check means the king is attacked. Checkmate: the king cannot escape. Give mate!
+    setup: {fen: 6k1/5ppp/8/8/8/8/8/R5K1}
+    expect: {by: a, from: a1, to: a8}
+    highlight: legal

@@ -2,7 +2,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/dama.md, version 2: the vendored GTT rules (rules.dart, version 1) behind contract v2.
+/// specs/games/dama.md, version 3: the vendored GTT rules (rules.dart, version 1) behind contract v2.
 /// GTT's `player` is seat A (bottom, rows 7→0), `ai` is seat B. Pure Dart: no Flutter here.
 
 /// Board characters in v2: `a`/`A` man/king of seat A, `b`/`B` of seat B, `.` empty.
@@ -13,9 +13,17 @@ String _sideOf(Seat s) => s == Seat.a ? 'player' : 'ai';
 Seat _seatOf(String side) => side == 'player' ? Seat.a : Seat.b;
 
 class DamaV2State {
-  const DamaV2State(this.inner);
+  const DamaV2State(this.inner, {this.fewerA = 0, this.fewerB = 0});
 
   final DamaState inner;
+
+  /// Men left out of each seat's start (Fér hra, version 3); the score counts only men really taken.
+  final int fewerA, fewerB;
+
+  int fewer(Seat seat) => seat == Seat.a ? fewerA : fewerB;
+
+  /// The next state of the same game.
+  DamaV2State next(DamaState inner) => DamaV2State(inner, fewerA: fewerA, fewerB: fewerB);
 
   String get board => boardToV2(inner.board);
   Seat get turn => _seatOf(inner.turn);
@@ -38,6 +46,7 @@ class DamaV2State {
     },
     'byMaterial': inner.byMaterial,
     'rng': inner.rng,
+    if (fewerA > 0 || fewerB > 0) 'fewer': {'a': fewerA, 'b': fewerB},
   };
 }
 
@@ -65,19 +74,20 @@ class DamaV2Action {
 }
 
 class DamaV2Result extends TableResult {
-  DamaV2Result(this.inner, this.boardV2);
+  DamaV2Result(this.inner, this.boardV2, {this.fewerA = 0, this.fewerB = 0});
 
   final DamaResult inner;
   final String boardV2;
+  final int fewerA, fewerB;
 
   @override
   Seat? get winner => inner.winner == 'draw' ? null : _seatOf(inner.winner);
 
-  /// 100 per piece taken from the other seat.
+  /// 100 per piece taken from the other seat (men left out by Fér hra do not count).
   @override
-  int get scoreA => 100 * (12 - _count(boardV2, 'b'));
+  int get scoreA => 100 * (12 - fewerB - _count(boardV2, 'b'));
   @override
-  int get scoreB => 100 * (12 - _count(boardV2, 'a'));
+  int get scoreB => 100 * (12 - fewerA - _count(boardV2, 'a'));
   @override
   int get stars => inner.stars;
 
@@ -96,6 +106,22 @@ int _count(String board, String team) {
 /// Pieces of a seat at or below which the other seat is near a win (nearWin event).
 const nearWinPieces = 2;
 
+/// Men of a seat that Fér hra may leave out (one back row).
+const maxFewer = 4;
+
+/// The start board without [fewerA] men of seat A and [fewerB] of seat B (version 3): each seat loses men from its
+/// own back row, left to right as that seat sees it (B: squares 0, 1, …; A: 31, 30, …).
+String boardWithout(String gtt, int fewerA, int fewerB) {
+  final b = gtt.split('');
+  for (var k = 0; k < fewerB.clamp(0, maxFewer); k++) {
+    b[k] = '.';
+  }
+  for (var k = 0; k < fewerA.clamp(0, maxFewer); k++) {
+    b[31 - k] = '.';
+  }
+  return b.join();
+}
+
 class DamaTable extends TableRules<DamaV2State, DamaV2Action, DamaV2Result> {
   final DamaRules gtt = DamaRules();
 
@@ -103,15 +129,31 @@ class DamaTable extends TableRules<DamaV2State, DamaV2Action, DamaV2Result> {
   String get id => 'dama';
 
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
 
   @override
   TurnModel get turnModel => TurnModel.turns;
 
   @override
-  DamaV2State init(Map<String, Object?> config, int seed) => DamaV2State(gtt.init(config, seed));
+  /// Vector form: GTT's `{aiDepth, aiErrorPct, quietLimit, fastPlies}` and optional `fewer: {a, b}` (version 3).
+  @override
+  DamaV2State init(Map<String, Object?> config, int seed) {
+    final fewer = (config['fewer'] as Map?)?.cast<String, Object?>() ?? const {};
+    return start(
+      DamaConfig.fromJson(config),
+      seed,
+      fewerA: (fewer['a'] as int?) ?? 0,
+      fewerB: (fewer['b'] as int?) ?? 0,
+    );
+  }
 
-  DamaV2State start(DamaConfig config, int seed) => DamaV2State(gtt.start(config, seed));
+  /// Starts a game; Fér hra leaves out [fewerA] men of seat A and [fewerB] of seat B (at most [maxFewer]).
+  DamaV2State start(DamaConfig config, int seed, {int fewerA = 0, int fewerB = 0}) {
+    final s = gtt.start(config, seed);
+    final a = fewerA.clamp(0, maxFewer), b = fewerB.clamp(0, maxFewer);
+    if (a == 0 && b == 0) return DamaV2State(s);
+    return DamaV2State(s.copyWith(board: boardWithout(s.board, a, b)), fewerA: a, fewerB: b);
+  }
 
   @override
   Seat? toMove(DamaV2State s) => s.over ? null : s.turn;
@@ -125,7 +167,7 @@ class DamaTable extends TableRules<DamaV2State, DamaV2Action, DamaV2Result> {
   @override
   DamaV2State apply(DamaV2State s, DamaV2Action action) {
     try {
-      return DamaV2State(gtt.apply(s.inner, action.inner));
+      return s.next(gtt.apply(s.inner, action.inner));
     } on IllegalAction {
       throw IllegalAction(id, action.toJson());
     }
@@ -141,7 +183,7 @@ class DamaTable extends TableRules<DamaV2State, DamaV2Action, DamaV2Result> {
   @override
   DamaV2Result? result(DamaV2State s) {
     final r = gtt.result(s.inner);
-    return r == null ? null : DamaV2Result(r, s.board);
+    return r == null ? null : DamaV2Result(r, s.board, fewerA: s.fewerA, fewerB: s.fewerB);
   }
 
   @override
