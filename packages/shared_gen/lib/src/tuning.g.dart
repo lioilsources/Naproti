@@ -470,7 +470,12 @@ class TuningGames {
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
         kostky = TuningGamesKostky._(r.sub('kostky')),
         ovecky = TuningGamesOvecky._(r.sub('ovecky')),
-        hokej = TuningGamesHokej._(r.sub('hokej'));
+        hokej = TuningGamesHokej._(r.sub('hokej')),
+        mlyn = TuningGamesMlyn._(r.sub('mlyn')),
+        piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
+        ctyri = TuningGamesCtyri._(r.sub('ctyri')),
+        reversi = TuningGamesReversi._(r.sub('reversi')),
+        sirky = TuningGamesSirky._(r.sub('sirky'));
 
   final TuningGamesDama dama;
 
@@ -482,12 +487,27 @@ class TuningGames {
 
   final TuningGamesHokej hokej;
 
+  final TuningGamesMlyn mlyn;
+
+  final TuningGamesPiskvorky piskvorky;
+
+  final TuningGamesCtyri ctyri;
+
+  final TuningGamesReversi reversi;
+
+  final TuningGamesSirky sirky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
         'hokej': hokej.toJson(),
+        'mlyn': mlyn.toJson(),
+        'piskvorky': piskvorky.toJson(),
+        'ctyri': ctyri.toJson(),
+        'reversi': reversi.toJson(),
+        'sirky': sirky.toJson(),
       };
 }
 
@@ -713,5 +733,173 @@ class TuningGamesHokej {
         'star_margins': starMargins,
         'tick_hz': tickHz,
         'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesMlyn {
+  TuningGamesMlyn._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        quietLimit = r.i('quiet_limit'),
+        flying = r.b('flying'),
+        star3Pieces = r.i('star3_pieces'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// plies of the moving phase without a mill = draw
+  int quietLimit;
+
+  /// three stones left may jump
+  bool flying;
+
+  /// win with this many stones on the board = 3 stars
+  int star3Pieces;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'quiet_limit': quietLimit,
+        'flying': flying,
+        'star3_pieces': star3Pieces,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesPiskvorky {
+  TuningGamesPiskvorky._(_R r)
+      : size = r.i('size'),
+        aiErrorPct = r.il('ai_error_pct'),
+        defensePct = r.il('defense_pct'),
+        fastMoves = r.i('fast_moves'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  int size;
+
+  List<int> aiErrorPct;
+
+  /// weight of blocking the player, %
+  List<int> defensePct;
+
+  /// a win within this many player moves = 3 stars
+  int fastMoves;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'size': size,
+        'ai_error_pct': aiErrorPct,
+        'defense_pct': defensePct,
+        'fast_moves': fastMoves,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesCtyri {
+  TuningGamesCtyri._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        fastMoves = r.i('fast_moves'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  int fastMoves;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'fast_moves': fastMoves,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesReversi {
+  TuningGamesReversi._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        star3Margin = r.i('star3_margin'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// win by this many discs = 3 stars
+  int star3Margin;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'star3_margin': star3Margin,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesSirky {
+  TuningGamesSirky._(_R r)
+      : start = r.i('start'),
+        minStart = r.i('min_start'),
+        maxStart = r.i('max_start'),
+        maxTake = r.i('max_take'),
+        roundsToWin = r.i('rounds_to_win'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  int start;
+
+  int minStart;
+
+  int maxStart;
+
+  int maxTake;
+
+  int roundsToWin;
+
+  /// per AI level 1..5
+  List<int> aiErrorPct;
+
+  int timeCapS;
+
+  /// pause before the opponent's move (UI only)
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'start': start,
+        'min_start': minStart,
+        'max_start': maxStart,
+        'max_take': maxTake,
+        'rounds_to_win': roundsToWin,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
       };
 }

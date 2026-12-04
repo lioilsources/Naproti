@@ -102,3 +102,39 @@ games:
     star_margins: [5, 3]
     tick_hz: 60
     time_cap_s: 360
+  mlyn:
+    ai_depth: [1, 2, 2, 3, 4]
+    ai_error_pct: [35, 20, 10, 5, 0]
+    quiet_limit: 50 # plies of the moving phase without a mill = draw
+    flying: true # three stones left may jump
+    star3_pieces: 6 # win with this many stones on the board = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.6
+  piskvorky:
+    size: 15
+    ai_error_pct: [40, 25, 12, 5, 0]
+    defense_pct: [50, 70, 90, 100, 110] # weight of blocking the player, %
+    fast_moves: 15 # a win within this many player moves = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.5
+  ctyri:
+    ai_depth: [1, 2, 3, 5, 7] # negamax plies per AI level 1..5
+    ai_error_pct: [35, 20, 10, 5, 0]
+    fast_moves: 12
+    time_cap_s: 300
+    ai_think_s: 0.5
+  reversi:
+    ai_depth: [1, 2, 3, 4, 5]
+    ai_error_pct: [35, 20, 10, 5, 0]
+    star3_margin: 20 # win by this many discs = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.5
+  sirky:
+    start: 15
+    min_start: 12
+    max_start: 25
+    max_take: 3
+    rounds_to_win: 5
+    ai_error_pct: [60, 45, 30, 15, 0] # per AI level 1..5
+    time_cap_s: 300
+    ai_think_s: 0.7 # pause before the opponent's move (UI only)
