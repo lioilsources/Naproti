@@ -547,5 +547,17 @@
   "guideZajic": "Zajíc",
   "guideBobr": "Bobr",
   "guideVeverka": "Veverka",
-  "galleryComments": "Komentáře"
+  "galleryComments": "Komentáře",
+  "halma_t1": "Figurka jde o jedno pole, kterýmkoli směrem.",
+  "halma_t2": "Vedle je figurka a za ní volno? Přeskoč ji! Zkus to.",
+  "halma_t3": "Skoky jdou za sebou: přes svoje i cizí, dál a dál!",
+  "halma_t4": "Kdo první zaplní roh naproti, vyhrává. Jedna figurka chybí!",
+  "halma_comment_streak_1": "Hop, hop, hop! To byl skok!",
+  "halma_comment_streak_2": "Celý řetěz skoků!",
+  "halma_comment_streak_3": "Skáče jako kobylka!",
+  "halma_comment_scored_1": "Další figurka je v cíli!",
+  "halma_comment_scored_2": "Vítej v novém rohu!",
+  "halma_comment_nearWin_1": "Roh je skoro plný!",
+  "halma_comment_blocked_1": "Cesta je zavřená, chvilku počkej.",
+  "halma_comment_won_1": "Celý roh je plný. Hurá!"
 }

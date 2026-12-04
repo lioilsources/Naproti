@@ -547,5 +547,17 @@
   "guideZajic": "Hare",
   "guideBobr": "Beaver",
   "guideVeverka": "Squirrel",
-  "galleryComments": "Comments"
+  "galleryComments": "Comments",
+  "halma_t1": "A piece steps to a square next to it, in any direction.",
+  "halma_t2": "A piece next to you and a free square behind it? Jump over it! Try it.",
+  "halma_t3": "Jumps chain together: over your pieces and the other's, on and on!",
+  "halma_t4": "Fill the far corner first and you win. One piece is missing!",
+  "halma_comment_streak_1": "Hop, hop, hop! What a jump!",
+  "halma_comment_streak_2": "A whole chain of jumps!",
+  "halma_comment_streak_3": "Jumping like a grasshopper!",
+  "halma_comment_scored_1": "Another piece is home!",
+  "halma_comment_scored_2": "Welcome to the new corner!",
+  "halma_comment_nearWin_1": "The corner is nearly full!",
+  "halma_comment_blocked_1": "The way is shut, wait a moment.",
+  "halma_comment_won_1": "The whole corner is full. Hooray!"
 }

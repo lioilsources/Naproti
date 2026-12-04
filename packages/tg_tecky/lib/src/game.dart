@@ -269,17 +269,18 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
       _anim = (edge: a.edge, boxes: closed, t0: _frame.value);
     });
     _s.sound.play(closed.isEmpty ? 'place' : 'capture');
-    _cues.apply(
-      _director.react(events, _frame.value, (e) {
-        final seat = e.seat ?? a.by!;
-        return {
-          'actor': seat == a.by ? closed : const [],
-          'team_of_actor': _boxesOf(seat),
-          'team_of_victim': _boxesOf(seat.other),
-        };
-      }),
-      _frame.value,
-    );
+    final d = _director.react(events, _frame.value, (e) {
+      final seat = e.seat ?? a.by!;
+      return {
+        'actor': seat == a.by ? closed : const [],
+        'team_of_actor': _boxesOf(seat),
+        'team_of_victim': _boxesOf(seat.other),
+      };
+    });
+    _cues.apply(d, _frame.value);
+    // The Director's guide line goes under the comment gap (8.3).
+    final line = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+    if (line != null && _tut == null) guideCommentLine(line);
     final ms = _g.lineMs + (closed.isEmpty ? 60 : (_hopS * 1000).round() + 60);
     Future.delayed(Duration(milliseconds: ms), () {
       if (!mounted) return;
