@@ -284,5 +284,11 @@
   "kdodrivLost": "Soupeř byl rychlejší.",
   "kdodrivNobody": "Nikdo to nestihl.",
   "kdodrivRound": "Kolo {n} z {m}",
-  "kdodrivExtra": "Rozhoduje další kolo!"
+  "kdodrivExtra": "Rozhoduje další kolo!",
+  "plechovkyAim": "Švihni prstem od své hrany k plechovkám.",
+  "plechovkyRound": "Kolo {n} z {of} · míček {b} z {balls}",
+  "plechovkyDown": "Shozeno: {n}",
+  "plechovkyMiss": "Vedle.",
+  "plechovkyClear": "Všechny dole! +{bonus}",
+  "plechovkyPoints": "Body za kolo: {p}"
 }

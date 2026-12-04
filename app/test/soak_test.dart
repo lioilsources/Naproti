@@ -26,6 +26,7 @@ import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_petr/tg_petr.dart' show PetrRules;
 import 'package:tg_pexeso/tg_pexeso.dart';
 import 'package:tg_piskvorky/tg_piskvorky.dart';
+import 'package:tg_plechovky/tg_plechovky.dart' show PlechovkyRules;
 import 'package:tg_prase/tg_prase.dart' show PraseTable;
 import 'package:tg_prsi/tg_prsi.dart' show PrsiTable;
 import 'package:tg_reversi/tg_reversi.dart';
@@ -78,6 +79,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   SoupanaRules(),
   BlechyRules(),
   KnoflikyRules(),
+  PlechovkyRules(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).

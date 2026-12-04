@@ -284,5 +284,11 @@
   "kdodrivLost": "The other one was faster.",
   "kdodrivNobody": "Nobody made it.",
   "kdodrivRound": "Round {n} of {m}",
-  "kdodrivExtra": "One more round decides!"
+  "kdodrivExtra": "One more round decides!",
+  "plechovkyAim": "Swipe from your edge towards the cans.",
+  "plechovkyRound": "Round {n} of {of} · ball {b} of {balls}",
+  "plechovkyDown": "Knocked down: {n}",
+  "plechovkyMiss": "Missed.",
+  "plechovkyClear": "All down! +{bonus}",
+  "plechovkyPoints": "Points this round: {p}"
 }

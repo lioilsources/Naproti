@@ -1,0 +1,528 @@
+{
+ "module": "plechovky",
+ "specVersion": 1,
+ "$comment": "specs/games/plechovky.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module plechovky`.",
+ "cases": [
+  {
+   "name": "hand-throws-bonus-and-timeout",
+   "config": {
+    "fieldW": 60000,
+    "fieldH": 100000,
+    "throwY": 8000,
+    "laneX": [
+     12000,
+     48000
+    ],
+    "shelf": [
+     15000,
+     78000,
+     45000,
+     94000
+    ],
+    "canX": 30000,
+    "canY": 82000,
+    "canR": 2600,
+    "ballR": 2000,
+    "ballM": 3,
+    "canM": 1,
+    "eBody": 500,
+    "maxSpeed": 1500,
+    "ballDec": 2,
+    "canDec": 45,
+    "topple": 1300,
+    "maxSteps": 400,
+    "maxAngle": 25,
+    "balls": 3,
+    "rounds": 5,
+    "clearBonus": [
+     3,
+     1,
+     0
+    ],
+    "starPoints": [
+     30,
+     20
+    ],
+    "aiTries": [
+     1,
+     1,
+     2,
+     4,
+     6
+    ],
+    "aiAngleScatter": [
+     7,
+     5,
+     3,
+     2,
+     1
+    ],
+    "aiXScatter": [
+     6000,
+     4000,
+     3000,
+     2500,
+     2500
+    ],
+    "aiPower": [
+     55,
+     65,
+     75,
+     85,
+     90
+    ],
+    "aiPowerScatter": [
+     25,
+     18,
+     12,
+     8,
+     4
+    ],
+    "sampleX": [
+     20000,
+     30000,
+     40000
+    ],
+    "sampleAngles": [
+     -10,
+     0,
+     10
+    ],
+    "samplePowers": [
+     40,
+     85
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 30000,
+      "angle": 0,
+      "power": 60
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 24800,
+      "angle": 0,
+      "power": 70
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 35200,
+      "angle": 0,
+      "power": 70
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 27400,
+      "angle": 0,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 12000,
+      "angle": -25,
+      "power": 90
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 30000,
+      "angle": 0,
+      "power": 30
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 48000,
+      "angle": 25,
+      "power": 50
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "guides-full-game",
+   "config": {
+    "fieldW": 60000,
+    "fieldH": 100000,
+    "throwY": 8000,
+    "laneX": [
+     12000,
+     48000
+    ],
+    "shelf": [
+     15000,
+     78000,
+     45000,
+     94000
+    ],
+    "canX": 30000,
+    "canY": 82000,
+    "canR": 2600,
+    "ballR": 2000,
+    "ballM": 3,
+    "canM": 1,
+    "eBody": 500,
+    "maxSpeed": 1500,
+    "ballDec": 2,
+    "canDec": 45,
+    "topple": 1300,
+    "maxSteps": 400,
+    "maxAngle": 25,
+    "balls": 3,
+    "rounds": 5,
+    "clearBonus": [
+     3,
+     1,
+     0
+    ],
+    "starPoints": [
+     30,
+     20
+    ],
+    "aiTries": [
+     1,
+     1,
+     2,
+     4,
+     6
+    ],
+    "aiAngleScatter": [
+     7,
+     5,
+     3,
+     2,
+     1
+    ],
+    "aiXScatter": [
+     6000,
+     4000,
+     3000,
+     2500,
+     2500
+    ],
+    "aiPower": [
+     55,
+     65,
+     75,
+     85,
+     90
+    ],
+    "aiPowerScatter": [
+     25,
+     18,
+     12,
+     8,
+     4
+    ],
+    "sampleX": [
+     20000,
+     30000,
+     40000
+    ],
+    "sampleAngles": [
+     -10,
+     0,
+     10
+    ],
+    "samplePowers": [
+     40,
+     85
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "timeout-first-turn",
+   "config": {
+    "fieldW": 60000,
+    "fieldH": 100000,
+    "throwY": 8000,
+    "laneX": [
+     12000,
+     48000
+    ],
+    "shelf": [
+     15000,
+     78000,
+     45000,
+     94000
+    ],
+    "canX": 30000,
+    "canY": 82000,
+    "canR": 2600,
+    "ballR": 2000,
+    "ballM": 3,
+    "canM": 1,
+    "eBody": 500,
+    "maxSpeed": 1500,
+    "ballDec": 2,
+    "canDec": 45,
+    "topple": 1300,
+    "maxSteps": 400,
+    "maxAngle": 25,
+    "balls": 3,
+    "rounds": 5,
+    "clearBonus": [
+     3,
+     1,
+     0
+    ],
+    "starPoints": [
+     30,
+     20
+    ],
+    "aiTries": [
+     1,
+     1,
+     2,
+     4,
+     6
+    ],
+    "aiAngleScatter": [
+     7,
+     5,
+     3,
+     2,
+     1
+    ],
+    "aiXScatter": [
+     6000,
+     4000,
+     3000,
+     2500,
+     2500
+    ],
+    "aiPower": [
+     55,
+     65,
+     75,
+     85,
+     90
+    ],
+    "aiPowerScatter": [
+     25,
+     18,
+     12,
+     8,
+     4
+    ],
+    "sampleX": [
+     20000,
+     30000,
+     40000
+    ],
+    "sampleAngles": [
+     -10,
+     0,
+     10
+    ],
+    "samplePowers": [
+     40,
+     85
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}

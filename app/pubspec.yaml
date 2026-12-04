@@ -59,6 +59,8 @@ dependencies:
     path: ../packages/tg_knofliky
   tg_kdodriv:
     path: ../packages/tg_kdodriv
+  tg_plechovky:
+    path: ../packages/tg_plechovky
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:
