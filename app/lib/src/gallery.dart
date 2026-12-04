@@ -14,12 +14,12 @@ import 'package:tg_mlyn/tg_mlyn.dart' show MlynGame;
 import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
 import 'package:tg_piskvorky/tg_piskvorky.dart';
-import 'package:tg_sachy/tg_sachy.dart' show SachyGame;
 import 'package:tg_reversi/tg_reversi.dart';
+import 'package:tg_sachy/tg_sachy.dart' show SachyGame;
 import 'package:tg_sirky/tg_sirky.dart';
-import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 import 'package:tg_tecky/tg_tecky.dart' show TeckyGame;
 import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyGame;
+import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 
 import 'audio.dart';
 import 'bench.dart';

@@ -19,16 +19,23 @@ void main() {
     expect(find.text(tr('cs', MessageKey.gameDama)), findsOneWidget);
     expect(find.text(tr('cs', MessageKey.gamePexeso)), findsOneWidget);
     expect(playableGames.keys.toSet(), {
-      GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, //
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.mankala,
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky,
+      GameId.dama,
+      GameId.pexeso,
+      GameId.kostky,
+      GameId.ovecky,
+      GameId.hokej,
+      GameId.mlyn,
+      GameId.piskvorky,
+      GameId.ctyri,
+      GameId.reversi,
+      GameId.sirky,
+      GameId.sachy,
+      GameId.vrhcaby,
+      GameId.clovece,
+      GameId.mankala,
       GameId.halma,
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.clovece,
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.zebriky,
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.sachy,
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, //
       GameId.tecky,
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.vrhcaby,
+      GameId.zebriky,
     });
   });
 

@@ -26,6 +26,8 @@ abstract final class Tokens {
   static const int colorBoardSelected = 0xCCF4C430;
   static const int colorBoardLastMove = 0x55F4C430;
   static const int colorBoardTakeable = 0xCCE0483A;
+  static const int colorBoardDot = 0xFF3E2716;
+  static const int colorBoardGroove = 0x335E3B22;
   static const int colorHalmaGoalA = 0x66F2EDE4;
   static const int colorHalmaGoalB = 0x66D2553F;
   static const int colorFigureEye = 0xFFFFFFFF;
@@ -76,6 +78,10 @@ abstract final class Tokens {
   static const int colorZebrikySnake = 0xFF4E9A3A;
   static const int colorZebrikySnakeStripe = 0xFF2F6B25;
   static const int colorZebrikySnakeEye = 0xFF1C1C22;
+  static const int colorVrhcabyFelt = 0xFF2F5D46;
+  static const int colorVrhcabyPointLight = 0xFFE8D2A6;
+  static const int colorVrhcabyPointDark = 0xFFA0522D;
+  static const int colorVrhcabyGutter = 0xFF1F3D2E;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

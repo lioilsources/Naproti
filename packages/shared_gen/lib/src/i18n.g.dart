@@ -152,6 +152,11 @@ enum MessageKey {
   zebrikyRoll('zebrikyRoll'),
   zebrikyDie('zebrikyDie'),
   zebrikyHint('zebrikyHint'),
+  teckyConfirm('teckyConfirm'),
+  teckyAgain('teckyAgain'),
+  vrhcabyRoll('vrhcabyRoll'),
+  vrhcabyPick('vrhcabyPick'),
+  vrhcabyNoMove('vrhcabyNoMove'),
   ;
 
   const MessageKey(this.key);
@@ -309,6 +314,11 @@ const Map<String, Map<String, String>> _messages = {
     'zebrikyRoll': 'Ťukni na svou kostku a hoď!',
     'zebrikyDie': 'Kostka: {die}',
     'zebrikyHint': 'Ťukni na svou kostku, tvoje figurka půjde sama.',
+    'teckyConfirm': 'Ťukni ještě jednou a nakreslíš čáru',
+    'teckyAgain': 'Čtvereček! Hraješ ještě jednou',
+    'vrhcabyRoll': 'Hoď kostkami',
+    'vrhcabyPick': 'Ťukni na kámen, pak kam půjde',
+    'vrhcabyNoMove': 'Nemáš tah, hraje soupeř',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -458,6 +468,11 @@ const Map<String, Map<String, String>> _messages = {
     'zebrikyRoll': 'Tap your die to roll!',
     'zebrikyDie': 'Die: {die}',
     'zebrikyHint': 'Tap your die, your figure walks by itself.',
+    'teckyConfirm': 'Tap again to draw the line',
+    'teckyAgain': 'A box! Play once more',
+    'vrhcabyRoll': 'Roll the dice',
+    'vrhcabyPick': 'Tap a checker, then where it goes',
+    'vrhcabyNoMove': 'No move, the other player goes',
   },
 };
 
