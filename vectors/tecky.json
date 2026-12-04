@@ -1,0 +1,477 @@
+{
+ "$comment": "specs/games/tecky.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module tecky`.",
+ "module": "tecky",
+ "specVersion": 1,
+ "cases": [
+  {
+   "name": "single-box",
+   "config": {
+    "size": 2,
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiSearchEdges": [
+     0,
+     0,
+     0,
+     10,
+     20
+    ],
+    "aiNodes": 30000,
+    "star3Margin": 4
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "edge": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "edge": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 7
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "double-box-one-line",
+   "config": {
+    "size": 2,
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiSearchEdges": [
+     0,
+     0,
+     0,
+     10,
+     20
+    ],
+    "aiNodes": 30000,
+    "star3Margin": 4
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "edge": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "edge": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "edge": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 8
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "edge": 7
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "extra-turn-chain",
+   "config": {
+    "size": 2,
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiSearchEdges": [
+     0,
+     0,
+     0,
+     10,
+     20
+    ],
+    "aiNodes": 30000,
+    "star3Margin": 4
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "edge": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "edge": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 8
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "edge": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "edge": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "full-game-2x2-ai",
+   "config": {
+    "size": 2,
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiSearchEdges": [
+     0,
+     0,
+     0,
+     10,
+     20
+    ],
+    "aiNodes": 30000,
+    "star3Margin": 4
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "full-game-3x3-ai",
+   "config": {
+    "size": 3,
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiSearchEdges": [
+     0,
+     0,
+     0,
+     10,
+     20
+    ],
+    "aiNodes": 30000,
+    "star3Margin": 4
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    }
+   ]
+  }
+ ]
+}

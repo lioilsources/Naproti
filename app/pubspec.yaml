@@ -57,6 +57,8 @@ dependencies:
     path: ../packages/tg_clovece
   tg_zebriky:
     path: ../packages/tg_zebriky
+  tg_tecky:
+    path: ../packages/tg_tecky
 
 dev_dependencies:
   flutter_test:

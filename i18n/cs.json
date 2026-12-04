@@ -145,5 +145,7 @@
   "piskvorkyConfirm": "Ťukni ještě jednou a položíš kámen",
   "zebrikyRoll": "Ťukni na svou kostku a hoď!",
   "zebrikyDie": "Kostka: {die}",
-  "zebrikyHint": "Ťukni na svou kostku, tvoje figurka půjde sama."
+  "zebrikyHint": "Ťukni na svou kostku, tvoje figurka půjde sama.",
+  "teckyConfirm": "Ťukni ještě jednou a nakreslíš čáru",
+  "teckyAgain": "Čtvereček! Hraješ ještě jednou"
 }

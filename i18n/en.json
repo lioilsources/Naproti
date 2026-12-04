@@ -145,5 +145,7 @@
   "piskvorkyConfirm": "Tap again to place your stone",
   "zebrikyRoll": "Tap your die to roll!",
   "zebrikyDie": "Die: {die}",
-  "zebrikyHint": "Tap your die, your figure walks by itself."
+  "zebrikyHint": "Tap your die, your figure walks by itself.",
+  "teckyConfirm": "Tap again to draw the line",
+  "teckyAgain": "A box! Play once more"
 }
