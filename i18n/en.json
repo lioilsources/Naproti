@@ -260,5 +260,11 @@
   "bowlingSpare": "Spare! You got the rest!",
   "bowlingRound": "Frame {n} of {of}",
   "bowlingSwipe": "Swipe towards the pins.",
-  "bowlingGutter": "In the gutter."
+  "bowlingGutter": "In the gutter.",
+  "soupanaAim": "Drag from your edge towards the middle and let go. A longer drag slides harder.",
+  "soupanaStones": "Stones: {n}",
+  "soupanaEnd": "End {n} of {of}",
+  "soupanaExtra": "Deciding end!",
+  "soupanaPoint": "Points this end: {n}",
+  "soupanaBlank": "No points this end."
 }

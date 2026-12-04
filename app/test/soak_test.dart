@@ -31,6 +31,7 @@ import 'package:tg_sachy/tg_sachy.dart' show SachyRules;
 import 'package:tg_sipky/tg_sipky.dart' show SipkyTable;
 import 'package:tg_sirky/tg_sirky.dart';
 import 'package:tg_sneci/tg_sneci.dart' show SneciRules;
+import 'package:tg_soupana/tg_soupana.dart' show SoupanaRules;
 import 'package:tg_tecky/tg_tecky.dart' show TeckyRules;
 import 'package:tg_trefa/tg_trefa.dart' show TrefaRules;
 import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyRules;
@@ -72,6 +73,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   SipkyTable(),
   MinigolfTable(),
   BowlingTable(),
+  SoupanaRules(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).

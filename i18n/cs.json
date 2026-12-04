@@ -260,5 +260,11 @@
   "bowlingSpare": "Dorazil jsi je!",
   "bowlingRound": "Kolo {n} z {of}",
   "bowlingSwipe": "Táhni prstem ke kuželkám.",
-  "bowlingGutter": "Ve žlábku."
+  "bowlingGutter": "Ve žlábku.",
+  "soupanaAim": "Táhni prstem od své hrany ke středu a pusť. Delší tah = silnější šoupnutí.",
+  "soupanaStones": "Kameny: {n}",
+  "soupanaEnd": "Kolo {n} z {of}",
+  "soupanaExtra": "Rozhodující kolo!",
+  "soupanaPoint": "Body za kolo: {n}",
+  "soupanaBlank": "Kolo bez bodu."
 }
