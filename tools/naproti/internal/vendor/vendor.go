@@ -87,6 +87,7 @@ var dartRewrites = []struct {
 	with string
 }{
 	{regexp.MustCompile(`TuningMinigames`), "TuningGames"},
+	{regexp.MustCompile(`\btuning\.minigames\.`), "tuning.games."},
 	{regexp.MustCompile(`package:mg_(\w+)/mg_(\w+)\.dart`), "package:tg_$1/tg_$2.dart"},
 	// Shared GTT packages keep their names (they are vendored as they are).
 	{regexp.MustCompile(`package:tg_physics/tg_physics\.dart`), "package:mg_physics/mg_physics.dart"},
@@ -96,8 +97,24 @@ var dartRewrites = []struct {
 // the contract v2 adapter instead (test/vectors_test.dart), so the block and its imports go.
 var testDrops = []*regexp.Regexp{
 	regexp.MustCompile(`(?s)\n  final vectors = File\('\$repoRoot/vectors/\w+\.json'\)\.existsSync\(\);\n  test\(\n.*?\n  \);\n`),
-	regexp.MustCompile(`import 'dart:io';\n`),
-	regexp.MustCompile(`import 'package:rules_core/vector_test_support\.dart';\n`),
+}
+
+// After the drops a test may still read files (tuning) from the repo root: then it keeps `dart:io` and takes
+// `repoRoot` from table_api; otherwise both imports go.
+const (
+	ioImport       = "import 'dart:io';\n"
+	gttSupport     = "import 'package:rules_core/vector_test_support.dart';\n"
+	naprotiSupport = "import 'package:table_api/vector_test_support.dart' show repoRoot;\n"
+)
+
+func fixTestImports(s string) string {
+	if !strings.Contains(s, "File(") {
+		s = strings.Replace(s, ioImport, "", 1)
+	}
+	if strings.Contains(strings.Replace(s, gttSupport, "", 1), "repoRoot") {
+		return strings.Replace(s, gttSupport, naprotiSupport, 1)
+	}
+	return strings.Replace(s, gttSupport, "", 1)
 }
 
 // Build lists the files for the shared packages and the given game ids.
@@ -152,6 +169,7 @@ func Rewrite(e Entry, b []byte) []byte {
 		for _, re := range testDrops {
 			s = re.ReplaceAllString(s, "")
 		}
+		s = fixTestImports(s)
 	}
 	for _, r := range dartRewrites {
 		s = r.re.ReplaceAllString(s, r.with)

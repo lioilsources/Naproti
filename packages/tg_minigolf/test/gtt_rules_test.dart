@@ -1,12 +1,14 @@
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tg_minigolf/tg_minigolf.dart';
 import 'package:rules_core/rules_core.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:shared_gen/shared_gen.dart';
 
 void main() {
   final tuning = Tuning.fromYaml(File('$repoRoot/content/tuning.yaml').readAsStringSync());
-  MinigolfConfig cfg(int level) => MinigolfConfig.fromTuning(tuning.minigames.minigolf, level);
+  MinigolfConfig cfg(int level) => MinigolfConfig.fromTuning(tuning.games.minigolf, level);
 
   test('every tuning hole parses; lengths are mm × 100', () {
     final c = cfg(1);

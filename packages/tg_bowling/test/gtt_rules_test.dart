@@ -1,12 +1,14 @@
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tg_bowling/tg_bowling.dart';
 import 'package:rules_core/rules_core.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:shared_gen/shared_gen.dart';
 
 void main() {
   final tuning = Tuning.fromYaml(File('$repoRoot/content/tuning.yaml').readAsStringSync());
-  BowlingConfig cfg(int level) => BowlingConfig.fromTuning(tuning.minigames.bowling, level);
+  BowlingConfig cfg(int level) => BowlingConfig.fromTuning(tuning.games.bowling, level);
 
   test('ten-pin scoring with strikes, spares and missing future rolls', () {
     expect(bowlingTotal(List.filled(12, 10)), 300);

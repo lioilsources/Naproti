@@ -1,12 +1,14 @@
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tg_kulecnik/tg_kulecnik.dart';
 import 'package:rules_core/rules_core.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:shared_gen/shared_gen.dart';
 
 void main() {
   final tuning = Tuning.fromYaml(File('$repoRoot/content/tuning.yaml').readAsStringSync());
-  final cfg = KulecnikConfig.fromTuning(tuning.minigames.kulecnik);
+  final cfg = KulecnikConfig.fromTuning(tuning.games.kulecnik);
 
   test('racks fifteen balls in a triangle above the cue', () {
     final s = KulecnikRules().start(cfg);
