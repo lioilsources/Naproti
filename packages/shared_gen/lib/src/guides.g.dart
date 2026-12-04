@@ -74,12 +74,51 @@ const guidePools = <GuideId, Map<String, List<MessageKey>>>{
 
 /// A game's own comment lines on top of its guide's pool (content/games/<id>/comments.yaml).
 const gameComments = <GameId, Map<String, List<MessageKey>>>{
+  GameId.had: {
+    'draw': [MessageKey.hadCommentDraw1],
+    'missed.crash': [MessageKey.hadCommentMissedCrash1, MessageKey.hadCommentMissedCrash2, MessageKey.hadCommentMissedCrash3],
+    'nearWin': [MessageKey.hadCommentNearWin1, MessageKey.hadCommentNearWin2],
+    'won': [MessageKey.hadCommentWon1, MessageKey.hadCommentWon2],
+  },
+  GameId.kdodriv: {
+    'draw': [MessageKey.kdodrivCommentDraw1],
+    'mismatched.early': [MessageKey.kdodrivCommentMismatchedEarly1, MessageKey.kdodrivCommentMismatchedEarly2],
+    'mismatched.wrong': [MessageKey.kdodrivCommentMismatchedWrong1],
+    'missed': [MessageKey.kdodrivCommentMissed1, MessageKey.kdodrivCommentMissed2],
+    'scored.count': [MessageKey.kdodrivCommentScoredCount1],
+    'scored.find': [MessageKey.kdodrivCommentScoredFind1],
+  },
+  GameId.krtek: {
+    'comeback': [MessageKey.krtekCommentComeback1],
+    'draw': [MessageKey.krtekCommentDraw1],
+    'mismatched.bomb': [MessageKey.krtekCommentMismatchedBomb1, MessageKey.krtekCommentMismatchedBomb2],
+    'missed': [MessageKey.krtekCommentMissed1, MessageKey.krtekCommentMissed2],
+    'scored.gold': [MessageKey.krtekCommentScoredGold1, MessageKey.krtekCommentScoredGold2],
+  },
   GameId.ovecky: {
     'blocked': [MessageKey.oveckyCommentBlocked1, MessageKey.oveckyCommentBlocked2, MessageKey.oveckyCommentBlocked3],
     'nearWin.a': [MessageKey.oveckyCommentNearWinA1],
     'nearWin.b': [MessageKey.oveckyCommentNearWinB1],
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
+  },
+  GameId.posuvne: {
+    'draw': [MessageKey.posuvneCommentDraw1, MessageKey.posuvneCommentDraw2],
+    'nearWin': [MessageKey.posuvneCommentNearWin1, MessageKey.posuvneCommentNearWin2, MessageKey.posuvneCommentNearWin3],
+    'won': [MessageKey.posuvneCommentWon1, MessageKey.posuvneCommentWon2, MessageKey.posuvneCommentWon3],
+  },
+  GameId.pretahovana: {
+    'comeback': [MessageKey.pretahovanaCommentComeback1, MessageKey.pretahovanaCommentComeback2],
+    'draw': [MessageKey.pretahovanaCommentDraw1],
+    'nearWin': [MessageKey.pretahovanaCommentNearWin1, MessageKey.pretahovanaCommentNearWin2, MessageKey.pretahovanaCommentNearWin3],
+    'won': [MessageKey.pretahovanaCommentWon1, MessageKey.pretahovanaCommentWon2],
+  },
+  GameId.rybky: {
+    'comeback': [MessageKey.rybkyCommentComeback1, MessageKey.rybkyCommentComeback2],
+    'draw': [MessageKey.rybkyCommentDraw1],
+    'missed': [MessageKey.rybkyCommentMissed1, MessageKey.rybkyCommentMissed2],
+    'scored.l': [MessageKey.rybkyCommentScoredL1, MessageKey.rybkyCommentScoredL2],
+    'won': [MessageKey.rybkyCommentWon1],
   },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],

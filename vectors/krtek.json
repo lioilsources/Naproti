@@ -1,7 +1,7 @@
 {
  "module": "krtek",
- "specVersion": 2,
- "$comment": "specs/games/krtek.md v2 (shrunk game: 4 holes, 60 ticks). AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module krtek`.",
+ "specVersion": 3,
+ "$comment": "specs/games/krtek.md v3 (shrunk game: 4 holes, 60 ticks). AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module krtek`.",
  "cases": [
   {
    "name": "race-ai-gold-bomb-l2",
@@ -1711,6 +1711,130 @@
      "b": 15
     }
    }
+  },
+  {
+   "name": "fair-delay-b-held-back",
+   "config": {
+    "level": 2,
+    "holes": 4,
+    "gameTicks": 60,
+    "firstSpawn": 3,
+    "spawnEvery": [
+     6,
+     5,
+     4,
+     4,
+     3
+    ],
+    "upTicks": [
+     14,
+     12,
+     10,
+     9,
+     8
+    ],
+    "goldPct": 20,
+    "bombPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "points": 10,
+    "goldPoints": 30,
+    "bombPenalty": 20,
+    "starScores": [
+     100,
+     60,
+     30
+    ],
+    "aiMissPct": [
+     30,
+     20,
+     14,
+     9,
+     5
+    ],
+    "delay": [
+     0,
+     12
+    ]
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "hit",
+      "hole": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "hit",
+      "hole": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "hit",
+      "hole": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "hit",
+      "hole": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 60
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

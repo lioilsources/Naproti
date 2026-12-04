@@ -1,6 +1,6 @@
 import 'package:table_api/table_api.dart';
 
-/// Values of Rybičky (specs/games/rybky.md v1): config, fish, state, actions and result. Pure Dart.
+/// Values of Rybičky (specs/games/rybky.md v2): config, fish, state, actions and result. Pure Dart.
 
 /// Fish sizes 0, 1, 2 as named in events (`detail`) and slots (`props.fish_s|m|l`).
 const sizeNames = ['s', 'm', 'l'];
@@ -28,6 +28,7 @@ class RybkyConfig {
     this.aiMissPct = const [35, 25, 15, 8, 3],
     this.aiBigPct = const [0, 30, 55, 80, 100],
     this.starLead = const [8, 3],
+    this.delay = const [0, 0],
   });
 
   factory RybkyConfig.fromJson(Map<String, Object?> j) {
@@ -52,12 +53,18 @@ class RybkyConfig {
       aiMissPct: _ints(j['aiMissPct'], d.aiMissPct),
       aiBigPct: _ints(j['aiBigPct'], d.aiBigPct),
       starLead: _ints(j['starLead'], d.starLead),
+      delay: _ints(j['delay'], d.delay),
     );
   }
 
   final int gameTicks, width, height, bank, out, maxFish, startPairs, spawnEvery, maxVy, reach;
   final int reelTicks, missTicks;
   final List<int> sizePct, points, fishR, speed, aiMissPct, aiBigPct, starLead;
+
+  /// Extra ticks before seat A, B may cast at the start and after every cast (fair play, spec v2); 0 = none.
+  final List<int> delay;
+
+  int delayOf(Seat s) => delay[s == Seat.a ? 0 : 1];
 
   /// The middle line: seat A owns `y >= half`, seat B `y < half`.
   int get half => height ~/ 2;
@@ -82,6 +89,7 @@ class RybkyConfig {
     'aiMissPct': aiMissPct,
     'aiBigPct': aiBigPct,
     'starLead': starLead,
+    'delay': delay,
   };
 }
 

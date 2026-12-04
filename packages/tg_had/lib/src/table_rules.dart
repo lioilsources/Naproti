@@ -7,7 +7,8 @@ import 'rules.dart';
 import 'table_state.dart';
 
 /// specs/games/had.md, version 2: two snakes on one field, one per seat. Each snake runs GTT v1 (rules.dart) on
-/// its own clock; with `seats: 1` only snake A exists and a game is exactly GTT v1. Pure Dart: no Flutter.
+/// its own clock; with `seats: 1` only snake A exists and a game is exactly GTT v1. Version 3: `speedPct` slows
+/// a seat's snake (fair play, 8.4). Pure Dart: no Flutter.
 
 /// Mutable snake of one tick run.
 class _M {
@@ -41,7 +42,7 @@ class HadTable extends TableRules<HadV2State, HadV2Action, HadV2Result> {
   @override
   String get id => 'had';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.realtime;
 
@@ -123,7 +124,7 @@ class HadTable extends TableRules<HadV2State, HadV2Action, HadV2Result> {
       for (var i = 0; i < ms.length; i++) {
         final m = ms[i];
         m.t += 1;
-        if (m.t >= m.interval) {
+        if (m.t >= cfg.stepTicks(i == 0 ? Seat.a : Seat.b, m.interval)) {
           m.t = 0;
           m.dir = m.next;
           due.add(i);

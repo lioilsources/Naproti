@@ -27,11 +27,48 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'had': TutorialScript('veverka', [
+    TutorialStep(say: MessageKey.hadT1, setup: {'a': [[7, 5], [7, 4], [7, 3]], 'dir': 0, 'food': [11, 5]}, demo: {'by': 'a', 'dir': 1}),
+    TutorialStep(say: MessageKey.hadT2, setup: {'a': [[7, 5], [7, 4], [7, 3]], 'dir': 0, 'food': [3, 5]}, expect: {'by': 'a', 'dir': 3}),
+    TutorialStep(say: MessageKey.hadT3, setup: {'a': [[7, 5], [7, 4], [7, 3]], 'dir': 0, 'food': [7, 6]}, demo: {'by': 'a', 'dir': 0}),
+    TutorialStep(say: MessageKey.hadT4, setup: {'a': [[14, 8], [13, 8], [12, 8]], 'dir': 1, 'food': [10, 15]}, expect: {'by': 'a', 'dirs': [0, 2]}),
+  ]),
+  'kdodriv': TutorialScript('veverka', [
+    TutorialStep(say: MessageKey.kdodrivT1, setup: {'kind': 'wake'}, demo: {'by': 'a', 'pick': 0}),
+    TutorialStep(say: MessageKey.kdodrivT2, setup: {'kind': 'wake'}, expect: {'by': 'a', 'right': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kdodrivT3, setup: {'grid': [0, 1, 2, 3, 6, 4, 7, 2, 1], 'kind': 'find', 'target': 6}, expect: {'by': 'a', 'right': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kdodrivT4, setup: {'count': 3, 'kind': 'count', 'look': 7, 'options': [2, 3, 4, 5]}, expect: {'by': 'a', 'right': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kdodrivT5, setup: {'kind': 'wake', 'phase': 'ready'}),
+  ]),
+  'krtek': TutorialScript('veverka', [
+    TutorialStep(say: MessageKey.krtekT1, setup: {'moles': [4]}, demo: {'by': 'a', 'hole': 4}),
+    TutorialStep(say: MessageKey.krtekT2, setup: {'moles': [6]}, expect: {'by': 'a', 'kind': 'mole'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.krtekT3, setup: {'gold': [8], 'moles': [0]}, expect: {'by': 'a', 'kind': 'gold'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.krtekT4, setup: {'bomb': [4], 'moles': [2]}, expect: {'by': 'a', 'kind': 'mole'}, highlight: 'legal'),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
+  ]),
+  'posuvne': TutorialScript('veverka', [
+    TutorialStep(say: MessageKey.posuvneT1, setup: {'tiles': [1, 2, 3, 4, 5, 6, 0, 7, 8]}, demo: {'by': 'a', 'tile': 7}),
+    TutorialStep(say: MessageKey.posuvneT2, setup: {'tiles': [1, 2, 3, 4, 0, 6, 7, 5, 8]}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.posuvneT3, setup: {'tiles': [1, 2, 3, 4, 5, 6, 7, 0, 8]}, expect: {'by': 'a', 'tile': 8}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.posuvneT4),
+  ]),
+  'pretahovana': TutorialScript('veverka', [
+    TutorialStep(say: MessageKey.pretahovanaT1, setup: {'rope': 0}, demo: {'by': 'a'}),
+    TutorialStep(say: MessageKey.pretahovanaT2, setup: {'rope': 0}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.pretahovanaT3, setup: {'rope': 0}, demo: {'by': 'b'}),
+    TutorialStep(say: MessageKey.pretahovanaT4, setup: {'toLine': 1}, expect: {'by': 'a'}),
+  ]),
+  'rybky': TutorialScript('veverka', [
+    TutorialStep(say: MessageKey.rybkyT1, setup: {'fish': [{'size': 0, 'x': 500, 'y': 1000}]}, demo: {'by': 'a', 'fish': 0}),
+    TutorialStep(say: MessageKey.rybkyT2, setup: {'fish': [{'size': 1, 'x': 320, 'y': 1050}]}, expect: {'by': 'a', 'catch': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.rybkyT3, setup: {'fish': [{'size': 0, 'x': 250, 'y': 950}, {'size': 2, 'x': 700, 'y': 1100}]}, expect: {'by': 'a', 'size': 2}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.rybkyT4, setup: {'fish': [{'size': 1, 'x': 600, 'y': 900}]}),
   ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),

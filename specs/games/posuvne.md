@@ -95,4 +95,14 @@ Obrázek kreslí kód (krajina s domkem, stromem a sluncem, barvy `design/tokens
 
 ## Průvodce
 
-Veverka (postřeh a puzzle). Tutoriál zatím není. Nápovědy `hints_per_game` na sedadlo. Handicap (8.4) přijde v M5.
+Veverka (postřeh a puzzle). Nápovědy `hints_per_game` na sedadlo.
+
+- **Tutoriál** (8.1, `content/games/posuvne/tutorial.yaml`, `PosuvneTutorial`): 4 kroky nad skutečnými pravidly,
+  hodiny stojí: Veverka posune dílek k mezeře, hráč posune libovolný dílek u mezery, hráč posune poslední dílek
+  a obrázek je složený, nakonec „kdo složí první, vyhrává“. V tutoriálu se bere jen ťuk na jeden dílek u mezery
+  (ne celá řada). Hráč je sedadlo A dole, bez rozlosování; průvodce mluví v zástěře B.
+- **Komentáře** (8.3, `content/games/posuvne/comments.yaml`): `nearWin`, `won`, `draw`; hra volá `shellEvents`
+  po každé akci pravidel.
+- **Fér hra** (8.4, `postreh`, jen UI): pravidla hodiny nemají, proto se verze nemění. Deska silnějšího
+  (soupeře zvýhodněného) je od rozlosování ztlumená a nebere dotyk, dokud od začátku hry neuplyne
+  `handicap.postreh.delay_ms[e]`; průvodce jako silnější do té doby netáhne. Zvýhodněný začíná hned.

@@ -4,12 +4,12 @@ import 'pond.dart';
 
 export 'pond.dart';
 
-/// Rybičky, specs/games/rybky.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Rybičky, specs/games/rybky.md version 2. Pure Dart: no Flutter here (a test checks it).
 class RybkyRules extends TableRules<RybkyState, RybkyAction, RybkyResult> {
   @override
   String get id => 'rybky';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.simultaneous;
 
@@ -31,8 +31,8 @@ class RybkyRules extends TableRules<RybkyState, RybkyAction, RybkyResult> {
       scoreB: 0,
       caughtA: 0,
       caughtB: 0,
-      readyA: 0,
-      readyB: 0,
+      readyA: c.delayOf(Seat.a),
+      readyB: c.delayOf(Seat.b),
       over: false,
       rng: r.state,
     );
@@ -109,10 +109,11 @@ class RybkyRules extends TableRules<RybkyState, RybkyAction, RybkyResult> {
         if (!isLegal(s, seat, a)) throw IllegalAction(id, a.toJson());
         final f = hooked(s, seat, a.x, a.y);
         final c = s.config;
-        if (f == null) return s.copyReady(seat, s.tick + c.missTicks);
+        final hold = c.delayOf(seat);
+        if (f == null) return s.copyReady(seat, s.tick + c.missTicks + hold);
         final pts = c.points[f.size];
         return s
-            .copyReady(seat, s.tick + c.reelTicks)
+            .copyReady(seat, s.tick + c.reelTicks + hold)
             .copy(
               fish: List.unmodifiable(s.fish.where((x) => x.id != f.id)),
               scoreA: seat == Seat.a ? s.scoreA + pts : null,

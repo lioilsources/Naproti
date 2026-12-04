@@ -1,9 +1,10 @@
 # Krtek
 
-**version: 2** · engine `arcade` · tahy `simultaneous` · vektory `vectors/krtek.json` (+ `vectors/gtt/krtek.json`)
+**version: 3** · engine `arcade` · tahy `simultaneous` · vektory `vectors/krtek.json` (+ `vectors/gtt/krtek.json`)
 
 Převzato z GTT (`specs/games/krtek.gtt.md`, v1, needitovat): tik, úder, body a hvězdy beze změny. Verze 2 přidává
-druhé sedadlo podle plánu 5.2 a 5.3 (arcade: každý svou kopii se stejným seedem, otočenou k sobě).
+druhé sedadlo podle plánu 5.2 a 5.3 (arcade: každý svou kopii se stejným seedem, otočenou k sobě). Verze 3 přidává
+`delay` pro Fér hru (8.4): krtek silnějšího vyleze později.
 
 ## Účel
 
@@ -15,12 +16,14 @@ Každý hráč má svou polovinu děr a krtci v obou polovinách vylézají nar�
 
 `content/tuning.yaml` → `games.krtek`; ve vektoru
 `{level, holes, gameTicks, firstSpawn, spawnEvery, upTicks, goldPct, bombPct, points, goldPoints, bombPenalty,
-starScores, aiMissPct}`.
+starScores, aiMissPct, delay}`.
 
 - Klíče GTT (tabulka v `krtek.gtt.md`): `holes` 9 (mřížka 3 × 3 v každé polovině), `game_ticks` 3600 při
   `tick_hz` 60, `spawn_every`, `up_ticks`, `bomb_pct` podle tempa 1–5, body, `star_scores`, `time_cap_s`.
 - `level` = tempo 1–5. Naproti a loutky: `games.krtek.level` (2). Sólo: úroveň průvodce.
 - `ai_miss_pct` šance průvodce praštit náhodnou díru; `ai_react_ms`, `ai_jitter_ms` jen UI.
+- `delay` `[A, B]` tiky, o které krtek sedadla zůstane pod zemí (v3, Fér hra); chybí = `[0, 0]`. UI ho počítá
+  z `handicap.postreh.delay_ms[e]` × `tick_hz` ÷ 1000 pro silnější sedadlo (soupeř zvýhodněného), slabší má 0.
 - Jen UI: `table_aspect` (poměr stolu), `rise_ticks` (vyjetí a zajetí krtka), `hit_ms` (záblesk úderu).
 - Telefon i tablet stejně; junior varianta není (tempo 1 je pro nejmenší).
 
@@ -52,8 +55,12 @@ starScores, aiMissPct}`.
   2. `nextSpawn −= 1`; při 0: `nextSpawn = spawnEvery[level − 1]`; **volné díry** = indexy prázdné v obou
      polovinách, vzestupně. Je-li aspoň jedna: `díra = volné[rng.nextInt(počet)]`, `roll = rng.nextInt(100)`, druh
      jako v GTT (`roll < bombPct` bomba, `< bombPct + goldPct` zlatý, jinak krtek), `left = upTicks[level − 1]`,
-     a krtek vyleze v té díře **v obou polovinách**. Bez volné díry se `rng` nevolá.
+     a krtek vyleze v té díře **v obou polovinách**, v polovině sedadla `x` s `left = upTicks[level − 1] + delay.x`.
+     Bez volné díry se `rng` nevolá.
   3. `tick ≥ gameTicks` → `over = true` (zbylé tiky akce se zahodí).
+- **Schovaný krtek** (v3): díra sedadla s `left > upTicks[level − 1]` je pro něj zatím prázdná (krtek ještě
+  nevylezl): úder do ní nic nemění, `aiAction`, události a `explain` ji berou jako prázdnou, UI ji kreslí prázdnou.
+  Krtek tak silnějšímu vyleze o `delay` tiků později a je venku stejně dlouho. S `delay = [0, 0]` je to v2.
 - **Úder** sedadla jen do jeho poloviny, jako v GTT: krtek `+points`, zlatý `+goldPoints` (oba `hits += 1`), bomba
   `score = max(0, score − bombPenalty)`; díra se vyprázdní.
 - Pořadí vylézání je tak pro oba stejné. Díra, kde jeden hráč ještě nepraštil, je pro nové krtky zavřená pro oba.
@@ -98,4 +105,12 @@ v barvě týmu majitele poloviny. Bomba, díry a tráva z kódu (barvy `design/t
 
 ## Průvodce
 
-Veverka (postřeh). Tutoriál zatím není. Nápovědy se nedávají. Handicap (8.4) přijde s handicapy v M5.
+Veverka (postřeh). Nápovědy se nedávají.
+
+- **Tutoriál** (8.1, `content/games/krtek/tutorial.yaml`, `KrtekTutorial`): 4 kroky na zmrazené desce (tiky
+  neběží, `TickLoop` stojí): Veverka praští krtka, hráč praští krtka, zlatého krtka, a krtka vedle bomby (úder do
+  bomby nic nezmění). Hráč je sedadlo A dole, bez rozlosování; průvodce mluví v zástěře B.
+- **Komentáře** (8.3, `content/games/krtek/comments.yaml`): `scored.gold`, `mismatched.bomb`, `missed`, `comeback`,
+  `draw`; hra volá `shellEvents` po každé akci pravidel (úder i tik).
+- **Fér hra** (8.4, `postreh`): silnějšímu vylézají krtci o `delay_ms[e]` později (pravidla v3 `delay`), venku
+  jsou stejně dlouho. Zvýhodněný je vidí hned.

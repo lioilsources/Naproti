@@ -1,7 +1,7 @@
 {
  "module": "had",
- "specVersion": 2,
- "$comment": "specs/games/had.md v2: two snakes; AI steps {by: a|b, level} are aiAction turns; time advances with clock ticks. Recorded by `naproti vectors record --module had`. The GTT v1 games replay through these rules with seats: 1 in test/vectors_test.dart.",
+ "specVersion": 3,
+ "$comment": "specs/games/had.md v3: two snakes; AI steps {by: a|b, level} are aiAction turns; time advances with clock ticks. Recorded by `naproti vectors record --module had`. The GTT v1 games replay through these rules with seats: 1 in test/vectors_test.dart.",
  "cases": [
   {
    "name": "turns-wall-crash",
@@ -11395,6 +11395,100 @@
      "b": 3
     }
    }
+  },
+  {
+   "name": "fair-slow-b",
+   "config": {
+    "level": 1,
+    "w": 7,
+    "h": 9,
+    "startInterval": [
+     3,
+     3,
+     2,
+     2,
+     2
+    ],
+    "minInterval": [
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "speedupEvery": 2,
+    "foodPoints": 10,
+    "starScores": [
+     30,
+     20,
+     10
+    ],
+    "goal": 3,
+    "starEaten": [
+     3,
+     2
+    ],
+    "aiFill": [
+     0,
+     4,
+     8,
+     16,
+     32
+    ],
+    "aiMiss": [
+     30,
+     20,
+     10,
+     5,
+     0
+    ],
+    "speedPct": [
+     100,
+     50
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 6
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 6
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 3
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

@@ -3599,6 +3599,7 @@ class TuningGamesPretahovana {
         comebackPct = r.i('comeback_pct'),
         starPct = r.i('star_pct'),
         pull = r.il('pull'),
+        handicapPull = r.il('handicap_pull'),
         aiTapsPerS = r.dl('ai_taps_per_s'),
         aiJitterPct = r.i('ai_jitter_pct'),
         timeCapS = r.i('time_cap_s'),
@@ -3609,7 +3610,7 @@ class TuningGamesPretahovana {
         ropeEase = r.d('rope_ease'),
         strain = r.d('strain');
 
-  /// net pulls from the centre to a seat's line (specs/games/pretahovana.md)
+  /// net pulls from the centre to a seat's line (specs/games/pretahovana.md); 24 taps at pull 2
   int goal;
 
   int tickHz;
@@ -3632,8 +3633,11 @@ class TuningGamesPretahovana {
   /// a win on time with the rope this far gives 2 stars; over the line 3
   int starPct;
 
-  /// pull strength per counted tap of seats A and B (handicap later)
+  /// pull strength per counted tap of seats A and B
   List<int> pull;
+
+  /// pull of the helped seat per fair-play edge 0..3 (8.4); the other keeps `pull`
+  List<int> handicapPull;
 
   /// guide tapping rate per level 1..5
   List<double> aiTapsPerS;
@@ -3671,6 +3675,7 @@ class TuningGamesPretahovana {
         'comeback_pct': comebackPct,
         'star_pct': starPct,
         'pull': pull,
+        'handicap_pull': handicapPull,
         'ai_taps_per_s': aiTapsPerS,
         'ai_jitter_pct': aiJitterPct,
         'time_cap_s': timeCapS,

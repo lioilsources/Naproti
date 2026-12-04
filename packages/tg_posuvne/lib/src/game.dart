@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -9,6 +10,7 @@ import 'package:table_kit/table_kit.dart';
 import 'board.dart';
 import 'solver.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 /// The rules config from the tuning (spec "Config") for shuffle level [level] 1–5.
 Map<String, Object?> posuvneConfig(TuningGamesPosuvne g, int level) => {
@@ -76,8 +78,76 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
     _guideMs = 0;
     _fingers.clear();
     _hint.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw, no clock.
+      _tut = TutorialRun(tutorials['posuvne']!, PosuvneTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
   }
+
+  TutorialRun<PosuvneTableState, PosuvneTableAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// The tutorial step the player already fulfilled (a second tap waits for the next step).
+  int _tutorialMet = -1;
+
+  /// Plays the guide's demo slide of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      tut.playDemo();
+      _s.sound.play('place');
+      setState(() => _st = tut.state);
+      widget.onState?.call(_st);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) return _endTutorial();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() => setState(() {
+    _tut = null;
+    tutorialActive = false;
+    _tutorialSeen = true;
+    _start(first: true);
+  });
+
+  /// A slide of the player during the tutorial: only a single tile next to the gap, and only the expected one
+  /// plays; anything else changes nothing (8.1).
+  void _tutorialSlide(Seat p, List<int> line) {
+    final tut = _tut!;
+    if (p != Seat.a || !tut.waitsForPlayer || _tutorialMet == tut.index || line.length != 1) return;
+    if (!tut.tryMove(PosuvneTableAction(Seat.a, line.single))) return;
+    _tutorialMet = tut.index;
+    _s.sound.play('place');
+    setState(() => _st = tut.state);
+    widget.onState?.call(_st);
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
+  }
+
+  /// Fair play (8.4, postreh; UI only, the rules have no clock): the stronger seat's puzzle starts
+  /// `delay_ms[e]` after the other one; until then its board is dimmed and does not take touch.
+  int _delayMs(Seat p) => _s.tuning.handicap.postreh.delayMs[handicapEdge(p.other)];
+  bool _held(Seat p) => _tut == null && _delayMs(p) > 0 && (phase != TablePhase.play || _playMs < _delayMs(p));
 
   @override
   void dispose() {
@@ -96,7 +166,9 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
   void _apply(PosuvneTableAction a) {
     final prev = _st;
     _st = _rules.apply(prev, a);
-    for (final e in _rules.events(prev, a, _st)) {
+    final events = _rules.events(prev, a, _st);
+    shellEvents(events);
+    for (final e in events) {
       if (e.type == GameEventType.moved) _s.sound.play('place');
       if (e.type == GameEventType.nearWin) _s.sound.play('flip');
     }
@@ -108,13 +180,16 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
 
   /// The UI clock: the time cap and, in solo, the guide's next move every `ai_move_ms`.
   void _onBeat() {
-    if (!mounted || !playing || _st.over) return;
+    if (!mounted || !playing || _st.over || _tut != null) return;
+    final held = Seat.values.where(_held).toSet();
     _playMs += _g.beatMs;
+    // A held board that just started shows itself.
+    if (held.any((p) => !_held(p))) setState(() {});
     if (_playMs >= _g.timeCapS * 1000) {
       _apply(const PosuvneTableAction.timeout());
       return;
     }
-    if (_s.mode != SeatMode.solo) return;
+    if (_s.mode != SeatMode.solo || _held(Seat.b)) return;
     _guideMs += _g.beatMs;
     if (_guideMs < _g.aiMoveMs[(_s.aiLevel - 1).clamp(0, _g.aiMoveMs.length - 1)]) return;
     _guideMs = 0;
@@ -122,7 +197,7 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
     _apply(_rules.aiAction(_st, seat, _s.aiLevel, _ai[seat]!));
   }
 
-  bool _canTouch(Seat p) => playing && !_st.over && !isGuide(p);
+  bool _canTouch(Seat p) => playing && !_st.over && !isGuide(p) && !_held(p);
 
   Rect _board(Size table, Seat p) => posuvneBoardRect(table, p, turned: _turned, share: _g.boardShare);
 
@@ -157,6 +232,7 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
     if (cell == null) return;
     final line = slideLine(tiles, n, cell);
     if (line.isEmpty) return;
+    if (_tut != null) return _tutorialSlide(p, line);
     if (drag != Offset.zero) {
       final toGap = posuvneCellCentre(board, n, tiles.indexOf(0)) - posuvneCellCentre(board, n, cell);
       final along = drag.dx * toGap.dx + drag.dy * toGap.dy;
@@ -213,6 +289,20 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: tut.waitsForPlayer ? null : _tutorialNext,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final notice = _st.winner == seat
         ? tr(locale, MessageKey.posuvneDone)
@@ -260,7 +350,7 @@ class _TablePainter extends CustomPainter {
         g._st.size,
         gapShare: g._g.tileGap,
         hint: g._hint[p],
-        dim: g.paused,
+        dim: g.paused || g._held(p),
       );
       canvas.restore();
     }

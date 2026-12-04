@@ -1,6 +1,6 @@
 # Rybičky
 
-**version: 1** · engine `arcade` · tahy `simultaneous` · vektory `vectors/rybky.json`
+**version: 2** · engine `arcade` · tahy `simultaneous` · vektory `vectors/rybky.json`
 
 ## Účel
 
@@ -18,7 +18,7 @@ břehu“, a body 1/2/3 podle velikosti. Ťuk vedle stáhne udici na chvíli z v
 
 `content/tuning.yaml` → `games.rybky`; ve vektoru
 `{gameTicks, width, height, bank, out, maxFish, startPairs, spawnEvery, sizePct, points, fishR, speed, maxVy, reach,
-reelTicks, missTicks, aiMissPct, aiBigPct, starLead}`.
+reelTicks, missTicks, aiMissPct, aiBigPct, starLead, delay}`.
 
 - Rybník `width × height` jednotek (1000 × 1400) v souřadnicích sedadla A: `x` doprava, `y` dolů, břeh A dole
   (`y = height`). Polovina A je `y ≥ half` (`half = height ÷ 2`), polovina B `y < half`.
@@ -28,6 +28,8 @@ reelTicks, missTicks, aiMissPct, aiBigPct, starLead}`.
   rychlost v jednotkách za tik podle velikosti (větší je rychlejší), `maxVy` boční unášení.
 - `reach` jak daleko od okraje ryby ťuk ještě chytá (dětský prst je široký). `reelTicks` pauza po úlovku,
   `missTicks` po ťuku vedle.
+- `delay` `[A, B]` tiky navíc, než sedadlo smí nahodit, na začátku i po každém nahození (v2, Fér hra); chybí =
+  `[0, 0]`. UI ho počítá z `handicap.postreh.delay_ms[e]` × `tick_hz` ÷ 1000 pro silnější sedadlo.
 - Jen UI: `tick_hz`, `ai_react_ms`, `ai_jitter_ms`, `time_cap_s`, `catch_ms` (rybka letí k břehu), `splash_ms`
   (vlnky po ťuku vedle). Poměr stolu = `width / height`.
 - Telefon i tablet stejně, junior varianta není (pomalé tempo stačí od 5 let).
@@ -60,7 +62,7 @@ reelTicks, missTicks, aiMissPct, aiBigPct, starLead}`.
   nebo `width + out` (side 1). `vx = +speed` pro side 0, jinak `−speed`. Ryba dostane `id = nextId`, její dvojče
   `id + 1` je otočené kolem středu rybníka: `(width − x, height − y, −vx, −vy)`, stejná velikost. Tak má každý
   stejnou úlohu (5.3).
-- `init`: `rng = Prng(seed)`, `startPairs` dvojic rovnou v rybníku, `nextSpawn = spawnEvery`.
+- `init`: `rng = Prng(seed)`, `startPairs` dvojic rovnou v rybníku, `nextSpawn = spawnEvery`, `ready.x = delay.x`.
 - **Tik** (v tomto pořadí): `tick += 1`.
   1. Každá ryba (pořadí seznamu): `x += vx`, `y += vy`; `y < bank` → `y = 2·bank − y`, `vy = −vy`;
      `y > height − bank` → `y = 2·(height − bank) − y`, `vy = −vy`. Ryba s `x < −out` nebo `x > width + out`
@@ -70,7 +72,8 @@ reelTicks, missTicks, aiMissPct, aiBigPct, starLead}`.
   3. `tick ≥ gameTicks` → `over = true` (zbylé tiky akce se zahodí).
 - **Ťuk:** kandidáti jsou ryby ve vlastní polovině (`0 ≤ x ≤ width`, `y` v polovině sedadla). Chytí se ta
   nejbližší, jejíž `dx² + dy² ≤ (fishR[size] + reach)²`; při shodě nižší `id`. Úlovek: ryba zmizí,
-  `score += points[size]`, `caught += 1`, `ready = tick + reelTicks`. Vedle: `ready = tick + missTicks`.
+  `score += points[size]`, `caught += 1`, `ready = tick + reelTicks + delay.x`. Vedle:
+  `ready = tick + missTicks + delay.x` (v2; s `delay` 0 je to v1).
 - Ryba patří vždy jen jedné polovině, a co je chycené, je pryč: kdo ťukne dřív, ten ji má (pořadí akcí).
 
 ## Konec a výsledek
@@ -112,5 +115,14 @@ Bez nich L0 kresba z kódu (barvy `design/tokens.json` → `rybky`), stejně vod
 
 ## Průvodce
 
-Veverka (postřeh). Tutoriál zatím není. Nápovědy se nedávají (není co radit). Handicap (8.4) přijde s handicapy
-v M5.
+Veverka (postřeh). Nápovědy se nedávají (není co radit).
+
+- **Tutoriál** (8.1, `content/games/rybky/tutorial.yaml`, `RybkyTutorial`): 4 kroky nad stojícím rybníkem (tiky
+  neběží, ryby stojí): Veverka chytí rybku, hráč chytí rybku, hráč chytí velkou rybu (malá nestačí), nakonec
+  „ťuk vedle stáhne udici“. Ťuk, který rybu zahákne, se v tutoriálu bere jako nahození na její střed; ťuk vedle
+  nic nezmění. Hráč je sedadlo A dole, bez rozlosování; průvodce mluví v zástěře B.
+- **Komentáře** (8.3, `content/games/rybky/comments.yaml`): `scored.l`, `missed`, `comeback`, `won`, `draw`; hra
+  volá `shellEvents` po každé akci pravidel.
+- **Fér hra** (8.4, `postreh`): rybník je společný, ryby nejdou zpozdit jen pro jednoho; místo toho je udice
+  silnějšího zpátky ve vodě o `delay_ms[e]` později na začátku i po každém nahození (pravidla v2 `delay`), takže
+  na další rybu dosáhne později. Zvýhodněný nahazuje bez čekání navíc.

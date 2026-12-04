@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -9,6 +10,7 @@ import 'rules.dart';
 import 'swipe.dart';
 import 'table_rules.dart';
 import 'table_state.dart';
+import 'tutorial.dart';
 
 /// Hadi at the table (specs/games/had.md v2): each player steers a snake by swiping in the own apron pad or the
 /// own half of the field, relative to where they sit. In solo the guide turns its snake just before each step.
@@ -48,7 +50,7 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
       this,
       hz: _g.tickHz,
       paused: () => paused,
-      running: () => phase == TablePhase.play,
+      running: () => phase == TablePhase.play && _tut == null,
       ticks: _ticks,
       frame: () => _frame.value++,
     );
@@ -60,10 +62,81 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
 
   void _start({required bool first}) {
     resetShell(first: first);
-    _st = _rules.start(HadV2Config.fromTuning(_g), roundSeed);
+    _st = _rules.start(HadV2Config.fromTuning(_g, speedPct: _speedPct()), roundSeed);
     _ai = seatAiPrng(roundSeed, rulesOf(Seat.b));
     _swipes.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): the clock stands, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['had']!, HadTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fair play (8.4, realtime): the stronger seat's snake runs at `speed_scale[e]` (rules `speedPct` of rules
+  /// seats A and B).
+  List<int> _speedPct() {
+    final scale = _s.tuning.handicap.realtime.speedScale;
+    int of(Seat rules) => (scale[handicapEdge(phys(rules).other)] * 100).round();
+    return [of(Seat.a), of(Seat.b)];
+  }
+
+  TutorialRun<HadV2State, HadV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// The tutorial step the player already fulfilled (a second tap waits for the next step).
+  int _tutorialMet = -1;
+
+  /// Plays the guide's demo turn of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      final before = tut.state;
+      tut.playDemo();
+      if (tut.state.a.eaten > before.a.eaten) _s.sound.play('capture');
+      setState(() => _st = tut.state);
+      widget.onState?.call(_st);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) return _endTutorial();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+    });
+    _swipes.clear();
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() => setState(() {
+    _tut = null;
+    tutorialActive = false;
+    _tutorialSeen = true;
+    _start(first: true);
+  });
+
+  /// A swipe of the player during the tutorial: the expected turn plays one step, any other changes nothing (8.1).
+  void _tutorialTurn(Seat phys, int dir) {
+    final tut = _tut!;
+    if (phys != Seat.a || !tut.waitsForPlayer || _tutorialMet == tut.index) return;
+    if (!tut.tryMove(HadV2Action.turn(Seat.a, dir))) return;
+    _tutorialMet = tut.index;
+    setState(() => _st = tut.state);
+    widget.onState?.call(_st);
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
   }
 
   @override
@@ -85,6 +158,7 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
     _st = _rules.apply(prev, a);
     if (identical(prev, _st)) return;
     final ev = _rules.events(prev, a, _st);
+    shellEvents(ev);
     if (ev.any((e) => e.type == GameEventType.scored) && !_st.over) _s.sound.play('capture');
     if (ev.isNotEmpty) setState(() {});
     if (_st.over) afterMove();
@@ -98,7 +172,7 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
         break;
       }
       final m = _st.snake(guide)!;
-      if (_s.mode == SeatMode.solo && m.t + 1 >= m.interval) {
+      if (_s.mode == SeatMode.solo && m.t + 1 >= _st.config.stepTicks(guide, m.interval)) {
         _apply(_rules.aiAction(_st, guide, _s.aiLevel, _ai));
       }
       _apply(const HadV2Action.tick(1));
@@ -111,6 +185,7 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
     if (isGuide(phys)) return;
     final d = _swipes.feed(pointer, p, phase, view);
     if (d == null || !playing || _st.over) return;
+    if (_tut != null) return _tutorialTurn(phys, d);
     _apply(HadV2Action.turn(rulesOf(phys), d));
   }
 
@@ -155,6 +230,20 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: tut.waitsForPlayer ? null : _tutorialNext,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final turned = _s.mode == SeatMode.naproti && p == Seat.b;
     // The pad sits in the apron's own frame: turned for B, then the field may be flipped on top.

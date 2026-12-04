@@ -651,7 +651,7 @@ games:
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
   pretahovana:
-    goal: 24 # net pulls from the centre to a seat's line (specs/games/pretahovana.md)
+    goal: 48 # net pulls from the centre to a seat's line (specs/games/pretahovana.md); 24 taps at pull 2
     tick_hz: 20
     window_ticks: 4 # taps are settled every 0.2 s
     cap: 2 # taps counted per seat and window (10 per second); faster drumming adds nothing
@@ -659,7 +659,8 @@ games:
     near_pct: 75 # rope this far towards a line raises nearWin
     comeback_pct: 50 # a seat this far behind that takes the lead raises comeback
     star_pct: 50 # a win on time with the rope this far gives 2 stars; over the line 3
-    pull: [1, 1] # pull strength per counted tap of seats A and B (handicap later)
+    pull: [2, 2] # pull strength per counted tap of seats A and B
+    handicap_pull: [2, 3, 4, 5] # pull of the helped seat per fair-play edge 0..3 (8.4); the other keeps `pull`
     ai_taps_per_s: [2.5, 3.5, 4.5, 5.5, 6.5] # guide tapping rate per level 1..5
     ai_jitter_pct: 25 # plus or minus around the guide's tap interval
     time_cap_s: 60

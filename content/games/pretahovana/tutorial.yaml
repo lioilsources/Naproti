@@ -1,0 +1,17 @@
+# Přetahovaná tutorial (NAPROTI_PLAN 8.1, specs/games/pretahovana.md "Průvodce"). The clock stands while the guide
+# teaches; each tap pulls at once (the tap and the rest of its window). setup: rope (0 = centre, + towards A) or
+# toLine (taps of A still missing to A's line); demo/expect: by. `say` is an i18n key and a voice file.
+guide: veverka
+steps:
+  - say: pretahovana_t1           # Tap fast in your half and pull the rope to you!
+    setup: {rope: 0}
+    demo: {by: a}
+  - say: pretahovana_t2           # Your turn: tap and pull!
+    setup: {rope: 0}
+    expect: {by: a}
+  - say: pretahovana_t3           # The other side pulls the other way. Who taps faster wins.
+    setup: {rope: 0}
+    demo: {by: b}
+  - say: pretahovana_t4           # One more tap and the ribbon is over your line!
+    setup: {toLine: 1}
+    expect: {by: a}

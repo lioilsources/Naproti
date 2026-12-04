@@ -7,20 +7,33 @@ import 'rules.dart';
 
 /// specs/games/krtek.md, version 2: two seats, each whacks its own holes. One shared rng decides every pop-up and
 /// a mole pops up in the same hole of both halves at the same tick, so the order is the same for both. With both
-/// seats hitting alike this is GTT v1 (rules.dart) exactly. Pure Dart: no Flutter.
+/// seats hitting alike this is GTT v1 (rules.dart) exactly. Version 3: `delay` holds a seat's moles back for a few
+/// ticks (fair play, 8.4). Pure Dart: no Flutter.
 
 class KrtekV2Config {
-  const KrtekV2Config(this.base, {required this.aiMissPct});
+  const KrtekV2Config(this.base, {required this.aiMissPct, this.delay = const [0, 0]});
 
-  factory KrtekV2Config.fromJson(Map<String, Object?> j) =>
-      KrtekV2Config(KrtekConfig.fromJson(j), aiMissPct: List.unmodifiable((j['aiMissPct'] as List).cast<int>()));
+  factory KrtekV2Config.fromJson(Map<String, Object?> j) => KrtekV2Config(
+    KrtekConfig.fromJson(j),
+    aiMissPct: List.unmodifiable((j['aiMissPct'] as List).cast<int>()),
+    delay: List.unmodifiable(((j['delay'] as List?) ?? const [0, 0]).cast<int>()),
+  );
 
   final KrtekConfig base;
   final List<int> aiMissPct;
+
+  /// Ticks a mole of seat A, B stays hidden in its hole after it popped up (fair play, spec v3); 0 = none.
+  final List<int> delay;
+
+  int delayOf(Seat s) => delay[s == Seat.a ? 0 : 1];
+
+  /// Ticks a mole is up and visible.
+  int get upTicks => base.upTicks[base.level - 1];
 }
 
-/// The rules config from the tuning (spec "Config"); [level] is the pace 1–5.
-Map<String, Object?> krtekConfig(TuningGamesKrtek g, int level) => {
+/// The rules config from the tuning (spec "Config"); [level] is the pace 1–5, [delay] the hidden ticks of seats
+/// A and B (fair play).
+Map<String, Object?> krtekConfig(TuningGamesKrtek g, int level, {List<int> delay = const [0, 0]}) => {
   'level': level,
   'holes': g.holes,
   'gameTicks': g.gameTicks,
@@ -34,6 +47,7 @@ Map<String, Object?> krtekConfig(TuningGamesKrtek g, int level) => {
   'bombPenalty': g.bombPenalty,
   'starScores': g.starScores,
   'aiMissPct': g.aiMissPct,
+  'delay': delay,
 };
 
 class KrtekV2State {
@@ -63,10 +77,16 @@ class KrtekV2State {
   int hitsOf(Seat s) => s == Seat.a ? hitsA : hitsB;
   int missesOf(Seat s) => s == Seat.a ? missesA : missesB;
 
-  /// Holes of [seat] with a mole or a golden mole (what is worth a whack).
+  /// Whether hole [i] of [seat] shows what is in it: a held-back mole (spec v3 `delay`) is still underground.
+  bool shown(Seat seat, int i) => holesOf(seat)[i].left <= config.upTicks;
+
+  /// What [seat] sees in hole [i]: empty while the mole is held back.
+  MoleHole seen(Seat seat, int i) => shown(seat, i) ? holesOf(seat)[i] : MoleHole.empty;
+
+  /// Holes of [seat] with a visible mole or golden mole (what is worth a whack).
   List<int> targets(Seat seat) => [
     for (var i = 0; i < holesOf(seat).length; i++)
-      if (holesOf(seat)[i].kind == 'mole' || holesOf(seat)[i].kind == 'gold') i,
+      if (seen(seat, i).kind == 'mole' || seen(seat, i).kind == 'gold') i,
   ];
 
   /// Ticks left in the game.
@@ -181,7 +201,7 @@ class KrtekTable extends TableRules<KrtekV2State, KrtekV2Action, KrtekV2Result> 
   @override
   String get id => 'krtek';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.simultaneous;
 
@@ -232,6 +252,8 @@ class KrtekTable extends TableRules<KrtekV2State, KrtekV2Action, KrtekV2Result> 
   KrtekV2State _hit(KrtekV2State s, Seat seat, int hole) {
     final c = s.config.base;
     if (hole < 0 || hole >= c.holes) throw IllegalAction(id, {'by': seat.id, 'op': 'hit', 'hole': hole});
+    // A held-back mole is still underground: the whack hits an empty hole (spec v3).
+    if (!s.shown(seat, hole)) return s;
     final h = s.holesOf(seat)[hole];
     var score = s.scoreOf(seat), hits = s.hitsOf(seat);
     if (h.kind == 'mole' || h.kind == 'gold') {
@@ -285,7 +307,9 @@ class KrtekTable extends TableRules<KrtekV2State, KrtekV2Action, KrtekV2Result> 
               : roll < bomb + c.goldPct
               ? 'gold'
               : 'mole';
-          halves[0][r.value.hole] = halves[1][r.value.hole] = MoleHole(kind, c.upTicks[c.level - 1]);
+          final up = c.upTicks[c.level - 1];
+          halves[0][r.value.hole] = MoleHole(kind, up + s.config.delay[0]);
+          halves[1][r.value.hole] = MoleHole(kind, up + s.config.delay[1]);
         }
       }
       // 3. The clock ends the game; leftover ticks are dropped.
@@ -344,7 +368,7 @@ class KrtekTable extends TableRules<KrtekV2State, KrtekV2Action, KrtekV2Result> 
     final out = <GameEvent>[];
     if (a.op == KrtekOp.hit) {
       final seat = a.by!;
-      final kind = prev.holesOf(seat)[a.hole].kind;
+      final kind = prev.seen(seat, a.hole).kind;
       if (kind == 'mole' || kind == 'gold') {
         out.add(GameEvent(GameEventType.scored, seat: seat, cells: [a.hole], detail: kind == 'gold' ? 'gold' : ''));
       } else if (kind == 'bomb') {
@@ -375,7 +399,7 @@ class KrtekTable extends TableRules<KrtekV2State, KrtekV2Action, KrtekV2Result> 
   @override
   HintReason explain(KrtekV2State s, KrtekV2Action action) {
     if (action.op != KrtekOp.hit) return HintReason.generic;
-    return switch (s.holesOf(action.by!)[action.hole].kind) {
+    return switch (s.seen(action.by!, action.hole).kind) {
       'mole' || 'gold' => HintReason.score,
       'bomb' => HintReason.risk,
       _ => HintReason.generic,
