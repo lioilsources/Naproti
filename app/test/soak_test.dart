@@ -8,6 +8,7 @@ import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_halma/tg_halma.dart' show HalmaRules;
 import 'package:tg_kostky/tg_kostky.dart';
+import 'package:tg_kvarteto/tg_kvarteto.dart' show KvartetoRules;
 import 'package:tg_mankala/tg_mankala.dart' show MankalaRules;
 import 'package:tg_mlyn/tg_mlyn.dart' show MlynTable;
 import 'package:tg_ovecky/tg_ovecky.dart';
@@ -44,6 +45,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   ZebrikyRules(),
   PraseTable(),
   PrsiTable(),
+  KvartetoRules(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).
@@ -52,7 +54,14 @@ final int seeds = int.tryParse(Platform.environment['NAPROTI_SOAK_SEEDS'] ?? '')
 void main() {
   for (final rules in soaked) {
     test('soak ${rules.id}', () {
-      expect(soakTable(rules, configs: vectorConfigs(rules.id, root: '..'), seeds: seeds), isEmpty);
+      expect(
+        soakTable(
+          rules,
+          configs: vectorConfigs(rules.id, root: '..'),
+          seeds: seeds,
+        ),
+        isEmpty,
+      );
     }, timeout: const Timeout(Duration(minutes: 10)));
   }
 }

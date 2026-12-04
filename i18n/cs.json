@@ -215,5 +215,8 @@
   "prsiDrawN": "Sedma! Dej sedmu, nebo si lízni {n}.",
   "prsiAce": "Eso! Dej eso, nebo stůj: ťukni na balíček.",
   "prsiSuit": "Vyber barvu.",
-  "prsiWins": "Kola: {n} z {of}"
+  "prsiWins": "Kola: {n} z {of}",
+  "kvartetoAsk": "Ťukni na kartu, o kterou si řekneš.",
+  "kvartetoGot": "Má ji! Ptáš se znovu.",
+  "kvartetoMiss": "Nemá. Lízneš si."
 }

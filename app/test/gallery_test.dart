@@ -48,6 +48,7 @@ void main() {
       GameId.rychlik,
       GameId.petr,
       GameId.prsi,
+      GameId.kvarteto,
     });
   });
 

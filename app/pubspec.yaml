@@ -85,6 +85,8 @@ dependencies:
     path: ../packages/tg_rychlik
   tg_prsi:
     path: ../packages/tg_prsi
+  tg_kvarteto:
+    path: ../packages/tg_kvarteto
 
 dev_dependencies:
   flutter_test:

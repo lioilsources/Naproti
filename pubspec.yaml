@@ -44,5 +44,6 @@ workspace:
   - packages/tg_rychlik
   - packages/tg_petr
   - packages/tg_prsi
+  - packages/tg_kvarteto
 dev_dependencies:
   flutter_lints: ^6.0.0
