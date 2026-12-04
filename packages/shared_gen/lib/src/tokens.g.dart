@@ -26,6 +26,8 @@ abstract final class Tokens {
   static const int colorBoardSelected = 0xCCF4C430;
   static const int colorBoardLastMove = 0x55F4C430;
   static const int colorBoardTakeable = 0xCCE0483A;
+  static const int colorHalmaGoalA = 0x66F2EDE4;
+  static const int colorHalmaGoalB = 0x66D2553F;
   static const int colorFigureEye = 0xFFFFFFFF;
   static const int colorFigurePupil = 0xFF1C1C22;
   static const int colorFigureShadow = 0x55000000;

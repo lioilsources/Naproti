@@ -475,7 +475,8 @@ class TuningGames {
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
         ctyri = TuningGamesCtyri._(r.sub('ctyri')),
         reversi = TuningGamesReversi._(r.sub('reversi')),
-        sirky = TuningGamesSirky._(r.sub('sirky'));
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        halma = TuningGamesHalma._(r.sub('halma'));
 
   final TuningGamesDama dama;
 
@@ -497,6 +498,8 @@ class TuningGames {
 
   final TuningGamesSirky sirky;
 
+  final TuningGamesHalma halma;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -508,6 +511,7 @@ class TuningGames {
         'ctyri': ctyri.toJson(),
         'reversi': reversi.toJson(),
         'sirky': sirky.toJson(),
+        'halma': halma.toJson(),
       };
 }
 
@@ -951,5 +955,78 @@ class TuningGamesSirky {
         'aspect': aspect,
         'take_ms': takeMs,
         'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesHalma {
+  TuningGamesHalma._(_R r)
+      : size = r.i('size'),
+        corner = r.i('corner'),
+        sizeJunior = r.i('size_junior'),
+        cornerJunior = r.i('corner_junior'),
+        aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        fastPlies = r.i('fast_plies'),
+        fastPliesJunior = r.i('fast_plies_junior'),
+        maxPlies = r.i('max_plies'),
+        squatPlies = r.i('squat_plies'),
+        squatPliesJunior = r.i('squat_plies_junior'),
+        timeCapS = r.i('time_cap_s'),
+        hopMs = r.i('hop_ms');
+
+  /// board side (specs/games/halma.md)
+  int size;
+
+  /// rows of the start triangle: 4 = 10 pieces
+  int corner;
+
+  /// junior variant: 6 × 6 ...
+  int sizeJunior;
+
+  /// ... with 6 pieces
+  int cornerJunior;
+
+  /// plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move
+  int aiNodes;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  int fastPliesJunior;
+
+  /// safety limit, ends like a timeout
+  int maxPlies;
+
+  /// from this ply on, the opponent's pieces left in my goal count as filled (anti-blocking)
+  int squatPlies;
+
+  int squatPliesJunior;
+
+  int timeCapS;
+
+  /// one step or jump of the moving piece (UI only)
+  int hopMs;
+
+  Map<String, Object> toJson() => {
+        'size': size,
+        'corner': corner,
+        'size_junior': sizeJunior,
+        'corner_junior': cornerJunior,
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'fast_plies': fastPlies,
+        'fast_plies_junior': fastPliesJunior,
+        'max_plies': maxPlies,
+        'squat_plies': squatPlies,
+        'squat_plies_junior': squatPliesJunior,
+        'time_cap_s': timeCapS,
+        'hop_ms': hopMs,
       };
 }

@@ -148,3 +148,18 @@ games:
     aspect: 0.8 # table width / height (UI only)
     take_ms: 450 # taken matches slide to the taker's edge (UI only)
     round_pause_ms: 900 # empty table before the next round is laid out (UI only)
+  halma:
+    size: 8 # board side (specs/games/halma.md)
+    corner: 4 # rows of the start triangle: 4 = 10 pieces
+    size_junior: 6 # junior variant: 6 × 6 ...
+    corner_junior: 3 # ... with 6 pieces
+    ai_depth: [1, 1, 2, 2, 3] # plies per AI level 1..5
+    ai_error_pct: [40, 20, 8, 0, 0]
+    ai_nodes: 4000 # search budget per move
+    fast_plies: 80 # a win within this many plies = 3 stars
+    fast_plies_junior: 40
+    max_plies: 240 # safety limit, ends like a timeout
+    squat_plies: 60 # from this ply on, the opponent's pieces left in my goal count as filled (anti-blocking)
+    squat_plies_junior: 36
+    time_cap_s: 600
+    hop_ms: 260 # one step or jump of the moving piece (UI only)
