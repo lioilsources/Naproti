@@ -55,6 +55,7 @@ void main() {
       GameId.kulicky,
       GameId.cara,
       GameId.kulecnik,
+      GameId.krtek,
     });
   });
 

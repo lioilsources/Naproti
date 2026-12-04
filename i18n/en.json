@@ -241,5 +241,7 @@
   "kulecnikStripes": "Stripes",
   "kulecnikOpen": "Open table",
   "kulecnikFoul": "Foul! Your opponent plays.",
-  "kulecnikAim": "Drag on the table: direction and power."
+  "kulecnikAim": "Drag on the table: direction and power.",
+  "krtekWhack": "Whack the moles, leave the bombs!",
+  "krtekTime": "{s} s left"
 }

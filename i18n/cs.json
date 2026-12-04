@@ -241,5 +241,7 @@
   "kulecnikStripes": "Půlené koule",
   "kulecnikOpen": "Stůl je otevřený",
   "kulecnikFoul": "Faul! Hraje soupeř.",
-  "kulecnikAim": "Táhni prstem po stole: směr a síla."
+  "kulecnikAim": "Táhni prstem po stole: směr a síla.",
+  "krtekWhack": "Bouchni krtka, bombu nech být!",
+  "krtekTime": "Zbývá {s} s"
 }
