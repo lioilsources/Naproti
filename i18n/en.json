@@ -252,5 +252,12 @@
   "minigolfAim": "Put a finger on your ball, pull back and let go.",
   "minigolfWater": "Splash! One extra stroke.",
   "minigolfHoled": "In the hole!",
-  "minigolfPicked": "Too many strokes, the ball is picked up."
+  "minigolfPicked": "Too many strokes, the ball is picked up.",
+  "petanqueAim": "Drag from your edge towards the jack and let go.",
+  "petanqueBalls": "Balls: {n} · round {r}",
+  "petanqueMine": "Your ball is the closest!",
+  "petanqueTheirs": "Your opponent is the closest.",
+  "petanqueRoundWon": "Your round: +{n}",
+  "petanqueRoundLost": "Their round: +{n}",
+  "petanqueRoundTie": "Just as far, nobody scores."
 }

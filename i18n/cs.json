@@ -252,5 +252,12 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "petanqueAim": "Táhni prstem od své hrany k prasátku a pusť.",
+  "petanqueBalls": "Koule: {n} · kolo {r}",
+  "petanqueMine": "Tvoje koule je nejblíž!",
+  "petanqueTheirs": "Nejblíž je soupeř.",
+  "petanqueRoundWon": "Kolo je tvoje: +{n}",
+  "petanqueRoundLost": "Kolo pro soupeře: +{n}",
+  "petanqueRoundTie": "Stejně daleko, nikdo nebodoval."
 }

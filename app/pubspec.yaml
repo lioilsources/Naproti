@@ -51,6 +51,8 @@ dependencies:
     path: ../packages/tg_minigolf
   tg_had:
     path: ../packages/tg_had
+  tg_petanque:
+    path: ../packages/tg_petanque
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:
