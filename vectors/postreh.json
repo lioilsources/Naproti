@@ -1,0 +1,1703 @@
+{
+ "module": "postreh",
+ "specVersion": 1,
+ "$comment": "specs/games/postreh.md v1. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module postreh`.",
+ "cases": [
+  {
+   "name": "junior-taps-ai-to-the-end",
+   "config": {
+    "order": 3,
+    "freezeTicks": 10,
+    "showTicks": 8,
+    "aiErrorPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "starPct": [
+     40,
+     15
+    ],
+    "streak": 3
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "symbol": 3
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       6,
+       3,
+       1,
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 9,
+      "cards": {
+       "a": 0,
+       "b": 11
+      },
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "",
+       "symbol": -1
+      },
+      "streak": {
+       "seat": "",
+       "n": 0
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "mismatched",
+       "seat": "a",
+       "cells": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap",
+      "symbol": 12
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       3,
+       1,
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 6,
+      "cards": {
+       "a": 0,
+       "b": 9
+      },
+      "score": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 0,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "b",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        9
+       ],
+       "cells": [
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       3,
+       1,
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 6,
+      "cards": {
+       "a": 0,
+       "b": 9
+      },
+      "score": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 10,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       1,
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 3,
+      "cards": {
+       "a": 6,
+       "b": 9
+      },
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "tick": 10,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 0
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       1,
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 3,
+      "cards": {
+       "a": 6,
+       "b": 9
+      },
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "tick": 20,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "a",
+       "symbol": 0
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 1,
+      "cards": {
+       "a": 6,
+       "b": 3
+      },
+      "score": {
+       "a": 1,
+       "b": 2
+      },
+      "tick": 20,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "b",
+       "symbol": 0
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       2,
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 1,
+      "cards": {
+       "a": 6,
+       "b": 3
+      },
+      "score": {
+       "a": 1,
+       "b": 2
+      },
+      "tick": 30,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 0
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 2,
+      "cards": {
+       "a": 1,
+       "b": 3
+      },
+      "score": {
+       "a": 2,
+       "b": 2
+      },
+      "tick": 30,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 7
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       8,
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 2,
+      "cards": {
+       "a": 1,
+       "b": 3
+      },
+      "score": {
+       "a": 2,
+       "b": 2
+      },
+      "tick": 40,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "a",
+       "symbol": 7
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 8,
+      "cards": {
+       "a": 1,
+       "b": 2
+      },
+      "score": {
+       "a": 2,
+       "b": 3
+      },
+      "tick": 40,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "b",
+       "symbol": 8
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       10,
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 8,
+      "cards": {
+       "a": 1,
+       "b": 2
+      },
+      "score": {
+       "a": 2,
+       "b": 3
+      },
+      "tick": 50,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 8
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 10,
+      "cards": {
+       "a": 8,
+       "b": 2
+      },
+      "score": {
+       "a": 3,
+       "b": 3
+      },
+      "tick": 50,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 4
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       5,
+       12,
+       7,
+       4
+      ],
+      "middle": 10,
+      "cards": {
+       "a": 8,
+       "b": 2
+      },
+      "score": {
+       "a": 3,
+       "b": 3
+      },
+      "tick": 60,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "a",
+       "symbol": 4
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       12,
+       7,
+       4
+      ],
+      "middle": 5,
+      "cards": {
+       "a": 8,
+       "b": 10
+      },
+      "score": {
+       "a": 3,
+       "b": 4
+      },
+      "tick": 60,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "b",
+       "symbol": 5
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        10
+       ],
+       "cells": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       12,
+       7,
+       4
+      ],
+      "middle": 5,
+      "cards": {
+       "a": 8,
+       "b": 10
+      },
+      "score": {
+       "a": 3,
+       "b": 4
+      },
+      "tick": 70,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 5
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       7,
+       4
+      ],
+      "middle": 12,
+      "cards": {
+       "a": 5,
+       "b": 10
+      },
+      "score": {
+       "a": 4,
+       "b": 4
+      },
+      "tick": 70,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 2
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       7,
+       4
+      ],
+      "middle": 12,
+      "cards": {
+       "a": 5,
+       "b": 10
+      },
+      "score": {
+       "a": 4,
+       "b": 4
+      },
+      "tick": 80,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "a",
+       "symbol": 2
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       4
+      ],
+      "middle": 7,
+      "cards": {
+       "a": 5,
+       "b": 12
+      },
+      "score": {
+       "a": 4,
+       "b": 5
+      },
+      "tick": 80,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "b",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        12
+       ],
+       "cells": [
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [
+       4
+      ],
+      "middle": 7,
+      "cards": {
+       "a": 5,
+       "b": 12
+      },
+      "score": {
+       "a": 4,
+       "b": 5
+      },
+      "tick": 90,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "order": 3,
+      "deck": [],
+      "middle": 4,
+      "cards": {
+       "a": 7,
+       "b": 12
+      },
+      "score": {
+       "a": 5,
+       "b": 5
+      },
+      "tick": 90,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 3
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 3,
+      "deck": [],
+      "middle": 4,
+      "cards": {
+       "a": 7,
+       "b": 12
+      },
+      "score": {
+       "a": 5,
+       "b": 5
+      },
+      "tick": 100,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "a",
+       "symbol": 3
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "order": 3,
+      "deck": [],
+      "middle": -1,
+      "cards": {
+       "a": 7,
+       "b": 4
+      },
+      "score": {
+       "a": 5,
+       "b": 6
+      },
+      "tick": 100,
+      "frozen": {
+       "a": 10,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 10
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": true,
+      "look": 1838683560,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        10
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 5,
+     "b": 6
+    },
+    "stars": 0,
+    "total": 11
+   }
+  },
+  {
+   "name": "order5-ai-and-timeout",
+   "config": {
+    "order": 5,
+    "freezeTicks": 10,
+    "showTicks": 8,
+    "aiErrorPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "starPct": [
+     40,
+     15
+    ],
+    "streak": 3
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "symbol": 12
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       13,
+       27,
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 4,
+      "cards": {
+       "a": 2,
+       "b": 9
+      },
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "tick": 0,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       13,
+       27,
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 4,
+      "cards": {
+       "a": 2,
+       "b": 9
+      },
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "tick": 4,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 4,
+      "last": {
+       "seat": "a",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       13,
+       27,
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 4,
+      "cards": {
+       "a": 2,
+       "b": 9
+      },
+      "score": {
+       "a": 1,
+       "b": 0
+      },
+      "tick": 8,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "a",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       27,
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 13,
+      "cards": {
+       "a": 2,
+       "b": 4
+      },
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "tick": 8,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "b",
+       "symbol": 4
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       27,
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 13,
+      "cards": {
+       "a": 2,
+       "b": 4
+      },
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "tick": 18,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 0,
+      "last": {
+       "seat": "b",
+       "symbol": 4
+      },
+      "streak": {
+       "seat": "b",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 27,
+      "cards": {
+       "a": 13,
+       "b": 4
+      },
+      "score": {
+       "a": 2,
+       "b": 1
+      },
+      "tick": 18,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 8,
+      "last": {
+       "seat": "a",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": [
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        13
+       ],
+       "cells": [
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 3
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 27,
+      "cards": {
+       "a": 13,
+       "b": 4
+      },
+      "score": {
+       "a": 2,
+       "b": 1
+      },
+      "tick": 21,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 5,
+      "last": {
+       "seat": "a",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": false,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "order": 5,
+      "deck": [
+       6,
+       12,
+       17,
+       5,
+       8,
+       22,
+       23,
+       25,
+       24,
+       1,
+       29,
+       14,
+       21,
+       3,
+       15,
+       10,
+       20,
+       30,
+       7,
+       0,
+       26,
+       11,
+       28,
+       19,
+       18
+      ],
+      "middle": 27,
+      "cards": {
+       "a": 13,
+       "b": 4
+      },
+      "score": {
+       "a": 2,
+       "b": 1
+      },
+      "tick": 21,
+      "frozen": {
+       "a": 0,
+       "b": 0
+      },
+      "pause": 5,
+      "last": {
+       "seat": "a",
+       "symbol": 12
+      },
+      "streak": {
+       "seat": "a",
+       "n": 1
+      },
+      "over": true,
+      "look": 57526103,
+      "rng": 57526103
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 2,
+     "b": 1
+    },
+    "stars": 1,
+    "total": 29
+   }
+  }
+ ]
+}

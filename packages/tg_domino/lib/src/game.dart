@@ -1,0 +1,347 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart';
+import 'package:table_kit/table_kit.dart';
+
+import 'hand.dart';
+import 'line_layout.dart';
+import 'rules.dart';
+import 'tile_paint.dart';
+
+part 'table_view.dart';
+
+/// The hand band inside an [apron] rect, in screen coordinates before turning: the owner's edge side of the
+/// apron; the apron bar (score, buttons) takes the side next to the table.
+Rect dominoHandBox(Rect apron, TuningTable t) {
+  final bar = math.min(apron.height, math.max(apron.height * 0.45, t.buttonDp + 2 * Tokens.spaceMd));
+  return Rect.fromLTRB(apron.left, apron.top + bar, apron.right, apron.bottom);
+}
+
+/// Domino at the table (specs/games/domino.md): the line snakes around the centre, hands peek in the aprons.
+class DominoGame extends StatefulWidget {
+  const DominoGame({
+    super.key,
+    required this.setup,
+    required this.onExit,
+    this.onState,
+    this.junior = false,
+    this.pictures,
+  });
+
+  final TableSetup setup;
+  final VoidCallback onExit;
+  final void Function(DominoState state)? onState;
+
+  /// Junior variant: open tiles (4.4 point 3), `target_rounds_junior`, pictures unless [pictures] says otherwise.
+  final bool junior;
+
+  /// Seven picture symbols instead of dots; null = junior.
+  final bool? pictures;
+
+  @override
+  State<DominoGame> createState() => _DominoGameState();
+}
+
+class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, TableShell<DominoGame> {
+  @override
+  TableSetup get setup => widget.setup;
+  @override
+  VoidCallback get onExit => widget.onExit;
+  @override
+  TableResult? get rulesResult => _rules.result(_st);
+  TableSetup get _s => widget.setup;
+  TuningTable get _t => tableTuning;
+  TuningGamesDomino get _g => _s.tuning.games.domino;
+
+  final _rules = DominoRules();
+  late DominoState _st;
+  late final Ticker _ticker;
+  final _frame = ValueNotifier<double>(0);
+  late final _painter = DominoPainter(pictures: widget.pictures ?? widget.junior);
+
+  /// A tile that fits both ends waits for a tap on the table.
+  int? _pending;
+  ({bool right, double t0})? _pop;
+  ({DominoAction action, String text, Seat seat})? _hint;
+  String? _note;
+  Seat? _noteSeat;
+  DominoRoundEnd? _roundShow;
+  Timer? _hintTimer, _autoTimer, _roundTimer;
+  late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
+
+  @override
+  void initState() {
+    super.initState();
+    initShell();
+    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _start(first: true);
+  }
+
+  @override
+  void newGame() => _start(first: false);
+
+  void _start({required bool first}) {
+    _st = _rules.init({
+      'hand': _g.hand,
+      'target': widget.junior ? _g.targetRoundsJunior : _g.targetRounds,
+      'open': widget.junior,
+      'aiErrorPct': _g.aiErrorPct,
+    }, roundSeed);
+    resetShell(first: first);
+    _pending = null;
+    _pop = null;
+    _hint = null;
+    _note = null;
+    _roundShow = null;
+    _autoTimer?.cancel();
+    _roundTimer?.cancel();
+    widget.onState?.call(_st);
+  }
+
+  @override
+  void dispose() {
+    disposeShell();
+    _hintTimer?.cancel();
+    _autoTimer?.cancel();
+    _roundTimer?.cancel();
+    _ticker.dispose();
+    _frame.dispose();
+    super.dispose();
+  }
+
+  Seat? get _physToMove => _rules.toMove(_st) == null ? null : phys(_st.turn);
+  bool get _busy => _roundShow != null && !_st.over;
+
+  /// What physical seat [p] may see (only `view`, spec "Stav").
+  Map<String, Object?> _view(Seat? p) => _rules.view(_st, p == null ? null : rulesOf(p));
+  List<int> _hand(Seat p) => ((_view(p)['hands'] as Map)[rulesOf(p).id] as List).cast<int>();
+
+  @override
+  void afterMove() {
+    if (!mounted || _busy) return;
+    if (finishIfOver(_st.over)) return;
+    if (clock.elapsed.inSeconds >= _g.timeCapS) {
+      _apply(const DominoAction.timeout());
+      return;
+    }
+    final mover = _physToMove!;
+    final seat = rulesOf(mover);
+    swingAndGuide(mover, () => _busy ? null : _physToMove, () {
+      _apply(_rules.aiAction(_st, seat, _s.aiLevel, _ai[seat]!));
+    });
+    final legal = _rules.legalActions(_st, seat);
+    _autoTimer?.cancel();
+    if (!isGuide(mover) && legal.length == 1 && legal.single.op != DominoOp.play) {
+      // Nothing fits: the player draws or stands by itself (spec "Naproti").
+      final plays = _st.plays, hand = _st.hands[seat]!.length;
+      _autoTimer = Timer(Duration(milliseconds: _g.autoMs), () {
+        if (!mounted || !playing || _busy || _st.plays != plays || _st.hands[seat]!.length != hand) return;
+        _apply(legal.single);
+      });
+    }
+  }
+
+  void _apply(DominoAction a) {
+    final prev = _st;
+    _st = _rules.apply(_st, a);
+    widget.onState?.call(_st);
+    _autoTimer?.cancel();
+    setState(() {
+      _pending = null;
+      _hint = null;
+      _note = null;
+      if (a.op == DominoOp.play && a.by != null) _pop = (right: a.right || prev.line.isEmpty, t0: _frame.value);
+    });
+    if (a.by == null) {
+      afterMove();
+      return;
+    }
+    _s.sound.play(a.op == DominoOp.play ? 'place' : 'flip');
+    if (_st.round != prev.round || _st.over) {
+      // The finished line and both hands stay face up for a moment (spec "Naproti").
+      setState(() => _roundShow = _st.lastRound);
+      if (!_st.over) {
+        _roundTimer = Timer(Duration(milliseconds: _g.roundPauseMs), () {
+          if (!mounted) return;
+          setState(() => _roundShow = null);
+          afterMove();
+        });
+        return;
+      }
+    }
+    afterMove();
+  }
+
+  /// Physical seat [p] chose hand tile [i] (tap in the open hand, or played from the peek).
+  void _tapTile(Seat p, int i) {
+    if (!playing || _busy || _physToMove != p || isGuide(p) || seesaw.swinging) return;
+    final hand = _hand(p);
+    if (i < 0 || i >= hand.length) return;
+    final id = hand[i];
+    final acts = [
+      for (final a in _rules.legalActions(_st, rulesOf(p)))
+        if (a.op == DominoOp.play && a.tile == id) a,
+    ];
+    if (acts.isEmpty) {
+      setState(() {
+        _note = tr(locale, MessageKey.dominoNoFit);
+        _noteSeat = p;
+        _pending = null;
+      });
+      return;
+    }
+    if (acts.length == 1) {
+      _apply(acts.single);
+      return;
+    }
+    setState(() {
+      _pending = id;
+      _note = tr(locale, MessageKey.dominoEnd);
+      _noteSeat = p;
+    });
+  }
+
+  void _onTable(SeatPointer p, Size size) {
+    final id = _pending;
+    if (p.phase != PointerPhase.down || id == null) return;
+    final board = _projection(size).toBoard(p.local);
+    final at = flip ? Offset(size.width - board.dx, size.height - board.dy) : board;
+    final lay = LineLayout(size.width, _g.lineCols, _st.line, _st.origin);
+    final right = (at - lay.rightEnd).distance <= (at - lay.leftEnd).distance;
+    _apply(DominoAction.play(_st.turn, id, right));
+  }
+
+  void _askHint(Seat p) {
+    if (_busy || !takeHint(p, _physToMove)) return;
+    final seat = rulesOf(p);
+    final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.plays, seat));
+    _hintTimer?.cancel();
+    final reason = hintKey(_rules.explain(_st, a));
+    setState(() => _hint = (action: a, text: tr(locale, reason), seat: p));
+    guideSpeak(reason);
+    _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
+  }
+
+  TableProjection _projection(Size size) => TableProjection(size, deg: seesaw.deg, camera: _t.tilt.camera);
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return ColoredBox(
+      color: const Color(Tokens.colorUiBackground),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final layout = TableLayout.compute(
+            c.biggest,
+            topInset: mq.padding.top,
+            bottomInset: mq.padding.bottom,
+            apronMin: _t.apronMinDp,
+            puppets: _s.mode == SeatMode.loutky,
+          );
+          final size = layout.table.size;
+          seesaw.maxDeg = _s.noSwing
+              ? 0
+              : TableProjection.safeDeg(
+                  size,
+                  size.width / (_g.lineCols + 1),
+                  deg: _t.tilt.deg,
+                  camera: _t.tilt.camera,
+                  minDp: _t.cellMinTiltedDp,
+                );
+          return shellStack(
+            layout: layout,
+            table: AnimatedBuilder(
+              animation: Listenable.merge([seesaw, _frame]),
+              builder: (context, _) => CustomPaint(size: size, painter: _TablePainter(this, size)),
+            ),
+            apron: (p) => _apron(p, p == Seat.a ? layout.apronA : layout.apronB),
+            router: SeatPointerRouter(
+              layout: layout,
+              touch: () => touchFor(_physToMove, busy: _busy || _pending == null || seesaw.swinging),
+              onTable: (p) => _onTable(p, size),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _apron(Seat p, Rect rect) {
+    final rulesSeat = rulesOf(p);
+    final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
+    final legal = toMove ? _rules.legalActions(_st, rulesSeat) : const <DominoAction>[];
+    String? notice;
+    if (_hint != null && _hint!.seat == p) {
+      notice = _hint!.text;
+    } else if (_note != null && _noteSeat == p && toMove) {
+      notice = _note;
+    } else if (legal.length == 1 && legal.single.op != DominoOp.play) {
+      notice = tr(locale, legal.single.op == DominoOp.draw ? MessageKey.dominoDraw : MessageKey.dominoPass);
+    } else if (toMove) {
+      notice = tr(locale, MessageKey.yourTurn);
+    }
+    final box = dominoHandBox(rect, _t);
+    final turned = _s.mode == SeatMode.naproti && p == Seat.b;
+    final body = Column(
+      children: [
+        SizedBox(
+          height: rect.height - box.height,
+          child: Apron(
+            turned: false,
+            buttonDp: _t.buttonDp,
+            data: ApronData(
+              seat: p,
+              team: rulesSeat == Seat.a ? 0 : 1,
+              score: '${_st.wins[rulesSeat]}',
+              toMove: toMove,
+              notice: notice,
+              guide: isGuide(p),
+              hintsLeft: hints[p],
+              onHint: toMove ? () => _askHint(p) : null,
+              onPause: phase == TablePhase.play ? () => setPaused(true) : null,
+            ),
+          ),
+        ),
+        Expanded(
+          child: ColoredBox(color: const Color(Tokens.colorUiApron), child: _handOf(p)),
+        ),
+      ],
+    );
+    return turned ? RotatedBox(quarterTurns: 2, child: body) : body;
+  }
+
+  Widget _handOf(Seat p) {
+    final shown = _roundShow;
+    if (shown != null) return OpenHand(seat: p, tiles: shown.hands[rulesOf(p)]!, painter: _painter);
+    final hand = _hand(p);
+    final hinted = _hint != null && _hint!.seat == p && _hint!.action.op == DominoOp.play ? _hint!.action.tile : null;
+    final mark = _pending ?? hinted;
+    final selected = mark == null ? -1 : hand.indexOf(mark);
+    final mine = _physToMove == p && !isGuide(p);
+    if (_st.config.open) {
+      return OpenHand(
+        seat: p,
+        tiles: hand,
+        painter: _painter,
+        selected: selected < 0 ? null : selected,
+        onTap: mine && playing ? (i) => _tapTile(p, i) : null,
+      );
+    }
+    final peek = _s.tuning.table.peek;
+    return PeekHand(
+      seat: p,
+      mode: _s.mode,
+      tuning: peek,
+      count: hand.length,
+      selected: selected < 0 ? const {} : {selected},
+      paintFace: (c, r, i) => paintHandTile(_painter, c, r, hand[i], cardAspect: peek.cardAspect),
+      paintBack: (c, r, i) => paintHandTile(_painter, c, r, -1, cardAspect: peek.cardAspect),
+      onPlay: (i) => _tapTile(p, i),
+      enabled: playing && !_busy,
+    );
+  }
+}

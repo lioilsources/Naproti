@@ -31,6 +31,10 @@ dependencies:
     path: ../packages/tg_dama
   tg_pexeso:
     path: ../packages/tg_pexeso
+  tg_prebijena:
+    path: ../packages/tg_prebijena
+  tg_petr:
+    path: ../packages/tg_petr
   tg_kostky:
     path: ../packages/tg_kostky
   tg_ovecky:
@@ -59,10 +63,34 @@ dependencies:
     path: ../packages/tg_clovece
   tg_zebriky:
     path: ../packages/tg_zebriky
+  tg_sneci:
+    path: ../packages/tg_sneci
   tg_tecky:
     path: ../packages/tg_tecky
   tg_zajic:
     path: ../packages/tg_zajic
+  tg_desetitisic:
+    path: ../packages/tg_desetitisic
+  tg_prase:
+    path: ../packages/tg_prase
+  tg_placacka:
+    path: ../packages/tg_placacka
+  tg_postreh:
+    path: ../packages/tg_postreh
+  tg_trefa:
+    path: ../packages/tg_trefa
+  tg_krabicka:
+    path: ../packages/tg_krabicka
+  tg_rychlik:
+    path: ../packages/tg_rychlik
+  tg_prsi:
+    path: ../packages/tg_prsi
+  tg_kvarteto:
+    path: ../packages/tg_kvarteto
+  tg_machacek:
+    path: ../packages/tg_machacek
+  tg_domino:
+    path: ../packages/tg_domino
 
 dev_dependencies:
   flutter_test:

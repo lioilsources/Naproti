@@ -227,7 +227,8 @@ func WithVendored(root string, ids []string) []string {
 	return out
 }
 
-// MergeTuning copies minigames.<id> of GTT's tuning into games.<id> of ours; existing blocks are replaced.
+// MergeTuning copies minigames.<id> of GTT's tuning into games.<id> of ours. GTT's keys replace ours; keys that
+// only we have (UI timings, variants added here) stay.
 func MergeTuning(path string, gtt []byte, ids []string) error {
 	var src yaml.Node
 	if err := yaml.Unmarshal(gtt, &src); err != nil {
@@ -253,6 +254,12 @@ func MergeTuning(path string, gtt []byte, ids []string) error {
 		block := lookup(mg, id)
 		if block == nil {
 			return fmt.Errorf("gtt tuning: no minigames.%s", id)
+		}
+		if have := lookup(games, id); have != nil && have.Kind == yaml.MappingNode && block.Kind == yaml.MappingNode {
+			for i := 0; i+1 < len(block.Content); i += 2 {
+				set(have, block.Content[i].Value, block.Content[i+1])
+			}
+			continue
 		}
 		set(games, id, block)
 	}

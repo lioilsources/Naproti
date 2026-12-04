@@ -22,6 +22,19 @@ table:
   undo:
     confirm: true # the opponent confirms an undo (4.3); off with handicap
   hints_per_game: 3 # guide hints per game (8.2)
+  peek: # the peephole: PeekHand and PeekCup in the owner's apron (4.4, specs/table.md)
+    hold_ms: 250 # a finger held this long reveals; a quicker tap does not
+    reveal_ms: 160 # flip of the cards, lift of the cup; instant with reduced motion
+    reveal_scale: 0.8 # revealed things are this share of their hidden size
+    edge_inset: 0.06 # revealed things sit this share of the box height above the owner's edge
+    hand_share: 0.8 # hidden card height, share of the box height
+    card_aspect: 0.7273 # card width / height (8 : 11)
+    select_lift: 0.18 # a selected card rises by this share of its height
+    slop_dp: 12.0 # a finger moving less than this still taps
+    play_drag_dp: 40.0 # dragging the held card this far away from the owner plays it
+    cup_share: 0.8 # cup height, share of the box height
+    cup_lift: 0.3 # the held cup rises by this share of its height
+    hint_share: 0.32 # the hold-to-peek glyph, share of the box height
 ai:
   think_ms: 600 # the guide pauses before its move in solo
   hint_level: 5 # AI level used for hints (8.2)
@@ -68,6 +81,25 @@ games:
     reveal_ms: 1100 # a mismatched pair stays face up this long
     flip_ms: 220
     time_cap_s: 600
+  prebijena:
+    ranks: 8 # card values 1..ranks per suit (specs/games/prebijena.md)
+    ranks_junior: 5
+    suits: 4
+    war_hidden: 1 # face-down cards before the open one in a war
+    time_cap_s: 300 # then the card count decides
+    ai_flip_ms: 700 # the guide flips this long after it may (UI only)
+    flip_ms: 260 # a card slides from the pile and turns over (UI only)
+    reveal_ms: 1200 # a decided battle stays in the middle (UI only)
+    collect_ms: 450 # the battle slides to the winner's pile (UI only)
+    table_aspect: 0.72 # table width over height (UI only)
+  petr:
+    pairs: 12 # picture pairs in the deck, plus one Black Peter; ~7 draws a game (specs/games/petr.md)
+    ai_avoid_pct: [0, 0, 60, 85, 100] # chance the AI avoids the Peter it gave away, per level 1..5
+    ai_shuffle_level: 2 # from this level the AI reshuffles when the opponent knows where its Peter is
+    table_aspect: 0.72 # table width / height: tall, for two hand strips and the cards in the middle
+    strip_share: 0.2 # each hand strip at the table edge, share of the table height
+    fan_share: 0.5 # height of the face-down cards to draw from, share of the middle area
+    time_cap_s: 480
   kostky:
     bonus_at: 63 # upper section total for the bonus
     bonus: 35
@@ -207,6 +239,12 @@ games:
     step_ms: 170 # the figure hops one field (UI only)
     jump_ms: 750 # climbing a ladder or sliding down a snake (UI only)
     turns: 3.0 # spiral turns of the path (UI only)
+  sneci:
+    length: 8 # steps from the start to the finish (specs/games/sneci.md)
+    head: 1 # snails start 0..head fields ahead, drawn per game; 0 = all on the start
+    time_cap_s: 300 # then the seat whose snails are further wins
+    step_ms: 420 # a snail crawls one field (UI only)
+    pick_ms: 450 # a picked snail waves before the turn passes (UI only)
   tecky:
     size_phone: 4 # boxes per side on a phone (specs/games/tecky.md)
     size_tablet: 5 # when the shortest side is at least tablet_dp
@@ -227,3 +265,134 @@ games:
     time_cap_s: 600 # then the lower pip count wins
     move_ms: 320 # a checker slides (UI only)
     pass_ms: 1400 # the "no move" notice before the turn passes on (UI only)
+  prsi:
+    hand: 4
+    rounds_to_win: 3
+    ai_error_pct: [40, 25, 12, 5, 0]
+    time_cap_s: 360
+    ai_think_s: 0.7
+    aspect: 0.72 # table width / height
+    hand_share: 0.26 # each hand strip at the table edge, share of the table height (4.4)
+    pile_share: 0.62 # card height on the piles, share of the middle band
+    hint_ms: 3000 # how long a hint stays marked
+  prase:
+    target: 100
+    max_rounds: 15
+    ai_hold_at: [10, 15, 18, 20, 20]
+    ai_error_pct: [35, 20, 10, 5, 0]
+    star_margins: [40, 15]
+    time_cap_s: 300
+    ai_think_s: 0.6
+    near_win: 80 # a write reaching this total fires nearWin (specs/games/prase.md v2)
+  desetitisic:
+    target: 5000
+    max_rounds: 10
+    ai_bank_at: [250, 300, 350, 400, 450]
+    ai_error_pct: [40, 25, 10, 5, 0]
+    star_margins: [1500, 500] # lead for 3 and 2 stars
+    time_cap_s: 420
+    ai_think_s: 0.8
+    target_junior: 2000 # junior variant: play to 2000 (specs/games/desetitisic.md v2)
+    star_margins_junior: [600, 200] # junior lead for 3 and 2 stars
+    bust_ms: 1300 # a busted roll stays on the table this long (UI only)
+  placacka:
+    pictures: 8 # different pictures in the deck (specs/games/placacka.md)
+    pictures_junior: 6
+    copies: 4 # copies of each picture
+    ai_false_pct: [15, 10, 6, 3, 0] # false slap on the AI's own flip, per level 1..5
+    ai_react_ms: [1600, 1250, 950, 700, 500] # AI slap delay after a match (UI only)
+    ai_flip_ms: 700 # the AI flips its card (UI only)
+    auto_flip_ms: 0 # 0 = off; else the UI flips for a human who waits this long (UI only)
+    out_ms: 1500 # last chance to slap before an empty seat is out (UI only)
+    flip_ms: 220 # a card flies to the pile (UI only)
+    take_ms: 450 # the pile slides to the taker (UI only)
+    notice_ms: 1200 # "you take it" / "false slap" in the apron (UI only)
+    time_cap_s: 300 # then more face-down cards wins
+  postreh:
+    order: 5 # projective plane order: 31 cards and symbols, 6 per card (specs/games/postreh.md)
+    order_junior: 3 # 13 cards and symbols, 4 per card
+    tick_hz: 10
+    freeze_ticks: 10 # a wrong tap stops the seat for 1 s
+    show_ticks: 8 # the won card shows before the next middle card turns up
+    streak: 3 # takes in a row for a streak event
+    ai_react_ms: [3400, 2700, 2100, 1600, 1200] # guide reaction time per level 1..5
+    ai_react_junior_ms: [2600, 2100, 1600, 1200, 900]
+    ai_jitter_ms: 500 # plus or minus around the reaction time
+    ai_error_pct: [30, 20, 12, 6, 2]
+    star_pct: [40, 15] # lead in % of all middle cards for 3 and 2 stars
+    card_share: 0.22 # own card zone in the apron, share of the usable screen height
+    symbol_scale_pct: [80, 108] # random symbol size on a card
+    hint_ms: 1500 # a hint lights the shared symbol this long
+    time_cap_s: 300
+  trefa:
+    goal: 5 # points to win (specs/games/trefa.md); junior 3
+    max_dice: 3 # a roll takes 1..max_dice different dice
+    target_min: 2 # the target of a round is drawn from target_min..target_max
+    target_max: 30
+    pool: [4, 6, 8, 10, 12, 20] # dice on offer at each edge, ascending
+    max_rounds: 20 # then more points win, equal = draw
+    ai_error_pct: [100, 45, 20, 8, 0] # random pick per AI level 1..5
+    ai_aware_level: 3 # from this level the second roller plays against the first sum
+    round_pause_ms: 2200 # both rolls stay on the table before the next target (UI only)
+    aspect: 0.72 # table width / height (UI only)
+  krabicka:
+    tiles: 9 # classic box 1..9 with two d6 (specs/games/krabicka.md)
+    dice: [6, 6]
+    d12_tiles: 12 # variant d12: tiles 1..12, one d12
+    d12_dice: [12]
+    junior_tiles: 6 # junior: tiles 1..6, one d6
+    junior_dice: [6]
+    one_die: true # roll one die once every tile above 6 is down
+    rounds: 3 # a round = a full turn of A, then of B; lower total wins
+    ai_error_pct: [100, 20, 10, 4, 0] # random action per AI level 1..5
+    time_cap_s: 480 # then only full rounds count
+    flip_ms: 260 # a tile flips down (UI only)
+    pass_ms: 1400 # "nothing to shut" notice before the turn passes (UI only)
+  rychlik:
+    ranks: 10 # card values 1..ranks in `colors` colours (specs/games/rychlik.md)
+    colors: 4
+    hand: 15 # cards per player: open row + draw pile
+    row: 4 # places in the open row
+    ranks_junior: 6
+    hand_junior: 8
+    wrap: true # 10 and 1 are neighbours
+    max_stalls: 20 # side flips in a row without a play end the game by count
+    near_win: 3
+    streak: 4
+    ai_miss_pct: [30, 20, 12, 6, 2] # the AI overlooks its play, per level 1..5
+    ai_smart_from: 3 # from this level the AI prefers chains over random plays
+    ai_react_ms: [2600, 1900, 1400, 1000, 700] # time after the last change before the AI acts
+    star_margin: 6 # A wins with B holding at least this many cards = 3 stars
+    stall_ms: 1500 # nobody can play this long before the table flips the side cards
+    bounce_ms: 350 # a refused card shakes this long
+    time_cap_s: 300
+  kvarteto:
+    quartets: 8 # quartets of 4 cards in the deck (specs/games/kvarteto.md)
+    quartets_junior: 6 # junior variant: 24 cards
+    hand: 7 # cards dealt to each seat, the rest is the stock
+    hand_junior: 5
+    ai_error_pct: [50, 30, 15, 5, 0] # random ask per AI level 1..5
+    ai_memory: [0, 0, 6, 10, 12] # last public asks the AI remembers, per level 1..5 (older ones mislead)
+    star3_margin: 2 # win by this many quartets = 3 stars
+    time_cap_s: 480 # then more quartets wins
+    ask_ms: 1000 # the asked card stays in the middle this long (UI only)
+    hand_share: 0.15 # each hand strip at the table edge, share of the table height (UI only)
+  machacek:
+    lives: 5 # lives per seat (specs/games/machacek.md)
+    machacek_loss: 2 # doubting a true 21 costs this many lives
+    star_lives: 3 # seat A wins with at least this many lives left = 3 stars
+    ai_error_pct: [40, 25, 12, 5, 0] # random claim or answer per AI level 1..5
+    ai_bluff_pct: [0, 10, 15, 20, 25] # could tell the truth, lies one step higher anyway
+    ai_doubt_permille: [300, 380, 440, 500, 540] # doubt when a roll beats the claim less often (per mille of 36)
+    time_cap_s: 480 # then more lives win
+    reveal_ms: 2200 # the lifted cup stays shown this long (UI only)
+  domino:
+    hand: 7 # tiles dealt to each player (specs/games/domino.md)
+    target_rounds: 3 # rounds won to win the game
+    target_rounds_junior: 2 # junior variant with open tiles
+    ai_error_pct: [40, 20, 10, 5, 0]
+    time_cap_s: 600
+    move_ms: 320 # a played tile pops onto the line
+    auto_ms: 900 # a player with no fitting tile draws or passes by itself after this long
+    round_pause_ms: 1800 # the finished round stays on the table this long
+    line_cols: 12 # the line snakes in this many half-tile cells across the table

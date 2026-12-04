@@ -1,0 +1,11409 @@
+{
+ "module": "prase",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/prase.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream (seat A plays the mirrored GTT AI). States, events and results recorded by `naproti vectors record --module prase`.",
+ "cases": [
+  {
+   "name": "human-a-banks-at-8-vs-level-2-then-timeout",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 270369
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 67634689
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2647435461
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 10,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2647435461
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 307599695
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2398689233
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 17,
+      "die": 5,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 745495504
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 745495504
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 10,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 632435482
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 10,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 2,
+      "over": false,
+      "rng": 435756210
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2005365029
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 5,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2916098932
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 15,
+      "die": 4,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2657092299
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 10,
+      "b": 32,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2657092299
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 10,
+      "b": 32,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 1495045943
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 10,
+      "b": 32,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 5,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3031976842
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 21,
+      "b": 32,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3031976842
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 32,
+      "turn": "b",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 82049198
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 32,
+      "turn": "b",
+      "turnScore": 9,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 87470069
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 32,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3385103793
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 32,
+      "turn": "b",
+      "turnScore": 18,
+      "die": 5,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 891394312
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 50,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 891394312
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 21,
+      "b": 50,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 4,
+      "over": false,
+      "rng": 3323190024
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 50,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 321008529
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 50,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 4283899417
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 50,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 2383559219
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 50,
+      "turn": "b",
+      "turnScore": 18,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 3822316985
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": 21,
+      "b": 68,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 3822316985
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 21,
+      "b": 68,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1391776747
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 21,
+      "b": 68,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 6,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 3652395599
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "a": 21,
+      "b": 68,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 6,
+      "bust": false,
+      "round": 5,
+      "over": true,
+      "rng": 3652395599
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 21,
+     "b": 68
+    },
+    "stars": 0
+   }
+  },
+  {
+   "name": "human-a-banks-at-20-vs-level-4",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1351845
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3472693697
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3580160835
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 18,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1234782181
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 20,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1306475959
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 20,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1306475959
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3881343203
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2094324449
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 379170181
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 20,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1175100977
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 1175100977
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2891591223
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 4,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 3658212825
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 1889683105
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 2,
+      "over": false,
+      "rng": 918104538
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 1674470267
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 1535885771
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 1441051218
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3061637925
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 1762824969
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 1426487472
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 4,
+      "over": false,
+      "rng": 3625353912
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 7427480
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 4,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 1921671129
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 9,
+      "die": 2,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 391974721
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 2,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 1612445563
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 15,
+      "die": 4,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 3228014625
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 20,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 20,
+      "die": 5,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 1595380624
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 1595380624
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 5,
+      "over": false,
+      "rng": 31285602
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 333415642
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 5,
+      "over": false,
+      "rng": 2345802360
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 6,
+      "over": false,
+      "rng": 3677534454
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 6,
+      "over": false,
+      "rng": 162259680
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 3406617467
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 7,
+      "over": false,
+      "rng": 1544681994
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 7,
+      "over": false,
+      "rng": 155320290
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 8,
+      "over": false,
+      "rng": 3775476540
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 716489195
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 3820416335
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 8,
+      "over": false,
+      "rng": 4261239360
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 9,
+      "over": false,
+      "rng": 2149274202
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2690418994
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 2,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 505471087
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 13,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1200434777
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2861142074
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 40,
+      "b": 20,
+      "turn": "a",
+      "turnScore": 22,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2304578525
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 62,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2304578525
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        22
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1341288334
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1115062127
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 3,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1054928354
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 19,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1221277132
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 20,
+      "turn": "b",
+      "turnScore": 25,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 3760651349
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3760651349
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3391370211
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3344354351
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 10,
+      "over": false,
+      "rng": 3300346758
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 2503225797
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2503225797
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 1923059747
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 11,
+      "over": false,
+      "rng": 2481831342
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2941624258
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 3,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2300044052
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 3,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 3688787054
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 2,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 3693563815
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 18,
+      "die": 5,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2409962638
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 49,
+      "turn": "b",
+      "turnScore": 21,
+      "die": 3,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2863503380
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 2863503380
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 743279779
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 2,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 653126575
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 3901786627
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 3284290443
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 12,
+      "over": false,
+      "rng": 3705582738
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 13,
+      "over": false,
+      "rng": 1137887028
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 2109546350
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 13,
+      "over": false,
+      "rng": 340179078
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 2845129869
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 4,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 3466062447
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 70,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 5,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 1217946562
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 1217946562
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 3638573042
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "a",
+      "turnScore": 9,
+      "die": 6,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 501024605
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 14,
+      "over": false,
+      "rng": 468304134
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 1525353634
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 6,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 1419080381
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 15,
+      "over": false,
+      "rng": 2727826524
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 15,
+      "over": false,
+      "rng": 1266874898
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 15,
+      "over": false,
+      "rng": 2362883634
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 15,
+      "over": false,
+      "rng": 956998906
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "a": 62,
+      "b": 88,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 16,
+      "over": true,
+      "rng": 956998906
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 62,
+     "b": 88
+    },
+    "stars": 0
+   }
+  },
+  {
+   "name": "ai-a-level-5-vs-ai-b-level-3",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2974059
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 738900491
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 1,
+      "over": false,
+      "rng": 305599086
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 4281327667
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1712960839
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1184816895
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 10,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 896498623
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 16,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 4270958077
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 21,
+      "die": 5,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2413985194
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2413985194
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 3401379233
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 3054772869
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2060971847
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 2,
+      "over": false,
+      "rng": 1624692696
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 4288467726
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3663273968
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3444246339
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 432341970
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2388459181
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 547593033
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 9,
+      "die": 3,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 714655532
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 5,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2111216722
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 4,
+      "over": false,
+      "rng": 1707992316
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 4078109429
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 2,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 4210065715
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 3,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 2953060184
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 17,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 1309659983
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 4,
+      "over": false,
+      "rng": 950748924
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 5,
+      "over": false,
+      "rng": 1592342022
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 2098235474
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 4,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 4014290367
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 5,
+      "over": false,
+      "rng": 2007816582
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 2131859144
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 6,
+      "over": false,
+      "rng": 4108236204
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 1863301049
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 2799940581
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 6,
+      "over": false,
+      "rng": 3278900970
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 7,
+      "over": false,
+      "rng": 2533939260
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 233625947
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 7,
+      "over": false,
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 1800382359
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 1746665833
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 3994811217
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 2,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 3208900297
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 17,
+      "die": 5,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 2446286596
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 21,
+      "turn": "b",
+      "turnScore": 21,
+      "die": 4,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 1070833779
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 1070833779
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 811685437
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 5,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 1316591278
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 8,
+      "over": false,
+      "rng": 3911284728
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 1008506615
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 9,
+      "over": false,
+      "rng": 1988498262
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 696102176
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 3,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 132483788
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1630954450
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 79879156
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 21,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2821910890
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2821910890
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 904300229
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 5,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1123344154
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 2,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 4226384305
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 2955366302
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 10,
+      "over": false,
+      "rng": 1665191412
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 623927787
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 145733837
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 15,
+      "die": 5,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 159024598
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 10,
+      "over": false,
+      "rng": 1640845302
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3461256719
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 9,
+      "die": 3,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 2371907912
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 11,
+      "over": false,
+      "rng": 3933154668
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 4153932589
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 11,
+      "over": false,
+      "rng": 381269460
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 543661941
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2728624273
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2223567081
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 4,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 3357944259
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 12,
+      "over": false,
+      "rng": 2933368524
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 466580139
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 3,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 1188521126
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 9,
+      "die": 2,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 3795698023
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 15,
+      "die": 6,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 405832079
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 17,
+      "die": 2,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 137221231
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 21,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 21,
+      "die": 4,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 3870149343
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 3870149343
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 13,
+      "over": false,
+      "rng": 2704712100
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 3577839493
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 2894461309
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 7,
+      "die": 3,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 1725973928
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 12,
+      "die": 5,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 2767921858
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 14,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 3569570035
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 1701878845
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 13,
+      "over": false,
+      "rng": 2820140934
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 3909594069
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 2480781451
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 3176503117
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 10,
+      "die": 2,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 4164559603
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 4,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 820479201
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 42,
+      "turn": "b",
+      "turnScore": 19,
+      "die": 5,
+      "bust": false,
+      "round": 13,
+      "over": false,
+      "rng": 3473104732
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 3473104732
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        19
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 972630056
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 5,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 2205740182
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "a",
+      "turnScore": 14,
+      "die": 6,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 1134960515
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "a",
+      "turnScore": 17,
+      "die": 3,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 2324810408
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 14,
+      "over": false,
+      "rng": 3411474954
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 2531373089
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "b",
+      "turnScore": 10,
+      "die": 4,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 3160263219
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 3,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 2792275838
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "b",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 1101639806
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 61,
+      "turn": "b",
+      "turnScore": 22,
+      "die": 6,
+      "bust": false,
+      "round": 14,
+      "over": false,
+      "rng": 2205105677
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 83,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 15,
+      "over": false,
+      "rng": 2205105677
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        22
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": 42,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 15,
+      "over": false,
+      "rng": 4051379994
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 15,
+      "over": false,
+      "rng": 647862038
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 83,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 2,
+      "bust": false,
+      "round": 15,
+      "over": false,
+      "rng": 463255561
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 42,
+      "b": 88,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 2,
+      "bust": false,
+      "round": 16,
+      "over": true,
+      "rng": 463255561
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 42,
+     "b": 88
+    },
+    "stars": 0
+   }
+  },
+  {
+   "name": "ai-a-level-1-vs-ai-b-level-5",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 23,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 1,
+      "over": false,
+      "rng": 6218454
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 2,
+      "over": false,
+      "rng": 1552799316
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 782470039
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 782470039
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2784611231
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 9,
+      "die": 3,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 231136922
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 14,
+      "die": 5,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 346769296
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 17,
+      "die": 3,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 4151725628
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 3901488612
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 1909586335
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 3,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2460345134
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 5,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 4140219790
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 2,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 261802901
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 261802901
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2346736833
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2407506781
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 429122615
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 18,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3350454557
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 24,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3381888629
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 3381888629
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        24
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 2,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 241201657
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 4,
+      "over": false,
+      "rng": 196438806
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 2083059677
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 5,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 952086580
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 5,
+      "over": false,
+      "rng": 429111912
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 3037670887
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1187992190
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1187992190
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1016611838
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 9,
+      "die": 6,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 2819926061
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 2,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 2670969349
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 16,
+      "die": 5,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 152118844
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 18,
+      "die": 2,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 2533403191
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 24,
+      "turn": "b",
+      "turnScore": 21,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 3397872020
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 3397872020
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 23,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 6,
+      "over": false,
+      "rng": 3507139470
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 1746744915
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 23,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 7,
+      "over": false,
+      "rng": 338761272
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 23,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 3895960867
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 23,
+      "b": 45,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 3,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 2397742634
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 2397742634
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 2682186909
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 4,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 199285467
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 5,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 130933318
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 3408563972
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 45,
+      "turn": "b",
+      "turnScore": 22,
+      "die": 6,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 3280080449
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 3280080449
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        22
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 3406267364
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 2,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 1410913657
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 8,
+      "over": false,
+      "rng": 2555221602
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 2058987362
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 9,
+      "over": false,
+      "rng": 2230176072
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 9,
+      "over": false,
+      "rng": 2237539050
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 9,
+      "over": false,
+      "rng": 1634406155
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 10,
+      "over": false,
+      "rng": 298288782
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3285251749
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 2105752775
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 13,
+      "die": 5,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 1499588746
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 28,
+      "b": 67,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3932409074
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 44,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3932409074
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 44,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3963970700
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 44,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 5,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 1514952742
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 44,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 11,
+      "die": 3,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 4166443202
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 44,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 17,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 2912480837
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 44,
+      "b": 67,
+      "turn": "b",
+      "turnScore": 23,
+      "die": 6,
+      "bust": false,
+      "round": 10,
+      "over": false,
+      "rng": 3125992397
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 44,
+      "b": 90,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 3125992397
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        23
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 44,
+      "b": 90,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 3293208664
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 3293208664
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2154146680
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 7,
+      "die": 2,
+      "bust": false,
+      "round": 11,
+      "over": false,
+      "rng": 2489093725
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 12,
+      "over": false,
+      "rng": 3077750358
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "a",
+      "turnScore": 3,
+      "die": 3,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 4156149578
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 5,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 72213538
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 49,
+      "b": 90,
+      "turn": "a",
+      "turnScore": 13,
+      "die": 5,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 2717315206
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": 62,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 5,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 2717315206
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 62,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 2200429013
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 62,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 2,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 2628957499
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 62,
+      "b": 90,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 4,
+      "bust": false,
+      "round": 12,
+      "over": false,
+      "rng": 2292430353
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": 62,
+      "b": 102,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 12,
+      "over": true,
+      "rng": 2292430353
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 62,
+     "b": 102
+    },
+    "stars": 0
+   }
+  },
+  {
+   "name": "round-limit-3-rounds-level-3-both",
+   "config": {
+    "target": 100,
+    "maxRounds": 3,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1892583
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3882205507
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 12,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 14,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 2854842367
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 1,
+      "over": false,
+      "rng": 2098155156
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 258808762
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 7,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 794540887
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 13,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1579130543
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 344924426
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 22,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3849138941
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 22,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 3849138941
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        22
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 22,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 2,
+      "over": false,
+      "rng": 627367908
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 22,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 1838683560
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 22,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 3,
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 22,
+      "turn": "b",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 1625827909
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": 0,
+      "b": 24,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 2,
+      "bust": false,
+      "round": 4,
+      "over": true,
+      "rng": 1625827909
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 24
+    },
+    "stars": 0
+   }
+  },
+  {
+   "name": "human-a-banks-at-15-wins-vs-level-1",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 811107
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 10,
+      "die": 6,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 201886211
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 14,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 3025432647
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "turnScore": 18,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1909268553
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1909268553
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 0,
+      "turn": "b",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 1,
+      "over": false,
+      "rng": 1833517003
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 1833517003
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 482289907
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 3448221763
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 2,
+      "over": false,
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "b",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 1057047055
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 6,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 4283800655
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 4,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 3612810753
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 2,
+      "turn": "b",
+      "turnScore": 15,
+      "die": 3,
+      "bust": false,
+      "round": 2,
+      "over": false,
+      "rng": 2792598794
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 18,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2792598794
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2843875459
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 3,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3100882058
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 101770955
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 18,
+      "b": 17,
+      "turn": "a",
+      "turnScore": 15,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 1140391503
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 33,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 1140391503
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 33,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 3658955447
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 33,
+      "b": 17,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 3,
+      "over": false,
+      "rng": 2507753207
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 4,
+      "over": false,
+      "rng": 2507753207
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 4,
+      "over": false,
+      "rng": 156826788
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 5,
+      "over": false,
+      "rng": 3477245826
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1222810555
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 4,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1764440145
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "a",
+      "turnScore": 12,
+      "die": 6,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 3389192033
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 33,
+      "b": 29,
+      "turn": "a",
+      "turnScore": 15,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 155008982
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 48,
+      "b": 29,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 155008982
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 48,
+      "b": 29,
+      "turn": "b",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 1983036949
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 48,
+      "b": 29,
+      "turn": "b",
+      "turnScore": 8,
+      "die": 6,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 535941965
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 48,
+      "b": 29,
+      "turn": "b",
+      "turnScore": 12,
+      "die": 4,
+      "bust": false,
+      "round": 5,
+      "over": false,
+      "rng": 2526302625
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 4,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 2526302625
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 2,
+      "die": 2,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 2293203409
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 6,
+      "die": 4,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 1780887291
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 2,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 1356478951
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 3,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 3946614932
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 13,
+      "die": 2,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 1558948963
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 48,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 16,
+      "die": 3,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 94159568
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 3,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 94159568
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "b",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 622266963
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "b",
+      "turnScore": 6,
+      "die": 2,
+      "bust": false,
+      "round": 6,
+      "over": false,
+      "rng": 1341917149
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 7,
+      "over": false,
+      "rng": 805292958
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 5,
+      "die": 5,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 117472216
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 6,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 118784837
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 64,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 17,
+      "die": 6,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 2029090715
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "b",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 7,
+      "over": false,
+      "rng": 2029090715
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 1,
+      "bust": true,
+      "round": 8,
+      "over": false,
+      "rng": 2521149402
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 4,
+      "die": 4,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 1415659173
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 8,
+      "die": 4,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 83970207
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 11,
+      "die": 3,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 2923785302
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 13,
+      "die": 2,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 2050628497
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "a": 81,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 19,
+      "die": 6,
+      "bust": false,
+      "round": 8,
+      "over": false,
+      "rng": 273465749
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "high"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     },
+     "state": {
+      "a": 100,
+      "b": 41,
+      "turn": "a",
+      "turnScore": 0,
+      "die": 6,
+      "bust": false,
+      "round": 8,
+      "over": true,
+      "rng": 273465749
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        19
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 100,
+     "b": 41
+    },
+    "stars": 3
+   }
+  }
+ ]
+}

@@ -1,0 +1,1866 @@
+{
+ "module": "machacek",
+ "specVersion": 1,
+ "$comment": "specs/games/machacek.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module machacek`.",
+ "cases": [
+  {
+   "name": "believe-then-doubt",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 42,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 1,
+      "winner": "",
+      "rng": 67634689
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 31
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 42,
+      "claim": 31,
+      "outcome": "",
+      "loser": "",
+      "turns": 2,
+      "winner": "",
+      "rng": 67634689
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "31"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "believe"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 31,
+      "outcome": "",
+      "loser": "",
+      "turns": 3,
+      "winner": "",
+      "rng": 67634689
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "b",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 64,
+      "claim": 31,
+      "outcome": "",
+      "loser": "",
+      "turns": 4,
+      "winner": "",
+      "rng": 307599695
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "claim",
+      "v": 32
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 64,
+      "claim": 32,
+      "outcome": "",
+      "loser": "",
+      "turns": 5,
+      "winner": "",
+      "rng": 307599695
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "32"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "doubt"
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 64,
+      "claim": 32,
+      "outcome": "true",
+      "loser": "a",
+      "turns": 6,
+      "winner": "",
+      "rng": 307599695
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "true"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "machacek-believed-then-timeout",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 11,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 1,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 21
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 11,
+      "claim": 21,
+      "outcome": "",
+      "loser": "",
+      "turns": 2,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "21"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "believe"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 11,
+      "claim": 21,
+      "outcome": "gave",
+      "loser": "b",
+      "turns": 3,
+      "winner": "",
+      "rng": 134253570
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "gave"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 53,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 4,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "claim",
+      "v": 65
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 53,
+      "claim": 65,
+      "outcome": "",
+      "loser": "",
+      "turns": 5,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "65"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "doubt"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 53,
+      "claim": 65,
+      "outcome": "lie",
+      "loser": "b",
+      "turns": 6,
+      "winner": "",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "lie"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "over",
+      "roll": 53,
+      "claim": 65,
+      "outcome": "lie",
+      "loser": "b",
+      "turns": 7,
+      "winner": "a",
+      "rng": 1670953222
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 3
+    },
+    "stars": 3,
+    "turns": 7
+   }
+  },
+  {
+   "name": "machacek-doubted",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 42,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 1,
+      "winner": "",
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 21
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 42,
+      "claim": 21,
+      "outcome": "",
+      "loser": "",
+      "turns": 2,
+      "winner": "",
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "21"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "doubt"
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 42,
+      "claim": 21,
+      "outcome": "lie",
+      "loser": "a",
+      "turns": 3,
+      "winner": "",
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "b",
+       "detail": "lie"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "over",
+      "roll": 42,
+      "claim": 21,
+      "outcome": "lie",
+      "loser": "a",
+      "turns": 4,
+      "winner": "b",
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 4,
+     "b": 5
+    },
+    "stars": 0,
+    "turns": 4
+   }
+  },
+  {
+   "name": "ai-a4-vs-b2",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 64,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 1,
+      "winner": "",
+      "rng": 201886211
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 5,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 64,
+      "claim": 64,
+      "outcome": "",
+      "loser": "",
+      "turns": 2,
+      "winner": "",
+      "rng": 201886211
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "64"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 64,
+      "claim": 64,
+      "outcome": "true",
+      "loser": "b",
+      "turns": 3,
+      "winner": "",
+      "rng": 201886211
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "b",
+       "detail": "true"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 44,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 4,
+      "winner": "",
+      "rng": 1909268553
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 5,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 44,
+      "claim": 62,
+      "outcome": "",
+      "loser": "",
+      "turns": 5,
+      "winner": "",
+      "rng": 1909268553
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "62"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 4,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 44,
+      "claim": 62,
+      "outcome": "true",
+      "loser": "a",
+      "turns": 6,
+      "winner": "",
+      "rng": 1909268553
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "true"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 4,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 22,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 7,
+      "winner": "",
+      "rng": 482289907
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 4,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 22,
+      "claim": 22,
+      "outcome": "",
+      "loser": "",
+      "turns": 8,
+      "winner": "",
+      "rng": 482289907
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "22"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 22,
+      "outcome": "",
+      "loser": "",
+      "turns": 9,
+      "winner": "",
+      "rng": 482289907
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "b",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 21,
+      "claim": 22,
+      "outcome": "",
+      "loser": "",
+      "turns": 10,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 4,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 21,
+      "claim": 21,
+      "outcome": "",
+      "loser": "",
+      "turns": 11,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "21"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 4,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 21,
+      "claim": 21,
+      "outcome": "true",
+      "loser": "a",
+      "turns": 12,
+      "winner": "",
+      "rng": 1249279236
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "true"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "2"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 4,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 62,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 13,
+      "winner": "",
+      "rng": 4283800655
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 4,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 62,
+      "claim": 62,
+      "outcome": "",
+      "loser": "",
+      "turns": 14,
+      "winner": "",
+      "rng": 4283800655
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "62"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 62,
+      "outcome": "",
+      "loser": "",
+      "turns": 15,
+      "winner": "",
+      "rng": 4283800655
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "b",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 43,
+      "claim": 62,
+      "outcome": "",
+      "loser": "",
+      "turns": 16,
+      "winner": "",
+      "rng": 2792598794
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 4,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 43,
+      "claim": 63,
+      "outcome": "",
+      "loser": "",
+      "turns": 17,
+      "winner": "",
+      "rng": 2792598794
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "63"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 43,
+      "claim": 63,
+      "outcome": "lie",
+      "loser": "b",
+      "turns": 18,
+      "winner": "",
+      "rng": 2792598794
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "lie"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 32,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 19,
+      "winner": "",
+      "rng": 3100882058
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 32,
+      "claim": 32,
+      "outcome": "",
+      "loser": "",
+      "turns": 20,
+      "winner": "",
+      "rng": 3100882058
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "32"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 32,
+      "outcome": "",
+      "loser": "",
+      "turns": 21,
+      "winner": "",
+      "rng": 3100882058
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "a",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 64,
+      "claim": 32,
+      "outcome": "",
+      "loser": "",
+      "turns": 22,
+      "winner": "",
+      "rng": 1140391503
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 64,
+      "claim": 64,
+      "outcome": "",
+      "loser": "",
+      "turns": 23,
+      "winner": "",
+      "rng": 1140391503
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "64"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 64,
+      "outcome": "",
+      "loser": "",
+      "turns": 24,
+      "winner": "",
+      "rng": 1140391503
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "b",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 66,
+      "claim": 64,
+      "outcome": "",
+      "loser": "",
+      "turns": 25,
+      "winner": "",
+      "rng": 2507753207
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 2,
+      "livesB": 3,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 66,
+      "claim": 66,
+      "outcome": "",
+      "loser": "",
+      "turns": 26,
+      "winner": "",
+      "rng": 2507753207
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "66"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 3,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 66,
+      "claim": 66,
+      "outcome": "true",
+      "loser": "a",
+      "turns": 27,
+      "winner": "",
+      "rng": 2507753207
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "true"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "1"
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 3,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 11,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 28,
+      "winner": "",
+      "rng": 3477245826
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 3,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 11,
+      "claim": 11,
+      "outcome": "",
+      "loser": "",
+      "turns": 29,
+      "winner": "",
+      "rng": 3477245826
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "11"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 11,
+      "claim": 11,
+      "outcome": "true",
+      "loser": "b",
+      "turns": 30,
+      "winner": "",
+      "rng": 3477245826
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "b",
+       "detail": "true"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "1"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 42,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 31,
+      "winner": "",
+      "rng": 1764440145
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 42,
+      "claim": 42,
+      "outcome": "",
+      "loser": "",
+      "turns": 32,
+      "winner": "",
+      "rng": 1764440145
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "42"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "a",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 42,
+      "outcome": "",
+      "loser": "",
+      "turns": 33,
+      "winner": "",
+      "rng": 1764440145
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "a",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "a",
+      "phase": "claim",
+      "roll": 63,
+      "claim": 42,
+      "outcome": "",
+      "loser": "",
+      "turns": 34,
+      "winner": "",
+      "rng": 155008982
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "a",
+      "phase": "answer",
+      "roll": 63,
+      "claim": 63,
+      "outcome": "",
+      "loser": "",
+      "turns": 35,
+      "winner": "",
+      "rng": 155008982
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "63"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 0,
+      "claim": 63,
+      "outcome": "",
+      "loser": "",
+      "turns": 36,
+      "winner": "",
+      "rng": 155008982
+     },
+     "events": [
+      {
+       "type": "turnPassed",
+       "seat": "b",
+       "detail": "believe"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 62,
+      "claim": 63,
+      "outcome": "",
+      "loser": "",
+      "turns": 37,
+      "winner": "",
+      "rng": 535941965
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 2,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 62,
+      "claim": 64,
+      "outcome": "",
+      "loser": "",
+      "turns": 38,
+      "winner": "",
+      "rng": 535941965
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "64"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 1,
+      "holder": "b",
+      "phase": "roll",
+      "roll": 62,
+      "claim": 64,
+      "outcome": "lie",
+      "loser": "b",
+      "turns": 39,
+      "winner": "",
+      "rng": 535941965
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "lie"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "1"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 1,
+      "holder": "b",
+      "phase": "claim",
+      "roll": 42,
+      "claim": 0,
+      "outcome": "",
+      "loser": "",
+      "turns": 40,
+      "winner": "",
+      "rng": 2293203409
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 1,
+      "holder": "b",
+      "phase": "answer",
+      "roll": 42,
+      "claim": 64,
+      "outcome": "",
+      "loser": "",
+      "turns": 41,
+      "winner": "",
+      "rng": 2293203409
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "64"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "livesA": 1,
+      "livesB": 0,
+      "holder": "b",
+      "phase": "over",
+      "roll": 42,
+      "claim": 64,
+      "outcome": "lie",
+      "loser": "b",
+      "turns": 42,
+      "winner": "a",
+      "rng": 2293203409
+     },
+     "events": [
+      {
+       "type": "bluffCalled",
+       "seat": "a",
+       "detail": "lie"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "1"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1,
+     "b": 0
+    },
+    "stars": 2,
+    "turns": 42
+   }
+  }
+ ]
+}

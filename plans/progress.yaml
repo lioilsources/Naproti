@@ -103,7 +103,48 @@ items:
   - {id: M2-A2, milestone: M2, name: "vektory všech 15 her projdou", size: S, status: hotovo,
      started: 2026-12-04T03:38, done: 2026-12-04T04:26, evidence: "naproti vectors check; vectors_test v každém tg_*; naproti soak --seeds 50 na 17 hrách"}
 
+  # ---------- M3 – Karty a kostky (scope), plans/M3_KARTY.md
+  - {id: M3-S1, milestone: M3, name: "převzetí z GTT: prsi, prase, desetitisic", size: S, status: hotovo,
+     started: 2026-12-04T04:37, done: 2026-12-04T04:40, evidence: "VENDORED.md (GTT 967a592); gtt_rules_test.dart v tg_prsi, tg_prase, tg_desetitisic"}
+  - {id: M3-S2, milestone: M3, name: "PeekHand a PeekCup (kukátko 4.4)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "table_kit PeekHand, PeekCup; specs/table.md v2 Kukátko; table_kit/test/peek_test.dart"}
+  - {id: M3-S3, milestone: M3, name: "postreh: Postřeh (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/postreh.md v1; vectors/postreh.json; tg_postreh testy (projektivní rovina 2, 3, 5)"}
+  - {id: M3-S4, milestone: M3, name: "prebijena: Přebíjená (nová)", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/prebijena.md v1; vectors/prebijena.json; tg_prebijena testy"}
+  - {id: M3-S5, milestone: M3, name: "prsi: Prší (převzato)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/prsi.md v2; vectors/prsi.json; tg_prsi testy (view skrývá ruku)"}
+  - {id: M3-S6, milestone: M3, name: "petr: Černý Petr (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/petr.md v1; vectors/petr.json; tg_petr testy (view skrývá ruku)"}
+  - {id: M3-S7, milestone: M3, name: "kvarteto: Kvarteto (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/kvarteto.md v1; vectors/kvarteto.json; tg_kvarteto testy"}
+  - {id: M3-S8, milestone: M3, name: "rychlik: Rychlík (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/rychlik.md v1; vectors/rychlik.json; tg_rychlik testy"}
+  - {id: M3-S9, milestone: M3, name: "placacka: Plácačka (nová)", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/placacka.md v1; vectors/placacka.json; tg_placacka testy"}
+  - {id: M3-S10, milestone: M3, name: "domino: Domino (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/domino.md v1; vectors/domino.json; tg_domino testy (junior otevřené)"}
+  - {id: M3-S11, milestone: M3, name: "machacek: Macháček (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/machacek.md v1; vectors/machacek.json; tg_machacek testy (PeekCup)"}
+  - {id: M3-S12, milestone: M3, name: "prase: Prase (převzato)", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/prase.md v2; vectors/prase.json; tg_prase testy"}
+  - {id: M3-S13, milestone: M3, name: "desetitisic: Desetitisíc (převzato)", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/desetitisic.md v2; vectors/desetitisic.json; tg_desetitisic testy"}
+  - {id: M3-S14, milestone: M3, name: "trefa: Trefa (nová, vlastní)", size: M, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/trefa.md v1; vectors/trefa.json; tg_trefa testy (d4–d20)"}
+  - {id: M3-S15, milestone: M3, name: "sneci: Závod šneků (nová)", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/sneci.md v1; vectors/sneci.json; tg_sneci testy"}
+  - {id: M3-S16, milestone: M3, name: "krabicka: Zavři krabičku (nová)", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "specs/games/krabicka.md v1; vectors/krabicka.json; tg_krabicka testy"}
+  # ---------- M3 – Karty a kostky (acceptance)
+  - {id: M3-A1, milestone: M3, name: "16 her č. 16–31 naproti, solo i loutky", size: M, status: "čeká na Ol1na",
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "Galerie: 16 her č. 16–31; widget testy naproti i solo; chybí partie na zařízení"}
+  - {id: M3-A2, milestone: M3, name: "skrytá informace jen přes view; kukátko nic neukáže soupeři", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "testy view u prsi, petr, kvarteto, domino, machacek; peek_test (rychlé ťuknutí nic neukáže, průvodce v solo nejde odkrýt)"}
+  - {id: M3-A3, milestone: M3, name: "vektory všech her projdou, soak bez chyb", size: S, status: hotovo,
+     started: 2026-12-04T04:40, done: 2026-12-04T05:17, evidence: "naproti vectors check; naproti soak --seeds 20 na 27 tahových hrách bez chyby"}
+
 counters:
-  tests: {total: 382, passing: 382, measured: 2026-12-04T04:32}
+  tests: {total: 637, passing: 637, measured: 2026-12-04T05:21}
   fps:
     referenční telefon: {}

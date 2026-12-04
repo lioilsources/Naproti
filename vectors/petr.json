@@ -1,0 +1,2070 @@
+{
+ "module": "petr",
+ "specVersion": 1,
+ "$comment": "specs/games/petr.md v1. AI steps are {by: a|b, level} (to move: draw; not to move: shuffle); states, events and results recorded by `naproti vectors record --module petr`.",
+ "cases": [
+  {
+   "name": "shuffle-draw-timeout",
+   "config": {
+    "pairs": 12,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "b",
+      "op": "shuffle"
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        14,
+        4,
+        13,
+        11,
+        2,
+        12,
+        1,
+        8,
+        15
+       ],
+       "b": [
+        12,
+        6,
+        15,
+        13,
+        14,
+        11,
+        1,
+        4,
+        2
+       ]
+      },
+      "discards": {
+       "a": [
+        3
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "a",
+      "draws": 0,
+      "shuffled": {
+       "a": false,
+       "b": true
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 322317526
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "shuffle"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "draw",
+      "card": 0
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        14,
+        4,
+        13,
+        11,
+        2,
+        1,
+        8,
+        15
+       ],
+       "b": [
+        6,
+        15,
+        13,
+        14,
+        11,
+        1,
+        4,
+        2
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        12
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "b",
+      "draws": 1,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 322317526
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "shuffle"
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        8,
+        4,
+        2,
+        11,
+        13,
+        15,
+        1,
+        14
+       ],
+       "b": [
+        6,
+        15,
+        13,
+        14,
+        11,
+        1,
+        4,
+        2
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        12
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "b",
+      "draws": 1,
+      "shuffled": {
+       "a": true,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 551172653
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "shuffle"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "draw",
+      "card": 1
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        4,
+        2,
+        11,
+        13,
+        15,
+        1,
+        14
+       ],
+       "b": [
+        6,
+        15,
+        13,
+        14,
+        11,
+        1,
+        4,
+        2,
+        8
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        12
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "a",
+      "draws": 2,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "a",
+      "over": false,
+      "winner": "",
+      "rng": 551172653
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "peter"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "shuffle"
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        4,
+        2,
+        11,
+        13,
+        15,
+        1,
+        14
+       ],
+       "b": [
+        2,
+        8,
+        11,
+        14,
+        6,
+        4,
+        13,
+        1,
+        15
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        12
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "a",
+      "draws": 2,
+      "shuffled": {
+       "a": false,
+       "b": true
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1690082157
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "shuffle"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "draw",
+      "card": 2
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        4,
+        2,
+        13,
+        15,
+        1,
+        14
+       ],
+       "b": [
+        2,
+        8,
+        14,
+        6,
+        4,
+        13,
+        1,
+        15
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        12,
+        11
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "b",
+      "draws": 3,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1690082157
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        4,
+        2,
+        13,
+        15,
+        1,
+        14
+       ],
+       "b": [
+        2,
+        8,
+        14,
+        6,
+        4,
+        13,
+        1,
+        15
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        12,
+        11
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "b",
+      "draws": 3,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": true,
+      "winner": "draw",
+      "rng": 1690082157
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "pairs": {
+     "a": 3,
+     "b": 2
+    },
+    "draws": 3
+   }
+  },
+  {
+   "name": "levels-3-vs-5-to-the-end",
+   "config": {
+    "pairs": 12,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        15,
+        14,
+        2,
+        3,
+        4,
+        13,
+        7
+       ],
+       "b": [
+        8,
+        14,
+        7,
+        3,
+        15,
+        2,
+        4,
+        13
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16
+       ],
+       "b": [
+        9,
+        10
+       ]
+      },
+      "turn": "b",
+      "draws": 1,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        15,
+        14,
+        3,
+        4,
+        13,
+        7
+       ],
+       "b": [
+        8,
+        14,
+        7,
+        3,
+        15,
+        4,
+        13
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16
+       ],
+       "b": [
+        9,
+        10,
+        2
+       ]
+      },
+      "turn": "a",
+      "draws": 2,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        14,
+        3,
+        4,
+        13,
+        7
+       ],
+       "b": [
+        8,
+        14,
+        7,
+        3,
+        4,
+        13
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16,
+        15
+       ],
+       "b": [
+        9,
+        10,
+        2
+       ]
+      },
+      "turn": "b",
+      "draws": 3,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        4
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        14,
+        4,
+        13,
+        7
+       ],
+       "b": [
+        8,
+        14,
+        7,
+        4,
+        13
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16,
+        15
+       ],
+       "b": [
+        9,
+        10,
+        2,
+        3
+       ]
+      },
+      "turn": "a",
+      "draws": 4,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        14,
+        13,
+        7
+       ],
+       "b": [
+        8,
+        14,
+        7,
+        13
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16,
+        15,
+        4
+       ],
+       "b": [
+        9,
+        10,
+        2,
+        3
+       ]
+      },
+      "turn": "b",
+      "draws": 5,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        14,
+        7
+       ],
+       "b": [
+        8,
+        14,
+        7
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16,
+        15,
+        4
+       ],
+       "b": [
+        9,
+        10,
+        2,
+        3,
+        13
+       ]
+      },
+      "turn": "a",
+      "draws": 6,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        14
+       ],
+       "b": [
+        8,
+        14
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16,
+        15,
+        4,
+        7
+       ],
+       "b": [
+        9,
+        10,
+        2,
+        3,
+        13
+       ]
+      },
+      "turn": "b",
+      "draws": 7,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [],
+       "b": [
+        8
+       ]
+      },
+      "discards": {
+       "a": [
+        11,
+        0,
+        16,
+        15,
+        4,
+        7
+       ],
+       "b": [
+        9,
+        10,
+        2,
+        3,
+        13,
+        14
+       ]
+      },
+      "turn": "a",
+      "draws": 8,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": true,
+      "winner": "a",
+      "rng": 1312404792
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1,
+     "b": 0
+    },
+    "stars": 3,
+    "pairs": {
+     "a": 6,
+     "b": 6
+    },
+    "draws": 8
+   }
+  },
+  {
+   "name": "levels-1-vs-2-small-deck",
+   "config": {
+    "pairs": 3,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "pairs": 3,
+      "hands": {
+       "a": [
+        10,
+        8
+       ],
+       "b": [
+        10
+       ]
+      },
+      "discards": {
+       "a": [
+        16
+       ],
+       "b": [
+        1
+       ]
+      },
+      "turn": "b",
+      "draws": 1,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 3819092001
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "pairs": 3,
+      "hands": {
+       "a": [
+        8
+       ],
+       "b": []
+      },
+      "discards": {
+       "a": [
+        16
+       ],
+       "b": [
+        1,
+        10
+       ]
+      },
+      "turn": "a",
+      "draws": 2,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": true,
+      "winner": "b",
+      "rng": 3819092001
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 1
+    },
+    "stars": 0,
+    "pairs": {
+     "a": 1,
+     "b": 2
+    },
+    "draws": 2
+   }
+  },
+  {
+   "name": "peter-known-reshuffled",
+   "config": {
+    "pairs": 12,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        14,
+        4,
+        11,
+        2,
+        12,
+        1,
+        8,
+        15
+       ],
+       "b": [
+        2,
+        14,
+        4,
+        12,
+        1,
+        15,
+        11,
+        6
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13
+       ],
+       "b": [
+        10,
+        9
+       ]
+      },
+      "turn": "b",
+      "draws": 1,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        4
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        14,
+        11,
+        2,
+        12,
+        1,
+        8,
+        15
+       ],
+       "b": [
+        2,
+        14,
+        12,
+        1,
+        15,
+        11,
+        6
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13
+       ],
+       "b": [
+        10,
+        9,
+        4
+       ]
+      },
+      "turn": "a",
+      "draws": 2,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        14,
+        11,
+        12,
+        1,
+        8,
+        15
+       ],
+       "b": [
+        14,
+        12,
+        1,
+        15,
+        11,
+        6
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2
+       ],
+       "b": [
+        10,
+        9,
+        4
+       ]
+      },
+      "turn": "b",
+      "draws": 3,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        14,
+        11,
+        12,
+        1,
+        8
+       ],
+       "b": [
+        14,
+        12,
+        1,
+        11,
+        6
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15
+       ]
+      },
+      "turn": "a",
+      "draws": 4,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        11,
+        12,
+        1,
+        8
+       ],
+       "b": [
+        12,
+        1,
+        11,
+        6
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15
+       ]
+      },
+      "turn": "b",
+      "draws": 5,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        6,
+        11,
+        1,
+        8
+       ],
+       "b": [
+        1,
+        11,
+        6
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12
+       ]
+      },
+      "turn": "a",
+      "draws": 6,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        11,
+        1,
+        8
+       ],
+       "b": [
+        1,
+        11
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12
+       ]
+      },
+      "turn": "b",
+      "draws": 7,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        11,
+        1
+       ],
+       "b": [
+        1,
+        11,
+        8
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12
+       ]
+      },
+      "turn": "a",
+      "draws": 8,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "a",
+      "over": false,
+      "winner": "",
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "peter"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        11,
+        1
+       ],
+       "b": [
+        11,
+        8,
+        1
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12
+       ]
+      },
+      "turn": "a",
+      "draws": 8,
+      "shuffled": {
+       "a": false,
+       "b": true
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 2928686826
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "detail": "shuffle"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        11,
+        1,
+        8
+       ],
+       "b": [
+        11,
+        1
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12
+       ]
+      },
+      "turn": "b",
+      "draws": 9,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "b",
+      "over": false,
+      "winner": "",
+      "rng": 2928686826
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "peter"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        1,
+        11,
+        8
+       ],
+       "b": [
+        11,
+        1
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12
+       ]
+      },
+      "turn": "b",
+      "draws": 9,
+      "shuffled": {
+       "a": true,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1586969996
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "detail": "shuffle"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        11,
+        8
+       ],
+       "b": [
+        11
+       ]
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12,
+        1
+       ]
+      },
+      "turn": "a",
+      "draws": 10,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": false,
+      "winner": "",
+      "rng": 1586969996
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "pairs": 12,
+      "hands": {
+       "a": [
+        8
+       ],
+       "b": []
+      },
+      "discards": {
+       "a": [
+        3,
+        13,
+        2,
+        14,
+        6,
+        11
+       ],
+       "b": [
+        10,
+        9,
+        4,
+        15,
+        12,
+        1
+       ]
+      },
+      "turn": "b",
+      "draws": 11,
+      "shuffled": {
+       "a": false,
+       "b": false
+      },
+      "knows": "",
+      "over": true,
+      "winner": "b",
+      "rng": 1586969996
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "matched",
+       "seat": "a",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 1
+    },
+    "stars": 0,
+    "pairs": {
+     "a": 6,
+     "b": 6
+    },
+    "draws": 11
+   }
+  }
+ ]
+}

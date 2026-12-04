@@ -1,0 +1,28 @@
+name: tg_petr
+description: Černý Petr (specs/games/petr.md v1). Pure rules in lib/src/rules.dart, UI in lib/src/game.dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  card_kit:
+    path: ../card_kit
+  figure_kit:
+    path: ../figure_kit
+  shared_gen:
+    path: ../shared_gen
+  table_api:
+    path: ../table_api
+  table_kit:
+    path: ../table_kit
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

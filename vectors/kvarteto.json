@@ -1,0 +1,11970 @@
+{
+ "module": "kvarteto",
+ "specVersion": 1,
+ "$comment": "specs/games/kvarteto.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module kvarteto`.",
+ "cases": [
+  {
+   "name": "ai-full-game",
+   "config": {
+    "quartets": 8,
+    "hand": 7,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiMemory": [
+     0,
+     0,
+     6,
+     10,
+     12
+    ],
+    "star3Margin": 2
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        23,
+        26
+       ],
+       "b": [
+        1,
+        2,
+        8,
+        11,
+        14,
+        22,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13,
+       0,
+       7,
+       28,
+       20
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        23,
+        26
+       ],
+       "b": [
+        1,
+        2,
+        8,
+        11,
+        14,
+        20,
+        22,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13,
+       0,
+       7,
+       28
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        22,
+        23,
+        26
+       ],
+       "b": [
+        1,
+        2,
+        8,
+        11,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13,
+       0,
+       7,
+       28
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        22
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        1,
+        2,
+        8,
+        11,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13,
+       0,
+       7
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        1,
+        2,
+        7,
+        8,
+        11,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13,
+       0
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        0,
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        1,
+        2,
+        7,
+        8,
+        11,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        11,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19,
+       13
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        11,
+        13,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29,
+       19
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        11,
+        13,
+        14,
+        20,
+        24
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27,
+       29
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        19
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        19
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        11,
+        13,
+        14,
+        20,
+        24,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        20,
+        24,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25,
+       27
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        20,
+        24,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12,
+       25
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        31
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        31
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        20,
+        24,
+        25,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        15,
+        16,
+        18,
+        19,
+        26,
+        27,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        24,
+        25,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12
+      ],
+      "laid": {
+       "a": [
+        5
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        15,
+        16,
+        18,
+        19,
+        25,
+        26,
+        27,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        24,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12
+      ],
+      "laid": {
+       "a": [
+        5
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        15,
+        16,
+        18,
+        19,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17,
+       12
+      ],
+      "laid": {
+       "a": [
+        5,
+        6
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 3,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        24
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        24
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "3"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        12,
+        15,
+        16,
+        18,
+        19,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3,
+       17
+      ],
+      "laid": {
+       "a": [
+        5,
+        6
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        12,
+        15,
+        16,
+        18,
+        19,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        17,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        6
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        12,
+        15,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        13,
+        14,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        17
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        12,
+        13,
+        15,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        14,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        28
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        29
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 3,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "3"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        28,
+        29
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 4,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        29
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        29
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "4"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        3,
+        4,
+        5,
+        7,
+        28,
+        29
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6,
+       31
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        3,
+        4,
+        5,
+        7,
+        28,
+        29
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11,
+        31
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        3,
+        4,
+        5,
+        7,
+        28,
+        29,
+        31
+       ],
+       "b": [
+        0,
+        1,
+        2,
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        31
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        31
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        0,
+        3,
+        4,
+        5,
+        7,
+        28,
+        29,
+        31
+       ],
+       "b": [
+        1,
+        2,
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7,
+        28,
+        29,
+        31
+       ],
+       "b": [
+        2,
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 3,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "3"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        4,
+        5,
+        7,
+        28,
+        29,
+        31
+       ],
+       "b": [
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30,
+       6
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 4,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "4"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        28,
+        29,
+        31
+       ],
+       "b": [
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9,
+       10,
+       30
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0,
+        1
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        28,
+        29,
+        31
+       ],
+       "b": [
+        8,
+        11,
+        30
+       ]
+      },
+      "stock": [
+       9,
+       10
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        10
+       ],
+       "b": [
+        8,
+        11
+       ]
+      },
+      "stock": [
+       9
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0,
+        1,
+        7
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        8,
+        10
+       ],
+       "b": [
+        11
+       ]
+      },
+      "stock": [
+       9
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0,
+        1,
+        7
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        8,
+        10,
+        11
+       ],
+       "b": []
+      },
+      "stock": [
+       9
+      ],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0,
+        1,
+        7
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 3,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 11,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        11
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "3"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [],
+       "b": []
+      },
+      "stock": [],
+      "laid": {
+       "a": [
+        5,
+        6,
+        4,
+        3,
+        0,
+        1,
+        7,
+        2
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 22,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 13,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 20,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 25,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 24,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 6,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 17,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 11,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": false
+       }
+      ],
+      "over": true,
+      "winner": "a",
+      "rng": 3630137249
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 8,
+     "b": 0
+    },
+    "stars": 3,
+    "quartets": 8
+   }
+  },
+  {
+   "name": "junior-ask-then-timeout",
+   "config": {
+    "quartets": 6,
+    "hand": 5,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiMemory": [
+     0,
+     0,
+     6,
+     10,
+     12
+    ],
+    "star3Margin": 2
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "card": 0
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        13,
+        15
+       ],
+       "b": [
+        8,
+        11,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17,
+       7,
+       6,
+       14,
+       9
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        9,
+        13,
+        15
+       ],
+       "b": [
+        8,
+        11,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17,
+       7,
+       6,
+       14
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        9,
+        13,
+        15
+       ],
+       "b": [
+        8,
+        11,
+        14,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17,
+       7,
+       6
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        13,
+        15
+       ],
+       "b": [
+        8,
+        11,
+        14,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17,
+       7
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 12,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        13,
+        15
+       ],
+       "b": [
+        8,
+        9,
+        11,
+        14,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17,
+       7
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        13,
+        15
+       ],
+       "b": [
+        7,
+        8,
+        9,
+        11,
+        14,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 20,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        13,
+        14,
+        15
+       ],
+       "b": [
+        7,
+        8,
+        9,
+        11,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10,
+       17
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        13,
+        14,
+        15,
+        17
+       ],
+       "b": [
+        7,
+        8,
+        9,
+        11,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 4,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "quartets": 6,
+      "hand": 5,
+      "hands": {
+       "a": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        13,
+        14,
+        15,
+        17
+       ],
+       "b": [
+        7,
+        8,
+        9,
+        11,
+        16,
+        23
+       ]
+      },
+      "stock": [
+       4,
+       21,
+       18,
+       22,
+       3,
+       20,
+       19,
+       12,
+       10
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 0,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 4,
+        "got": false
+       }
+      ],
+      "over": true,
+      "winner": "draw",
+      "rng": 4248551542
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "quartets": 6
+   }
+  },
+  {
+   "name": "ai-levels-1-and-4",
+   "config": {
+    "quartets": 8,
+    "hand": 7,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiMemory": [
+     0,
+     0,
+     6,
+     10,
+     12
+    ],
+    "star3Margin": 2
+   },
+   "seed": 21,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        6,
+        11,
+        16,
+        17,
+        20,
+        21,
+        22
+       ],
+       "b": [
+        9,
+        13,
+        15,
+        18,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7,
+       24,
+       4,
+       23,
+       5,
+       14
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        6,
+        11,
+        16,
+        17,
+        20,
+        21,
+        22
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7,
+       24,
+       4,
+       23,
+       5
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        28
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        28
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        5,
+        6,
+        11,
+        16,
+        17,
+        20,
+        21,
+        22
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7,
+       24,
+       4,
+       23
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        5,
+        6,
+        11,
+        16,
+        17,
+        20,
+        21,
+        22
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        23,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7,
+       24,
+       4
+      ],
+      "laid": {
+       "a": [],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        5,
+        6,
+        11,
+        16,
+        17
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7,
+       24,
+       4
+      ],
+      "laid": {
+       "a": [
+        5
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        23
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        23
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        4,
+        5,
+        6,
+        11,
+        16,
+        17
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7,
+       24
+      ],
+      "laid": {
+       "a": [
+        5
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        4,
+        5,
+        6,
+        11,
+        16,
+        17
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        24,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27,
+       7
+      ],
+      "laid": {
+       "a": [
+        5
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        29
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        29
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        16,
+        17
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        24,
+        26,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29,
+       27
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        16,
+        17
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19,
+       29
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        16,
+        17,
+        29
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12,
+       19
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        16,
+        17,
+        29
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        16,
+        17,
+        29,
+        30
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        27,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0,
+       12
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        30
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        16,
+        17,
+        29,
+        30
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        27,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        16,
+        17,
+        29
+       ],
+       "b": [
+        9,
+        13,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8,
+       0
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        30
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        30
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        16,
+        17,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        13,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        28
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        28
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        13,
+        16,
+        17,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        14,
+        15,
+        18,
+        19,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        13
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        14,
+        15,
+        19,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        18
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        18
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        13,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        14,
+        15,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 3,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        19
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        19
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "3"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        12,
+        13,
+        14,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        15,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 4,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        14
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "4"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 5,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        15
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "5"
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        11,
+        29,
+        31
+       ],
+       "b": [
+        0,
+        9,
+        24,
+        26,
+        27,
+        30
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3,
+       8
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 6,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        31
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        31
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "6"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        8,
+        11,
+        29,
+        31
+       ],
+       "b": [
+        0,
+        9,
+        24,
+        26,
+        27,
+        30
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        8,
+        11,
+        29
+       ],
+       "b": [
+        0,
+        9,
+        24,
+        26,
+        27,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        31
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        31
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        8,
+        11
+       ],
+       "b": [
+        0,
+        9,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28,
+       3
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        29
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        29
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "b",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        8,
+        11
+       ],
+       "b": [
+        0,
+        3,
+        9,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        3,
+        8,
+        11
+       ],
+       "b": [
+        0,
+        9,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        3,
+        8,
+        9,
+        11
+       ],
+       "b": [
+        0,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25,
+       28
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "a",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        9
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "a",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        3,
+        8,
+        9,
+        11,
+        28
+       ],
+       "b": [
+        0,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": []
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        3,
+        8,
+        9,
+        11
+       ],
+       "b": [
+        0,
+        24,
+        26,
+        27
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": [
+        7
+       ]
+      },
+      "turn": "b",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        28
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        28
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        8,
+        9,
+        11
+       ],
+       "b": [
+        0,
+        3,
+        24,
+        26,
+        27
+       ]
+      },
+      "stock": [
+       1,
+       10,
+       25
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": [
+        7
+       ]
+      },
+      "turn": "b",
+      "run": 2,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "streak",
+       "seat": "b",
+       "detail": "2"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2,
+        8,
+        9,
+        11
+       ],
+       "b": [
+        0,
+        3
+       ]
+      },
+      "stock": [
+       1,
+       10
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3
+       ],
+       "b": [
+        7,
+        6
+       ]
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 1,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [
+        2
+       ],
+       "b": [
+        0,
+        3
+       ]
+      },
+      "stock": [
+       1
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3,
+        2
+       ],
+       "b": [
+        7,
+        6
+       ]
+      },
+      "turn": "b",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [],
+       "b": [
+        0,
+        2,
+        3
+       ]
+      },
+      "stock": [
+       1
+      ],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3,
+        2
+       ],
+       "b": [
+        7,
+        6
+       ]
+      },
+      "turn": "b",
+      "run": 1,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 2,
+        "got": true
+       }
+      ],
+      "over": false,
+      "winner": "",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {
+      "quartets": 8,
+      "hand": 7,
+      "hands": {
+       "a": [],
+       "b": []
+      },
+      "stock": [],
+      "laid": {
+       "a": [
+        5,
+        1,
+        4,
+        3,
+        2
+       ],
+       "b": [
+        7,
+        6,
+        0
+       ]
+      },
+      "turn": "a",
+      "run": 0,
+      "asks": [
+       {
+        "by": "a",
+        "card": 20,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 0,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 12,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 23,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 7,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 30,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 13,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 18,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 19,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 14,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 15,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 8,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 31,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 29,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 25,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 9,
+        "got": true
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 28,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 3,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 1,
+        "got": false
+       },
+       {
+        "by": "a",
+        "card": 10,
+        "got": false
+       },
+       {
+        "by": "b",
+        "card": 2,
+        "got": true
+       },
+       {
+        "by": "b",
+        "card": 1,
+        "got": false
+       }
+      ],
+      "over": true,
+      "winner": "a",
+      "rng": 584466007
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 3
+    },
+    "stars": 3,
+    "quartets": 8
+   }
+  }
+ ]
+}

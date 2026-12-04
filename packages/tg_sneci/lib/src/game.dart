@@ -1,0 +1,304 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:dice_kit/dice_kit.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart';
+import 'package:table_kit/table_kit.dart';
+
+import 'board.dart';
+import 'painter.dart';
+import 'rules.dart';
+
+/// Závod šneků at the table (specs/games/sneci.md): six lanes across the seesaw; first each seat picks two snails
+/// by tapping their lanes, then each taps its own colour die and the rolled colour's snail crawls one field.
+class SneciGame extends StatefulWidget {
+  const SneciGame({super.key, required this.setup, required this.onExit, this.onState});
+
+  final TableSetup setup;
+  final VoidCallback onExit;
+  final void Function(SneciState state)? onState;
+
+  @override
+  State<SneciGame> createState() => _SneciGameState();
+}
+
+class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, TableShell<SneciGame> {
+  @override
+  TableSetup get setup => widget.setup;
+  @override
+  VoidCallback get onExit => widget.onExit;
+  @override
+  TableResult? get rulesResult => _rules.result(_st);
+  TableSetup get _s => widget.setup;
+  TuningTable get _t => tableTuning;
+  TuningGamesSneci get _g => _s.tuning.games.sneci;
+
+  final _rules = SneciRules();
+  late SneciState _st;
+  late final Ticker _ticker;
+  final _frame = ValueNotifier<double>(0);
+  late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
+  SneciBoard? _board;
+  final List<Timer> _timers = [];
+
+  ({Seat seat, int face, double t0})? _roll;
+  ({int snail, int from, int to, double t0})? _crawl;
+  ({int snail, double t0})? _wave;
+  final Map<Seat, int> _shown = {};
+  ({Seat seat, String text, int? snail})? _hint;
+  Timer? _hintTimer;
+
+  /// Games won per physical seat in this match.
+  final Map<Seat, int> _wins = {Seat.a: 0, Seat.b: 0};
+
+  @override
+  void initState() {
+    super.initState();
+    initShell();
+    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _start(first: true);
+  }
+
+  Map<String, Object?> get _config => {'length': _g.length, 'head': _g.head};
+
+  @override
+  void newGame() => _start(first: false);
+
+  void _start({required bool first}) {
+    _cancelTimers();
+    _st = _rules.init(_config, roundSeed);
+    resetShell(first: first);
+    _roll = null;
+    _crawl = null;
+    _wave = null;
+    _hint = null;
+    _shown.clear();
+    widget.onState?.call(_st);
+  }
+
+  void _cancelTimers() {
+    for (final t in _timers) {
+      t.cancel();
+    }
+    _timers.clear();
+  }
+
+  @override
+  void dispose() {
+    disposeShell();
+    _cancelTimers();
+    _hintTimer?.cancel();
+    _ticker.dispose();
+    _frame.dispose();
+    super.dispose();
+  }
+
+  Seat? get _physToMove => _rules.toMove(_st) == null ? null : phys(_st.turn);
+  bool get _busy => _roll != null || _crawl != null || _wave != null;
+
+  @override
+  void afterMove() {
+    if (!mounted) return;
+    if (finishIfOver(_st.over)) {
+      final w = resignedWinner ?? (_st.winner == null ? null : phys(_st.winner!));
+      if (w != null) _wins[w] = _wins[w]! + 1;
+      return;
+    }
+    if (clock.elapsed.inSeconds >= _g.timeCapS) {
+      _apply(const SneciAction.timeout());
+      return;
+    }
+    final mover = _physToMove!;
+    swingAndGuide(mover, () => _busy ? null : _physToMove, () {
+      final seat = rulesOf(mover);
+      _apply(_rules.aiAction(_st, seat, _s.aiLevel, _ai[seat]!));
+    });
+  }
+
+  Duration _ms(double s) => Duration(milliseconds: (s * 1000).round());
+
+  void _apply(SneciAction a) {
+    final prev = _st;
+    _st = _rules.apply(prev, a);
+    widget.onState?.call(_st);
+    _hint = null;
+    final now = _frame.value;
+    if (a.op == SneciOp.timeout) {
+      afterMove();
+      return;
+    }
+    if (a.op == SneciOp.pick) {
+      _s.sound.play('place');
+      setState(() => _wave = (snail: a.snail!, t0: now));
+      _timers.add(
+        Timer(_ms(_g.pickMs / 1000), () {
+          if (!mounted) return;
+          setState(() => _wave = null);
+          afterMove();
+        }),
+      );
+      return;
+    }
+    final m = SneciRules.stepOf(prev, _st)!;
+    final owner = phys(a.by!);
+    final rollS = _s.tuning.dice.rollMs / 1000;
+    final crawlS = m.to == m.from ? 0.0 : _g.stepMs / 1000;
+    setState(() {
+      _roll = (seat: owner, face: _st.last, t0: now);
+      if (crawlS > 0) _crawl = (snail: m.snail, from: m.from, to: m.to, t0: now + rollS);
+    });
+    _shown[owner] = _st.last;
+    _s.sound.play('roll');
+    _timers.add(Timer(_ms(rollS), () => mounted ? setState(() => _roll = null) : null));
+    if (crawlS > 0) _timers.add(Timer(_ms(rollS), () => _s.sound.play('place')));
+    _timers.add(
+      Timer(_ms(rollS + crawlS + 0.06), () {
+        if (!mounted) return;
+        setState(() => _crawl = null);
+        afterMove();
+      }),
+    );
+  }
+
+  void _onTable(SeatPointer p, TableProjection pr) {
+    final board = _board;
+    if (p.phase != PointerPhase.down || board == null || _busy || p.seat != _physToMove) return;
+    final at = pr.toBoard(p.local);
+    final seat = rulesOf(p.seat);
+    if (_st.drafting) {
+      final lane = board.laneAt(at);
+      if (lane != null && _st.owner[lane] == null) _apply(SneciAction.pick(seat, lane));
+      return;
+    }
+    if ((at - board.die(p.seat)).distance <= board.dieSide) _apply(SneciAction.roll(seat));
+  }
+
+  void _askHint(Seat p) {
+    if (_busy || !takeHint(p, _physToMove)) return;
+    _hintTimer?.cancel();
+    final drafting = _st.drafting;
+    // The hint uses its own stream so it never shifts the guide's choices.
+    final a = drafting ? _rules.aiAction(_st, rulesOf(p), 5, Prng(roundSeed ^ (_st.plies + 1) * 0x9E37)) : null;
+    final key = drafting ? MessageKey.sneciHintPick : MessageKey.sneciHintRoll;
+    setState(() => _hint = (seat: p, text: tr(locale, key), snail: a?.snail));
+    guideSpeak(key);
+    _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return ColoredBox(
+      color: const Color(Tokens.colorUiBackground),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final layout = TableLayout.compute(
+            c.biggest,
+            topInset: mq.padding.top,
+            bottomInset: mq.padding.bottom,
+            apronMin: _t.apronMinDp,
+            puppets: _s.mode == SeatMode.loutky,
+          );
+          final side = layout.table.width;
+          final board = _board?.side == side ? _board! : (_board = SneciBoard(side, _st.config.length));
+          seesaw.maxDeg = _s.noSwing
+              ? 0
+              : TableProjection.safeDeg(
+                  Size.square(side),
+                  board.cell,
+                  deg: _t.tilt.deg,
+                  camera: _t.tilt.camera,
+                  minDp: _t.cellMinTiltedDp * 0.75,
+                );
+          return shellStack(
+            layout: layout,
+            table: _table(board),
+            apron: _apron,
+            router: SeatPointerRouter(
+              layout: layout,
+              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              onTable: (p) => _onTable(p, _projection(side)),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  TableProjection _projection(double side) =>
+      TableProjection(Size.square(side), deg: seesaw.deg, camera: _t.tilt.camera);
+
+  /// How physical seat [p]'s die looks now: tumbling while it rolls, else the last colour.
+  SneciDieLook _dieLook(Seat p) {
+    final roll = _roll;
+    final ready = playing && !_busy && !_st.drafting && _physToMove == p && !isGuide(p) && !seesaw.swinging;
+    if (roll != null && roll.seat == p) {
+      final t = (_frame.value - roll.t0) / (_s.tuning.dice.rollMs / 1000);
+      final f = rollFrame(DieType.color, roll.face, t, seed: _st.plies);
+      return (face: f.face, angle: f.angle, lift: f.lift, ready: false);
+    }
+    return (face: _shown[p] ?? (p == Seat.a ? 1 : 4), angle: 0, lift: 0, ready: ready);
+  }
+
+  SneciSnailLook _snailLook(int i) {
+    final now = _frame.value;
+    final c = _crawl;
+    if (c != null && c.snail == i) {
+      final k = ((now - c.t0) / (_g.stepMs / 1000)).clamp(0.0, 1.0);
+      return (pos: c.from + (c.to - c.from) * _ease(k), bounce: 0);
+    }
+    final w = _wave;
+    if (w != null && w.snail == i) {
+      final k = ((now - w.t0) / (_g.pickMs / 1000)).clamp(0.0, 1.0);
+      return (pos: _st.pos[i].toDouble(), bounce: (k * 2) % 1);
+    }
+    // The winner keeps hopping on the finish.
+    final won = _st.over && _st.pos[i] == _st.config.length && _st.owner[i] == _st.winner && _st.winner != null;
+    return (pos: _st.pos[i].toDouble(), bounce: won ? (now * 1.6) % 1 : 0);
+  }
+
+  Widget _table(SneciBoard board) => AnimatedBuilder(
+    animation: Listenable.merge([seesaw, _frame]),
+    builder: (context, _) => CustomPaint(
+      size: Size.square(board.side),
+      painter: SneciTablePainter(
+        board: board,
+        projection: _projection(board.side),
+        thickness: _t.tilt.thickness,
+        snails: [for (var i = 0; i < sneciSnails; i++) _snailLook(i)],
+        ownerTeam: [for (final o in _st.owner) o?.index],
+        dice: {for (final p in Seat.values) p: _dieLook(p)},
+        highlight: _hint?.snail,
+      ),
+    ),
+  );
+
+  Widget _apron(Seat p) {
+    final rulesSeat = rulesOf(p);
+    final toMove = phase == TablePhase.play && _physToMove == p;
+    final notice = _hint != null && _hint!.seat == p
+        ? _hint!.text
+        : (toMove ? tr(locale, _st.drafting ? MessageKey.sneciPick : MessageKey.sneciRoll) : null);
+    return Apron(
+      turned: _s.mode == SeatMode.naproti && p == Seat.b,
+      buttonDp: _t.buttonDp,
+      data: ApronData(
+        seat: p,
+        team: rulesSeat == Seat.a ? 0 : 1,
+        score: '${_wins[p]}',
+        toMove: toMove,
+        notice: notice,
+        guide: isGuide(p),
+        hintsLeft: hints[p],
+        onHint: toMove ? () => _askHint(p) : null,
+        onPause: phase == TablePhase.play ? () => setPaused(true) : null,
+      ),
+    );
+  }
+}
+
+/// A snail crawls slowly off and slowly in.
+double _ease(double k) => 0.5 - math.cos(math.pi * k) / 2;
