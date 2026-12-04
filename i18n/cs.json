@@ -180,5 +180,7 @@
   "placackaFlip": "Otoč kartu",
   "placackaTake": "Plác! Hromádka je tvoje.",
   "placackaFalse": "Planý plác, karta soupeři.",
-  "placackaOut": "Došly ti karty. Plácni, dokud můžeš!"
+  "placackaOut": "Došly ti karty. Plácni, dokud můžeš!",
+  "postrehFind": "Najdi stejný obrázek na své kartě!",
+  "postrehWait": "Ups! Chvilku počkej."
 }

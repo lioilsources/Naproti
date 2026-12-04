@@ -180,5 +180,7 @@
   "placackaFlip": "Turn a card",
   "placackaTake": "Slap! The pile is yours.",
   "placackaFalse": "False slap, a card to your opponent.",
-  "placackaOut": "Out of cards. Slap while you can!"
+  "placackaOut": "Out of cards. Slap while you can!",
+  "postrehFind": "Find the same picture on your card!",
+  "postrehWait": "Oops! Wait a moment."
 }
