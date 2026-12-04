@@ -49,6 +49,8 @@ dependencies:
     path: ../packages/tg_sirky
   tg_mankala:
     path: ../packages/tg_mankala
+  tg_halma:
+    path: ../packages/tg_halma
 
 dev_dependencies:
   flutter_test:

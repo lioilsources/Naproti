@@ -1,0 +1,447 @@
+{
+ "module": "halma",
+ "specVersion": 1,
+ "$comment": "specs/games/halma.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module halma`.",
+ "cases": [
+  {
+   "name": "step-chain-timeout",
+   "config": {
+    "size": 8,
+    "corner": 4,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 80,
+    "maxPlies": 240,
+    "squatPlies": 60
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 32,
+      "to": 24
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 50,
+      "to": 16
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "win-own-fill",
+   "config": {
+    "size": 8,
+    "corner": 4,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 80,
+    "maxPlies": 240,
+    "squatPlies": 60,
+    "board": "....aaaa.....aaa......aa...b........b..a........................"
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 39,
+      "to": 31
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "squat-counts-after-limit",
+   "config": {
+    "size": 8,
+    "corner": 4,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 80,
+    "maxPlies": 240,
+    "squatPlies": 1,
+    "board": "....bbaa.....aaa......aa...b........b..a........................"
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 39,
+      "to": 31
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "squat-blocks-before-limit",
+   "config": {
+    "size": 8,
+    "corner": 4,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 80,
+    "maxPlies": 240,
+    "squatPlies": 60,
+    "board": "....bbaa.....aaa......aa...b........b..a........................"
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 39,
+      "to": 31
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "blocked-opponent-moves-again",
+   "config": {
+    "size": 6,
+    "corner": 3,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 40,
+    "maxPlies": 240,
+    "squatPlies": 36,
+    "board": "..............a...a.....aa....baa..."
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 14,
+      "to": 8
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "junior-ai",
+   "config": {
+    "size": 6,
+    "corner": 3,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 40,
+    "maxPlies": 240,
+    "squatPlies": 36
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level5-vs-level1",
+   "config": {
+    "size": 8,
+    "corner": 4,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     8,
+     0,
+     0
+    ],
+    "aiNodes": 4000,
+    "fastPlies": 80,
+    "maxPlies": 240,
+    "squatPlies": 60
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
+import 'package:tg_halma/tg_halma.dart' show HalmaGame;
 import 'package:tg_hokej/tg_hokej.dart';
 import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_mankala/tg_mankala.dart' show MankalaGame;
@@ -32,6 +33,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.piskvorky: (setup, onExit, skin) => PiskvorkyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.sirky: (setup, onExit, skin) => SirkyGame(setup: setup, onExit: onExit),
   GameId.mankala: (setup, onExit, skin) => MankalaGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.halma: (setup, onExit, skin) => HalmaGame(setup: setup, onExit: onExit, skin: skin),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.
