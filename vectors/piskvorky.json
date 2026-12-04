@@ -1,0 +1,546 @@
+{
+ "module": "piskvorky",
+ "specVersion": 3,
+ "$comment": "Contract v2 (specs/games/piskvorky.md v3): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Cases cover the GTT board, the phone board (size 9) and the junior variant (size 3, line 3); states, events and results recorded by `naproti vectors record --module piskvorky`.",
+ "cases": [
+  {
+   "name": "a-five-after-block",
+   "config": {
+    "size": 15,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 112
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 113
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 114
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 115
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 116
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 111
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "phone-size-9-b-wins",
+   "config": {
+    "size": 9,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 45
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 8
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 46
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 72
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 47
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 80
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 48
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 44
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 49
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai-a-level-5-vs-ai-b-level-3-then-timeout",
+   "config": {
+    "size": 15,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai-a-level-1-vs-ai-b-level-2-size-9-then-timeout",
+   "config": {
+    "size": 9,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "junior-a-three-in-a-row",
+   "config": {
+    "size": 3,
+    "line": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 2
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "junior-full-board-draw",
+   "config": {
+    "size": 3,
+    "line": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 6
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 8
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 7
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "junior-ai-a-level-2-vs-ai-b-level-5-then-timeout",
+   "config": {
+    "size": 3,
+    "line": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "defensePct": [
+     50,
+     70,
+     90,
+     100,
+     110
+    ],
+    "fastMoves": 15
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}

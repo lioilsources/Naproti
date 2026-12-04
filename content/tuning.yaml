@@ -117,6 +117,9 @@ games:
     fast_moves: 15 # a win within this many player moves = 3 stars
     time_cap_s: 480
     ai_think_s: 0.5
+    size_phone: 9 # board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
+    size_junior: 3 # junior variant: 3 × 3 ...
+    line_junior: 3 # ... and three in a row wins
   ctyri:
     ai_depth: [1, 2, 3, 5, 7] # negamax plies per AI level 1..5
     ai_error_pct: [35, 20, 10, 5, 0]

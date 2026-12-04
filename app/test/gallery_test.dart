@@ -21,6 +21,14 @@ void main() {
     expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, GameId.ctyri]);
     expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, GameId.reversi]);
     expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, GameId.mlyn]);
+    expect(playableGames.keys, [
+      GameId.dama,
+      GameId.pexeso,
+      GameId.kostky,
+      GameId.ovecky,
+      GameId.hokej,
+      GameId.piskvorky,
+    ]);
   });
 
   test('every game and world has a name in every locale', () {

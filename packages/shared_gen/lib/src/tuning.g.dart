@@ -781,7 +781,10 @@ class TuningGamesPiskvorky {
         defensePct = r.il('defense_pct'),
         fastMoves = r.i('fast_moves'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        sizePhone = r.i('size_phone'),
+        sizeJunior = r.i('size_junior'),
+        lineJunior = r.i('line_junior');
 
   int size;
 
@@ -797,6 +800,15 @@ class TuningGamesPiskvorky {
 
   double aiThinkS;
 
+  /// board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
+  int sizePhone;
+
+  /// junior variant: 3 × 3 ...
+  int sizeJunior;
+
+  /// ... and three in a row wins
+  int lineJunior;
+
   Map<String, Object> toJson() => {
         'size': size,
         'ai_error_pct': aiErrorPct,
@@ -804,6 +816,9 @@ class TuningGamesPiskvorky {
         'fast_moves': fastMoves,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'size_phone': sizePhone,
+        'size_junior': sizeJunior,
+        'line_junior': lineJunior,
       };
 }
 

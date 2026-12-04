@@ -43,6 +43,8 @@ dependencies:
     path: ../packages/tg_reversi
   tg_mlyn:
     path: ../packages/tg_mlyn
+  tg_piskvorky:
+    path: ../packages/tg_piskvorky
 
 dev_dependencies:
   flutter_test:
