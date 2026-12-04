@@ -63,6 +63,7 @@ void main() {
       GameId.bowling,
       GameId.pinkani,
       GameId.soupana,
+      GameId.blechy,
     });
   });
 

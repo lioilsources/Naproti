@@ -1,0 +1,614 @@
+{
+ "module": "blechy",
+ "specVersion": 1,
+ "$comment": "Contract v2 (specs/games/blechy.md v1): seats a/b, one scatter per seat in the config, events per step. AI steps are {by: a|b, level}. States recorded by `naproti vectors record --module blechy`.",
+ "cases": [
+  {
+   "name": "people-aim-at-the-bowl",
+   "config": {
+    "widthMm": 300,
+    "lengthMm": 500,
+    "counterR": 11,
+    "bowlR": 40,
+    "startMm": 30,
+    "counters": 6,
+    "flicks": 10,
+    "refMm": 250,
+    "scatterA": 70,
+    "scatterB": 70,
+    "aiAimErr": [
+     50,
+     35,
+     22,
+     10,
+     0
+    ],
+    "approachMm": 70,
+    "starMargins": [
+     3,
+     2,
+     1
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 2,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 3,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 3,
+      "x": 150,
+      "y": 250
+     }
+    }
+   ]
+  },
+  {
+   "name": "exact-nudge-and-rim",
+   "config": {
+    "widthMm": 300,
+    "lengthMm": 500,
+    "counterR": 11,
+    "bowlR": 40,
+    "startMm": 30,
+    "counters": 6,
+    "flicks": 10,
+    "refMm": 250,
+    "scatterA": 0,
+    "scatterB": 0,
+    "aiAimErr": [
+     50,
+     35,
+     22,
+     10,
+     0
+    ],
+    "approachMm": 70,
+    "starMargins": [
+     3,
+     2,
+     1
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "x": 150,
+      "y": 150
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "x": 150,
+      "y": 160
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "x": 150,
+      "y": 300
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "x": 150,
+      "y": 205
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    }
+   ]
+  },
+  {
+   "name": "exact-all-six",
+   "config": {
+    "widthMm": 300,
+    "lengthMm": 500,
+    "counterR": 11,
+    "bowlR": 40,
+    "startMm": 30,
+    "counters": 6,
+    "flicks": 10,
+    "refMm": 250,
+    "scatterA": 0,
+    "scatterB": 0,
+    "aiAimErr": [
+     50,
+     35,
+     22,
+     10,
+     0
+    ],
+    "approachMm": 70,
+    "starMargins": [
+     3,
+     2,
+     1
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "x": 150,
+      "y": 100
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "x": 150,
+      "y": 100
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 2,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "x": 150,
+      "y": 100
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 3,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 3,
+      "x": 150,
+      "y": 100
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 4,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 4,
+      "x": 150,
+      "y": 100
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 5,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 5,
+      "x": 150,
+      "y": 100
+     }
+    }
+   ]
+  },
+  {
+   "name": "level-1-vs-level-5",
+   "config": {
+    "widthMm": 300,
+    "lengthMm": 500,
+    "counterR": 11,
+    "bowlR": 40,
+    "startMm": 30,
+    "counters": 6,
+    "flicks": 10,
+    "refMm": 250,
+    "scatterA": 70,
+    "scatterB": 70,
+    "aiAimErr": [
+     50,
+     35,
+     22,
+     10,
+     0
+    ],
+    "approachMm": 70,
+    "starMargins": [
+     3,
+     2,
+     1
+    ]
+   },
+   "seed": 42,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-3-vs-ai-4-uneven",
+   "config": {
+    "widthMm": 300,
+    "lengthMm": 500,
+    "counterR": 11,
+    "bowlR": 40,
+    "startMm": 30,
+    "counters": 6,
+    "flicks": 10,
+    "refMm": 250,
+    "scatterA": 55,
+    "scatterB": 105,
+    "aiAimErr": [
+     50,
+     35,
+     22,
+     10,
+     0
+    ],
+    "approachMm": 70,
+    "starMargins": [
+     3,
+     2,
+     1
+    ]
+   },
+   "seed": 77,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "timeout",
+   "config": {
+    "widthMm": 300,
+    "lengthMm": 500,
+    "counterR": 11,
+    "bowlR": 40,
+    "startMm": 30,
+    "counters": 6,
+    "flicks": 10,
+    "refMm": 250,
+    "scatterA": 70,
+    "scatterB": 70,
+    "aiAimErr": [
+     50,
+     35,
+     22,
+     10,
+     0
+    ],
+    "approachMm": 70,
+    "starMargins": [
+     3,
+     2,
+     1
+    ]
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "x": 150,
+      "y": 250
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}

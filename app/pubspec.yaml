@@ -109,6 +109,8 @@ dependencies:
     path: ../packages/tg_kulicky
   tg_cara:
     path: ../packages/tg_cara
+  tg_blechy:
+    path: ../packages/tg_blechy
   tg_krtek:
     path: ../packages/tg_krtek
   tg_sipky:

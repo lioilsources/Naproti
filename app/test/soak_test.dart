@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:table_api/soak_support.dart';
 import 'package:table_api/table_api.dart';
 import 'package:tg_bowling/tg_bowling.dart' show BowlingTable;
+import 'package:tg_blechy/tg_blechy.dart' show BlechyRules;
 import 'package:tg_cara/tg_cara.dart' show CaraTable;
 import 'package:tg_clovece/tg_clovece.dart' show CloveceRules;
 import 'package:tg_ctyri/tg_ctyri.dart';
@@ -74,6 +75,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   MinigolfTable(),
   BowlingTable(),
   SoupanaRules(),
+  BlechyRules(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).
