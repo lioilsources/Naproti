@@ -1409,7 +1409,10 @@ class TuningGamesDesetitisic {
         aiErrorPct = r.il('ai_error_pct'),
         starMargins = r.il('star_margins'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        targetJunior = r.i('target_junior'),
+        starMarginsJunior = r.il('star_margins_junior'),
+        bustMs = r.i('bust_ms');
 
   int target;
 
@@ -1426,6 +1429,15 @@ class TuningGamesDesetitisic {
 
   double aiThinkS;
 
+  /// junior variant: play to 2000 (specs/games/desetitisic.md v2)
+  int targetJunior;
+
+  /// junior lead for 3 and 2 stars
+  List<int> starMarginsJunior;
+
+  /// a busted roll stays on the table this long (UI only)
+  int bustMs;
+
   Map<String, Object> toJson() => {
         'target': target,
         'max_rounds': maxRounds,
@@ -1434,5 +1446,8 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'target_junior': targetJunior,
+        'star_margins_junior': starMarginsJunior,
+        'bust_ms': bustMs,
       };
 }
