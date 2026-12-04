@@ -71,6 +71,24 @@ Ke Farmě: materiály desky (světlé a tmavé pole, čára, důlek, pozadí sto
 4 symboly barev (dvě týmu A, dvě týmu B, liší se tvarem i barvou), předměty (míč, puk, pálka, kulička, kámen,
 plechovka, 3 ryby), zvuky (položení, braní, hod, výhra, houpačka dřevo) a klidná smyčka hudby.
 
+Rekvizity, o které si hry řeknou, ale Farma je zatím nemá (do dodání je kreslí kód). Patří do každého světa,
+512 × 512 RGBA, pohled shora, pokud není řečeno jinak:
+
+| slot | co | hra |
+|---|---|---|
+| `props.pin` | kuželka | bowling |
+| `props.dart` | šipka, špička nahoru | šipky |
+| `props.coin` | mince nebo placka | čára |
+| `props.button` | knoflík s obličejem | knoflíky |
+| `props.food` | jídlo (pro hada) | had |
+| `props.match` | zápalka nastojato, hlavička nahoře | sirky |
+| `props.domino` | prázdné tělo kostky domina, na výšku | domino |
+| `props.pool_cue_ball`, `props.pool_1` … `props.pool_15` | kulečníkové koule | kulečník |
+| `props.pool_cue` | tágo vodorovně, špička vpravo | kulečník |
+| `puzzle.picture` | čtvercový obrázek světa pro posuvné puzzle, 1024 × 1024 | posuvné |
+
+Díra v `board.pit` je uprostřed dlaždice a má asi 48 % její šířky (blechy ji ořezávají do kruhu).
+
 ### 2. Průvodci: Sova, pak Lišák, Zajíc, Bobr, Veverka
 
 Třída A (všech 8 klipů) a velký portrét do zástěry. Nezávislí na světě (`delivery/guides/`).
