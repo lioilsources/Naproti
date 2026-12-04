@@ -1,7 +1,7 @@
 {
  "module": "minigolf",
- "specVersion": 2,
- "$comment": "Contract v2 (specs/games/minigolf.md v2): two balls, strokes alternate, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. States and results recorded by `naproti vectors record --module minigolf`.",
+ "specVersion": 3,
+ "$comment": "Contract v2 (specs/games/minigolf.md v3): two balls, strokes alternate, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. States and results recorded by `naproti vectors record --module minigolf`. Version 3: per-seat cup radius cupRA / cupRB (Fér hra, 8.4); cases handicap-* to be recorded.",
  "cases": [
   {
    "name": "guides-level-5-both",
@@ -4151,6 +4151,508 @@
     },
     "par": 2
    }
+  },
+  {
+   "name": "handicap-bigger-cup-a",
+   "config": {
+    "holes": [
+     [
+      1000,
+      3000,
+      2,
+      500,
+      300,
+      500,
+      2600,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1000,
+      3000,
+      2,
+      500,
+      300,
+      500,
+      2600,
+      1,
+      350,
+      1300,
+      650,
+      1500,
+      0,
+      0,
+      0
+     ],
+     [
+      1600,
+      3000,
+      3,
+      300,
+      300,
+      1300,
+      2600,
+      1,
+      600,
+      0,
+      700,
+      2000,
+      0,
+      0,
+      0
+     ],
+     [
+      1200,
+      3000,
+      3,
+      600,
+      300,
+      600,
+      2700,
+      0,
+      3,
+      400,
+      1500,
+      120,
+      800,
+      1500,
+      120,
+      600,
+      2100,
+      120,
+      0,
+      0
+     ],
+     [
+      1200,
+      3200,
+      3,
+      600,
+      300,
+      300,
+      2800,
+      1,
+      700,
+      2300,
+      1200,
+      2400,
+      0,
+      1,
+      300,
+      1400,
+      900,
+      1900,
+      0
+     ],
+     [
+      1200,
+      3400,
+      3,
+      600,
+      300,
+      600,
+      3000,
+      2,
+      480,
+      1500,
+      500,
+      1800,
+      700,
+      1500,
+      720,
+      1800,
+      0,
+      0,
+      2,
+      0,
+      1500,
+      480,
+      1800,
+      720,
+      1500,
+      1200,
+      1800
+     ]
+    ],
+    "ballR": 2135,
+    "cupR": 5400,
+    "cupSpeed": 350,
+    "maxSpeed": 800,
+    "dec": 1,
+    "sandDec": 6,
+    "eWall": 700,
+    "eBumper": 800,
+    "maxSteps": 3600,
+    "maxStrokes": 6,
+    "starOver": [
+     2,
+     5,
+     9
+    ],
+    "scatterA": 500,
+    "scatterB": 500,
+    "players": 2,
+    "aiBudget": [
+     5,
+     9,
+     17,
+     33,
+     81
+    ],
+    "aiCupOffsets": [
+     0,
+     3,
+     6,
+     10,
+     15
+    ],
+    "aiSides": [
+     3000,
+     8000,
+     15000
+    ],
+    "aiPowers": [
+     30,
+     50,
+     70,
+     90
+    ],
+    "aiPick": [
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "cupRA": 8100
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "handicap-bigger-cup-b",
+   "config": {
+    "holes": [
+     [
+      1000,
+      3000,
+      2,
+      500,
+      300,
+      500,
+      2600,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1000,
+      3000,
+      2,
+      500,
+      300,
+      500,
+      2600,
+      1,
+      350,
+      1300,
+      650,
+      1500,
+      0,
+      0,
+      0
+     ],
+     [
+      1600,
+      3000,
+      3,
+      300,
+      300,
+      1300,
+      2600,
+      1,
+      600,
+      0,
+      700,
+      2000,
+      0,
+      0,
+      0
+     ],
+     [
+      1200,
+      3000,
+      3,
+      600,
+      300,
+      600,
+      2700,
+      0,
+      3,
+      400,
+      1500,
+      120,
+      800,
+      1500,
+      120,
+      600,
+      2100,
+      120,
+      0,
+      0
+     ],
+     [
+      1200,
+      3200,
+      3,
+      600,
+      300,
+      300,
+      2800,
+      1,
+      700,
+      2300,
+      1200,
+      2400,
+      0,
+      1,
+      300,
+      1400,
+      900,
+      1900,
+      0
+     ],
+     [
+      1200,
+      3400,
+      3,
+      600,
+      300,
+      600,
+      3000,
+      2,
+      480,
+      1500,
+      500,
+      1800,
+      700,
+      1500,
+      720,
+      1800,
+      0,
+      0,
+      2,
+      0,
+      1500,
+      480,
+      1800,
+      720,
+      1500,
+      1200,
+      1800
+     ]
+    ],
+    "ballR": 2135,
+    "cupR": 5400,
+    "cupSpeed": 350,
+    "maxSpeed": 800,
+    "dec": 1,
+    "sandDec": 6,
+    "eWall": 700,
+    "eBumper": 800,
+    "maxSteps": 3600,
+    "maxStrokes": 6,
+    "starOver": [
+     2,
+     5,
+     9
+    ],
+    "scatterA": 500,
+    "scatterB": 500,
+    "players": 2,
+    "aiBudget": [
+     5,
+     9,
+     17,
+     33,
+     81
+    ],
+    "aiCupOffsets": [
+     0,
+     3,
+     6,
+     10,
+     15
+    ],
+    "aiSides": [
+     3000,
+     8000,
+     15000
+    ],
+    "aiPowers": [
+     30,
+     50,
+     70,
+     90
+    ],
+    "aiPick": [
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "cupRB": 10800
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

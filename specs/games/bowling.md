@@ -1,6 +1,6 @@
 # Kuželky
 
-**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/bowling.json` (v2), `vectors/gtt/bowling.json`
+**version: 3** · engine `sport` · tahy `turns` (TF) · vektory `vectors/bowling.json` (v3), `vectors/gtt/bowling.json`
 (v1 z GTT) · fyzika `specs/games/fyzika.gtt.md` v1
 
 Převzatá pravidla GTT v1 (`specs/games/bowling.gtt.md`, `packages/tg_bowling/lib/src/rules.dart`) jsou pro jednoho
@@ -27,7 +27,10 @@ Hráči se střídají po celých framech, každý jich hraje `frames` (5). Part
 | `court_aspect`, `lane_share`, `near_share`, `drag_full`, `settle_ms` | jen UI | 0.62, 0.5, 0.3, 0.4, 700 |
 
 Ve vektoru pole v1 bez `level` a navíc `{levelA, levelB, frames, aiTries, aiPowers}`; `starScores` jsou
-`round_star_scores`. `levelA` / `levelB` je rozptyl hodu sedadla (handicap M5 ho může snížit slabšímu).
+`round_star_scores`. `levelA` / `levelB` je rozptyl hodu sedadla.
+
+Verze 3: nepovinné `ballRA`, `ballRB` (default `ballR`) = poloměr koule v hodech sedadla (Fér hra, 8.4). Dráha
+sedadla dostane vlastní `BowlingConfig` s tímto `ballR` (meze `x` hodu i simulace); `rules.dart` se nemění.
 Telefon i tablet stejně; junior varianta je menší `human_level`.
 
 ## Stav
@@ -104,6 +107,19 @@ Koule a kuželky ze slotu `props` (9.2), koule s okrajem v barvě týmu, dráha 
 
 ## Průvodce
 
-Bobr (kategorie fyzika). Tutoriál: (1) ukáže tah od hrany, (2) „zkus to", (3) dorazit zbytek. Nápověda: `aiAction`
-na `hint_level`, kreslí zelenou mířicí čáru; důvod `score`, když odhad srazí všechny stojící, jinak `generic`.
-Handicap (M5): nižší `level` (menší rozptyl) slabšímu.
+Bobr (kategorie fyzika). Nápověda: `aiAction` na `hint_level`, kreslí zelenou mířicí čáru; důvod `score`, když
+odhad srazí všechny stojící, jinak `generic`.
+
+- **Tutoriál** (`content/games/bowling/tutorial.yaml`, `BowlingTutorial`): bez rozptylu (`bowlingTutorialConfig`),
+  ukázky dopadnou, jak Bobr říká. 1. Bobr hodí od své hrany (srazí 9); 2. dítě hodí (platí jakýkoli hod A);
+  3. zbyla kuželka 4, Bobr ji dorazí; 4. stojí 6 a 10, dítě hází. `setup.standing` = druhý hod framu 1. Hod je
+  spojitý: `legal` vrací vzorek `legalActions`, jehož `contains` přijme každý hod sedadla na tahu v mezích pravidel.
+- **Věty** (`comments.yaml`): `scored.strike`, `scored.spare`, `missed`, `streak`, `comeback`. Hra volá
+  `shellEvents` po každém hodu.
+- **Fér hra** (`handicap.sport`): zvýhodněné sedadlo s rozdílem `e` hází koulí `ball_r × target_scale[e]`
+  (`ballRA`/`ballRB`, širší stopa mezi kuželkami, koule se tak i kreslí) a jeho mířicí čára pokračuje za první
+  kuželku až k lůžku (`head_y × aim_scale[e]`, nejdál `deck_y1`). Rozptyl (`levelA`/`levelB`) se nemění.
+
+## Změny
+
+- 3: `ballRA`, `ballRB` (Fér hra), vektory `handicap-*`; engine v hlavičce opraven na `sport` (katalog).

@@ -1,0 +1,18 @@
+# Kuželky tutorial (NAPROTI_PLAN 8.1, specs/games/bowling.md "Průvodce"). Lane units 0.01 mm: x across the lane
+# (0–laneW, the middle 53300), pins 0–9 = pins 1–10. The tutorial config has no scatter, so a demo goes exactly
+# where it aims. setup: turn (a|b), standing [pins] (the second roll of frame 1); demo: by, x, aim, power;
+# expect: by (any roll of that seat).
+guide: bobr
+steps:
+  - say: bowling_t1                # Watch: I swipe from my end up to the pins.
+    setup: {turn: a}
+    demo: {by: a, x: 50000, aim: 53300, power: 100}
+  - say: bowling_t2                # Your turn: put your finger at your end and swipe to the pins.
+    setup: {turn: a}
+    expect: {by: a}
+  - say: bowling_t3                # One pin left? I aim right at it.
+    setup: {turn: a, standing: [3]}
+    demo: {by: a, x: 22820, aim: 22820, power: 80}
+  - say: bowling_t4                # Now you: knock down the pins that still stand.
+    setup: {turn: a, standing: [5, 9]}
+    expect: {by: a}

@@ -5,7 +5,8 @@ import 'package:table_api/table_api.dart';
 import 'ai.dart';
 import 'rules.dart';
 
-/// specs/games/minigolf.md, version 2: two balls on the course, strokes alternate. Every putt is GTT's putt
+/// specs/games/minigolf.md, version 3: two balls on the course, strokes alternate; each seat may have its own cup
+/// radius (`cupRA` / `cupRB`, "Fér hra"). Every putt is GTT's putt
 /// (rules.dart: velocity with scatter, `simulatePutt`, splash, cup, stroke cap) for the ball of the seat to move;
 /// the balls do not touch each other. Pure Dart: no Flutter here.
 
@@ -20,11 +21,27 @@ class MinigolfTableConfig {
     required this.aiSides,
     required this.aiPowers,
     required this.aiPick,
-  }) : holes = List.unmodifiable(base.holes.map(Hole.parse));
+    int? cupRA,
+    int? cupRB,
+  }) : holes = List.unmodifiable(base.holes.map(Hole.parse)),
+       cupRA = cupRA ?? base.cupR,
+       cupRB = cupRB ?? base.cupR {
+    _baseA = _withCup(base, this.cupRA);
+    _baseB = _withCup(base, this.cupRB);
+  }
 
-  /// The rules config of the UI: humans putt with [TuningGamesMinigolf.humanScatter] unless given otherwise.
-  factory MinigolfTableConfig.fromTuning(TuningGamesMinigolf g, {int? scatterA, int? scatterB}) => MinigolfTableConfig(
+  /// The rules config of the UI: humans putt with [TuningGamesMinigolf.humanScatter] unless given otherwise;
+  /// [cupRA] / [cupRB] are the cup radius (u) of each seat's putts (default `cup_r`).
+  factory MinigolfTableConfig.fromTuning(
+    TuningGamesMinigolf g, {
+    int? scatterA,
+    int? scatterB,
+    int? cupRA,
+    int? cupRB,
+  }) => MinigolfTableConfig(
     MinigolfConfig.fromTuning(g, 1),
+    cupRA: cupRA,
+    cupRB: cupRB,
     scatterA: scatterA ?? g.humanScatter,
     scatterB: scatterB ?? g.humanScatter,
     players: 2,
@@ -45,6 +62,8 @@ class MinigolfTableConfig {
       }),
       scatterA: j['scatterA'] as int,
       scatterB: j['scatterB'] as int,
+      cupRA: j['cupRA'] as int?,
+      cupRB: j['cupRB'] as int?,
       players: (j['players'] as int?) ?? 2,
       aiBudget: l('aiBudget'),
       aiCupOffsets: l('aiCupOffsets'),
@@ -62,7 +81,34 @@ class MinigolfTableConfig {
   final int players;
   final List<int> aiBudget, aiCupOffsets, aiSides, aiPowers, aiPick;
 
+  /// Cup radius (u) of each seat's putts (version 3, "Fér hra" 8.4); default the base `cupR`.
+  final int cupRA, cupRB;
+  late final MinigolfConfig _baseA, _baseB;
+
   int scatterOf(Seat s) => s == Seat.a ? scatterA : scatterB;
+  int cupROf(Seat s) => s == Seat.a ? cupRA : cupRB;
+
+  /// The vendored putt config for [s]'s putts: [base] with the seat's cup radius.
+  MinigolfConfig baseOf(Seat s) => s == Seat.a ? _baseA : _baseB;
+
+  static MinigolfConfig _withCup(MinigolfConfig c, int cupR) => cupR == c.cupR
+      ? c
+      : MinigolfConfig(
+          level: c.level,
+          holes: c.holes,
+          ballR: c.ballR,
+          cupR: cupR,
+          cupSpeed: c.cupSpeed,
+          maxSpeed: c.maxSpeed,
+          dec: c.dec,
+          sandDec: c.sandDec,
+          eWall: c.eWall,
+          eBumper: c.eBumper,
+          maxSteps: c.maxSteps,
+          maxStrokes: c.maxStrokes,
+          scatter: c.scatter,
+          starOver: c.starOver,
+        );
   Hole hole(int n) => holes[n - 1];
 }
 
@@ -204,7 +250,7 @@ class MinigolfTable extends TableRules<MinigolfV2State, MinigolfV2Action, Minigo
   @override
   String get id => 'minigolf';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -263,7 +309,10 @@ class MinigolfTable extends TableRules<MinigolfV2State, MinigolfV2Action, Minigo
   }) {
     final v = velocity(s, a);
     final b = s.ball(a.by!);
-    final out = simulatePutt(s.config.base, s.config.hole(s.hole), b.x, b.y, (vx: v.vx, vy: v.vy), onStep: onStep);
+    final out = simulatePutt(s.config.baseOf(a.by!), s.config.hole(s.hole), b.x, b.y, (
+      vx: v.vx,
+      vy: v.vy,
+    ), onStep: onStep);
     return (end: out.end, x: out.x, y: out.y, rng: v.rng);
   }
 

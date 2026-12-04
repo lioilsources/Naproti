@@ -3,15 +3,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'field.dart';
 
-/// Čára at the table (specs/games/cara.md v2): a line across the middle, each seat throws a coin from its own edge
+/// Čára at the table (specs/games/cara.md v3): a line across the middle, each seat throws a coin from its own edge
 /// by dragging towards the line. The coin slides to rest; only then does the table swing to the next thrower.
 class CaraGame extends StatefulWidget {
   const CaraGame({super.key, required this.setup, required this.onExit, this.onState});
@@ -70,9 +72,23 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
     // In solo the guide sits at physical B; its rules seat depends on the draw.
     final solo = _s.mode == SeatMode.solo;
     final lv = _s.aiLevel - 1;
-    int scatter(Seat rulesSeat) =>
-        solo ? (phys(rulesSeat) == Seat.b ? _g.aiScatter[lv] : _g.scatter[lv]) : _g.seatScatter;
-    _st = _rules.start(CaraV2Config.fromTuning(_g, scatterA: scatter(Seat.a), scatterB: scatter(Seat.b)), roundSeed);
+    // Fér hra (8.4, `handicap.flick`): the helped seat scatters less and its line is wider (× target_scale).
+    int scatter(Seat rulesSeat) {
+      final base = solo ? (phys(rulesSeat) == Seat.b ? _g.aiScatter[lv] : _g.scatter[lv]) : _g.seatScatter;
+      return (base / _targetScale(phys(rulesSeat))).round();
+    }
+
+    int lineTol(Seat rulesSeat) => (_g.coinMm / 2 * (_targetScale(phys(rulesSeat)) - 1)).round();
+    _st = _rules.start(
+      CaraV2Config.fromTuning(
+        _g,
+        scatterA: scatter(Seat.a),
+        scatterB: scatter(Seat.b),
+        lineTolA: lineTol(Seat.a),
+        lineTolB: lineTol(Seat.b),
+      ),
+      roundSeed,
+    );
     _x
       ..clear()
       ..addAll({Seat.a: _g.widthMm / 2, Seat.b: _g.widthMm / 2});
@@ -81,7 +97,69 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
     _hint = null;
     _note = null;
     _throwTimer?.cancel();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules without scatter, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['cara']!, CaraTutorial(_tutTable, caraTutorialConfig(_g)), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, `handicap.flick`): aim line length and target size of a physical seat.
+  double _aimScale(Seat p) => _s.tuning.handicap.flick.aimScale[handicapEdge(p)];
+  double _targetScale(Seat p) => _s.tuning.handicap.flick.targetScale[handicapEdge(p)];
+
+  final _tutTable = CaraTable();
+  TutorialRun<CaraV2State, CaraV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// True while the player's tutorial coin slides (the next step follows when it rests).
+  bool _tutTry = false;
+
+  /// Plays the guide's demo throw of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _st = tut.state;
+      widget.onState?.call(_st);
+      _slide(a.by!, before, x: _g.widthMm / 2, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _aim = null;
+      _note = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _throwTimer?.cancel();
+    setState(() {
+      _tut = null;
+      _tutTry = false;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -116,12 +194,18 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
   void _apply(CaraV2Action a, {double? x}) {
     final prev = _st;
     _st = _rules.apply(prev, a);
+    shellEvents(_rules.events(prev, a, _st));
     widget.onState?.call(_st);
     final by = a.by;
     if (by == null) {
       afterMove();
       return;
     }
+    _slide(by, prev, x: x, then: afterMove);
+  }
+
+  /// The coin of [by] slides to its landing in [_st], rests, then [then] runs.
+  void _slide(Seat by, CaraV2State prev, {double? x, required VoidCallback then}) {
     _hintTimer?.cancel();
     final coin = _st.coinOf(by);
     setState(() {
@@ -140,7 +224,7 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
       _throwTimer = Timer(Duration(milliseconds: _g.restMs), () {
         if (!mounted) return;
         setState(() => _throw = null);
-        afterMove();
+        then();
       });
     });
   }
@@ -148,6 +232,8 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
   void _onTable(SeatPointer p, _Field f) {
     final mover = _physToMove;
     if (mover == null || p.seat != mover || _busy) return;
+    final tut = _tut;
+    if (tut != null && (!tut.waitsForPlayer || p.seat != Seat.a || _tutTry)) return;
     final seat = rulesOf(mover);
     final w = f.toWorld(p.local);
     switch (p.phase) {
@@ -164,6 +250,23 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
         final a = _aim;
         setState(() => _aim = null);
         if (a == null || !a.far || !playing) return;
+        if (tut != null) {
+          final before = _st;
+          if (!tut.tryMove(CaraV2Action(seat, a.y))) return;
+          _tutTry = true;
+          _st = tut.state;
+          widget.onState?.call(_st);
+          _slide(
+            seat,
+            before,
+            x: a.x,
+            then: () {
+              _tutTry = false;
+              Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+            },
+          );
+          return;
+        }
         _apply(CaraV2Action(seat, a.y), x: a.x);
       case PointerPhase.cancel:
         setState(() => _aim = null);
@@ -237,6 +340,20 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !_tutTry && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final shown = _throw?.before ?? _st;
     final toMove = phase == TablePhase.play && !_busy && _physToMove == p;

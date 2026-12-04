@@ -1,0 +1,21 @@
+# Šipky tutorial (NAPROTI_PLAN 8.1, specs/games/sipky.md "Průvodce"). The tutorial config has no scatter (and the
+# crosshair does not sway), so a demo dart lands exactly on its aim.
+# setup: turn (a|b), a, b (remaining scores); demo: by, value + ring (bull|single|double|triple) or x, y;
+# expect: by (any dart of that seat).
+guide: bobr
+steps:
+  - say: sipky_t1                # Watch: a flick up from my edge, right into the middle. That is 50!
+    setup: {turn: a}
+    demo: {by: a, ring: bull}
+  - say: sipky_t2                # Your turn: put your finger at your edge and flick up towards the board.
+    setup: {turn: a}
+    expect: {by: a}
+  - say: sipky_t3                # Points come off your number. Who reaches exactly zero wins.
+    setup: {turn: a, a: 20}
+    demo: {by: a, value: 10, ring: double}
+  - say: sipky_t4                # Too many points? Then your number goes back, and it is the other's turn.
+    setup: {turn: a, a: 10}
+    demo: {by: a, value: 20, ring: single}
+  - say: sipky_t5                # Now you again: throw a dart!
+    setup: {turn: a, a: 40}
+    expect: {by: a}

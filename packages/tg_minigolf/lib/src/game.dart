@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:mg_physics/mg_physics.dart' show aimR;
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
@@ -10,6 +11,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'course.dart';
 
@@ -72,16 +74,81 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
     resetShell(first: first);
     final guide = _s.mode == SeatMode.solo ? rulesOf(Seat.b) : null;
     final gs = _g.guideScatter[_s.aiLevel - 1];
+    // Fér hra (8.4): the helped seat's putts drop into a bigger cup.
     _st = _rules.start(
-      MinigolfTableConfig.fromTuning(_g, scatterA: guide == Seat.a ? gs : null, scatterB: guide == Seat.b ? gs : null),
+      MinigolfTableConfig.fromTuning(
+        _g,
+        scatterA: guide == Seat.a ? gs : null,
+        scatterB: guide == Seat.b ? gs : null,
+        cupRA: (_g.cupR * _targetScale(phys(Seat.a))).round(),
+        cupRB: (_g.cupR * _targetScale(phys(Seat.b))).round(),
+      ),
       roundSeed,
     );
     _anim = null;
     _drag = null;
     _hint = null;
     _toast = null;
+    _tutTry = false;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules without scatter, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['minigolf']!, MinigolfTutorial(_rules, minigolfTutorialConfig(_g)), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     _court.value = _courtFor(phys(Seat.a));
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, `handicap.sport`): aim line length and cup size of a physical seat.
+  double _aimScale(Seat p) => _s.tuning.handicap.sport.aimScale[handicapEdge(p)];
+  double _targetScale(Seat p) => _s.tuning.handicap.sport.targetScale[handicapEdge(p)];
+
+  TutorialRun<MinigolfV2State, MinigolfV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// True while the player's tutorial putt rolls (the next step follows when it stops).
+  bool _tutTry = false;
+
+  /// Plays the guide's demo putt of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+      _toast = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -105,7 +172,9 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
   void afterMove() {
     if (!mounted || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
-      _st = _rules.apply(_st, const MinigolfV2Action.timeout());
+      final prev = _st;
+      _st = _rules.apply(prev, const MinigolfV2Action.timeout());
+      shellEvents(_rules.events(prev, const MinigolfV2Action.timeout(), _st));
       widget.onState?.call(_st);
       afterMove();
       return;
@@ -119,9 +188,16 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
 
   void _putt(MinigolfV2Action a) {
     final before = _st;
+    final after = _rules.apply(before, a);
+    shellEvents(_rules.events(before, a, after));
+    _show(before, a, after);
+  }
+
+  /// Shows the putt [a] from [before] rolling to [after] (the game's putt or the tutorial's).
+  void _show(MinigolfV2State before, MinigolfV2Action a, MinigolfV2State after) {
     final path = <Offset>[];
     _rules.simulate(before, a, onStep: (b) => path.add(Offset(b.x.toDouble(), b.y.toDouble())));
-    _st = _rules.apply(before, a);
+    _st = after;
     widget.onState?.call(_st);
     _s.sound.play('place');
     seesaw.swingTo(null);
@@ -154,6 +230,14 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
       _anim = null;
       _toast = key ?? _toast;
     });
+    if (_tut != null) {
+      // The tutorial: praise follows the player's putt; the guide's demo waits for "next".
+      if (_tutTry) {
+        _tutTry = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
     afterMove();
   }
 
@@ -166,6 +250,8 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
   }
 
   void _onTable(SeatPointer p, _Course c) {
+    final tut = _tut;
+    if (tut != null && (!tut.waitsForPlayer || _tutTry || p.seat != Seat.a)) return;
     if (_physToMove != p.seat || _busy) return;
     final at = c.court(p.local);
     switch (p.phase) {
@@ -177,7 +263,16 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
       case PointerPhase.up:
         final a = _drag == null ? null : _fromDrag(c, at);
         setState(() => _drag = null);
-        if (a != null && _rules.legal(_st, a)) _putt(a);
+        if (a == null || !_rules.legal(_st, a)) return;
+        if (tut != null) {
+          final before = _st;
+          if (tut.tryMove(a)) {
+            _tutTry = true;
+            _show(before, a, tut.state);
+          }
+          return;
+        }
+        _putt(a);
       case PointerPhase.cancel:
         setState(() => _drag = null);
     }
@@ -256,6 +351,20 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !_tutTry && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final shown = _anim?.before ?? _st;

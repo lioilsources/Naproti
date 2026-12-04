@@ -1,0 +1,17 @@
+# Minigolf tutorial (NAPROTI_PLAN 8.1, specs/games/minigolf.md "Průvodce"). Positions in u (0.01 mm) of the hole,
+# the tee at the bottom. The tutorial config has no scatter, so a demo putt ends exactly as simulated.
+# setup: hole (1–6), turn (a|b), ballA [x, y]; demo: by, x, y (aim point), power (1–100); expect: by (any putt).
+guide: bobr
+steps:
+  - say: minigolf_t1                # Pull back from the ball; it rolls the other way. Watch!
+    setup: {hole: 1, turn: a}
+    demo: {by: a, x: 50000, y: 260000, power: 90}
+  - say: minigolf_t2                # Your turn: pull back from your ball and let go.
+    setup: {hole: 1, turn: a}
+    expect: {by: a}
+  - say: minigolf_t3                # Mind the water! A splash costs a stroke and the ball comes back.
+    setup: {hole: 6, turn: a}
+    demo: {by: a, x: 30000, y: 165000, power: 60}
+  - say: minigolf_t4                # The cup is close: just a gentle pull.
+    setup: {hole: 1, turn: a, ballA: [50000, 220000]}
+    expect: {by: a}

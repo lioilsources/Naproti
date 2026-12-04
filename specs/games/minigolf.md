@@ -1,6 +1,6 @@
 # Minigolf
 
-**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/minigolf.json` (v2), `vectors/gtt/minigolf.json`
+**version: 3** · engine `sport` · tahy `turns` (TF) · vektory `vectors/minigolf.json` (v3), `vectors/gtt/minigolf.json`
 (v1 z GTT) · fyzika `specs/games/fyzika.gtt.md` v1
 
 Převzatá pravidla GTT v1 (`specs/games/minigolf.gtt.md`, `packages/tg_minigolf/lib/src/rules.dart`) hraje jeden
@@ -27,6 +27,7 @@ a `scatter` se nepoužívají) a navíc:
 | `aiSides` | `ai_sides` | míření vedle jamky (u, napříč) | [3000, 8000, 15000] |
 | `aiPowers` | `ai_powers` | síly úderů do 16 směrů | [30, 50, 70, 90] |
 | `aiPick` | `ai_pick` | AI losuje z tolika nejlepších, úroveň 1–5 | [6, 4, 3, 2, 1] |
+| `cupRA`, `cupRB` | `cup_r` × `handicap.sport.target_scale` | poloměr jamky pro údery sedadla (u), v3 | `cupR` |
 
 Jen UI: `table_aspect` (poměr stolu), `grab_dp` (tah začne tak blízko míčku), `drag_full_share` (tah této části výšky
 stolu = síla 100), `toast_ms`, `steps_per_frame` (rychlost přehrávání), `time_cap_s`. Junior varianta není: dráhy
@@ -60,7 +61,8 @@ a míření do středu míčku vypadnou. Člověk smí i jakýkoli jiný legáln
 
 - `init`: jamka 1, oba míčky na odpališti, začíná A (`rng` = `Prng(seed)`).
 - Úder sedadla S: rychlost jako GTT (normované míření z míčku S, rozptyl `ex`, pak `ey` z `rng` se
-  `s = scatterS`, `sp = trunc(power × maxSpeed / 100)`), simulace `simulatePutt` jen s míčkem S. **Míčky se
+  `s = scatterS`, `sp = trunc(power × maxSpeed / 100)`), simulace `simulatePutt` jen s míčkem S a s configem GTT,
+  ve kterém je `cupR` = `cupRS` (v3; `rules.dart` se nemění, adaptér mu dá jiný config). **Míčky se
   navzájem nesrazí** (druhý míček je pro fyziku průhledný): úder je tak bit po bitu úder GTT a dítě nemůže soupeři
   míček odpálit.
 - Pak `settle` GTT pro míček S: `strokes += 1`; šplouchnutí `strokes += 1` a zpět na polohu před úderem; v jamce
@@ -117,9 +119,19 @@ Míček a vlajka ze slotu `props` (9.2), tráva a překážky z materiálu svět
 ## Průvodce
 
 Bobr. Nápověda: `aiAction` na úrovni `ai.hint_level`, ukáže šipku úderu; důvod `score` (úder bez rozptylu skončí
-v jamce), `risk` (ve vodě), jinak `generic`. Tutoriál (M5): 1) ukaž tah od míčku, 2) zkus odpal, 3) voda = rána navíc.
-Handicap (M5): delší čára míření a větší jamka pro slabšího (8.4).
+v jamce), `risk` (ve vodě), jinak `generic`.
+
+- **Tutoriál** (`content/games/minigolf/tutorial.yaml`, `MinigolfTutorial`): bez rozptylu (`minigolfTutorialConfig`),
+  takže ukázky dopadnou, jak Bobr řekne. 1. Bobr odpálí na jamce 1 do jamky; 2. dítě odpálí (platí jakýkoli legální
+  úder A); 3. Bobr na jamce 6 šplouchne do vody (rána navíc, míček zpět); 4. dítě dopálí míček kousek před jamkou.
+  Úder je spojitý: `legal` vrací kandidáty pravidel, jejichž `contains` přijme každý legální úder (`MinigolfTable.legal`).
+- **Věty** (`comments.yaml`): `scored.ace`, `scored`, `missed.water`, `missed.cap`, `won`. Hra volá `shellEvents`
+  po každém kroku (i po `timeout`).
+- **Fér hra** (`handicap.sport`, hra je v katalogu `sport`): zvýhodněné sedadlo s rozdílem `e` má jamku
+  `cup_r × target_scale[e]` (config `cupRA`/`cupRB`, kreslí se jamka sedadla na tahu) a šipku úderu prodlouženou
+  tenkou čarou `× aim_scale[e]`. Rozptyl `scatterA`/`scatterB` se handicapem nemění.
 
 ## Změny
 
 - 2: dvě sedadla, dva míčky, střídání úderů, AI z kandidátů, události. Úder GTT v1 beze změny.
+- 3: `cupRA`, `cupRB` (Fér hra, 8.4); AI i nápověda simulují s jamkou svého sedadla; vektory `handicap-bigger-cup-*`.

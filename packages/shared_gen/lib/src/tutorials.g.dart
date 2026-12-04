@@ -27,17 +27,49 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'bowling': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.bowlingT1, setup: {'turn': 'a'}, demo: {'aim': 53300, 'by': 'a', 'power': 100, 'x': 50000}),
+    TutorialStep(say: MessageKey.bowlingT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.bowlingT3, setup: {'standing': [3], 'turn': 'a'}, demo: {'aim': 22820, 'by': 'a', 'power': 80, 'x': 22820}),
+    TutorialStep(say: MessageKey.bowlingT4, setup: {'standing': [5, 9], 'turn': 'a'}, expect: {'by': 'a'}),
+  ]),
+  'cara': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.caraT1, setup: {'turn': 'a'}, demo: {'by': 'a', 'y': -20}),
+    TutorialStep(say: MessageKey.caraT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.caraT3, setup: {'coinA': -40, 'turn': 'b'}, demo: {'by': 'b', 'y': 20}),
+    TutorialStep(say: MessageKey.caraT4, setup: {'coinA': -60, 'turn': 'b'}, demo: {'by': 'b', 'y': 0}),
+    TutorialStep(say: MessageKey.caraT5, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+  ]),
+  'kulecnik': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.kulecnikT1, setup: {'balls': [[1, 80000, 99000]], 'cue': [49500, 99000], 'turn': 'a'}, demo: {'by': 'a', 'power': 50, 'x': 80000, 'y': 99000}),
+    TutorialStep(say: MessageKey.kulecnikT2, setup: {'balls': [[1, 80000, 99000]], 'cue': [49500, 99000], 'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.kulecnikT3, setup: {'balls': [[8, 80000, 99000], [9, 30000, 150000]], 'cue': [49500, 99000], 'group': 'solid', 'turn': 'a'}, demo: {'by': 'a', 'power': 50, 'x': 80000, 'y': 99000}),
+    TutorialStep(say: MessageKey.kulecnikT4, setup: {'balls': [[2, 49500, 120000], [3, 20000, 140000]], 'cue': [49500, 60000], 'turn': 'a'}, expect: {'by': 'a'}),
+  ]),
   'kulicky': TutorialScript('bobr', [
     TutorialStep(say: MessageKey.kulickyT1, setup: {'turn': 'a'}, demo: {'by': 'a', 'x': 0, 'y': 0}),
     TutorialStep(say: MessageKey.kulickyT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
     TutorialStep(say: MessageKey.kulickyT3, setup: {'shotA': [70, 20], 'turn': 'b'}, demo: {'by': 'b', 'x': 35, 'y': 0}),
     TutorialStep(say: MessageKey.kulickyT4, setup: {'turn': 'a'}, expect: {'by': 'a'}),
   ]),
+  'minigolf': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.minigolfT1, setup: {'hole': 1, 'turn': 'a'}, demo: {'by': 'a', 'power': 90, 'x': 50000, 'y': 260000}),
+    TutorialStep(say: MessageKey.minigolfT2, setup: {'hole': 1, 'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.minigolfT3, setup: {'hole': 6, 'turn': 'a'}, demo: {'by': 'a', 'power': 60, 'x': 30000, 'y': 165000}),
+    TutorialStep(say: MessageKey.minigolfT4, setup: {'ballA': [50000, 220000], 'hole': 1, 'turn': 'a'}, expect: {'by': 'a'}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
+  ]),
+  'sipky': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.sipkyT1, setup: {'turn': 'a'}, demo: {'by': 'a', 'ring': 'bull'}),
+    TutorialStep(say: MessageKey.sipkyT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.sipkyT3, setup: {'a': 20, 'turn': 'a'}, demo: {'by': 'a', 'ring': 'double', 'value': 10}),
+    TutorialStep(say: MessageKey.sipkyT4, setup: {'a': 10, 'turn': 'a'}, demo: {'by': 'a', 'ring': 'single', 'value': 20}),
+    TutorialStep(say: MessageKey.sipkyT5, setup: {'a': 40, 'turn': 'a'}, expect: {'by': 'a'}),
   ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),

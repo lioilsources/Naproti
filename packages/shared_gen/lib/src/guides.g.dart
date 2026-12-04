@@ -74,11 +74,38 @@ const guidePools = <GuideId, Map<String, List<MessageKey>>>{
 
 /// A game's own comment lines on top of its guide's pool (content/games/<id>/comments.yaml).
 const gameComments = <GameId, Map<String, List<MessageKey>>>{
+  GameId.bowling: {
+    'comeback': [MessageKey.bowlingCommentComeback1],
+    'missed': [MessageKey.bowlingCommentMissed1, MessageKey.bowlingCommentMissed2],
+    'scored.spare': [MessageKey.bowlingCommentScoredSpare1, MessageKey.bowlingCommentScoredSpare2],
+    'scored.strike': [MessageKey.bowlingCommentScoredStrike1, MessageKey.bowlingCommentScoredStrike2],
+    'streak': [MessageKey.bowlingCommentStreak1],
+  },
+  GameId.cara: {
+    'missed': [MessageKey.caraCommentMissed1, MessageKey.caraCommentMissed2],
+    'moved.line': [MessageKey.caraCommentMovedLine1, MessageKey.caraCommentMovedLine2],
+    'scored': [MessageKey.caraCommentScored1],
+    'scored.line': [MessageKey.caraCommentScoredLine1, MessageKey.caraCommentScoredLine2],
+    'won': [MessageKey.caraCommentWon1],
+  },
+  GameId.kulecnik: {
+    'missed': [MessageKey.kulecnikCommentMissed1],
+    'missed.foul': [MessageKey.kulecnikCommentMissedFoul1, MessageKey.kulecnikCommentMissedFoul2],
+    'nearWin': [MessageKey.kulecnikCommentNearWin1, MessageKey.kulecnikCommentNearWin2],
+    'scored': [MessageKey.kulecnikCommentScored1, MessageKey.kulecnikCommentScored2, MessageKey.kulecnikCommentScored3],
+  },
   GameId.kulicky: {
     'missed': [MessageKey.kulickyCommentMissed1, MessageKey.kulickyCommentMissed2],
     'scored.closer': [MessageKey.kulickyCommentScoredCloser1, MessageKey.kulickyCommentScoredCloser2],
     'scored.hole': [MessageKey.kulickyCommentScoredHole1, MessageKey.kulickyCommentScoredHole2, MessageKey.kulickyCommentScoredHole3],
     'won': [MessageKey.kulickyCommentWon1],
+  },
+  GameId.minigolf: {
+    'missed.cap': [MessageKey.minigolfCommentMissedCap1],
+    'missed.water': [MessageKey.minigolfCommentMissedWater1, MessageKey.minigolfCommentMissedWater2],
+    'scored': [MessageKey.minigolfCommentScored1, MessageKey.minigolfCommentScored2],
+    'scored.ace': [MessageKey.minigolfCommentScoredAce1, MessageKey.minigolfCommentScoredAce2],
+    'won': [MessageKey.minigolfCommentWon1],
   },
   GameId.ovecky: {
     'blocked': [MessageKey.oveckyCommentBlocked1, MessageKey.oveckyCommentBlocked2, MessageKey.oveckyCommentBlocked3],
@@ -86,6 +113,13 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'nearWin.b': [MessageKey.oveckyCommentNearWinB1],
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
+  },
+  GameId.sipky: {
+    'missed.bust': [MessageKey.sipkyCommentMissedBust1, MessageKey.sipkyCommentMissedBust2],
+    'missed.out': [MessageKey.sipkyCommentMissedOut1],
+    'nearWin': [MessageKey.sipkyCommentNearWin1],
+    'scored.bull': [MessageKey.sipkyCommentScoredBull1, MessageKey.sipkyCommentScoredBull2],
+    'scored.triple': [MessageKey.sipkyCommentScoredTriple1, MessageKey.sipkyCommentScoredTriple2],
   },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],
