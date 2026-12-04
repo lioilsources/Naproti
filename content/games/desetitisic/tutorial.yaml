@@ -1,0 +1,17 @@
+# Desetitisíc tutorial (NAPROTI_PLAN 8.1, specs/games/desetitisic.md "Průvodce"). Seat A is to move.
+# setup: phase (roll|keep|decide), roll, dice, turnScore, rng (the roll's stream: fixed, so the dice are known);
+# demo: by, op (roll|bank|keep + values); expect: by, op, values (the kept dice). `say` is an i18n key and a voice file.
+guide: zajic
+steps:
+  - say: desetitisic_t1           # Roll all six dice. Ones, fives and three of a kind score.
+    setup: {phase: roll, dice: 6, turnScore: 0, rng: 24} # rolls 4 6 6 5 2 1
+    demo: {by: a, op: roll}
+  - say: desetitisic_t2           # Tap the one and the five, then press a button.
+    expect: {by: a, op: keep, values: [1, 5]}
+    highlight: legal
+  - say: desetitisic_t3           # You have 150 points. Bank them so you keep them!
+    expect: {by: a, op: bank}
+    highlight: legal
+  - say: desetitisic_t4           # If nothing scores, the points of the turn are lost.
+    setup: {phase: decide, dice: 2, turnScore: 350, rng: 1} # two dice roll 4 2: nothing scores
+    demo: {by: a, op: roll}

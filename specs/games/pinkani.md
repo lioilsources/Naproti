@@ -1,6 +1,6 @@
 # Pinkání
 
-**version: 1** · engine `sport` · tahy `realtime` · vektory `vectors/pinkani.json` · kód `packages/tg_pinkani`
+**version: 2** · engine `sport` · tahy `realtime` · vektory `vectors/pinkani.json` · kód `packages/tg_pinkani`
 
 ## Účel
 
@@ -31,7 +31,8 @@ za tik.
 | `pointPause` | tiky, kdy míček leží uprostřed před podáním |
 | `rallyStreak` | zásahy v jedné výměně pro událost `streak` |
 | `starMargins` | rozdíl bodů pro 3 a 2 hvězdy |
-| `speedA`, `speedB` | nejvyšší rychlost pálky sedadla; jen ve vektoru, UI je plní: člověk `paddle_speed`, průvodce `ai_speed[L-1]` |
+| `speedA`, `speedB` | nejvyšší rychlost pálky sedadla; jen ve vektoru, UI je plní: člověk `paddle_speed`, průvodce `ai_speed[L-1]`, obojí × `speed_scale` Fér hry |
+| `halfA`, `halfB` | (v2) polovina šířky pálky sedadla, default `paddleHalf`; UI je plní z Fér hry |
 
 Jen v UI: `paddle_speed`, `ai_speed`, `ai_react` (tiky mezi novými cíli průvodce), `tick_hz`, `time_cap_s`.
 Telefon i tablet stejné hřiště (obdélník přes celou šířku, poměr `w : h`). Junior varianta není: úroveň 1 je pomalá.
@@ -48,7 +49,8 @@ právě hraného podání od 0. Nic není skryté; `view` vynechá jen `rng`.
 
 ## Akce
 
-- `{"by": "a"|"b", "op": "move", "x": int}` – nový cíl pálky sedadla, oříznutý na `[paddleHalf, w − paddleHalf]`.
+- `{"by": "a"|"b", "op": "move", "x": int}` – nový cíl pálky sedadla, oříznutý na `[half, w − half]` (`half` =
+  `halfA` / `halfB` sedadla).
   Pálka se k cíli posouvá v tiku nejvýš o `speedA` / `speedB`.
 - `{"by": "clock", "op": "tick", "n": int ≥ 1}` – `n` tiků.
 - `{"by": "timeout"}` – vypršel časový strop (UI, `time_cap_s`).
@@ -72,8 +74,8 @@ Jeden tik:
 4. Boční stěny: `x < ballR` → `x = 2·ballR − x`, `vx = −vx`; `x > w − ballR` obdobně.
 5. Pálka sedadla, ke kterému míček letí (`vy < 0` → A): když míček v tomto tiku překročil jeho čáru
    (`y0 ≥ line > y` u A, `y0 ≤ line < y` u B), průsečík `xc = x0 + vx0·(line − y0) div (y − y0)`, oříznutý na
-   `[ballR, w − ballR]`. Je-li `|xc − pálka.x| ≤ paddleHalf + ballR`, je to zásah: `hits += 1`,
-   `speed = min(speedMax, speed + speedStep)`, `off = xc − pálka.x`, `vx = speed·bend·off div (1000·(paddleHalf + ballR))`,
+   `[ballR, w − ballR]`. Je-li `|xc − pálka.x| ≤ half + ballR` (`half` té pálky), je to zásah: `hits += 1`,
+   `speed = min(speedMax, speed + speedStep)`, `off = xc − pálka.x`, `vx = speed·bend·off div (1000·(half + ballR))`,
    `vy = fwd(speed, vx)` od pálky, míček na `(xc, line)`. Jinak letí dál za pálku.
 6. Bod: `y < 0` → bod B, `y > h` → bod A. Míček zpět doprostřed a stojí, `speed = speedStart`, `hits = 0`,
    `serves += 1`, `pause = pointPause`; pálky zůstanou, kde jsou. Dosáhne-li někdo `points`, `over = true` a zbylé tiky
@@ -119,5 +121,16 @@ Míček a pálky ze slotu `props` (9.2); pálky v barvě týmu. Bez nich kreslí
 
 ## Průvodce
 
-Bobr. Tutoriál ani nápověda se v realtime nedávají; komentář na `streak`, `nearWin`, `won`. Handicap (M5, 8.4 realtime):
-silnější má menší a pomalejší pálku (`paddleHalf` pro sedadlo, `speedA` / `speedB`), v1 ho ještě nemá.
+Bobr. Nápověda se v realtime nedává.
+
+**Tutoriál** (`content/games/pinkani/tutorial.yaml`, adaptér `PinkaniTutorial`): ukaž, zkus, pochval; mezi kroky hodiny
+stojí. Zamrzlý stůl nemá spojitý vstup, proto má adaptér pro každé sedadlo jen pár cílů pálky: `ball` (kam míček
+dopadne na čáru sedadla, `landing`), `left`, `middle`, `right`; tah je `move` na cíl a po něm `ticks` tiků ze `setup`.
+Ťuknutí vybere nejbližší cíl, jen očekávaný se zahraje a UI pak tiky přehraje po jednom. 1. Bobr ukáže odpinknutí,
+2. hráč ťukne tam, kam míček letí, 3. totéž s odrazem od stěny.
+
+**Komentáře** (`comments.yaml`): `streak`, `scored`, `nearWin`, `won`; hra volá `shellEvents`, když krok dá událost.
+
+**Fér hra** (8.4, `realtime`): **silnější** sedadlo (soupeř zvýhodněného, `e = handicapEdge(zvýhodněný)`) má pálku
+`paddleHalf × handicap.realtime.paddle_scale[e]` (config `halfA`/`halfB`) a rychlost × `speed_scale[e]`
+(`speedA`/`speedB`). Pálka se tak i kreslí.

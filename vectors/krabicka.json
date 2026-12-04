@@ -1,7 +1,7 @@
 {
  "module": "krabicka",
- "specVersion": 1,
- "$comment": "specs/games/krabicka.md v1. Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module krabicka`.",
+ "specVersion": 2,
+ "$comment": "specs/games/krabicka.md v2 (fair-play extraRolls, state spare). Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module krabicka`.",
  "cases": [
   {
    "name": "classic-shut-the-box-ai",
@@ -8071,6 +8071,194 @@
      1
     ]
    }
+  },
+  {
+   "name": "fair-play-spare-rolls-a",
+   "config": {
+    "tiles": 9,
+    "dice": [
+     6,
+     6
+    ],
+    "oneDie": true,
+    "rounds": 1,
+    "aiErrorPct": [
+     100,
+     20,
+     10,
+     4,
+     0
+    ],
+    "extraRolls": [
+     1,
+     0
+    ]
+   },
+   "seed": 13,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }

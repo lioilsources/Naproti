@@ -2,13 +2,13 @@ import 'package:table_api/table_api.dart';
 
 import 'model.dart';
 
-/// Pinkání, specs/games/pinkani.md version 1: a paddle at each edge, the ball speeds up with every hit, first to
+/// Pinkání, specs/games/pinkani.md version 2: a paddle at each edge, the ball speeds up with every hit, first to
 /// `points`. Realtime in ticks; both paddles follow seat actions, the guide is `aiAction`. Pure Dart: no Flutter.
 class PinkaniRules extends TableRules<PinkaniState, PinkaniAction, PinkaniResult> {
   @override
   String get id => 'pinkani';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.realtime;
 
@@ -57,7 +57,7 @@ class PinkaniRules extends TableRules<PinkaniState, PinkaniAction, PinkaniResult
       case PinkaniOp.timeout:
         return s.copyWith(over: true);
       case PinkaniOp.move:
-        final p = PinkaniPaddle(s.paddle(a.by!).x, s.config.clipPaddle(a.x));
+        final p = PinkaniPaddle(s.paddle(a.by!).x, s.config.clipPaddle(a.x, a.by!));
         return a.by == Seat.a ? s.copyWith(a: p) : s.copyWith(b: p);
       case PinkaniOp.tick:
         if (a.n < 1) throw IllegalAction(id, a.toJson());
@@ -73,7 +73,7 @@ class PinkaniRules extends TableRules<PinkaniState, PinkaniAction, PinkaniResult
 
   PinkaniState _ticks(PinkaniState s0, int n) {
     final c = s0.config;
-    final r = c.ballR, reach = c.paddleHalf + c.ballR, mid = c.w ~/ 2;
+    final r = c.ballR, mid = c.w ~/ 2;
     final rng = Prng(s0.rng);
     var tick = s0.tick, pause = s0.pause, speed = s0.speed, hits = s0.hits, serves = s0.serves;
     var scoreA = s0.scoreA, scoreB = s0.scoreB, over = false;
@@ -110,6 +110,7 @@ class PinkaniRules extends TableRules<PinkaniState, PinkaniAction, PinkaniResult
       final toA = vy < 0;
       final line = c.lineOf(toA ? Seat.a : Seat.b);
       final px = toA ? ax : bx;
+      final reach = c.halfOf(toA ? Seat.a : Seat.b) + r;
       if (toA ? (y0 >= line && y < line) : (y0 <= line && y > line)) {
         final xc = _clamp(x0 + vx0 * (line - y0) ~/ (y - y0), r, c.w - r);
         final off = xc - px;
@@ -186,13 +187,13 @@ class PinkaniRules extends TableRules<PinkaniState, PinkaniAction, PinkaniResult
     if (s.over) throw IllegalAction(id, {'by': seat.id, 'level': level});
     final c = s.config;
     final land = landing(s, seat);
-    if (land == null) return PinkaniAction.move(seat, c.clipPaddle(c.w ~/ 2));
+    if (land == null) return PinkaniAction.move(seat, c.clipPaddle(c.w ~/ 2, seat));
     final l = (level - 1).clamp(0, 4);
     final e = c.aiError[l];
     final err = e > 0 ? ai.nextInt(2 * e + 1) - e : 0;
     // Meet the ball off centre so it bends away from the other paddle: right of the ball sends it left.
     final away = s.paddle(seat.other).x >= c.w ~/ 2 ? c.aiAttack[l] : -c.aiAttack[l];
-    return PinkaniAction.move(seat, c.clipPaddle(land + away + err));
+    return PinkaniAction.move(seat, c.clipPaddle(land + away + err, seat));
   }
 
   @override

@@ -1,5 +1,5 @@
 name: tg_desetitisic
-description: Desetitisíc (specs/games/desetitisic.md v2). Vendored GTT rules in lib/src/rules.dart, contract v2 adapter in lib/src/table_rules.dart, UI in lib/src/game.dart.
+description: Desetitisíc (specs/games/desetitisic.md v3). Vendored GTT rules in lib/src/rules.dart, contract v2 adapter in lib/src/table_rules.dart, UI in lib/src/game.dart.
 version: 0.1.0
 publish_to: none
 resolution: workspace
@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  guide_kit:
+    path: ../guide_kit
   rules_core:
     path: ../rules_core
   shared_gen:

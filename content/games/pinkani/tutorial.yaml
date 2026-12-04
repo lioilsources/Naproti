@@ -1,0 +1,16 @@
+# Pinkání tutorial (NAPROTI_PLAN 8.1, specs/games/pinkani.md "Průvodce"): show, try, praise; the clock stands
+# between steps. Rules units, A at the bottom. setup: ball [x, y, vx, vy], a, b (paddle centres), ticks (played after
+# a move); demo/expect: by, at (ball = where it lands | left | middle | right). `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: pinkani_t1               # The ball comes to you. Slide your paddle under it and bounce it back.
+    setup: {ball: [3000, 4000, 0, -90], a: 1000, ticks: 60}
+    demo: {by: a, at: ball}
+  - say: pinkani_t2               # Your turn: tap where the ball is going.
+    setup: {ball: [1500, 4500, 40, -90], a: 4500, ticks: 70}
+    expect: {by: a, at: ball}
+    highlight: legal
+  - say: pinkani_t3               # The ball bounces off the walls. Catch it again!
+    setup: {ball: [4500, 6000, 90, -90], a: 1500, ticks: 90}
+    expect: {by: a, at: ball}
+    highlight: legal

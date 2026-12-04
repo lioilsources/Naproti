@@ -4,7 +4,7 @@ import 'config.dart';
 
 export 'config.dart';
 
-/// Trefa, specs/games/trefa.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Trefa, specs/games/trefa.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 /// A finished round: its target, both rolls and the points each seat took.
 class TrefaRound {
@@ -126,7 +126,7 @@ class TrefaRules extends TableRules<TrefaState, TrefaAction, TrefaResult> {
   @override
   String get id => 'trefa';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -196,8 +196,14 @@ class TrefaRules extends TableRules<TrefaState, TrefaAction, TrefaResult> {
   TrefaState apply(TrefaState s, TrefaAction a) {
     if (s.over || a.by != s.turn || !validDice(s.config, a.dice)) throw IllegalAction(id, a.toJson());
     final r = Prng(s.rng);
-    final faces = [for (final d in a.dice) 1 + r.nextInt(d)];
     final i = a.by.index;
+    var faces = [for (final d in a.dice) 1 + r.nextInt(d)];
+    // Fair play (spec "Průvodce"): extra throws of the same dice; the one nearest the target counts (first on a tie).
+    int dist(List<int> f) => (f.fold(0, (x, y) => x + y) - s.target).abs();
+    for (var k = 0; k < s.config.extraRolls[i]; k++) {
+      final again = [for (final d in a.dice) 1 + r.nextInt(d)];
+      if (dist(again) < dist(faces)) faces = again;
+    }
     final dice = [...s.dice]..[i] = List<int>.unmodifiable(a.dice);
     final allFaces = [...s.faces]..[i] = List<int>.unmodifiable(faces);
     if (!s.rolled(a.by.other)) {

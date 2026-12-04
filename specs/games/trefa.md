@@ -1,6 +1,6 @@
 # Trefa
 
-**version: 1** · engine `dice` · tahy `turns` · vektory `vectors/trefa.json`
+**version: 2** · engine `dice` · tahy `turns` · vektory `vectors/trefa.json`
 
 ## Účel
 
@@ -14,7 +14,9 @@ zachovaný; specifikace doplňuje, kdo hází první, shodu a konec. Čísla sch
 ## Config
 
 `content/tuning.yaml` → `games.trefa`; ve vektoru `{goal, maxDice, targetMin, targetMax, pool, maxRounds,
-aiErrorPct, aiAwareLevel}`.
+aiErrorPct, aiAwareLevel, extraRolls}`.
+
+- `extraRolls` `[a, b]` (v2, default `[0, 0]`): hody navíc pro Fér hru, viz „Průvodce“. UI je plní z handicapu.
 
 - `goal` 5: body k výhře. `maxDice` 3: nejvýš tolik kostek na hod (aspoň 1).
 - `targetMin` 2, `targetMax` 30: rozsah cíle. 2 jde trefit jednou d4, 30 třemi kostkami (d20 + d12 + d10 dá až 42).
@@ -56,7 +58,9 @@ r.nextInt(targetMax − targetMin + 1)`, `rng = r.state`, `round 0`, `turn "a"`,
 Kolo: **hází se střídavě, oba na stejný cíl.** Začíná hráč kola (sudé kolo A, liché B), druhý hází se znalostí
 prvního součtu. Druhý hod je výhoda, proto se začínající střídá.
 
-Hod (`r = Prng(rng)`): pro každou kostku v pořadí akce `stěna = 1 + r.nextInt(strana)`; `rng = r.state`. Když
+Hod (`r = Prng(rng)`): pro každou kostku v pořadí akce `stěna = 1 + r.nextInt(strana)`. Pak (v2) ještě
+`extraRolls[sedadlo]`krát totéž (všechny kostky znovu, týž `r`); platí hod nejblíž cíli, při shodě dřívější. `rng =
+r.state`. Když
 hodilo první sedadlo kola, tah přejde na druhé. Když druhé, kolo se vyhodnotí (`v` = |součet − cíl|):
 
 1. `v = 0` → 2 body (oba přesně = oba po 2 bodech).
@@ -125,5 +129,17 @@ Kostky z balíčku světa (`dice`, kap. 10), jinak L0 z `dice_kit`. Terč, táck
 
 ## Průvodce
 
-Sova. V sólu hraje sedadlo B: po `ai.think_ms` vybere kostky a hodí. Tutoriál zatím není (S8). Nápověda vybere
-kostky za hráče a řekne důvod (`score` / `generic`). Handicap (8.4) přijde s M5.
+Zajíc (engine `dice`, `Guide.forGame`). V sólu hraje sedadlo B: po `ai.think_ms` vybere kostky a hodí. Nápověda
+vybere kostky za hráče a řekne důvod (`score` / `generic`).
+
+**Tutoriál** (`content/games/trefa/tutorial.yaml`, adaptér `TrefaTutorial`): 1. Zajíc ukáže hod `[4, 6]` na cíl 7,
+2. cíl 25: hráč vybere kostky, které ho můžou trefit přesně (`reach`), 3. cíl 3: jednou kostkou (`reach`, `count: 1`),
+4. ukázka vyhodnocení: A má 3 + 4, B hodí `[4, 6]` na cíl 10 (pevný `rng` 11 dá přesný zásah). Hod v tutoriálu je ťuknutí
+do tácku jako ve hře; jiný výběr se vrátí do řady.
+
+**Komentáře** (`comments.yaml`): `matched.exact`, `rolled.high`, `rolled.low`, `scored.closer`, `missed.tie`,
+`nearWin`.
+
+**Fér hra** (8.4, `dice`): zvýhodněné sedadlo hází každý svůj hod `1 + handicap.dice.extra_rolls[e]`krát a platí hod
+nejblíž cíli (config `extraRolls`, „Průběh“). Hod navíc je tichý: na stole je jen platný hod, události se nemění.
+Kolo má pro sedadlo jen jeden hod, takže „hod navíc za kolo“ je tady druhý pokus téže volby kostek.
