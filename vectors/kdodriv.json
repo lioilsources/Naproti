@@ -1,7 +1,7 @@
 {
  "module": "kdodriv",
- "specVersion": 1,
- "$comment": "specs/games/kdodriv.md v1. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module kdodriv`.",
+ "specVersion": 2,
+ "$comment": "specs/games/kdodriv.md v2. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module kdodriv`.",
  "cases": [
   {
    "name": "wake-early-ai-race-extra",
@@ -1501,6 +1501,115 @@
        "detail": "gift"
       }
      ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "fair-delay-a-early-then-win",
+   "config": {
+    "rounds": 2,
+    "extraRounds": 1,
+    "kinds": [
+     0
+    ],
+    "waitMin": 10,
+    "waitMax": 10,
+    "goTicks": 80,
+    "showTicks": 20,
+    "cells": 9,
+    "animals": 8,
+    "countMin": 2,
+    "countMax": 9,
+    "choices": 4,
+    "aiErrorPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "starLead": [
+     4,
+     2
+    ],
+    "delay": [
+     6,
+     0
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "pick": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "pick": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 13
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {}
     }
    ],
    "result": null

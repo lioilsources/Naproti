@@ -3,7 +3,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/had.md, version 2: config, state, actions and result of the two-snake rules. Pure Dart.
+/// specs/games/had.md, version 3: config, state, actions and result of the two-snake rules. Pure Dart.
 
 class HadV2Config {
   const HadV2Config(
@@ -13,6 +13,7 @@ class HadV2Config {
     this.starEaten = const [],
     this.aiFill = const [],
     this.aiMiss = const [],
+    this.speedPct = const [100, 100],
   });
 
   factory HadV2Config.fromJson(Map<String, Object?> j) {
@@ -24,15 +25,18 @@ class HadV2Config {
       starEaten: l('starEaten'),
       aiFill: l('aiFill'),
       aiMiss: l('aiMiss'),
+      speedPct: List.unmodifiable(((j['speedPct'] as List?) ?? const [100, 100]).cast<int>()),
     );
   }
 
-  factory HadV2Config.fromTuning(TuningGamesHad t) => HadV2Config(
+  /// [speedPct] of seats A and B (fair play, spec v3).
+  factory HadV2Config.fromTuning(TuningGamesHad t, {List<int> speedPct = const [100, 100]}) => HadV2Config(
     HadConfig.fromTuning(t, t.speedLevel),
     goal: t.goal,
     starEaten: List.unmodifiable(t.starEaten),
     aiFill: List.unmodifiable(t.aiFill),
     aiMiss: List.unmodifiable(t.aiMiss),
+    speedPct: List.unmodifiable(speedPct),
   );
 
   final HadConfig base;
@@ -43,6 +47,16 @@ class HadV2Config {
   /// Food that wins; 0 = no goal (GTT).
   final int goal;
   final List<int> starEaten, aiFill, aiMiss;
+
+  /// Speed of the snakes of seats A and B in percent (fair play, spec v3): a snake steps every
+  /// `ceil(interval × 100 / speedPct)` ticks; 100 = GTT.
+  final List<int> speedPct;
+
+  /// Ticks between two steps of the snake of [seat] at [interval].
+  int stepTicks(Seat seat, int interval) {
+    final pct = speedPct[seat == Seat.a ? 0 : 1];
+    return (interval * 100 + pct - 1) ~/ pct;
+  }
 }
 
 /// One snake: GTT's per-player fields plus `crash`.

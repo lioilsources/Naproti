@@ -1,0 +1,17 @@
+# Posuvné puzzle tutorial (NAPROTI_PLAN 8.1, specs/games/posuvne.md "Průvodce"). The 3 × 3 board by rows from the
+# top of the owner's board, 0 is the gap; both seats get the same board and no clock runs while the guide teaches.
+# setup: tiles; demo/expect: by, tile. `say` is an i18n key and a voice file.
+guide: veverka
+steps:
+  - say: posuvne_t1               # A tile next to the gap slides into it.
+    setup: {tiles: [1, 2, 3, 4, 5, 6, 0, 7, 8]}
+    demo: {by: a, tile: 7}
+  - say: posuvne_t2               # Your turn: tap a tile next to the gap.
+    setup: {tiles: [1, 2, 3, 4, 0, 6, 7, 5, 8]}
+    expect: {by: a}
+    highlight: legal
+  - say: posuvne_t3               # Slide the last tile and the picture is done!
+    setup: {tiles: [1, 2, 3, 4, 5, 6, 7, 0, 8]}
+    expect: {by: a, tile: 8}
+    highlight: legal
+  - say: posuvne_t4               # Whoever finishes the picture first wins!

@@ -19,13 +19,14 @@ Navíc pro stůl: časový strop partie (pak vyhrává ten, ke komu je stužka b
 `content/tuning.yaml` → `games.pretahovana`; ve vektoru `{goal, windowTicks, cap, gameTicks, nearPct, comebackPct,
 starPct, pull}`.
 
-- `goal` čistých zatažení od středu k čáře (default 24). `tick_hz` 20.
+- `goal` čistých zatažení od středu k čáře (bez klíče 24; tuning 48 při síle `pull` 2, tedy stále 24 ťuků, aby
+  šla Fér hra jemněji). `tick_hz` 20.
 - `windowTicks` délka okna v ticích (default 4 = 0,2 s); ťuky se sečtou a lano se pohne až na konci okna.
 - `cap` kolik ťuků jednoho sedadla se v okně započte (default 2, tj. 10 za sekundu); další ťuky v okně nic nedělají.
 - `gameTicks` délka partie (default 600 = 30 s).
 - `nearPct` (75), `comebackPct` (50), `starPct` (50) jsou procenta z `goal` pro události a hvězdy.
-- `pull` síla zatažení za jeden započtený ťuk pro sedadla `[A, B]`, default `[1, 1]`. Je to místo pro handicap (8.4,
-  přijde v M5): slabší sedadlo dostane 2.
+- `pull` síla zatažení za jeden započtený ťuk pro sedadla `[A, B]`, bez klíče `[1, 1]`, tuning `[2, 2]`. Fér hra
+  (8.4): zvýhodněné sedadlo dostane `handicap_pull[e]` (tuning `[2, 3, 4, 5]`, jen UI vybírá), druhé `pull`.
 - Junior varianta není. Telefon i tablet stejně; stůl má poměr `table_aspect`.
 
 ## Stav
@@ -97,5 +98,14 @@ platí náhrada 9.2, jinak L0 kresba z kódu. Lano, stužka, tráva a čáry kre
 
 ## Průvodce
 
-Veverka (postřeh a rychlost). Tutoriál zatím není. Nápovědy nejsou. Handicap (8.4) přijde v M5 přes `pull`
-pro sedadlo v configu.
+Veverka (postřeh a rychlost). Nápovědy nejsou.
+
+- **Tutoriál** (8.1, `content/games/pretahovana/tutorial.yaml`, `PretahovanaTutorial`): 4 kroky, hodiny stojí;
+  každý ťuk se přehraje se zbytkem svého okna, takže se lano pohne hned: Veverka zatáhne za A, hráč zatáhne,
+  Veverka ukáže tah soupeře, hráč posledním ťukem přetáhne stužku za čáru. Hráč je sedadlo A dole, bez
+  rozlosování; průvodce mluví v zástěře B.
+- **Komentáře** (8.3, `content/games/pretahovana/comments.yaml`): `comeback`, `nearWin`, `won`, `draw`; hra volá
+  `shellEvents` po každé akci pravidel.
+- **Fér hra** (8.4): hra je `postreh`, ale úloha tu není, tak místo zpoždění platí síla: zvýhodněné sedadlo táhne
+  za započtený ťuk `games.pretahovana.handicap_pull[e]` (3, 4, 5 proti 2), druhé `pull`. Pravidla se nemění
+  (`pull` už v configu je), verze zůstává.

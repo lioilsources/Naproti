@@ -6,12 +6,12 @@ import 'state.dart';
 
 export 'state.dart';
 
-/// Kdo dřív, specs/games/kdodriv.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Kdo dřív, specs/games/kdodriv.md version 2. Pure Dart: no Flutter here (a test checks it).
 class KdodrivRules extends TableRules<KdodrivState, KdodrivAction, KdodrivResult> {
   @override
   String get id => 'kdodriv';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.simultaneous;
 
@@ -106,7 +106,8 @@ class KdodrivRules extends TableRules<KdodrivState, KdodrivAction, KdodrivResult
       case KdodrivOp.tap:
         final seat = a.by!;
         if (!canTap(s, seat) || a.pick < 0 || a.pick >= s.picks) throw IllegalAction(id, a.toJson());
-        final outcome = s.ready ? 'early' : (a.pick == s.answer ? 'win' : 'wrong');
+        // A tap before the challenge shows to the seat is too early (`ready`, or `go` held back by `delay`).
+        final outcome = s.waits(seat) ? 'early' : (a.pick == s.answer ? 'win' : 'wrong');
         final gets = outcome == 'win' ? seat : seat.other;
         return s.copy(
           phase: 2,
@@ -141,7 +142,7 @@ class KdodrivRules extends TableRules<KdodrivState, KdodrivAction, KdodrivResult
   @override
   KdodrivAction aiAction(KdodrivState s, Seat seat, int level, Prng ai) {
     if (!canTap(s, seat)) throw IllegalAction(id, {'by': seat.id, 'level': level});
-    if (s.ready || s.kind == 0) return KdodrivAction.tap(seat, 0);
+    if (s.waits(seat) || s.kind == 0) return KdodrivAction.tap(seat, 0);
     final right = s.answer;
     if (ai.nextInt(100) < s.config.aiErrorPct[level - 1]) {
       final others = [
@@ -184,11 +185,12 @@ class KdodrivRules extends TableRules<KdodrivState, KdodrivAction, KdodrivResult
     return out;
   }
 
-  /// Public view: the rng stays hidden, and in `ready` the challenge does too.
+  /// Public view: the rng stays hidden, and in `ready` the challenge does too (for a seat also while its `delay`
+  /// holds the challenge back).
   @override
   Map<String, Object?> view(KdodrivState s, Seat? seat) {
     final v = s.toJson()..remove('rng');
-    if (s.ready) {
+    if (seat == null ? s.ready : s.waits(seat)) {
       v['grid'] = const <int>[];
       v['target'] = -1;
       v['count'] = -1;
@@ -199,7 +201,7 @@ class KdodrivRules extends TableRules<KdodrivState, KdodrivAction, KdodrivResult
   @override
   HintReason explain(KdodrivState s, KdodrivAction action) {
     if (action.op != KdodrivOp.tap) return HintReason.generic;
-    return s.go && action.pick == s.answer ? HintReason.score : HintReason.risk;
+    return s.seesGo(action.by!) && action.pick == s.answer ? HintReason.score : HintReason.risk;
   }
 
   @override

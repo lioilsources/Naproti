@@ -1,6 +1,6 @@
 import 'package:table_api/table_api.dart';
 
-/// Kdo dřív state, actions and result, specs/games/kdodriv.md version 1. Pure Dart: no Flutter (a test checks it).
+/// Kdo dřív state, actions and result, specs/games/kdodriv.md version 2. Pure Dart: no Flutter (a test checks it).
 
 const kdodrivKinds = ['wake', 'find', 'count'];
 const kdodrivPhases = ['ready', 'go', 'done'];
@@ -31,6 +31,7 @@ class KdodrivConfig {
     this.choices = 4,
     this.aiErrorPct = const [30, 20, 12, 6, 2],
     this.starLead = const [4, 2],
+    this.delay = const [0, 0],
   });
 
   factory KdodrivConfig.fromJson(Map<String, Object?> j) {
@@ -52,6 +53,7 @@ class KdodrivConfig {
       choices: i('choices', d.choices),
       aiErrorPct: l('aiErrorPct', d.aiErrorPct),
       starLead: l('starLead', d.starLead),
+      delay: l('delay', d.delay),
     );
     if (c.kinds.isEmpty || c.kinds.any((k) => k < 0 || k > 2) || c.waitMin < 1 || c.waitMax < c.waitMin) {
       throw ArgumentError.value(j, 'config', 'kinds 0..2, 1 ≤ waitMin ≤ waitMax');
@@ -64,6 +66,11 @@ class KdodrivConfig {
 
   final int rounds, extraRounds, waitMin, waitMax, goTicks, showTicks, cells, animals, countMin, countMax, choices;
   final List<int> kinds, aiErrorPct, starLead;
+
+  /// Ticks of `go` before seat A, B sees the challenge (fair play, spec v2); 0 = at once.
+  final List<int> delay;
+
+  int delayOf(Seat s) => delay[s == Seat.a ? 0 : 1];
 
   Map<String, Object?> toJson() => {
     'rounds': rounds,
@@ -80,6 +87,7 @@ class KdodrivConfig {
     'choices': choices,
     'aiErrorPct': aiErrorPct,
     'starLead': starLead,
+    'delay': delay,
   };
 }
 
@@ -122,6 +130,12 @@ class KdodrivState {
   bool get ready => phase == 0;
   bool get go => phase == 1;
   bool get done => phase == 2;
+
+  /// Whether [seat] sees the challenge: in `go` once its `delay` ticks have passed (spec v2).
+  bool seesGo(Seat seat) => go && config.goTicks - left >= config.delayOf(seat);
+
+  /// Whether [seat] still waits for the challenge: `ready`, or `go` not shown to it yet.
+  bool waits(Seat seat) => ready || (go && !seesGo(seat));
   int scoreOf(Seat s) => s == Seat.a ? scoreA : scoreB;
 
   /// Number of things a seat can tap in this challenge.

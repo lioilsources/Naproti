@@ -13,6 +13,8 @@ dependencies:
     sdk: flutter
   figure_kit:
     path: ../figure_kit
+  guide_kit:
+    path: ../guide_kit
   shared_gen:
     path: ../shared_gen
   skin_kit:

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -9,9 +10,10 @@ import 'package:table_kit/table_kit.dart';
 
 import 'pond_view.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
-/// The rules config from the tuning (spec "Config").
-Map<String, Object?> rybkyConfig(TuningGamesRybky g) => {
+/// The rules config from the tuning (spec "Config"); [delay] holds back the lines of rules seats A, B (fair play).
+Map<String, Object?> rybkyConfig(TuningGamesRybky g, {List<int> delay = const [0, 0]}) => {
   'gameTicks': g.gameTicks,
   'width': g.width,
   'height': g.height,
@@ -31,9 +33,10 @@ Map<String, Object?> rybkyConfig(TuningGamesRybky g) => {
   'aiMissPct': g.aiMissPct,
   'aiBigPct': g.aiBigPct,
   'starLead': g.starLead,
+  'delay': delay,
 };
 
-/// Rybičky at the table (specs/games/rybky.md v1): one pond, each seat fishes in its own half by tapping a fish,
+/// Rybičky at the table (specs/games/rybky.md v2): one pond, each seat fishes in its own half by tapping a fish,
 /// both at once. In solo the guide casts after its reaction time.
 class RybkyGame extends StatefulWidget {
   const RybkyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
@@ -79,7 +82,7 @@ class _RybkyGameState extends State<RybkyGame> with TickerProviderStateMixin, Ta
       this,
       hz: _g.tickHz,
       paused: () => paused,
-      running: () => phase == TablePhase.play,
+      running: () => phase == TablePhase.play && _tut == null,
       ticks: _ticks,
       frame: () => _frame.value++,
     );
@@ -103,13 +106,94 @@ class _RybkyGameState extends State<RybkyGame> with TickerProviderStateMixin, Ta
 
   void _start({required bool first}) {
     resetShell(first: first);
-    _st = _rules.init(rybkyConfig(_g), roundSeed);
+    _st = _rules.init(rybkyConfig(_g, delay: _delay()), roundSeed);
     _ai = {for (final s in Seat.values) s: seatAiPrng(roundSeed, s)};
     _react = Prng(roundSeed ^ 0x5F15);
     _aiDue = null;
     _secondsShown = -1;
     _casts.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): a still pond over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['rybky']!, RybkyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      clock.start(); // the line and the reeled fish run on the table clock; the rules clock stands
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fair play (8.4, postreh): the stronger seat's line is back `delay_ms[e]` later at the start and after every
+  /// cast (rules `delay`, ticks of rules seats A and B).
+  List<int> _delay() {
+    final ms = _s.tuning.handicap.postreh.delayMs;
+    int of(Seat rules) => ms[handicapEdge(phys(rules).other)] * _g.tickHz ~/ 1000;
+    return [of(Seat.a), of(Seat.b)];
+  }
+
+  TutorialRun<RybkyState, RybkyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// The tutorial step the player already fulfilled (a second tap waits for the next step).
+  int _tutorialMet = -1;
+
+  /// Plays the guide's demo cast of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      final before = tut.state;
+      _tutorialShow(before, tut.playDemo(), tut.state);
+    });
+  }
+
+  /// Shows a tutorial cast: the line, and the fish reeled to the bank.
+  void _tutorialShow(RybkyState before, RybkyAction a, RybkyState after) {
+    _s.sound.play('capture');
+    setState(() => _st = after);
+    _mark(before, a);
+    widget.onState?.call(_st);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) return _endTutorial();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _casts.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() => setState(() {
+    _tut = null;
+    tutorialActive = false;
+    _tutorialSeen = true;
+    _start(first: true);
+  });
+
+  /// A tap of the player during the tutorial: a tap that hooks a fish casts at its centre (the move the step
+  /// expects); a tap into empty water or at the wrong fish changes nothing (8.1).
+  void _tutorialCast(Seat p, int x, int y) {
+    final tut = _tut!;
+    if (p != Seat.a || !tut.waitsForPlayer || _tutorialMet == tut.index) return;
+    final f = _rules.hooked(tut.state, Seat.a, x, y);
+    if (f == null) return;
+    final before = tut.state;
+    final a = RybkyAction.cast(Seat.a, f.x, f.y);
+    if (!tut.tryMove(a)) return;
+    _tutorialMet = tut.index;
+    _tutorialShow(before, a, tut.state);
+    Future.delayed(Duration(milliseconds: _g.catchMs + 300), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
   }
 
   @override
@@ -130,7 +214,9 @@ class _RybkyGameState extends State<RybkyGame> with TickerProviderStateMixin, Ta
     final prev = _st;
     _st = _rules.apply(prev, a);
     var changed = false;
-    for (final e in _rules.events(prev, a, _st)) {
+    final events = _rules.events(prev, a, _st);
+    shellEvents(events);
+    for (final e in events) {
       switch (e.type) {
         case GameEventType.scored:
           _s.sound.play('capture');
@@ -202,6 +288,7 @@ class _RybkyGameState extends State<RybkyGame> with TickerProviderStateMixin, Ta
     // The finger started in its own half; keep the hook there (the pond may not fill the table box).
     final c = _st.config;
     final y = seat == Seat.a ? math.max(c.half, at.y) : math.min(c.half - 1, at.y);
+    if (_tut != null) return _tutorialCast(p.seat, at.x, y);
     _apply(RybkyAction.cast(seat, at.x, y));
   }
 
@@ -267,6 +354,20 @@ class _RybkyGameState extends State<RybkyGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: tut.waitsForPlayer ? null : _tutorialNext,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final fresh = _st.caughtA + _st.caughtB == 0 && !isGuide(p);
     return Apron(

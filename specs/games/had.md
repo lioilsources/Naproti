@@ -1,11 +1,12 @@
 # Hadi
 
-**version: 2** · engine `arcade` · tahy `realtime` · vektory `vectors/had.json` (v2), `vectors/gtt/had.json` (v1 z GTT)
+**version: 3** · engine `arcade` · tahy `realtime` · vektory `vectors/had.json` (v2), `vectors/gtt/had.json` (v1 z GTT)
 
 Převzatá pravidla GTT v1 (`specs/games/had.gtt.md`, `packages/tg_had/lib/src/rules.dart`) mají jednoho hada a hráče
 samotného na skóre. Verze 2 (`packages/tg_had/lib/src/table_rules.dart`) dává na jedno pole dva hady, jednoho pro
 každé sedadlo (NAPROTI_PLAN 6.3 bod 2). Každý had se řídí pravidly v1 (hodiny, posun, jídlo, zrychlení); nové jsou
 jen srážky dvou hadů, cíl a výsledek. S `seats: 1` je partie přesně GTT v1, tak se přehrávají vektory GTT.
+Verze 3 přidává `speedPct` pro Fér hru (8.4): pomalejší had silnějšího.
 
 ## Účel
 
@@ -26,6 +27,7 @@ foodPoints, starScores`) a navíc:
 | `ai_miss` | `aiMiss` | procento kroků, kdy AI nezareaguje, úroveň 1–5 | [30, 18, 10, 4, 0] |
 | `swipe_dp` | – | jen UI: dráha prstu, která otočí hada | 18.0 |
 | – | `seats` | 2 u stolu; 1 = had A sám (GTT v1) | 2 |
+| – | `speedPct` | `[A, B]` rychlost hada v procentech (v3, Fér hra); UI z `handicap.realtime.speed_scale[e]` × 100 pro silnější sedadlo | `[100, 100]` |
 
 `tick_hz` a `time_cap_s` jsou jen pro UI. Pole 15 × 21 na výšku platí pro telefon i tablet (tablet má jen větší buňky).
 Junior varianta je `speed_level` 1. `starScores` v2 nepoužívá.
@@ -58,7 +60,8 @@ had = { body, dir, next, t, interval, score, eaten, crash }
 
 Jeden tik, hadi v pořadí A, B:
 
-1. Každý had: `t += 1`; při `t ≥ interval` je `t = 0`, `dir = next` a had je **na řadě** (posune se v tomto tiku).
+1. Každý had: `t += 1`; při `t ≥ krok` je `t = 0`, kde `krok = ⌈interval × 100 / speedPct⌉` jeho sedadla
+   (se 100 je to `interval`, v2), `dir = next` a had je **na řadě** (posune se v tomto tiku).
 2. Pro hady na řadě se spočítá nová hlava (hlava + směr). Had **narazí**, když nová hlava:
    - je mimo pole,
    - leží ve vlastním těle (bez posledního článku, když nejí: ocas odjede, jako v1),
@@ -95,7 +98,7 @@ Hvězdy pro sedadlo A: 0 bez výhry, jinak 3 při `eaten ≥ starEaten[0]`, 2 p�
    hlava soupeře, −500.
 3. Vyhrává první směr s nejvyšší hodnotou.
 
-UI v sólu volá `aiAction` těsně před krokem hada průvodce (když `t + 1 ≥ interval`).
+UI v sólu volá `aiAction` těsně před krokem hada průvodce (když `t + 1 ≥ krok`).
 
 ## Události
 
@@ -120,8 +123,16 @@ ve směru pohybu, po nárazu zavřené.
 
 ## Průvodce
 
-Nápověda se v realtime nedává. Tutoriál zatím není. Handicap (M5): silnějšímu pomalejší had (vyšší `level` jen pro
-slabšího), dnes mají oba stejné `speed_level`.
+Veverka. Nápověda se v realtime nedává.
+
+- **Tutoriál** (8.1, `content/games/had/tutorial.yaml`, `HadTutorial`): 4 kroky, hodiny stojí; každé zatočení
+  se přehraje s tiky do dalšího kroku hada A, takže je vidět: Veverka zatočí, hráč zatočí k jídlu, Veverka sní
+  jídlo (had vyroste), hráč uhne zdi (nahoru nebo dolů). Hráč je sedadlo A dole, bez rozlosování; průvodce mluví
+  v zástěře B. Had B stojí na startu a udělá s A vždy svůj krok.
+- **Komentáře** (8.3, `content/games/had/comments.yaml`): `nearWin`, `missed.crash`, `won`, `draw`; hra volá
+  `shellEvents` po každé akci pravidel, která stav změnila.
+- **Fér hra** (8.4, `realtime`): had silnějšího (soupeře zvýhodněného) jede rychlostí `speed_scale[e]`
+  (pravidla v3 `speedPct`), zvýhodněný 100 %. Pálka v hadovi není.
 
 ## Ověření variant
 
