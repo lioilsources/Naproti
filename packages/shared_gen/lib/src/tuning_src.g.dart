@@ -593,6 +593,28 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  pinkani:
+    w: 6000 # field width, rules units (specs/games/pinkani.md)
+    h: 10000 # field length between the two edges
+    ball_r: 150
+    paddle_half: 700 # half of a paddle's width
+    paddle_y: 700 # paddle front line, distance from its own edge
+    speed_start: 70 # ball speed per tick after a serve
+    speed_step: 6 # added on every paddle hit ...
+    speed_max: 180 # ... up to this
+    bend: 800 # permille of speed that goes sideways off a paddle's tip
+    serve_bend: 400 # permille sideways at most on a serve (from rng)
+    paddle_speed: 500 # a human paddle's top speed per tick
+    ai_speed: [40, 60, 80, 100, 120] # the guide's paddle speed per level 1..5
+    ai_react: [20, 14, 10, 7, 4] # ticks between the guide's new targets
+    ai_error: [1500, 1100, 800, 500, 300] # the guide's aim error at most, rules units
+    ai_attack: [0, 150, 300, 450, 600] # how far off its paddle centre the guide meets the ball
+    points: 7 # first to this many points wins
+    point_pause: 60 # ticks the ball rests in the middle before a serve
+    rally_streak: 10 # hits in one rally that make a streak event
+    star_margins: [5, 3] # point margins for 3 and 2 stars
+    tick_hz: 60
+    time_cap_s: 360
 ''';
 
 /// Tuning parsed from [tuningYaml].

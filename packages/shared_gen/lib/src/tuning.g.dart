@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        pinkani = TuningGamesPinkani._(r.sub('pinkani'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesPinkani pinkani;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'pinkani': pinkani.toJson(),
       };
 }
 
@@ -3183,5 +3187,114 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesPinkani {
+  TuningGamesPinkani._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        ballR = r.i('ball_r'),
+        paddleHalf = r.i('paddle_half'),
+        paddleY = r.i('paddle_y'),
+        speedStart = r.i('speed_start'),
+        speedStep = r.i('speed_step'),
+        speedMax = r.i('speed_max'),
+        bend = r.i('bend'),
+        serveBend = r.i('serve_bend'),
+        paddleSpeed = r.i('paddle_speed'),
+        aiSpeed = r.il('ai_speed'),
+        aiReact = r.il('ai_react'),
+        aiError = r.il('ai_error'),
+        aiAttack = r.il('ai_attack'),
+        points = r.i('points'),
+        pointPause = r.i('point_pause'),
+        rallyStreak = r.i('rally_streak'),
+        starMargins = r.il('star_margins'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  /// field width, rules units (specs/games/pinkani.md)
+  int w;
+
+  /// field length between the two edges
+  int h;
+
+  int ballR;
+
+  /// half of a paddle's width
+  int paddleHalf;
+
+  /// paddle front line, distance from its own edge
+  int paddleY;
+
+  /// ball speed per tick after a serve
+  int speedStart;
+
+  /// added on every paddle hit ...
+  int speedStep;
+
+  /// ... up to this
+  int speedMax;
+
+  /// permille of speed that goes sideways off a paddle's tip
+  int bend;
+
+  /// permille sideways at most on a serve (from rng)
+  int serveBend;
+
+  /// a human paddle's top speed per tick
+  int paddleSpeed;
+
+  /// the guide's paddle speed per level 1..5
+  List<int> aiSpeed;
+
+  /// ticks between the guide's new targets
+  List<int> aiReact;
+
+  /// the guide's aim error at most, rules units
+  List<int> aiError;
+
+  /// how far off its paddle centre the guide meets the ball
+  List<int> aiAttack;
+
+  /// first to this many points wins
+  int points;
+
+  /// ticks the ball rests in the middle before a serve
+  int pointPause;
+
+  /// hits in one rally that make a streak event
+  int rallyStreak;
+
+  /// point margins for 3 and 2 stars
+  List<int> starMargins;
+
+  int tickHz;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'ball_r': ballR,
+        'paddle_half': paddleHalf,
+        'paddle_y': paddleY,
+        'speed_start': speedStart,
+        'speed_step': speedStep,
+        'speed_max': speedMax,
+        'bend': bend,
+        'serve_bend': serveBend,
+        'paddle_speed': paddleSpeed,
+        'ai_speed': aiSpeed,
+        'ai_react': aiReact,
+        'ai_error': aiError,
+        'ai_attack': aiAttack,
+        'points': points,
+        'point_pause': pointPause,
+        'rally_streak': rallyStreak,
+        'star_margins': starMargins,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
       };
 }
