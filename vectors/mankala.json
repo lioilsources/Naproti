@@ -1,0 +1,300 @@
+{
+ "module": "mankala",
+ "specVersion": 1,
+ "$comment": "specs/games/mankala.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module mankala`.",
+ "cases": [
+  {
+   "name": "extra-turn-capture-timeout",
+   "config": {
+    "stones": 4,
+    "aiDepth": [
+     1,
+     2,
+     4,
+     6,
+     8
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargin": 10
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "pit": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "pit": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "pit": 9
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "pit": 0
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "junior-ai1-vs-ai3-to-end",
+   "config": {
+    "stones": 3,
+    "aiDepth": [
+     1,
+     2,
+     4,
+     6,
+     8
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargin": 10
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai5-vs-ai2-then-timeout",
+   "config": {
+    "stones": 4,
+    "aiDepth": [
+     1,
+     2,
+     4,
+     6,
+     8
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargin": 10
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}

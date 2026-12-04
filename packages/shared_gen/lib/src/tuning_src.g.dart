@@ -154,6 +154,17 @@ games:
     aspect: 0.8 # table width / height (UI only)
     take_ms: 450 # taken matches slide to the taker's edge (UI only)
     round_pause_ms: 900 # empty table before the next round is laid out (UI only)
+  mankala:
+    stones: 4 # stones per pit at the start (specs/games/mankala.md)
+    stones_junior: 3 # junior variant
+    ai_depth: [1, 2, 4, 6, 8] # plies per AI level 1..5; an extra turn is one more ply
+    ai_error_pct: [35, 20, 10, 4, 0]
+    ai_nodes: 20000 # search budget per move
+    star_margin: 10 # a win by at least this many stones = 3 stars
+    time_cap_s: 480
+    aspect: 1.6 # table width / height (UI only)
+    sow_ms: 170 # one stone flies to the next pit (UI only)
+    take_ms: 420 # a capture or the end sweep flies to the store (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

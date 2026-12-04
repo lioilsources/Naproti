@@ -25,5 +25,6 @@ workspace:
   - packages/tg_reversi
   - packages/tg_mlyn
   - packages/tg_sirky
+  - packages/tg_mankala
 dev_dependencies:
   flutter_lints: ^6.0.0

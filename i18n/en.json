@@ -122,6 +122,8 @@
   "kostkyTotal": "Total",
   "sirkyPick": "Pick 1 to {n} matches",
   "sirkyTake": "Take {n}",
+  "mankala_extra": "Last stone is home. Go again!",
+  "mankala_pick": "Tap one of your pits.",
   "sirkyLast": "Whoever takes the last match loses the round.",
   "ovecky_t1": "Sheep move one square diagonally forward.",
   "ovecky_t2": "Your turn. Move a sheep.",
