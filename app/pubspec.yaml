@@ -63,6 +63,8 @@ dependencies:
     path: ../packages/tg_tecky
   tg_zajic:
     path: ../packages/tg_zajic
+  tg_machacek:
+    path: ../packages/tg_machacek
 
 dev_dependencies:
   flutter_test:

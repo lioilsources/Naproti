@@ -161,6 +161,12 @@ enum MessageKey {
   zajicT2('zajic_t2'),
   zajicT3('zajic_t3'),
   zajicT4('zajic_t4'),
+  machacekRoll('machacek_roll'),
+  machacekClaim('machacek_claim'),
+  machacekAnswer('machacek_answer'),
+  machacekWait('machacek_wait'),
+  machacekTrue('machacek_true'),
+  machacekLie('machacek_lie'),
   ;
 
   const MessageKey(this.key);
@@ -327,6 +333,12 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Teď ty. Posuň psa.',
     'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
     'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
+    'machacek_roll': 'Ťukni na kelímek a hoď',
+    'machacek_claim': 'Podrž kelímek, kukni a ohlas',
+    'machacek_answer': 'Věříš? Fajfka ano, křížek ne',
+    'machacek_wait': 'Soupeř hlásí',
+    'machacek_true': 'Pravda!',
+    'machacek_lie': 'Lež!',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -485,6 +497,12 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Your turn. Move a hound.',
     'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
     'zajic_t4': 'The hare has one way out. Close it!',
+    'machacek_roll': 'Tap the cup to roll',
+    'machacek_claim': 'Hold the cup, peek and announce',
+    'machacek_answer': 'Believe it? Tick yes, cross no',
+    'machacek_wait': 'The other player announces',
+    'machacek_true': 'True!',
+    'machacek_lie': 'A lie!',
   },
 };
 

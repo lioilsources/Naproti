@@ -258,6 +258,15 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+  machacek:
+    lives: 5 # lives per seat (specs/games/machacek.md)
+    machacek_loss: 2 # doubting a true 21 costs this many lives
+    star_lives: 3 # seat A wins with at least this many lives left = 3 stars
+    ai_error_pct: [40, 25, 12, 5, 0] # random claim or answer per AI level 1..5
+    ai_bluff_pct: [0, 10, 15, 20, 25] # could tell the truth, lies one step higher anyway
+    ai_doubt_permille: [300, 380, 440, 500, 540] # doubt when a roll beats the claim less often (per mille of 36)
+    time_cap_s: 480 # then more lives win
+    reveal_ms: 2200 # the lifted cup stays shown this long (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

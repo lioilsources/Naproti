@@ -559,7 +559,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        machacek = TuningGamesMachacek._(r.sub('machacek'));
 
   final TuningGamesDama dama;
 
@@ -603,6 +604,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesMachacek machacek;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -625,6 +628,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'machacek': machacek.toJson(),
       };
 }
 
@@ -1507,5 +1511,52 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesMachacek {
+  TuningGamesMachacek._(_R r)
+      : lives = r.i('lives'),
+        machacekLoss = r.i('machacek_loss'),
+        starLives = r.i('star_lives'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiBluffPct = r.il('ai_bluff_pct'),
+        aiDoubtPermille = r.il('ai_doubt_permille'),
+        timeCapS = r.i('time_cap_s'),
+        revealMs = r.i('reveal_ms');
+
+  /// lives per seat (specs/games/machacek.md)
+  int lives;
+
+  /// doubting a true 21 costs this many lives
+  int machacekLoss;
+
+  /// seat A wins with at least this many lives left = 3 stars
+  int starLives;
+
+  /// random claim or answer per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// could tell the truth, lies one step higher anyway
+  List<int> aiBluffPct;
+
+  /// doubt when a roll beats the claim less often (per mille of 36)
+  List<int> aiDoubtPermille;
+
+  /// then more lives win
+  int timeCapS;
+
+  /// the lifted cup stays shown this long (UI only)
+  int revealMs;
+
+  Map<String, Object> toJson() => {
+        'lives': lives,
+        'machacek_loss': machacekLoss,
+        'star_lives': starLives,
+        'ai_error_pct': aiErrorPct,
+        'ai_bluff_pct': aiBluffPct,
+        'ai_doubt_permille': aiDoubtPermille,
+        'time_cap_s': timeCapS,
+        'reveal_ms': revealMs,
       };
 }

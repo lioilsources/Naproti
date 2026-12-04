@@ -154,5 +154,11 @@
   "zajic_t1": "Hounds move forward or sideways, never back.",
   "zajic_t2": "Your turn. Move a hound.",
   "zajic_t3": "The hare runs along the lines in every direction. It must slip past the hounds.",
-  "zajic_t4": "The hare has one way out. Close it!"
+  "zajic_t4": "The hare has one way out. Close it!",
+  "machacek_roll": "Tap the cup to roll",
+  "machacek_claim": "Hold the cup, peek and announce",
+  "machacek_answer": "Believe it? Tick yes, cross no",
+  "machacek_wait": "The other player announces",
+  "machacek_true": "True!",
+  "machacek_lie": "A lie!"
 }

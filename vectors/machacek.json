@@ -1,0 +1,555 @@
+{
+ "module": "machacek",
+ "specVersion": 1,
+ "$comment": "specs/games/machacek.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module machacek`.",
+ "cases": [
+  {
+   "name": "believe-then-doubt",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 31
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "believe"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "claim",
+      "v": 32
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "doubt"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "machacek-believed-then-timeout",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 21
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "believe"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "claim",
+      "v": 65
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "doubt"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "machacek-doubted",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "claim",
+      "v": 21
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "doubt"
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai-a4-vs-b2",
+   "config": {
+    "lives": 5,
+    "machacekLoss": 2,
+    "starLives": 3,
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiBluffPct": [
+     0,
+     10,
+     15,
+     20,
+     25
+    ],
+    "aiDoubtPermille": [
+     300,
+     380,
+     440,
+     500,
+     540
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}
