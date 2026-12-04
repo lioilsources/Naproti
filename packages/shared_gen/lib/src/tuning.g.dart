@@ -573,6 +573,7 @@ class TuningGames {
         domino = TuningGamesDomino._(r.sub('domino')),
         kulicky = TuningGamesKulicky._(r.sub('kulicky')),
         cara = TuningGamesCara._(r.sub('cara')),
+        blechy = TuningGamesBlechy._(r.sub('blechy')),
         kulecnik = TuningGamesKulecnik._(r.sub('kulecnik')),
         bowling = TuningGamesBowling._(r.sub('bowling')),
         minigolf = TuningGamesMinigolf._(r.sub('minigolf')),
@@ -649,6 +650,8 @@ class TuningGames {
 
   final TuningGamesCara cara;
 
+  final TuningGamesBlechy blechy;
+
   final TuningGamesKulecnik kulecnik;
 
   final TuningGamesBowling bowling;
@@ -698,6 +701,7 @@ class TuningGames {
         'domino': domino.toJson(),
         'kulicky': kulicky.toJson(),
         'cara': cara.toJson(),
+        'blechy': blechy.toJson(),
         'kulecnik': kulecnik.toJson(),
         'bowling': bowling.toJson(),
         'minigolf': minigolf.toJson(),
@@ -2488,6 +2492,111 @@ class TuningGamesCara {
         'throw_ms': throwMs,
         'rest_ms': restMs,
         'min_drag_dp': minDragDp,
+      };
+}
+
+class TuningGamesBlechy {
+  TuningGamesBlechy._(_R r)
+      : widthMm = r.i('width_mm'),
+        lengthMm = r.i('length_mm'),
+        counterR = r.i('counter_r'),
+        bowlR = r.i('bowl_r'),
+        startMm = r.i('start_mm'),
+        counters = r.i('counters'),
+        flicks = r.i('flicks'),
+        refMm = r.i('ref_mm'),
+        seatScatter = r.i('seat_scatter'),
+        scatter = r.il('scatter'),
+        aiScatter = r.il('ai_scatter'),
+        aiAimErr = r.il('ai_aim_err'),
+        approachMm = r.i('approach_mm'),
+        starMargins = r.il('star_margins'),
+        hopMs = r.i('hop_ms'),
+        nudgeMs = r.i('nudge_ms'),
+        restMs = r.i('rest_ms'),
+        pickMm = r.i('pick_mm'),
+        minDragDp = r.d('min_drag_dp'),
+        timeCapS = r.i('time_cap_s');
+
+  /// field across, seat A flicks from y = 0, seat B from y = length_mm
+  int widthMm;
+
+  /// symmetric around the bowl in the middle
+  int lengthMm;
+
+  /// mm, counter radius
+  int counterR;
+
+  /// mm, a counter whose centre lands this close to the middle is in the bowl
+  int bowlR;
+
+  /// mm from a seat's edge to its start spot (counters in hand)
+  int startMm;
+
+  /// counters per seat
+  int counters;
+
+  /// flicks per seat; more counters in the bowl wins, all of them wins at once
+  int flicks;
+
+  /// scatter is given for a flick this long and grows with the flick
+  int refMm;
+
+  /// mm at ref_mm, both people at the table (naproti, loutky)
+  int seatScatter;
+
+  /// the person in solo by level 1-5
+  List<int> scatter;
+
+  /// the guide in solo by level 1-5
+  List<int> aiScatter;
+
+  /// mm, extra aim error of the AI by level
+  List<int> aiAimErr;
+
+  /// the legal-action sample also aims this far from the middle
+  int approachMm;
+
+  List<int> starMargins;
+
+  /// the counter jumps to its landing point
+  int hopMs;
+
+  /// nudged counters slide aside after the landing
+  int nudgeMs;
+
+  /// counters lie still this long before the table swings (NAPROTI_PLAN 5.3)
+  int restMs;
+
+  /// a finger this close to an own counter picks it
+  int pickMm;
+
+  /// a shorter drag does not flick
+  double minDragDp;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'width_mm': widthMm,
+        'length_mm': lengthMm,
+        'counter_r': counterR,
+        'bowl_r': bowlR,
+        'start_mm': startMm,
+        'counters': counters,
+        'flicks': flicks,
+        'ref_mm': refMm,
+        'seat_scatter': seatScatter,
+        'scatter': scatter,
+        'ai_scatter': aiScatter,
+        'ai_aim_err': aiAimErr,
+        'approach_mm': approachMm,
+        'star_margins': starMargins,
+        'hop_ms': hopMs,
+        'nudge_ms': nudgeMs,
+        'rest_ms': restMs,
+        'pick_mm': pickMm,
+        'min_drag_dp': minDragDp,
+        'time_cap_s': timeCapS,
       };
 }
 

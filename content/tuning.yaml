@@ -432,6 +432,27 @@ games:
     throw_ms: 900 # the coin slides to rest with constant deceleration
     rest_ms: 500 # coins lie still this long before the table swings (NAPROTI_PLAN 5.3)
     min_drag_dp: 14.0 # a shorter drag does not throw
+  blechy:
+    width_mm: 300 # field across, seat A flicks from y = 0, seat B from y = length_mm
+    length_mm: 500 # symmetric around the bowl in the middle
+    counter_r: 11 # mm, counter radius
+    bowl_r: 40 # mm, a counter whose centre lands this close to the middle is in the bowl
+    start_mm: 30 # mm from a seat's edge to its start spot (counters in hand)
+    counters: 6 # counters per seat
+    flicks: 10 # flicks per seat; more counters in the bowl wins, all of them wins at once
+    ref_mm: 250 # scatter is given for a flick this long and grows with the flick
+    seat_scatter: 70 # mm at ref_mm, both people at the table (naproti, loutky)
+    scatter: [55, 62, 70, 78, 86] # the person in solo by level 1-5
+    ai_scatter: [130, 105, 85, 70, 58] # the guide in solo by level 1-5
+    ai_aim_err: [50, 35, 22, 10, 0] # mm, extra aim error of the AI by level
+    approach_mm: 70 # the legal-action sample also aims this far from the middle
+    star_margins: [3, 2, 1]
+    hop_ms: 700 # the counter jumps to its landing point
+    nudge_ms: 200 # nudged counters slide aside after the landing
+    rest_ms: 500 # counters lie still this long before the table swings (NAPROTI_PLAN 5.3)
+    pick_mm: 30 # a finger this close to an own counter picks it
+    min_drag_dp: 14.0 # a shorter drag does not flick
+    time_cap_s: 300
   kulecnik:
     table_w: 99000 # u = 0.01 mm, portrait table, the player breaks from the bottom
     table_h: 198000
