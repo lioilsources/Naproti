@@ -1,12 +1,16 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
+import 'art.dart';
 import 'board.dart';
 import 'solver.dart';
 import 'table_rules.dart';
@@ -24,11 +28,14 @@ Map<String, Object?> posuvneConfig(TuningGamesPosuvne g, int level) => {
 /// Posuvné puzzle at the table (specs/games/posuvne.md): each seat races on its own copy of one shuffle in its half
 /// of the table, turned toward it. Both slide tiles at once; in solo the guide solves its copy at its own pace.
 class PosuvneGame extends StatefulWidget {
-  const PosuvneGame({super.key, required this.setup, required this.onExit, this.onState});
+  const PosuvneGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
   final void Function(PosuvneTableState state)? onState;
+
+  /// The world's art (table, frame, the puzzle picture); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<PosuvneGame> createState() => _PosuvneGameState();
@@ -64,6 +71,30 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
     initShell();
     _beat = Timer.periodic(Duration(milliseconds: _g.beatMs), (_) => _onBeat());
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _tableArt, _frameArt, _pictureArt;
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_tableArt, _frameArt, _pictureArt].whereType<ui.Image>().length;
+
+  /// The table, the frames and the puzzle picture, decoded once. The picture is the world's `puzzle.picture`;
+  /// until a pack has one, the live picture of the world's king of team A stands in for it.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final table = await skin.image('board.table');
+    final frame = await skin.image('board.edge');
+    final picture = await skin.image('puzzle.picture') ?? (await skin.portrait(0, Role.king))?.still;
+    if (!mounted) return;
+    setState(() {
+      _tableArt = table;
+      _frameArt = frame;
+      _pictureArt = picture;
+    });
   }
 
   @override
@@ -335,6 +366,8 @@ class _TablePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final table = g._tableArt;
+    if (table != null) paintTexture(canvas, table, RRect.fromRectAndRadius(Offset.zero & size, Radius.zero));
     final line = Paint()
       ..color = const Color(Tokens.colorUiApron)
       ..strokeWidth = math.max(2, size.width * 0.01);
@@ -351,6 +384,8 @@ class _TablePainter extends CustomPainter {
         gapShare: g._g.tileGap,
         hint: g._hint[p],
         dim: g.paused || g._held(p),
+        picture: g._pictureArt,
+        frame: g._frameArt,
       );
       canvas.restore();
     }

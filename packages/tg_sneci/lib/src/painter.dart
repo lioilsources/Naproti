@@ -1,10 +1,13 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/rendering.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
+import 'art.dart';
 import 'board.dart';
 import 'rules.dart';
 
@@ -17,6 +20,10 @@ const sneciLaneColors = [
   Color(Tokens.colorSneciLane5),
   Color(Tokens.colorSneciLane6),
 ];
+
+/// The world's art for the table (specs/pack.md): ground, rim, the two field shades and the snail (role `racer`).
+/// Any null part is drawn by code (L0).
+typedef SneciArt = ({ui.Image? table, ui.Image? edge, ui.Image? light, ui.Image? dark, SpriteSheet? snail});
 
 /// The colour die of a seat as drawn now: the face, a spin, a hop and whether it waits for a tap.
 typedef SneciDieLook = ({int face, double angle, double lift, bool ready});
@@ -35,7 +42,11 @@ class SneciTablePainter extends CustomPainter {
     required this.ownerTeam,
     required this.dice,
     this.highlight,
+    this.art,
   });
+
+  /// World art; null draws everything by code.
+  final SneciArt? art;
 
   final SneciBoard board;
   final TableProjection projection;
@@ -88,14 +99,19 @@ class SneciTablePainter extends CustomPainter {
   void _flat(Canvas canvas) {
     final s = board.side;
     final r = board.cell * 0.2;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(-r, -r, s + 2 * r, s + 2 * r), Radius.circular(r * 3)),
-      Paint()..color = const Color(Tokens.colorBoardEdge),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, s, s), Radius.circular(r * 2)),
-      Paint()..color = const Color(Tokens.colorSneciGround),
-    );
+    final rim = RRect.fromRectAndRadius(Rect.fromLTWH(-r, -r, s + 2 * r, s + 2 * r), Radius.circular(r * 3));
+    final ground = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, s, s), Radius.circular(r * 2));
+    final edgeArt = art?.edge, tableArt = art?.table;
+    if (edgeArt != null) {
+      paintTexture(canvas, edgeArt, rim, tile: s / 3);
+    } else {
+      canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorBoardEdge));
+    }
+    if (tableArt != null) {
+      paintTexture(canvas, tableArt, ground);
+    } else {
+      canvas.drawRRect(ground, Paint()..color = const Color(Tokens.colorSneciGround));
+    }
     final line = Paint()
       ..color = const Color(Tokens.colorSneciLine)
       ..style = PaintingStyle.stroke
@@ -107,7 +123,12 @@ class SneciTablePainter extends CustomPainter {
         final c = f == board.length
             ? Tokens.colorSneciFinish
             : ((f + i).isEven ? Tokens.colorSneciField : Tokens.colorSneciFieldAlt);
-        canvas.drawRect(cell, Paint()..color = Color(c));
+        final shade = f == board.length ? null : ((f + i).isEven ? art?.light : art?.dark);
+        if (shade != null) {
+          paintCover(canvas, shade, cell);
+        } else {
+          canvas.drawRect(cell, Paint()..color = Color(c));
+        }
       }
       // The lane's colour runs as a groove along the fields.
       final groove = Paint()
@@ -162,6 +183,11 @@ class SneciTablePainter extends CustomPainter {
     final look = snails[i];
     final u = board.cell * 0.86;
     final c = board.at(i, look.pos) - Offset(0, u * 0.12 * math.sin(look.bounce * math.pi));
+    final sheet = art?.snail;
+    if (sheet != null) {
+      _racer(canvas, sheet, i, c, u);
+      return;
+    }
     final edge = Paint()
       ..color = const Color(Tokens.colorSneciBodyEdge)
       ..style = PaintingStyle.stroke
@@ -198,6 +224,34 @@ class SneciTablePainter extends CustomPainter {
       final mark = shellC + Offset(0, -shellR * 0.02);
       canvas.drawCircle(mark, shellR * 0.38, Paint()..color = Color(team == 0 ? Tokens.colorTeamA : Tokens.colorTeamB));
       canvas.drawCircle(mark, shellR * 0.38, edge);
+    }
+  }
+
+  /// The world's snail on a pad in its lane colour, with the owner's team disc above it.
+  void _racer(Canvas canvas, SpriteSheet sheet, int i, Offset c, double u) {
+    final feet = c + Offset(0, u * 0.32);
+    final pad = Rect.fromCenter(center: feet, width: u * 0.95, height: u * 0.34);
+    canvas.drawOval(pad, Paint()..color = sneciLaneColors[i]);
+    canvas.drawOval(
+      pad,
+      Paint()
+        ..color = const Color(Tokens.colorSneciBodyEdge)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = u * 0.04,
+    );
+    paintFigure(canvas, sheet, feet, u * 0.8);
+    final team = ownerTeam[i];
+    if (team != null) {
+      final mark = c + Offset(-u * 0.36, -u * 0.3);
+      canvas.drawCircle(mark, u * 0.12, Paint()..color = Color(team == 0 ? Tokens.colorTeamA : Tokens.colorTeamB));
+      canvas.drawCircle(
+        mark,
+        u * 0.12,
+        Paint()
+          ..color = Color(team == 0 ? Tokens.colorTeamADark : Tokens.colorTeamBDark)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = u * 0.04,
+      );
     }
   }
 

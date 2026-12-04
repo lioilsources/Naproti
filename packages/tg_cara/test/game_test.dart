@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_cara/tg_cara.dart';
 
@@ -14,7 +18,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<CaraV2State Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<CaraV2State Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -33,7 +37,7 @@ Future<CaraV2State Function()> start(WidgetTester tester, SeatMode mode) async {
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: CaraGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: CaraGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -73,6 +77,21 @@ Future<void> throwCoin(WidgetTester tester, Seat seat, int y) async {
   await finger.up();
 }
 
+/// The real Farma pack from the app's assets.
+Future<Skin> farma(WidgetTester tester) async =>
+    (await tester.runAsync(() => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')))))!;
+
+/// Lets the game decode its pack images (real IO) and answers how many it took from the pack.
+Future<int> artLoaded(WidgetTester tester, Finder game) async {
+  for (var i = 0; i < 200; i++) {
+    final n = (tester.state(game) as dynamic).skinImages as int;
+    if (n > 0) return n;
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+  }
+  return 0;
+}
+
 void main() {
   testWidgets('naproti: each seat throws from its own edge; the round ends after B', (tester) async {
     final st = await start(tester, SeatMode.naproti);
@@ -104,5 +123,17 @@ void main() {
     expect(st().turn, Seat.b);
     await settle(tester, (g.throwMs * 2 + g.restMs * 2 + defaultTuning.ai.thinkMs) ~/ 100 + 10);
     expect(st().round, greaterThanOrEqualTo(2));
+  });
+
+  testWidgets('world pack: Farma field, rim, line and throwers; a throw still lands', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(await artLoaded(tester, find.byType(CaraGame)), greaterThan(0));
+    expect(st().turn, Seat.a);
+    await throwCoin(tester, Seat.a, -40);
+    expect(st().turn, Seat.b);
+    await settle(tester, (g.throwMs + g.restMs) ~/ 100 + 5);
+    await tester.pumpWidget(const SizedBox());
+    skin.dispose();
   });
 }

@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
+import 'art.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';
@@ -17,11 +21,14 @@ part 'board.dart';
 /// Šipky 101 at the table (specs/games/sipky.md v2): the board turns to the thrower, who flicks up from their edge;
 /// the guide counts each turn's sum in both aprons.
 class SipkyGame extends StatefulWidget {
-  const SipkyGame({super.key, required this.setup, required this.onExit, this.onState});
+  const SipkyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
   final void Function(SipkyV2State state)? onState;
+
+  /// The world's art (wall, darts, the thrower); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<SipkyGame> createState() => _SipkyGameState();
@@ -72,6 +79,34 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
     );
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _wall, _dartImage;
+  final Map<int, SpriteSheet> _throwers = {};
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_wall, _dartImage].whereType<ui.Image>().length + _throwers.length;
+
+  /// The wall behind the board, the dart (`props.dart`) and each team's thrower, decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final wall = await skin.image('board.table');
+    final dart = await skin.image('props.dart');
+    final throwers = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, Role.runner);
+      if (sheet != null) throwers[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _wall = wall;
+      _dartImage = dart;
+      _throwers.addAll(throwers);
+    });
   }
 
   @override

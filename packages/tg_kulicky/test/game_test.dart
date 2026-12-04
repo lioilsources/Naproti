@@ -1,9 +1,12 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_kulicky/tg_kulicky.dart';
 
@@ -16,7 +19,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<KulickyV2State Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<KulickyV2State Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -35,7 +38,7 @@ Future<KulickyV2State Function()> start(WidgetTester tester, SeatMode mode) asyn
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: KulickyGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: KulickyGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -66,6 +69,21 @@ Future<void> settle(WidgetTester tester, [int steps = 15]) async {
   for (var i = 0; i < steps; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
+}
+
+/// The real Farma pack from the app's assets.
+Future<Skin> farma(WidgetTester tester) async =>
+    (await tester.runAsync(() => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')))))!;
+
+/// Lets the game decode its pack images (real IO) and answers how many it took from the pack.
+Future<int> artLoaded(WidgetTester tester, Finder game) async {
+  for (var i = 0; i < 200; i++) {
+    final n = (tester.state(game) as dynamic).skinImages as int;
+    if (n > 0) return n;
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+  }
+  return 0;
 }
 
 void main() {
@@ -103,5 +121,18 @@ void main() {
     await settle(tester, 60);
     expect(st().round, 2);
     expect(st().turn, Seat.a);
+  });
+
+  testWidgets('world pack: Farma ground, hole, marbles and shooters; a flick still shoots', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(await artLoaded(tester, find.byType(KulickyGame)), greaterThan(0));
+    expect(st().turn, Seat.a);
+    await tester.dragFrom(edgeOf(Seat.a), flickOf(Seat.a));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(st().turn, Seat.b);
+    await settle(tester, 10);
+    await tester.pumpWidget(const SizedBox());
+    skin.dispose();
   });
 }

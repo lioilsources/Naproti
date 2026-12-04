@@ -35,13 +35,31 @@ class _TablePainter extends CustomPainter {
       RRect.fromRectAndRadius(outer.inflate(3), round),
       Paint()..color = const Color(Tokens.colorKulecnikRailEdge),
     );
-    canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorKulecnikRail));
-    canvas.drawRect(felt, Paint()..color = const Color(Tokens.colorKulecnikFelt));
+    final railArt = g._railArt, feltArt = g._felt;
+    if (railArt != null) {
+      paintTexture(canvas, railArt, RRect.fromRectAndRadius(outer, round), tile: felt.shortestSide / 3);
+    } else {
+      canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorKulecnikRail));
+    }
+    if (feltArt != null) {
+      paintTexture(canvas, feltArt, RRect.fromRectAndRadius(felt, Radius.zero));
+    } else {
+      canvas.drawRect(felt, Paint()..color = const Color(Tokens.colorKulecnikFelt));
+    }
     // The pockets as big as they count for the seat to move (a helped seat has bigger ones, 8.4).
     final pockets = g._st.config.shotConfig(g._st.turn).pockets;
     final pocket = Paint()..color = const Color(Tokens.colorKulecnikPocket);
+    final pocketArt = g._pocketArt;
     for (var i = 0; i < pockets.length; i += 3) {
-      canvas.drawCircle(view.p(pockets[i], pockets[i + 1]), view.k * pockets[i + 2], pocket);
+      final o = view.p(pockets[i], pockets[i + 1]), r = view.k * pockets[i + 2];
+      if (pocketArt == null) {
+        canvas.drawCircle(o, r, pocket);
+        continue;
+      }
+      canvas.save();
+      canvas.clipPath(Path()..addOval(Rect.fromCircle(center: o, radius: r)));
+      paintCover(canvas, pocketArt, Rect.fromCircle(center: o, radius: r));
+      canvas.restore();
     }
     final balls = g._shown ?? g._st.balls;
     final cue = view.p(balls[0].x, balls[0].y);
@@ -102,6 +120,17 @@ class _TablePainter extends CustomPainter {
     final gap = r * (1.4 + 4 * d.power / 100);
     final tip = cue - dir * gap;
     final end = tip - dir * (size.height * 0.4);
+    final art = g._cueArt;
+    if (art != null) {
+      // The world's cue lies horizontally with its tip on the right: turn it along the shot.
+      final len = size.height * 0.4, w = len * art.height / art.width;
+      canvas.save();
+      canvas.translate(tip.dx, tip.dy);
+      canvas.rotate(math.atan2(dir.dy, dir.dx));
+      paintCover(canvas, art, Rect.fromLTWH(-len, -w / 2, len, w));
+      canvas.restore();
+      return;
+    }
     canvas.drawLine(
       tip,
       end,
@@ -116,6 +145,11 @@ class _TablePainter extends CustomPainter {
   void _ball(Canvas canvas, Offset o, double r, int n) {
     final edge = Paint()..color = const Color(Tokens.colorKulecnikBallEdge);
     canvas.drawCircle(o.translate(r * 0.12, r * 0.12), r, edge);
+    final art = g._ballArt[n];
+    if (art != null) {
+      paintDisc(canvas, art, o, r);
+      return;
+    }
     final base = switch (n) {
       0 => Tokens.colorKulecnikCueBall,
       8 => Tokens.colorKulecnikEight,
