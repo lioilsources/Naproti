@@ -7,19 +7,26 @@ import 'geometry.dart';
 
 /// A square grid board of [n] × [n] cells in a [side]² box, in rules coordinates (seat A at the bottom, cell 0
 /// top-left), with the physical [flip] (the drawn top player starts, 4.7) and the seesaw [projection] (4.8).
+/// A narrower board of [cols] < [n] columns (n rows) sits centred in the same box.
 class GridBoardView {
-  GridBoardView(this.side, this.n, {required this.flip, required this.projection});
+  GridBoardView(this.side, this.n, {required this.flip, required this.projection, int? cols}) : cols = cols ?? n;
 
   final double side;
   final int n;
+
+  /// Columns per row; [n] for a square board.
+  final int cols;
   final bool flip;
   final TableProjection projection;
 
   double get cell => side / n;
-  int row(int sq) => sq ~/ n;
-  int col(int sq) => sq % n;
+  int row(int sq) => sq ~/ cols;
+  int col(int sq) => sq % cols;
 
-  Offset center(int sq) => Offset((col(sq) + 0.5) * cell, (row(sq) + 0.5) * cell);
+  /// Left edge of the board in the box (0 when square).
+  double get x0 => (n - cols) * cell / 2;
+
+  Offset center(int sq) => Offset(x0 + (col(sq) + 0.5) * cell, (row(sq) + 0.5) * cell);
 
   /// Rules point → physical flat point.
   Offset physical(Offset rules) => flip ? Offset(side - rules.dx, side - rules.dy) : rules;
@@ -32,8 +39,8 @@ class GridBoardView {
   /// The cell under [local], or the nearest of [targets] within [snapCells] cells (4.1), or −1.
   int cellAt(Offset local, {Iterable<int> targets = const [], double snapCells = 0}) {
     final p = rules(local);
-    final r = (p.dy / cell).floor(), c = (p.dx / cell).floor();
-    final hit = r < 0 || c < 0 || r >= n || c >= n ? -1 : r * n + c;
+    final r = (p.dy / cell).floor(), c = ((p.dx - x0) / cell).floor();
+    final hit = r < 0 || c < 0 || r >= n || c >= cols ? -1 : r * cols + c;
     if (hit >= 0 && (targets.isEmpty || targets.contains(hit))) return hit;
     var best = -1;
     var bestD = snapCells * cell;
@@ -78,7 +85,7 @@ class CheckerBoardPainter extends CustomPainter {
     final tilt = (deg.abs() / 16).clamp(0.0, 1.6);
     if (tilt > 0) {
       final nearY = deg > 0 ? s : 0.0;
-      final a = pr.toScreen(Offset(0, nearY)), b = pr.toScreen(Offset(s, nearY));
+      final a = pr.toScreen(Offset(view.x0, nearY)), b = pr.toScreen(Offset(s - view.x0, nearY));
       final dir = deg > 0 ? 1.0 : -1.0;
       final h = thickness * s * tilt * dir;
       final stand = Rect.fromCenter(
@@ -102,13 +109,14 @@ class CheckerBoardPainter extends CustomPainter {
       canvas.rotate(math.pi);
     }
     final c = view.cell;
+    final x0 = view.x0, bw = view.cols * c;
     canvas.drawRect(
-      Rect.fromLTWH(-c * 0.15, -c * 0.15, s + c * 0.3, s + c * 0.3),
+      Rect.fromLTWH(x0 - c * 0.15, -c * 0.15, bw + c * 0.3, s + c * 0.3),
       Paint()..color = const Color(Tokens.colorBoardEdge),
     );
-    canvas.drawRect(Rect.fromLTWH(0, 0, s, s), Paint()..color = const Color(Tokens.colorBoardLight));
+    canvas.drawRect(Rect.fromLTWH(x0, 0, bw, s), Paint()..color = const Color(Tokens.colorBoardLight));
     final dark = Paint()..color = const Color(Tokens.colorBoardDark);
-    for (var i = 0; i < view.n * view.n; i++) {
+    for (var i = 0; i < view.n * view.cols; i++) {
       if ((view.row(i) + view.col(i)).isOdd) {
         canvas.drawRect(Rect.fromCenter(center: view.center(i), width: c, height: c), dark);
       }
