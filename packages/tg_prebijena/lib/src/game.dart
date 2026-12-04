@@ -5,12 +5,14 @@ import 'package:card_kit/card_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'card_face.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -69,7 +71,7 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
     initShell();
     _ticker = createTicker((d) {
       _frame.value = d.inMicroseconds / 1e6;
-      if (playing && !_st.over && clock.elapsed.inSeconds >= _g.timeCapS) _apply(const PrebijenaAction.timeout());
+      if (_tut == null && playing && !_st.over && clock.elapsed.inSeconds >= _g.timeCapS) _apply(const PrebijenaAction.timeout());
     })..start();
     _start(first: true);
   }
@@ -84,7 +86,83 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
     _shown = null;
     _slide.clear();
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): fixed piles over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['prebijena']!, PrebijenaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<PrebijenaState, PrebijenaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// A demo is about to play, or the player's flip is done: taps wait for the next step.
+  bool _tutBusy = false;
+
+  /// Plays the guide's demo flip of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    _tutBusy = true;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      _tutBusy = false;
+      final prev = tut.state;
+      final a = tut.playDemo();
+      _present(prev, a, tut.state, _rules.events(prev, a, tut.state));
+      widget.onState?.call(_st);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _tutBusy = false;
+    setState(() {
+      tut.next();
+      if (!tut.done && tut.step.setup.isNotEmpty) {
+        _showTimer?.cancel();
+        _shown = null;
+        _slide.clear();
+      }
+      if (!tut.done) _st = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  void _tutorialTap() {
+    final tut = _tut!;
+    if (!tut.waitsForPlayer || _tutBusy || _busy) return;
+    final prev = tut.state;
+    const a = PrebijenaAction(Seat.a);
+    if (!tut.tryMove(a)) return; // a wrong try changes nothing (8.1)
+    _tutBusy = true;
+    _present(prev, a, tut.state, _rules.events(prev, a, tut.state));
+    widget.onState?.call(_st);
+    final wait = tut.state.battles > prev.battles ? _g.flipMs + _g.revealMs + _g.collectMs : _g.flipMs;
+    Future.delayed(Duration(milliseconds: wait + 600), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
   }
 
   @override
@@ -98,9 +176,15 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
 
   bool get _busy => _shown != null;
 
+  /// A tutorial step with `highlight: legal` that waits for seat A: its pile glows.
+  bool get _glowA {
+    final tut = _tut;
+    return tut != null && tut.waitsForPlayer && !_tutBusy && tut.step.highlight == 'legal' && _st.mayFlip(Seat.a);
+  }
+
   @override
   void afterMove() {
-    if (!mounted || _busy || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || _busy || finishIfOver(_st.over)) return;
     seesaw.swingTo(null);
     if (_s.mode != SeatMode.solo || !playing) return;
     final guide = rulesOf(Seat.b);
@@ -120,6 +204,14 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
     final prev = _st;
     final next = _rules.apply(prev, a);
     final events = _rules.events(prev, a, next);
+    shellEvents(events);
+    _present(prev, a, next, events);
+    widget.onState?.call(_st);
+    afterMove();
+  }
+
+  /// Shows one flip on the table: the card slides from its pile, a decided battle stays, figures react.
+  void _present(PrebijenaState prev, PrebijenaAction a, PrebijenaState next, List<GameEvent> events) {
     final now = _frame.value;
     setState(() {
       if (a.by != null) _slide[a.by!] = (from: _shownCount(a.by!), t0: now);
@@ -152,8 +244,6 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
         now,
       );
     });
-    widget.onState?.call(_st);
-    afterMove();
   }
 
   void _endShow() {
@@ -168,6 +258,10 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
 
   void _onTable(SeatPointer p) {
     if (p.phase != PointerPhase.down || !playing || isGuide(p.seat)) return;
+    if (_tut != null) {
+      if (p.seat == Seat.a) _tutorialTap();
+      return;
+    }
     if (_busy) {
       _endShow(); // a tap shortens the reveal (spec: Naproti)
       return;
@@ -215,6 +309,20 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rs = rulesOf(p);
     final live = phase == TablePhase.play && !_st.over;
     final may = live && !_busy && _st.mayFlip(rs);

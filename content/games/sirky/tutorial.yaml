@@ -1,0 +1,19 @@
+# Sirky tutorial (NAPROTI_PLAN 8.1, specs/games/sirky.md "Průvodce"), through the v2 adapter over the vendored rules.
+# setup: left (matches on the table), turn (a|b), a, b (rounds won); demo/expect: by, take. `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: sirky_t1                 # Take 1, 2 or 3 matches in your turn.
+    setup: {left: 10, turn: a}
+    demo: {by: a, take: 2}
+  - say: sirky_t2                 # Your turn: tap the matches, then the tick.
+    setup: {left: 9, turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: sirky_t3                 # Whoever takes the last match loses the round. Leave just one!
+    setup: {left: 3, turn: a}
+    expect: {by: a, take: 2}
+    highlight: legal
+  - say: sirky_t4                 # A trick: leave five. Whatever they take, you leave the last one.
+    setup: {left: 6, turn: a}
+    expect: {by: a, take: 1}
+    highlight: legal

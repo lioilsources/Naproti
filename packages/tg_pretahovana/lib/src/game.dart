@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -9,9 +10,10 @@ import 'package:table_kit/table_kit.dart';
 
 import 'field.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
-/// The rules config from the tuning (spec "Config").
-Map<String, Object?> pretahovanaConfig(TuningGamesPretahovana g) => {
+/// The rules config from the tuning (spec "Config"); [pull] overrides the pull strength of seats A and B (fair play).
+Map<String, Object?> pretahovanaConfig(TuningGamesPretahovana g, {List<int>? pull}) => {
   'goal': g.goal,
   'windowTicks': g.windowTicks,
   'cap': g.cap,
@@ -19,7 +21,7 @@ Map<String, Object?> pretahovanaConfig(TuningGamesPretahovana g) => {
   'nearPct': g.nearPct,
   'comebackPct': g.comebackPct,
   'starPct': g.starPct,
-  'pull': g.pull,
+  'pull': pull ?? g.pull,
 };
 
 /// Roles of a team from the centre outwards: the last one is the anchor (heavy).
@@ -86,7 +88,7 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
       this,
       hz: _g.tickHz,
       paused: () => paused,
-      running: () => phase == TablePhase.play,
+      running: () => phase == TablePhase.play && _tut == null,
       ticks: _ticks,
       frame: _onFrame,
     );
@@ -113,7 +115,7 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
 
   void _start({required bool first}) {
     resetShell(first: first);
-    _st = _rules.init(pretahovanaConfig(_g), roundSeed);
+    _st = _rules.init(pretahovanaConfig(_g, pull: _pull()), roundSeed);
     _ai = {for (final s in Seat.values) s: seatAiPrng(roundSeed, s)};
     _rate = Prng(roundSeed ^ 0x3A7E);
     _aiNextMs = null;
@@ -122,7 +124,80 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
     _effort.updateAll((_, _) => 0);
     _endT = null;
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): the clock stands, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['pretahovana']!, PretahovanaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      _shown = _st.rope.toDouble();
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fair play (8.4): the helped seat pulls with `handicap_pull[e]` per counted tap, the other with `pull`.
+  List<int> _pull() => [
+    for (final rules in Seat.values)
+      handicapEdge(phys(rules)) > 0 ? _g.handicapPull[handicapEdge(phys(rules))] : _g.pull[rules == Seat.a ? 0 : 1],
+  ];
+
+  TutorialRun<PretahovanaState, PretahovanaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// The tutorial step the player already fulfilled (a second tap waits for the next step).
+  int _tutorialMet = -1;
+
+  /// Plays the guide's demo tap of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      final by = Seat.fromId(tut.step.demo['by'] as String);
+      tut.playDemo();
+      _tutorialShow(tut, by);
+    });
+  }
+
+  /// Shows a tutorial pull of [by]: the rope eases there and the team strains.
+  void _tutorialShow(TutorialRun<PretahovanaState, PretahovanaAction> tut, Seat by) {
+    _effort[by] = 1;
+    setState(() => _st = tut.state);
+    widget.onState?.call(_st);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) return _endTutorial();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() => setState(() {
+    _tut = null;
+    tutorialActive = false;
+    _tutorialSeen = true;
+    _start(first: true);
+  });
+
+  /// A tap of the player during the tutorial: in seat A's half it pulls; the other half changes nothing (8.1).
+  void _tutorialTap(Seat p) {
+    final tut = _tut!;
+    if (p != Seat.a || !tut.waitsForPlayer || _tutorialMet == tut.index) return;
+    if (!tut.tryMove(const PretahovanaAction.tap(Seat.a))) return;
+    _tutorialMet = tut.index;
+    _tutorialShow(tut, Seat.a);
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
   }
 
   @override
@@ -156,6 +231,7 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
       if (pulled > 0) _effort[s] = math.max(_effort[s]!, pulled / (_g.cap * _st.config.pullOf(s)));
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     if (events.isNotEmpty) _react(events);
     if (_st.over && _endT == null) _endT = _now;
     final secs = (_st.ticksLeft + _g.tickHz - 1) ~/ _g.tickHz;
@@ -211,6 +287,7 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
 
   void _onTable(SeatPointer p) {
     if (p.phase != PointerPhase.down || !playing || _st.over || isGuide(p.seat)) return;
+    if (_tut != null) return _tutorialTap(p.seat);
     _apply(PretahovanaAction.tap(rulesOf(p.seat)));
   }
 
@@ -301,6 +378,20 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: tut.waitsForPlayer ? null : _tutorialNext,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final fresh = _st.pullsA + _st.pullsB + _st.tapsA + _st.tapsB == 0 && !isGuide(p);
     return Apron(

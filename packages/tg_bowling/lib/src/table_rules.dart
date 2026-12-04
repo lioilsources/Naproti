@@ -4,7 +4,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/bowling.md, version 2: two seats take turns by whole frames, `frames` frames each, every seat
+/// specs/games/bowling.md, version 3 (per-seat ball radius since 3): two seats take turns by whole frames, `frames` frames each, every seat
 /// on its own lane state (GTT v1 state shape) with its own rng. The roll, its scatter and the physics are the
 /// vendored GTT functions (rules.dart); the frame logic is GTT's with the last frame at `frames` instead of 10.
 /// Pure Dart: no Flutter here.
@@ -13,7 +13,8 @@ import 'rules.dart';
 const bowlingSeatBSalt = 0x2545F491;
 
 /// The config JSON of a game from tuning.yaml: people roll with `human_level` scatter unless [levelA] / [levelB].
-Map<String, Object?> bowlingConfigJson(TuningGamesBowling t, {int? levelA, int? levelB}) => {
+/// [ballRA] / [ballRB]: the ball radius of each seat's rolls (version 3, "Fér hra" 8.4), default `ball_r`.
+Map<String, Object?> bowlingConfigJson(TuningGamesBowling t, {int? levelA, int? levelB, int? ballRA, int? ballRB}) => {
   'laneW': t.laneW,
   'headY': t.headY,
   'pinDx': t.pinDx,
@@ -38,17 +39,19 @@ Map<String, Object?> bowlingConfigJson(TuningGamesBowling t, {int? levelA, int? 
   'frames': t.frames,
   'aiTries': [...t.aiTries],
   'aiPowers': [...t.aiPowers],
+  'ballRA': ?ballRA,
+  'ballRB': ?ballRB,
 };
 
 class BowlingV2Config {
   BowlingV2Config.fromJson(Map<String, Object?> j)
-    : a = BowlingConfig.fromJson({...j, 'level': j['levelA']}),
-      b = BowlingConfig.fromJson({...j, 'level': j['levelB']}),
+    : a = BowlingConfig.fromJson({...j, 'level': j['levelA'], 'ballR': j['ballRA'] ?? j['ballR']}),
+      b = BowlingConfig.fromJson({...j, 'level': j['levelB'], 'ballR': j['ballRB'] ?? j['ballR']}),
       frames = j['frames'] as int,
       aiTries = List.unmodifiable((j['aiTries'] as List).cast<int>()),
       aiPowers = List.unmodifiable((j['aiPowers'] as List).cast<int>());
 
-  /// The lane config of each seat (same lane, the seat's scatter level).
+  /// The lane config of each seat (same lane, the seat's scatter level and ball radius).
   final BowlingConfig a, b;
   final int frames;
   final List<int> aiTries, aiPowers;
@@ -164,7 +167,7 @@ class BowlingTable extends TableRules<BowlingV2State, BowlingV2Action, BowlingV2
   @override
   String get id => 'bowling';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.turns;
 

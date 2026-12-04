@@ -1,0 +1,21 @@
+# Vrhcáby tutorial (NAPROTI_PLAN 8.1, specs/games/vrhcaby.md "Průvodce"). Points 0–23 in seat A coordinates
+# (A moves from 23 down to 0, home 0–5); from 24 = bar, to 25 = off. `dice` is the roll already made.
+# setup: a, b (one point index per checker; without them the start), bar, off, dice, turn;
+# demo/expect: by, from, to, die. `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: vrhcaby_t1               # Your checkers travel by the dice towards your home, bottom right.
+    setup: {dice: [3, 1], turn: a}
+    demo: {by: a, from: 12, to: 9, die: 3}
+  - say: vrhcaby_t2               # Your turn: tap a checker, then where it goes.
+    setup: {dice: [6, 5], turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: vrhcaby_t3               # A lonely checker of the other player can be knocked onto the bar!
+    setup: {a: [10, 5, 5], b: [7, 18, 18], dice: [3, 2], turn: a}
+    expect: {by: a, to: 7}
+    highlight: legal
+  - say: vrhcaby_t4               # All your checkers at home? Bear them off!
+    setup: {a: [4, 2, 1], b: [20, 21], off: [12, 13], dice: [5, 2], turn: a}
+    expect: {by: a, to: 25}
+    highlight: legal

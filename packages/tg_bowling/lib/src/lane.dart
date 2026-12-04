@@ -137,6 +137,21 @@ class _LanePainter extends CustomPainter {
     if (anim != null) {
       if (anim[0].on) _ball(canvas, l.p(anim[0].x, anim[0].y));
     } else if (drag != null) {
+      // A helped seat's line runs on past the head pin (× aim_scale, at most to the pit), so it shows which pins
+      // the ball will meet (8.4).
+      final scale = g._aimScale(g.phys(g._st.turn));
+      if (scale > 1) {
+        final y = math.min(c.deckY1, (c.headY * scale).round());
+        final x = drag.x + ((drag.aim - drag.x) * y / c.headY).round();
+        canvas.drawLine(
+          l.p(drag.aim, c.headY),
+          l.p(x, y),
+          Paint()
+            ..color = const Color(Tokens.colorBowlingHint)
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = math.max(2, c.ballR * l.k * 0.15),
+        );
+      }
       _aim(canvas, drag.x, drag.aim, drag.power, Tokens.colorBowlingAim);
       _ball(canvas, l.p(drag.x, 0));
     } else if (hint != null) {
@@ -162,7 +177,8 @@ class _LanePainter extends CustomPainter {
   }
 
   void _ball(Canvas canvas, Offset o) {
-    final r = l.c.ballR * l.k;
+    // Each seat's own ball radius (a helped seat rolls a bigger ball, 8.4).
+    final r = g._st.config.of(g._shownSeat).ballR * l.k;
     final team = g._shownSeat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB;
     canvas.drawCircle(o, r, Paint()..color = Color(team));
     canvas.drawCircle(o, r * 0.82, Paint()..color = const Color(Tokens.colorBowlingBall));

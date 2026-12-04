@@ -2,7 +2,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/mlyn.md, version 2: the vendored GTT rules (rules.dart, version 1) behind contract v2.
+/// specs/games/mlyn.md, version 3: the vendored GTT rules (rules.dart, version 1) behind contract v2.
 /// GTT's `player` is seat A (bottom), `ai` is seat B. Pure Dart: no Flutter here.
 
 /// Board characters in v2: `a` stone of seat A, `b` of seat B, `.` empty (GTT uses `w` for the player).
@@ -22,9 +22,17 @@ int stonesOn(String board, Seat seat) {
 }
 
 class MlynV2State {
-  const MlynV2State(this.inner);
+  const MlynV2State(this.inner, {this.fewerA = 0, this.fewerB = 0});
 
   final MlynState inner;
+
+  /// Stones each seat starts without (Fér hra, version 3); the score counts only stones really taken.
+  final int fewerA, fewerB;
+
+  int fewer(Seat seat) => seat == Seat.a ? fewerA : fewerB;
+
+  /// The next state of the same game.
+  MlynV2State next(MlynState inner) => MlynV2State(inner, fewerA: fewerA, fewerB: fewerB);
 
   String get board => boardToV2(inner.board);
   Seat get turn => _seatOf(inner.turn);
@@ -57,6 +65,7 @@ class MlynV2State {
     },
     'byPieces': inner.byPieces,
     'rng': inner.rng,
+    if (fewerA > 0 || fewerB > 0) 'fewer': {'a': fewerA, 'b': fewerB},
   };
 }
 
@@ -96,11 +105,11 @@ class MlynV2Result extends TableResult {
   @override
   Seat? get winner => inner.winner == 'draw' ? null : _seatOf(inner.winner);
 
-  /// 100 per stone the other seat lost (on the board and in hand).
+  /// 100 per stone the other seat lost (on the board and in hand); stones left out by Fér hra do not count.
   @override
-  int get scoreA => 100 * (9 - state.stones(Seat.b));
+  int get scoreA => 100 * (9 - state.fewerB - state.stones(Seat.b));
   @override
-  int get scoreB => 100 * (9 - state.stones(Seat.a));
+  int get scoreB => 100 * (9 - state.fewerA - state.stones(Seat.a));
   @override
   int get stars => inner.stars;
 
@@ -110,6 +119,10 @@ class MlynV2Result extends TableResult {
 
 /// Stones (board and hand) at or below which the other seat is near a win (nearWin event).
 const nearWinStones = 3;
+
+/// Stones of a seat that Fér hra may leave out of the hand (six stay, so a seat can still make mills and lose
+/// only by the usual rules).
+const maxFewer = 3;
 
 /// The first mill in spec order through [point] that [seat] fully holds on [board], or null.
 List<int>? millAt(String board, int point, Seat seat) {
@@ -133,15 +146,36 @@ class MlynTable extends TableRules<MlynV2State, MlynV2Action, MlynV2Result> {
   String get id => 'mlyn';
 
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
 
   @override
   TurnModel get turnModel => TurnModel.turns;
 
   @override
-  MlynV2State init(Map<String, Object?> config, int seed) => MlynV2State(gtt.init(config, seed));
+  /// Vector form: GTT's `{aiDepth, aiErrorPct, quietLimit, flying, star3Pieces}` and optional `fewer: {a, b}` (v3).
+  @override
+  MlynV2State init(Map<String, Object?> config, int seed) {
+    final fewer = (config['fewer'] as Map?)?.cast<String, Object?>() ?? const {};
+    return start(
+      MlynConfig.fromJson(config),
+      seed,
+      fewerA: (fewer['a'] as int?) ?? 0,
+      fewerB: (fewer['b'] as int?) ?? 0,
+    );
+  }
 
-  MlynV2State start(MlynConfig config, int seed) => MlynV2State(gtt.start(config, seed));
+  /// Starts a game; Fér hra leaves [fewerA] stones of seat A and [fewerB] of seat B out of the hand
+  /// (at most [maxFewer]).
+  MlynV2State start(MlynConfig config, int seed, {int fewerA = 0, int fewerB = 0}) {
+    final s = gtt.start(config, seed);
+    final a = fewerA.clamp(0, maxFewer), b = fewerB.clamp(0, maxFewer);
+    if (a == 0 && b == 0) return MlynV2State(s);
+    return MlynV2State(
+      s.copyWith(handPlayer: s.handPlayer - a, handAi: s.handAi - b),
+      fewerA: a,
+      fewerB: b,
+    );
+  }
 
   @override
   Seat? toMove(MlynV2State s) => s.over ? null : s.turn;
@@ -155,7 +189,7 @@ class MlynTable extends TableRules<MlynV2State, MlynV2Action, MlynV2Result> {
   @override
   MlynV2State apply(MlynV2State s, MlynV2Action action) {
     try {
-      return MlynV2State(gtt.apply(s.inner, action.inner));
+      return s.next(gtt.apply(s.inner, action.inner));
     } on IllegalAction {
       throw IllegalAction(id, action.toJson());
     }

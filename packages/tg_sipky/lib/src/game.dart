@@ -3,12 +3,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'board.dart';
 
@@ -78,7 +80,9 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
   void _start({required bool first}) {
     resetShell(first: first);
     final guide = _s.mode == SeatMode.solo ? rulesOf(Seat.b) : null;
-    int scatter(Seat s) => s == guide ? _g.aiScatter[(_s.aiLevel - 1).clamp(0, 4)] : _g.playerScatter;
+    // Fér hra (8.4, `handicap.sport`): the helped seat's darts stray less, as if the board were target_scale bigger.
+    int scatter(Seat s) =>
+        ((s == guide ? _g.aiScatter[(_s.aiLevel - 1).clamp(0, 4)] : _g.playerScatter) / _targetScale(phys(s))).round();
     _st = _rules.start(SipkyV2Config.fromTuning(_g, scatterA: scatter(Seat.a), scatterB: scatter(Seat.b)), roundSeed);
     for (final t in [_flightTimer, _holdTimer, _hintTimer]) {
       t?.cancel();
@@ -90,7 +94,80 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
     _say = null;
     _hint = null;
     _court.value = _courtFor(phys(Seat.a));
+    _tutTry = false;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules without scatter or sway, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['sipky']!, SipkyTutorial(_tutTable, sipkyTutorialConfig(_g)), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _court.value = 0;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, `handicap.sport`): steadier crosshair and smaller scatter of a physical seat.
+  double _aimScale(Seat p) => _s.tuning.handicap.sport.aimScale[handicapEdge(p)];
+  double _targetScale(Seat p) => _s.tuning.handicap.sport.targetScale[handicapEdge(p)];
+
+  final _tutTable = SipkyTable();
+  TutorialRun<SipkyV2State, SipkyV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// True while the player's tutorial dart flies (the next step follows when it lands).
+  bool _tutTry = false;
+
+  /// Throws the guide's demo dart of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final prev = tut.state;
+      final a = tut.playDemo();
+      _throwTutorial(prev, a, tut);
+    });
+  }
+
+  void _throwTutorial(SipkyV2State prev, SipkyV2Action a, TutorialRun<SipkyV2State, SipkyV2Action> tut) {
+    _st = tut.state;
+    widget.onState?.call(_st);
+    final seat = a.by!;
+    setState(() {
+      _aim = null;
+      _flight = (hit: _st.lastHit, by: seat, t0: _frame.value);
+    });
+    _flightTimer = Timer(Duration(milliseconds: _g.flightMs), () => _landed(prev, seat));
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _aim = null;
+      _shown = const [];
+      _say = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _flightTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -130,6 +207,7 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
   void _apply(SipkyV2Action a) {
     final prev = _st;
     _st = _rules.apply(prev, a);
+    shellEvents(_rules.events(prev, a, _st));
     widget.onState?.call(_st);
     _hint = null;
     _aim = null;
@@ -163,6 +241,14 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
       _shownSeat = seat;
       _say = say;
     });
+    if (_tut != null) {
+      // The tutorial: praise follows the player's dart; the guide's demo waits for "next".
+      if (_tutTry) {
+        _tutTry = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
     if (turnDone) {
       guideSpeak(say.key);
       _holdTimer = Timer(Duration(milliseconds: _g.sumMs), () {
@@ -186,13 +272,18 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
     return ((p.dx + w.dx).round(), (p.dy + w.dy).round());
   }
 
+  /// The crosshair's sway: none in the tutorial, steadier (÷ aim_scale) for a helped seat (8.4).
   Offset get _wobble {
+    if (_tut != null) return Offset.zero;
     final t = _frame.value * 2 * math.pi * _g.wobbleHz;
-    return Offset(_g.playerWobble * math.sin(t), _g.playerWobble * math.sin(t * 1.37 + 1.1));
+    final w = _g.playerWobble / _aimScale(phys(_st.turn));
+    return Offset(w * math.sin(t), w * math.sin(t * 1.37 + 1.1));
   }
 
   void _onTable(SeatPointer p, _Board b) {
-    if (!playing || _busy || isGuide(p.seat)) return;
+    final tut = _tut;
+    if (tut != null && (!tut.waitsForPlayer || p.seat != Seat.a || _tutTry)) return;
+    if (!playing || _busy || (tut == null && isGuide(p.seat))) return;
     final at = b.court(p.local);
     switch (p.phase) {
       case PointerPhase.down:
@@ -208,6 +299,17 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
           return;
         }
         final (x, y) = _aimPoint(b);
+        if (tut != null) {
+          final prev = _st;
+          final a = SipkyV2Action(Seat.a, x, y);
+          if (tut.tryMove(a)) {
+            _tutTry = true;
+            _throwTutorial(prev, a, tut);
+          } else {
+            setState(() => _aim = null);
+          }
+          return;
+        }
         _apply(SipkyV2Action(_st.turn, x, y));
       case PointerPhase.cancel:
         if (_aim?.pointer == p.pointer) setState(() => _aim = null);
@@ -276,6 +378,20 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !_tutTry && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final say = _say == null ? null : tr(_loc, _say!.key, _say!.args);
@@ -296,7 +412,7 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
           size: _t.buttonDp * 0.62,
           team: rulesSeat == Seat.a ? 0 : 1,
         ),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

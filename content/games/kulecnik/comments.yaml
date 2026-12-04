@@ -1,0 +1,6 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key kulecnik_comment_<label>_<n>.
+scored: 3
+missed.foul: 2
+missed: 1
+nearWin: 2

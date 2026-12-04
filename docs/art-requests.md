@@ -86,10 +86,20 @@ dzungle, ocean, vesmir, dino, hrad, cukrarna, led, zahrada, hrackarna. Týmy a m
 
 ### 5. Hlasy cs a en
 
-Asi 900 vět na jazyk (texty dodá kódovací session v `i18n/`), jméno souboru = klíč. Model podle licence.
-Dodávka `delivery/voice/<lang>/<key>.ogg` se `SOURCES.yaml` (klíč `./`); kontrola a balení
-`naproti art qa|pack --voice cs`. Které klíče mluví průvodce, vypíše report jako chybějící věty (`specs/art-delivery.md`, Zvuk).
-Nejdřív věty tutoriálu Oveček (`ovecky_t1–t4`, `tutorialDone`) a nápovědy (`hintCapture … hintGeneric`), Sovou.
+Seznam vět: `docs/voice/lines-cs.tsv` a `docs/voice/lines-en.tsv` (sloupce `key`, `guide`, `text`; generuje
+`naproti gen`, takže je vždy aktuální). 832 vět na jazyk: Sova 230, Bobr 197, Lišák 155, Zajíc 127, Veverka 113,
+společné 10 (nápovědy, `tutorialDone`, reakce; čte se neutrálním hlasem). Jméno souboru = klíč.
+Dodávka `delivery/voice/<lang>/<key>.ogg` se `SOURCES.yaml` (klíč `./`), model podle licence (komerční užití,
+u CC BY jméno autora do Titulků). Kontrola a balení `naproti art qa|pack --voice cs`; chybějící věty report
+vypíše jako varování (průvodce pak jen ukáže bublinu a žvatlá).
+
+Pořadí:
+1. Tutoriály všech her (`<id>_t<n>`) a společné věty, hlasem průvodce podle sloupce `guide`.
+2. Zásoby průvodců (`guide_<průvodce>_…`).
+3. Věty her (`<id>_comment_…`).
+
+Každý průvodce má jeden stálý hlas v obou jazycích: Sova klidná a vlídná, Lišák hravý a šibalský,
+Zajíc rychlý a nadšený, Bobr pomalý a dobrácký, Veverka čilá a zvědavá.
 
 ### 6. Žvatlání
 

@@ -1,0 +1,18 @@
+# Pexeso tutorial (NAPROTI_PLAN 8.1, specs/games/pexeso.md "Průvodce"). A small 4 × 2 table: positions 0–7 by rows
+# from seat B's side. setup: cols, rows, cards (picture per position), taken ('' | a | b), open, seen, turn (a|b);
+# demo: by, card; expect: by, card, pair (true = the second flip finds the pair). `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: pexeso_t1                # Turn two cards. Two the same are a pair, and it is yours.
+    setup: {cols: 4, rows: 2, cards: [0, 1, 2, 3, 2, 0, 3, 1], open: [4], seen: [4], turn: a}
+    demo: {by: a, card: 2}
+  - say: pexeso_t2                # Different pictures turn back and the other one plays. Remember them!
+    setup: {cols: 4, rows: 2, cards: [0, 1, 2, 3, 2, 0, 3, 1], taken: ['', '', a, '', a, '', '', ''], open: [1], seen: [4, 2, 1], turn: a}
+    demo: {by: a, card: 3}
+  - say: pexeso_t3                # Where is the other one? You saw it a moment ago.
+    setup: {cols: 4, rows: 2, cards: [0, 1, 2, 3, 2, 0, 3, 1], taken: ['', '', a, '', a, '', '', ''], open: [7], seen: [4, 2, 1, 3, 7], turn: a}
+    expect: {by: a, pair: true}
+    highlight: legal
+  - say: pexeso_t4                # A pair means you play again. Turn another card.
+    expect: {by: a}
+    highlight: legal

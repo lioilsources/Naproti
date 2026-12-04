@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -11,6 +12,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'helpers.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 /// Halma at the table (specs/games/halma.md): grid board on the seesaw, both teams as pawns, jump chains.
 class HalmaGame extends StatefulWidget {
@@ -108,7 +110,57 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
     _hint = null;
     _undoAsk = null;
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['halma']!, HalmaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<HalmaState, HalmaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _selected = -1;
+      _last = const [];
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   /// Neighbouring pieces of one team chat after a quiet spell (7.3 idle).
@@ -140,7 +192,7 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted) return;
+    if (!mounted || _tut != null) return;
     if (finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const HalmaAction.timeout());
@@ -156,15 +208,26 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
 
   void _apply(HalmaAction a) {
     final prev = _st;
-    if (a.by != null) _history.add(prev);
-    _st = _rules.apply(_st, a);
-    widget.onState?.call(_st);
-    _selected = -1;
-    _hint = null;
+    final next = _rules.apply(_st, a);
     if (a.by == null) {
+      _st = next;
+      widget.onState?.call(_st);
+      _selected = -1;
+      _hint = null;
       afterMove();
       return;
     }
+    _history.add(prev);
+    shellEvents(_rules.events(prev, a, next));
+    _show(prev, a, next, then: afterMove);
+  }
+
+  /// Shows [a] from [prev] to [next]: the piece hops along its path, then [then] (the game flow, or the tutorial).
+  void _show(HalmaState prev, HalmaAction a, HalmaState next, {required VoidCallback then}) {
+    _st = next;
+    widget.onState?.call(_st);
+    _selected = -1;
+    _hint = null;
     final path = HalmaRules.path(prev, a.from, a.to);
     setState(() {
       _last = path;
@@ -172,21 +235,22 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
     });
     _cues.move(a.from, a.to);
     _s.sound.play('place');
-    _cues.apply(
-      _director.react(_rules.events(prev, a, _st), _frame.value, (e) {
-        final seat = e.seat ?? a.by!;
-        return {
-          'actor': seat == a.by ? [a.to] : const [],
-          'team_of_actor': _st.piecesOf(seat),
-          'team_of_victim': _st.piecesOf(seat.other),
-        };
-      }),
-      _frame.value,
-    );
+    final d = _director.react(_rules.events(prev, a, _st), _frame.value, (e) {
+      final seat = e.seat ?? a.by!;
+      return {
+        'actor': seat == a.by ? [a.to] : const [],
+        'team_of_actor': _st.piecesOf(seat),
+        'team_of_victim': _st.piecesOf(seat.other),
+      };
+    });
+    _cues.apply(d, _frame.value);
+    // The Director's guide line goes under the comment gap (8.3).
+    final line = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+    if (line != null && _tut == null) guideCommentLine(line);
     Future.delayed(Duration(milliseconds: _g.hopMs * (path.length - 1) + 60), () {
       if (!mounted) return;
       setState(() => _anim = null);
-      afterMove();
+      then();
     });
   }
 
@@ -202,6 +266,26 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
     final targets = _targets;
     final sq = view.cellAt(p.local, targets: targets, snapCells: _t.snapCells);
     if (sq < 0) return;
+    final tut = _tut;
+    if (tut != null && targets.contains(sq)) {
+      final before = _st;
+      final a = HalmaAction(_st.turn, _selected, sq);
+      if (tut.tryMove(a)) {
+        _show(
+          before,
+          a,
+          tut.state,
+          then: () => Future.delayed(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null),
+        );
+      } else {
+        // A wrong try changes nothing: the piece only shakes its head (8.1).
+        setState(() {
+          _cues.apply(Direction(cues: [Cue(_selected, clip: 'sad')]), _frame.value);
+          _selected = -1;
+        });
+      }
+      return;
+    }
     if (targets.contains(sq)) {
       _apply(HalmaAction(_st.turn, _selected, sq));
       return;
@@ -224,7 +308,7 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
   /// Takes back moves until it is [p]'s turn again (one ply in naproti, two in solo).
   void _undo(Seat p, {bool confirmed = false}) {
     if (_history.isEmpty || _anim != null) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(p) && !confirmed) {
       setState(() => _undoAsk = p);
       return;
     }
@@ -273,7 +357,9 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -370,6 +456,20 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final notice = _hint != null && _hint!.seat == p ? _hint!.text : (toMove ? tr(locale, MessageKey.yourTurn) : null);
@@ -384,9 +484,9 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
-        onUndo: phase == TablePhase.play && _history.isNotEmpty && _undoAsk == null && !isGuide(p)
+        onUndo: phase == TablePhase.play && _tut == null && _history.isNotEmpty && _undoAsk == null && !isGuide(p)
             ? () => _undo(p)
             : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,

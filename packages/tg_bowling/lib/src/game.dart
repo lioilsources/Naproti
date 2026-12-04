@@ -2,16 +2,18 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'lane.dart';
 
-/// Kuželky at the table (specs/games/bowling.md v2): the lane turns to the seat to move, which rolls by
+/// Kuželky at the table (specs/games/bowling.md v3): the lane turns to the seat to move, which rolls by
 /// swiping from its own end towards the pins; the roll plays back from the integer simulation.
 class BowlingGame extends StatefulWidget {
   const BowlingGame({super.key, required this.setup, required this.onExit, this.onState});
@@ -67,9 +69,19 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    // In solo the guide sits at physical B; people roll with `human_level` scatter, the guide too (fair lane).
-    _st = _rules.start(BowlingV2Config.fromJson(bowlingConfigJson(_g)), roundSeed);
     resetShell(first: first);
+    // In solo the guide sits at physical B; people roll with `human_level` scatter, the guide too (fair lane).
+    // Fér hra (8.4): the helped seat rolls a bigger ball (× target_scale), a wider path through the pins.
+    _st = _rules.start(
+      BowlingV2Config.fromJson(
+        bowlingConfigJson(
+          _g,
+          ballRA: (_g.ballR * _targetScale(phys(Seat.a))).round(),
+          ballRB: (_g.ballR * _targetScale(phys(Seat.b))).round(),
+        ),
+      ),
+      roundSeed,
+    );
     _playback.cancel();
     _settle?.cancel();
     _anim = null;
@@ -79,7 +91,67 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
     _drag = null;
     _dragRoll = null;
     _court.value = _courtFor(phys(Seat.a));
+    _tutTry = false;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules without scatter, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['bowling']!, BowlingTutorial(_rules, bowlingTutorialConfig(_g)), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _court.value = 0;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, `handicap.sport`): aim line length and ball size of a physical seat.
+  double _aimScale(Seat p) => _s.tuning.handicap.sport.aimScale[handicapEdge(p)];
+  double _targetScale(Seat p) => _s.tuning.handicap.sport.targetScale[handicapEdge(p)];
+
+  TutorialRun<BowlingV2State, BowlingV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// True while the player's tutorial roll plays (the next step follows when it settles).
+  bool _tutTry = false;
+
+  /// Plays the guide's demo roll of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final a = tut.playDemo();
+      _roll(a, next: tut.state);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+      _dragRoll = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _playback.cancel();
+    _settle?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -117,13 +189,15 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
     }, also: [_court.animateTo(_courtFor(mover)).orCancel.catchError((_) {})]);
   }
 
-  void _roll(BowlingV2Action a) {
+  /// Plays roll [a] from the current state; [next] is the state after it when already applied (tutorial).
+  void _roll(BowlingV2Action a, {BowlingV2State? next}) {
     final lane = _laneOf(_size);
     final frames = lane.playback(_rules.trace(_st, a, 1));
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    _st = next ?? _rules.apply(prev, a);
     widget.onState?.call(_st);
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     final c = _st.config.of(a.by!);
     final gutter = frames.isNotEmpty && !frames.last[0].on && frames.last[0].y < c.deckY0;
     var hit = false;
@@ -165,12 +239,22 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
         _anim = null;
         _roller = null;
       });
+      if (_tut != null) {
+        // The tutorial: praise follows the player's roll; the guide's demo waits for "next".
+        if (_tutTry) {
+          _tutTry = false;
+          _tutorialNext();
+        }
+        return;
+      }
       afterMove();
     });
   }
 
   void _onTable(SeatPointer p, _Lane lane) {
-    if (_physToMove != p.seat || _busy || isGuide(p.seat) || !playing) return;
+    final tut = _tut;
+    if (tut != null && (!tut.waitsForPlayer || p.seat != Seat.a)) return;
+    if (_physToMove != p.seat || _busy || (tut == null && isGuide(p.seat)) || !playing) return;
     final q = lane.court(p.local);
     final d = _drag;
     switch (p.phase) {
@@ -189,7 +273,16 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
           _drag = null;
           _dragRoll = null;
         });
-        if (r != null) _roll(BowlingV2Action.roll(_st.turn, r.x, r.aim, r.power));
+        if (r == null) return;
+        // A helped seat's bigger ball keeps clear of the gutter edge (the rules' limits are per seat).
+        final c = _st.config.of(_st.turn);
+        final a = BowlingV2Action.roll(_st.turn, r.x.clamp(c.ballR, c.laneW - c.ballR), r.aim, r.power);
+        if (tut == null) {
+          _roll(a);
+        } else if (tut.tryMove(a)) {
+          _tutTry = true;
+          _roll(a, next: tut.state);
+        }
       case PointerPhase.cancel:
         if (d?.pointer == p.pointer) {
           setState(() {
@@ -274,6 +367,20 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !_busy && !_tutTry && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final lane = _st.lane(rulesSeat);
     final toMove = phase == TablePhase.play && _physToMove == p;
@@ -291,7 +398,7 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
         notice: notice,
         guide: isGuide(p),
         hand: _Sheet(rolls: lane.rolls, frames: _st.config.frames, current: lane.over ? 0 : lane.frame),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !_busy ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

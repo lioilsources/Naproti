@@ -39,12 +39,25 @@ class _FieldPainter extends CustomPainter {
     }
     final shown = g._shown ?? (jack: g._st.jack, balls: g._st.balls);
     _lines(canvas, view);
-    final point = g._shown == null || g._roundEnd != null ? pointBalls(shown.balls, shown.jack) : const <int>[];
+    final point = g._shown == null || g._roundEnd != null ? pointBalls(g._st.config, shown.balls, shown.jack) : const <int>[];
     for (var i = 0; i < shown.balls.length; i++) {
       final b = shown.balls[i];
       _ball(canvas, view.p(b.x, b.y), view.k * c.ballR, b.by, point.contains(i));
     }
     final j = view.p(shown.jack.x, shown.jack.y);
+    // Fér hra (8.4): a seat with a bigger jack zone sees a halo in its team colour.
+    for (final (seat, color) in [(Seat.a, Tokens.colorTeamADark), (Seat.b, Tokens.colorTeamBDark)]) {
+      final t = g._st.config.targetOf(seat);
+      if (t <= 1000) continue;
+      canvas.drawCircle(
+        j,
+        view.k * c.jackR * t / 1000,
+        Paint()
+          ..color = Color(color)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(1.5, view.k * c.jackR * 0.2),
+      );
+    }
     canvas.drawCircle(j, view.k * c.jackR * 1.15, Paint()..color = const Color(Tokens.colorPetanqueJackEdge));
     canvas.drawCircle(j, view.k * c.jackR, Paint()..color = const Color(Tokens.colorPetanqueJack));
     canvas.restore();
@@ -76,7 +89,7 @@ class _FieldPainter extends CustomPainter {
     final d = g._drag;
     final angle = d == null ? null : g._angleOf(d);
     if (d != null && d.power > 0 && angle != null) {
-      final end = _dir(seat, angle) * (c.guideLen * (0.3 + 0.7 * d.power / 100));
+      final end = _dir(seat, angle) * (c.guideLen * (0.3 + 0.7 * d.power / 100) * g._aimScale(seat));
       canvas.drawLine(
         from,
         view.p(st.x + end.dx, st.y + end.dy),
@@ -89,7 +102,7 @@ class _FieldPainter extends CustomPainter {
     }
     final h = g._hint;
     if (h != null) {
-      final end = _dir(seat, h.angle) * c.guideLen.toDouble();
+      final end = _dir(seat, h.angle) * (c.guideLen * g._aimScale(seat));
       canvas.drawLine(
         from,
         view.p(st.x + end.dx, st.y + end.dy),

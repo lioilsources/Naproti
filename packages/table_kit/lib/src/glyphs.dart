@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// Icons drawn by code, so the table needs no reading and no icon font (NAPROTI_PLAN 1).
-enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no, peek }
+enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no, peek, fair, talk }
 
 class GlyphPainter extends CustomPainter {
   const GlyphPainter(this.glyph, this.color);
@@ -80,6 +80,21 @@ class GlyphPainter extends CustomPainter {
           stroke,
         );
         canvas.drawCircle(p(.5, .5), .13 * s, fill);
+      case Glyph.fair:
+        // Scales: "Fér hra" (8.4).
+        canvas.drawLine(p(.5, .15), p(.5, .82), stroke);
+        canvas.drawLine(p(.3, .82), p(.7, .82), stroke);
+        canvas.drawLine(p(.15, .3), p(.85, .3), stroke);
+        for (final x in [.22, .78]) {
+          canvas.drawArc(Rect.fromCenter(center: p(x, .5), width: .3 * s, height: .26 * s), 0, math.pi, true, fill);
+        }
+      case Glyph.talk:
+        // A speech bubble: the guide's comments (8.3).
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTRB(.15 * s, .2 * s, .85 * s, .66 * s), Radius.circular(s * .14)),
+          fill,
+        );
+        canvas.drawPath(Path()..addPolygon([p(.3, .6), p(.5, .62), p(.26, .84)], true), fill);
     }
   }
 

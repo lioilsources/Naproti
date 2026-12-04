@@ -1,6 +1,6 @@
 import 'package:table_api/table_api.dart';
 
-/// Mankala (Kalah 2×6), specs/games/mankala.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Mankala (Kalah 2×6), specs/games/mankala.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 /// Pits 0–5 are A's (left to right), 6 A's store, 7–12 B's (right to left from A), 13 B's store.
 const mankalaCells = 14;
@@ -19,6 +19,8 @@ class MankalaConfig {
     this.aiErrorPct = const [35, 20, 10, 4, 0],
     this.aiNodes = 20000,
     this.starMargin = 10,
+    this.fewerA = 0,
+    this.fewerB = 0,
   });
 
   factory MankalaConfig.fromJson(Map<String, Object?> j) => MankalaConfig(
@@ -27,11 +29,21 @@ class MankalaConfig {
     aiErrorPct: (j['aiErrorPct'] as List?)?.cast<int>() ?? const [35, 20, 10, 4, 0],
     aiNodes: j['aiNodes'] as int? ?? 20000,
     starMargin: j['starMargin'] as int? ?? 10,
+    fewerA: j['fewerA'] as int? ?? 0,
+    fewerB: j['fewerB'] as int? ?? 0,
   );
 
   final int stones;
   final List<int> aiDepth, aiErrorPct;
   final int aiNodes, starMargin;
+
+  /// Fér hra (spec v2): stones fewer in each pit of seat A or B at the start; a pit keeps at least one.
+  final int fewerA, fewerB;
+
+  int stonesOf(Seat seat) {
+    final n = stones - (seat == Seat.a ? fewerA : fewerB);
+    return n < 1 ? 1 : n;
+  }
 
   Map<String, Object?> toJson() => {
     'stones': stones,
@@ -39,6 +51,8 @@ class MankalaConfig {
     'aiErrorPct': aiErrorPct,
     'aiNodes': aiNodes,
     'starMargin': starMargin,
+    if (fewerA != 0) 'fewerA': fewerA,
+    if (fewerB != 0) 'fewerB': fewerB,
   };
 }
 
@@ -177,7 +191,7 @@ class MankalaRules extends TableRules<MankalaState, MankalaAction, MankalaResult
   @override
   String get id => 'mankala';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -186,7 +200,7 @@ class MankalaRules extends TableRules<MankalaState, MankalaAction, MankalaResult
     final c = MankalaConfig.fromJson(config);
     return MankalaState(
       config: c,
-      pits: [for (var i = 0; i < mankalaCells; i++) i == storeA || i == storeB ? 0 : c.stones],
+      pits: [for (var i = 0; i < mankalaCells; i++) i == storeA || i == storeB ? 0 : c.stonesOf(ownerOf(i)!)],
       turn: Seat.a,
       plies: 0,
       over: false,

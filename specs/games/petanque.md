@@ -1,6 +1,6 @@
 # Pétanque
 
-**version: 1** · engine `flick` · tahy `turns` (TF) · vektory `vectors/petanque.json` · fyzika `specs/games/fyzika.gtt.md` v1
+**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/petanque.json` · fyzika `specs/games/fyzika.gtt.md` v1
 (`packages/mg_physics`, celá čísla, pevný krok)
 
 Nová hra (NAPROTI_PLAN 5.2 č. 42, M4-S14). Pravidla jsou vlastní, nad převzatou fyzikou `mg_physics`; z GTT `koulena`
@@ -28,7 +28,7 @@ výšku), `ballR`, `ballM`, `jackR`, `jackM` (poloměr a hmotnost koule a prasá
 vlastní hrany), `jackJitter`, `maxSpeed` (u za krok při síle 100), `dec` (tření za krok), `eBall`, `eWall`
 (odrazivost ‰), `maxSteps`, `angleMax`, `ballsPerSide` (3), `target` (5), `maxRounds` (7), AI `aiBudget`,
 `aiAngleStep`, `aiPowerStep`, `aiAngleScatter`, `aiPowerScatter`, hvězdy `starOpp`, vzorek `sampleAngles`,
-`samplePowers`.
+`samplePowers`, Fér hra `targetScale: {a, b}` (promile, default 1000 pro obě; chybí-li klíč, platí 1000).
 
 Jen pro UI: `steps_per_frame`, `time_cap_s`, `round_pause_ms` (dohrané kolo zůstane ležet), `drag_full_share`
 (tah přes tento podíl výšky stolu = síla 100), `drag_min_dp`, `guide_len` (délka mířicí čáry). Telefon i tablet
@@ -67,10 +67,13 @@ v tomto pořadí. O legalitě rozhoduje `isLegal`: hra běží, `by` je na tahu,
    s `eWall`, srážky těles s `eBall` a hmotnostmi, tření `dec` pro všechna tělesa, bez záchytu, nejvýš `maxSteps`
    kroků. Prasátko se při zásahu hýbe (je lehčí), koule se navzájem vyrážejí.
 3. **Kdo dál** (kolo běží): když jedné straně došly koule, hází druhá. Jinak „bod drží“ strana, jejíž nejbližší
-   koule je k prasátku ostře blíž (čtverec vzdálenosti středů, celá čísla); hází ta druhá. Při shodě hází soupeř
+   koule je k prasátku ostře blíž podle **bodové vzdálenosti**; hází ta druhá. Bodová vzdálenost koule sedadla S je
+   `d² · t(soupeř S)²` (`d²` čtverec vzdálenosti středů, `t` = `targetScale` sedadla, celá čísla): to je `d²/t(S)²`
+   vynásobené `t(a)² · t(b)²`, takže sedadlo s větším `t` má „větší prasátko“. Při `t(a) = t(b)` stejné pořadí
+   a shody jako čtverec vzdálenosti. Při shodě hází soupeř
    toho, kdo právě házel.
 4. **Konec kola** po `2 · ballsPerSide` koulích: bod drží-li strana S, dostane bod za každou svou kouli ostře bližší
-   než nejbližší koule soupeře; při shodě nikdo. `lastRound` = toto kolo.
+   (bodová vzdálenost) než nejbližší koule soupeře; při shodě nikdo. `lastRound` = toto kolo.
 5. Když má někdo `≥ target` bodů nebo to bylo kolo `maxRounds`, hra končí a koule zůstanou ležet. Jinak nové kolo:
    prasátko z `rng` jako v bodě 1, `balls = []`, `round + 1`, začíná vítěz kola (`starter = turn`), po kole bez
    bodů soupeř minulého `starter`.
@@ -133,4 +136,21 @@ Bez slotů světa (L0): písek, mantinel, prasátko kreslí kód v barvách `col
 
 Bobr (kategorie flick) v sólu hraje B. Nápověda: `aiAction(stav, sedadlo, hint_level)` se proudem
 `seatAiPrng(seed ^ throws, sedadlo)`, zobrazí se jako zlatá mířicí čára na 3 s. `explain`: výhra nebo držený bod
-po hodu = `score`, jinak `generic`. Tutoriál zatím není. Handicap (M5, 8.4 flick): delší mířicí čára pro slabšího.
+po hodu = `score`, jinak `generic`. AI počítá se skutečnými vzdálenostmi (`targetScale` nezná, jen ho vidí v tom,
+kdo drží bod).
+
+**Tutoriál** (`content/games/petanque/tutorial.yaml`, 8.1, 4 kroky, prasátko ve středu): 1) Bobr hodí kouli
+k prasátku, 2) „zkus to“ (jakýkoli hod A), 3) koule A u prasátka, Bobr za B hodí blíž, 4) B je blíž, hráč musí
+hodit tak, aby bod držel A (`expect: {by: a, point: true}`). Adaptér `PetanqueTutorial`: `setup {jack, a, b, turn}`,
+`demo {by, angle, power}`; `legal` je vzorek, ale obsahuje každý hod, který povolí `isLegal` (hod dítěte je spojitý).
+
+**Komentáře** (8.3): `content/games/petanque/comments.yaml` – `moved.point`, `missed`, `scored.round`, `nearWin`,
+`won`; hra posílá `shellEvents(events)` po každém hodu.
+
+**Fér hra** (8.4, flick): zvýhodněné sedadlo (`e = handicapEdge`) má mířicí čáru × `handicap.flick.aim_scale[e]`
+(tah i nápověda) a prasátko pro své koule × `handicap.flick.target_scale[e]` (`targetScale` v promile). Na hřišti
+má prasátko kroužek v tmavé barvě týmu zvýhodněného.
+
+## Změny
+
+- 2: Fér hra – `targetScale` a bodová vzdálenost (Průběh 3, 4); tutoriál, komentáře.

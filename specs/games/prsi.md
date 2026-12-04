@@ -108,4 +108,14 @@ A `seed XOR 0x9E3779B9`. Nápověda: úroveň `ai.hint_level` (5) s čerstvým p
 
 ## Průvodce
 
-Nápověda: `threat` (sedma, eso), `score` (poslední karta), jinak `generic`. Tutoriál zatím není.
+Lišák (karty). Nápověda: `threat` (sedma, eso), `score` (poslední karta), jinak `generic`.
+
+- **Tutoriál (8.1)** `content/games/prsi/tutorial.yaml`, `PrsiTutorial`: pozice staví adaptér přes `PrsiTable` (stav
+  `PrsiState` z kroku: `a, b, pile, deck, suit, sevens, ace, turn`), převzatá pravidla (`rules.dart`) se nemění. Kroky:
+  kukátko (podrž prst na kartách), průvodce přizná barvu, hráč zahraje kartu, která pasuje; sedma, hráč bez sedmy
+  líže; svršek jde na všechno a hráč vybere barvu. Během tutoriálu není rozlosování, hodiny, AI ani komentáře; zástěra B ukazuje průvodce (`GuideSay`), špatný pokus nic nezmění, krok s `highlight: legal` rozsvítí tahy, které krok čeká.
+- **Komentáře (8.3)** `comments.yaml`: `moved.seven`, `moved.ace`, `moved.queen`, `missed.sevens`, `nearWin`, `scored`.
+  Hra volá `shellEvents(events)` po každém kroku pravidel.
+- **Fér hra (8.4, `handicap.cards`)**: zvýhodněnému na tahu (`e ≥ highlight_from`) se v ruce jemně rozsvítí karty, které
+  smí zahrát (`legalActions`), průhlednost `highlight_alpha[e]`, barva `color.board.highlight`. Vidí je jen při kukání
+  (kreslí se v `paintFace`). Jen UI; verze a vektory beze změny.

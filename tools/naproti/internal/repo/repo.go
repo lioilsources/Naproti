@@ -30,6 +30,7 @@ const (
 	Tuning     = "content/tuning.yaml"
 	Catalog    = "content/games/catalog.yaml"
 	Reactions  = "content/reactions.yaml"
+	Guides     = "content/guides.yaml"
 	I18n       = "i18n"
 	Tokens     = "design/tokens.json"
 	Schema     = "schema"

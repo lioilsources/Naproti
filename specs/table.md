@@ -1,6 +1,7 @@
 # Stůl a pohled hráče
 
-**version: 2** · plán: NAPROTI_PLAN kap. 4 · kód `packages/table_kit` · čísla `content/tuning.yaml` → `table`
+**version: 3** · plán: NAPROTI_PLAN kap. 4, 8.4 · kód `packages/table_kit` · čísla `content/tuning.yaml` → `table`,
+`handicap` · průvodci a komentáře `specs/guides.md`
 
 ## 4.1 Rozložení (`TableLayout`)
 
@@ -46,6 +47,7 @@ otočenou (`flip`), aby pravidla mohla dál začínat sedadlem A. Odveta prohod�
   (`null`) během pauzy, rozlosování, přehoupnutí, animace tahu a tahu průvodce.
 - Simultánní a realtime (`HalfTouch`): prst patří sedadlu, v jehož polovině začal, a za půlku se ořízne.
 - Vrácení tahu: tlačítko v zástěře, soupeř potvrdí ve své (`table.undo.confirm`). V sólu se vrací až k tahu člověka.
+  Hra se ptá `undoNeedsConfirm(physSeat)` (Fér hra: zvýhodněné sedadlo vrací bez potvrzení).
 
 ## 4.4 Skrytá informace
 
@@ -89,6 +91,41 @@ otočené B zrcadlí dotyk, ruka průvodce v sólu se neodkryje, ťuknutí běhe
 
 `naproti` (default), `solo` (B je průvodce s AI, nic se neotáčí), `loutky` (ladicí).
 
+V sólu má zástěra průvodce (`ApronData.guide`) místo avataru týmu portrét průvodce hry (`GuideScope`, specs/guides.md).
+
+## 4.9 Fér hra (`TableSetup.handicap`, NAPROTI_PLAN 8.4)
+
+Nastavení pro každé **fyzické** sedadlo, stupně 0–3 (`Handicap(a: …, b: …)`, default `Handicap.none`); čím vyšší,
+tím víc sedadlu pomáhá. Počítá se jen rozdíl: `handicapEdge(physSeat)` = stupeň sedadla minus stupeň soupeře, nejméně 0.
+Seznamy v `tuning.yaml` → `handicap.<druh>` mají 4 položky a indexují se tímto rozdílem. Hra počítá s fyzickým
+sedadlem (`phys`, `rulesOf` z `TableShell`); pravidla o handicapu nevědí, dostanou jen jiný `config` nebo jiný vstup.
+
+Druh hry: `handicapKindOf(gameId)` nebo `TableShell.handicapKind`. Realtime hry (`turns: R`) jsou `realtime`;
+`arcade`, `puzzle` a simultánní karetní hry (`turns: S`) jsou `postreh`; ostatní podle enginu.
+
+**Obecně dělá `TableShell` sám** (všechny hry s nápovědou nebo vrácením tahu):
+
+| Stupeň rozdílu | Co | Odkud |
+|---|---|---|
+| ≥ `handicap.unlimited_hints_from` (1) | nápovědy bez omezení: `takeHint`/`spendHint` neubírá, `hintBadge(p)` vrací null (bez čísla) | shell |
+| ≥ `handicap.free_undo_from` (1) | vrácení tahu bez potvrzení: `undoNeedsConfirm(p)` je false | shell |
+
+**Každý druh dělá hra sama** (M5-S4…S6), vždy pro sedadlo s rozdílem `e = handicapEdge(p) > 0`:
+
+| Druh | Hra udělá | Čte |
+|---|---|---|
+| `board` | od `e ≥ 2` vynechá na začátku `fewer_pieces[e]` kamenů soupeře, jen kde to pravidla dovolí (nový `config` klíč, vyšší `version` a vektory); jinak nic navíc | `handicap.board.fewer_pieces` |
+| `cards` | od `e ≥ highlight_from` jemně zvýrazní hratelné karty v ruce zvýhodněného (průhlednost `highlight_alpha[e]`, barva `color.board.highlight`) | `handicap.cards.*` |
+| `dice` | zvýhodněný má za kolo `extra_rolls[e]` hodů navíc (pravidla dostanou počet hodů v `config`) | `handicap.dice.extra_rolls` |
+| `flick` | mířicí čára zvýhodněného × `aim_scale[e]`, důlek, jamka nebo cíl × `target_scale[e]` (cíl jen pro jeho strely) | `handicap.flick.*` |
+| `sport` | totéž: čára × `aim_scale[e]`, branka, jamka nebo zóna × `target_scale[e]` | `handicap.sport.*` |
+| `realtime` | **silnější** sedadlo (soupeř zvýhodněného) má pálku × `paddle_scale[e]` a rychlost × `speed_scale[e]` (had: rychlost) | `handicap.realtime.*` |
+| `postreh` | **silnějšímu** se každá úloha ukáže o `delay_ms[e]` později (zvýhodněný ji vidí hned) | `handicap.postreh.delay_ms` |
+
+Výsledek partie se handicapem nemění; hvězdy v sólu se s handicapem nedávají (`stars` jen bez handicapu).
+
+Galerie: dva čipy „Fér hra" (váhy, šipka k sedadlu, 0–3 tečky), ťuknutí zvedne stupeň.
+
 ## 4.6 Zařízení (`TableDevice`)
 
 - Zámek na výšku (Flutter i nativní: `screenOrientation="portrait"`, `UISupportedInterfaceOrientations`).
@@ -130,3 +167,9 @@ náklon k A; matice = `toScreen`; 8×8 na 360 dp drží 36 dp; zástěra B otoč
 ## Změny
 
 - 2: kukátko `PeekHand` a `PeekCup` (4.4), čísla `table.peek`, barvy `color.peek`, `Glyph.peek`.
+- 3: **Průvodci** – `TableShell` zná hru (`TableSetup.game`, `gameId`) a jejího průvodce: `guideSpeak` mluví jeho hlasem,
+  `shellStack` dává `GuideScope` (portrét v `GuideSay` a v zástěře průvodce). `GuideSay` se přesunul z `guide_kit`
+  do `table_kit` (`guide_kit` je teď čistý a `table_kit` na něm stojí). **Komentáře** – `shellEvents(events)`,
+  `guideCommentLine(key)`, `tutorialActive`, bublina u hrany stolu; nastavení `TableSetup.comments`.
+  **Fér hra** (4.9) – `TableSetup.handicap`, `handicapEdge`, `handicapKind`, `hintBadge`, `spendHint`, `hasHint`,
+  `undoNeedsConfirm`; `Glyph.fair`, `Glyph.talk`.

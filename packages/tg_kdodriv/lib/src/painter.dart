@@ -9,7 +9,7 @@ import 'rules.dart';
 
 /// What the painter needs of one physical half.
 class KdodrivHalf {
-  const KdodrivHalf({required this.phys, required this.seat, this.hint});
+  const KdodrivHalf({required this.phys, required this.seat, this.hint, this.held = false});
 
   final Seat phys;
 
@@ -18,6 +18,9 @@ class KdodrivHalf {
 
   /// A lit hint: the pick to show.
   final int? hint;
+
+  /// The challenge is still held back from this half (fair play): it looks like `ready`.
+  final bool held;
 }
 
 /// Both halves of the table, each with its owner's copy of the challenge (spec "Naproti").
@@ -61,12 +64,13 @@ class KdodrivPainter extends CustomPainter {
     final s = state;
     if (s.done && s.outcome != 'early' && pick == s.answer) return Tokens.colorKdodrivRight;
     if (s.done && s.lastSeat == h.seat && s.outcome != 'win' && pick == s.lastPick) return Tokens.colorKdodrivWrong;
-    if (s.go && h.hint == pick) return Tokens.colorKdodrivHint;
+    if (s.go && !h.held && h.hint == pick) return Tokens.colorKdodrivHint;
     return null;
   }
 
   void _paintHalf(Canvas canvas, KdodrivHalf h) {
     final s = state, f = field;
+    final ready = s.ready || h.held;
     canvas.drawRect(f.half, _fill..color = const Color(Tokens.colorKdodrivGroundAlt));
     if (s.done && s.lastSeat == h.seat && s.outcome == 'early') {
       canvas.drawRect(
@@ -81,7 +85,7 @@ class KdodrivPainter extends CustomPainter {
       case 0:
         _paintWake(canvas, h);
       case 1:
-        if (s.ready) {
+        if (ready) {
           paintCover(canvas, f.targetBox);
         } else {
           paintTile(canvas, f.targetBox, fill: Tokens.colorKdodrivFrame);
@@ -89,7 +93,7 @@ class KdodrivPainter extends CustomPainter {
         }
         for (var i = 0; i < s.grid.length; i++) {
           final r = f.cellRect(i, s.grid.length);
-          if (s.ready) {
+          if (ready) {
             paintCover(canvas, r);
             continue;
           }
@@ -101,7 +105,7 @@ class KdodrivPainter extends CustomPainter {
           RRect.fromRectAndRadius(f.tray, Radius.circular(f.tray.shortestSide * 0.12)),
           _fill..color = const Color(Tokens.colorKdodrivTray),
         );
-        if (!s.ready) {
+        if (!ready) {
           for (final m in kdodrivMarbles(s.look, s.count, KdodrivField.marbleCols, KdodrivField.marbleRows)) {
             final g = f.marble(m);
             paintMarble(canvas, g.at, g.r);
@@ -116,13 +120,14 @@ class KdodrivPainter extends CustomPainter {
   void _paintWake(Canvas canvas, KdodrivHalf h) {
     final s = state;
     final won = s.done && s.outcome == 'win' && s.lastSeat == h.seat;
+    final ready = s.ready || h.held;
     final figure = FigureInstance(
       team: 0,
       role: Role.pawn,
       feet: field.figureFeet,
-      clip: s.ready ? 'sleep' : (s.go ? 'hop' : (won ? 'cheer' : 'wave')),
-      clipT: s.ready ? timeS : phaseS,
-      bubble: s.ready ? 'sleep' : (won ? 'star' : ''),
+      clip: ready ? 'sleep' : (s.go ? 'hop' : (won ? 'cheer' : 'wave')),
+      clipT: ready ? timeS : phaseS,
+      bubble: ready ? 'sleep' : (won ? 'star' : ''),
       bubbleT: phaseS,
     );
     if (won) {

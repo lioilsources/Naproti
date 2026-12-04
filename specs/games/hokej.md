@@ -1,12 +1,12 @@
 # Vzdušný hokej
 
-**version: 3** · engine `sport` · tahy `realtime` · vektory `vectors/hokej.json` (v3), `vectors/gtt/hokej.json` (v2 z GTT)
+**version: 4** · engine `sport` · tahy `realtime` · vektory `vectors/hokej.json` (v4), `vectors/gtt/hokej.json` (v2 z GTT)
 · fyzika `specs/games/fyzika.gtt.md` v1
 
 Převzatá pravidla GTT v2 (`specs/games/hokej.gtt.md`, `packages/tg_hokej/lib/src/rules.dart`) mají soupeře jako
 automat uvnitř tiku. Verze 3 (`packages/tg_hokej/lib/src/table_rules.dart`) z něj dělá dvě rovná sedadla podle
 NAPROTI_PLAN 6.3 bod 2: obě pálky řídí akce sedadel a automat GTT je `aiAction` (zdroj akcí), ne součást tiku.
-Fyzika tiku (kroky 1–9 GTT v2) se jinak nemění.
+Fyzika tiku (kroky 1–9 GTT v2) se jinak nemění. Verze 4 dává každému sedadlu vlastní poloměr pálky (Fér hra).
 
 ## Účel
 
@@ -17,7 +17,9 @@ vyhrál. Sólo proti Bobrovi. Partie 2–5 minut, věk 5+.
 
 `content/tuning.yaml` → `games.hokej` (převzato z GTT); ve vektoru stejná pole jako v2 (`level` se nepoužívá) a navíc
 `speedA`, `speedB`: nejvyšší rychlost pálky sedadla (u/tik). UI je plní: člověk `malletSpeed`, průvodce v sólu
-`aiSpeed[L-1]`; handicap (M5) zmenší rychlost silnějšího.
+`aiSpeed[L-1]`, obojí × `speed_scale` Fér hry. Od v4 volitelně `malletA`, `malletB`: poloměr pálky sedadla
+(default `malletR`). Platí pro náraz puku (krok 7); ořez cíle do poloviny (`clipHalf`) i automat GTT dál počítají
+s `malletR`.
 
 ## Stav
 
@@ -46,6 +48,7 @@ Jako v2 s těmito změnami:
 - Krok 3 (přehodnocení cíle automatem) odpadá; `aiClock` není.
 - Gól (krok 5): do branky B (`y > h`) → `goals.a += 1`, puk na `(w div 2, h div 2 + serveY)`; do branky A → `goals.b += 1`,
   puk na `(w div 2, h div 2 − serveY)`. Pálky a jejich cíle na výchozí místa, `pause = goalPause`.
+- Krok 7 (v4): dotyk pálky sedadla `s` je `puckR + mallet(s)` místo `puckR + malletR`.
 
 ## AI
 
@@ -75,4 +78,17 @@ Puk a pálka ze slotu `props` (9.2); pálky v barvě týmu. Bez nich kreslí kó
 
 ## Průvodce
 
-Bobr. Nápověda se v realtime nedává. Handicap (M5): silnější má menší a pomalejší pálku.
+Bobr. Nápověda se v realtime nedává.
+
+**Tutoriál** (`content/games/hokej/tutorial.yaml`, adaptér `HokejTutorial`): ukaž, zkus, pochval; mezi kroky hodiny
+stojí. Zamrzlý stůl nemá spojitý vstup, proto má adaptér pro každé sedadlo jen pár cílů pálky: `puck` (na puk),
+`goal` (před vlastní branku), `left`, `right`; tah je `move` na cíl a po něm `ticks` tiků z `setup`. Ťuknutí vybere
+nejbližší cíl, jen očekávaný se zahraje a UI pak tiky přehraje po jednom (stejný stav jako běh tutoriálu).
+1. Bobr strčí do puku a dá gól, 2. hráč ťukne na puk, 3. puk letí k brance: hráč postaví pálku před branku.
+
+**Komentáře** (`comments.yaml`): `scored`, `nearWin`, `won`, `draw`. Hra volá `shellEvents` po každém kroku, který
+událost dá (gól, konec).
+
+**Fér hra** (8.4, `realtime`): **silnější** sedadlo (soupeř zvýhodněného, `e = handicapEdge(zvýhodněný)`) má pálku
+`malletR × handicap.realtime.paddle_scale[e]` (config `malletA`/`malletB`) a rychlost × `speed_scale[e]`
+(`speedA`/`speedB`). Pálka se tak i kreslí.

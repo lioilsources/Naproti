@@ -1,6 +1,6 @@
 # Zavři krabičku
 
-**version: 1** · engine `dice` · tahy `turns` · vektory `vectors/krabicka.json`
+**version: 2** · engine `dice` · tahy `turns` · vektory `vectors/krabicka.json`
 
 ## Účel
 
@@ -17,8 +17,9 @@ a partie běží dál (nevyhrává hned), aby oba odehráli stejně kol. Ověře
 
 ## Config
 
-`content/tuning.yaml` → `games.krabicka`; ve vektoru `{tiles, dice, oneDie, rounds, aiErrorPct}`.
+`content/tuning.yaml` → `games.krabicka`; ve vektoru `{tiles, dice, oneDie, rounds, aiErrorPct, extraRolls}`.
 
+- `extraRolls` `[a, b]` (v2, default `[0, 0]`): náhradní hody za tah pro Fér hru, viz „Průběh“ a „Průvodce“.
 - `tiles`: počet destiček `n` (krabička má destičky 1…n), 6 až 12.
 - `dice`: stěny kostek, jedna nebo dvě kostky, každá d4–d12 (`[6, 6]` = 2×d6). Součet nejvýš 12.
 - `oneDie`: u dvou kostek smí hráč hodit jen první kostkou, když žádná otevřená destička není větší než její stěny.
@@ -31,9 +32,12 @@ a partie běží dál (nevyhrává hned), aby oba odehráli stejně kol. Ověře
 ## Stav
 
 ```
-{ open: [[…], […]], score: [a, b], banked: [a, b], shut: [a, b], turn, round, need, dice, plies, over, winner, rng }
+{ open: [[…], […]], score: [a, b], banked: [a, b], shut: [a, b], turn, round, need, dice, plies, over, winner, rng,
+  spare: [a, b] }
 ```
 
+- `spare` (v2): náhradní hody, které sedadlu v jeho tahu zbývají; start `extraRolls`, při předání tahu dostane sedadlo,
+  které teď hraje, zpět `extraRolls[sedadlo]`.
 - `open[i]`: otevřené (stojící) destičky krabičky sedadla A (`i = 0`) a B (`1`), vzestupně.
 - `score`: součet bodů za dohraná kola; `banked`: `score` po posledním celém kole (po tahu B). `shut`: kolikrát kdo
   zavřel krabičku.
@@ -55,7 +59,8 @@ a partie běží dál (nevyhrává hned), aby oba odehráli stejně kol. Ověře
 Start: `rng = Prng(seed).state`, obě krabičky plné, `turn = "a"`, `round = 1`, `need = 0`.
 
 Hod: `r = Prng(rng)`; pro kostky `i = 0…k−1` `face_i = 1 + r.nextInt(dice[i])`; `rng = r.state`, `dice = [face…]`,
-`součet = Σ face`. Existuje-li kombinace otevřených destiček se součtem, `need = součet`. Jinak **konec tahu**.
+`součet = Σ face`. Existuje-li kombinace otevřených destiček se součtem, `need = součet`. Jinak, má-li sedadlo
+`spare[s] > 0`, `spare[s] −= 1` a hází znovu (`need = 0`, tah trvá; v2). Jinak **konec tahu**.
 
 Sklopení: destičky zmizí z `open[s]`, `need = 0`. Je-li krabička prázdná (zavřená), `shut[s] += 1` a **konec tahu**.
 
@@ -90,7 +95,8 @@ Jediná legální akce proud AI nečerpá. Nápověda: úroveň `ai.hint_level`,
 Hod:
 
 1. `rolled` – sedadlo, `detail`: `high` při nejvyšším součtu kostek, `low` při samých jedničkách, jinak prázdný
-2. bez kombinace: `blocked` – sedadlo, `pieces` = zbylé otevřené destičky; pak konec tahu (níže)
+2. bez kombinace: `blocked` – sedadlo, `pieces` = zbylé otevřené destičky; pak konec tahu (níže). S náhradním hodem
+   (v2) `blocked` s `detail: again` a tah trvá.
 
 Sklopení:
 
@@ -118,5 +124,15 @@ kostek ze světa přes `Skin.die`). Figurky nejsou.
 
 ## Průvodce
 
-Zajíc (engine dice). V sólu hraje sedadlo B po `ai.think_ms`. Tutoriál zatím není. Důvody nápovědy: `score`
-(sklopení zavře krabičku), jinak `generic` s větou `krabickaHint`. Handicap (8.4, dice: hod navíc) přijde s M5.
+Zajíc (engine dice). V sólu hraje sedadlo B po `ai.think_ms`. Důvody nápovědy: `score` (sklopení zavře krabičku),
+jinak `generic` s větou `krabickaHint`.
+
+**Tutoriál** (`content/games/krabicka/tutorial.yaml`, adaptér `KrabickaTutorial`, vždy klasická krabička 1–9 a 2×d6):
+1. Zajíc hodí (pevný `rng` 1 dá 4 + 2), 2. hráč sklopí destičky se součtem 6, 3. krabička 1, 2, 3 a hod 6: sklop
+všechny (`all`), 4. ukázka: zbyla devítka, hod 1 + 1 nic nesklopí a tah končí. Volba varianty je v tutoriálu skrytá.
+
+**Komentáře** (`comments.yaml`): `scored.shut`, `blocked`, `blocked.again`, `nearWin`, `rolled.high`.
+
+**Fér hra** (8.4, `dice`): zvýhodněné sedadlo má za tah `handicap.dice.extra_rolls[e]` náhradních hodů (config
+`extraRolls`, stav `spare`): když hod nejde sklopit, hází znovu místo konce tahu. Zástěra ukáže „Nic nejde sklopit,
+ale máš hod navíc“ (`krabickaAgain`) po dobu `pass_ms`.

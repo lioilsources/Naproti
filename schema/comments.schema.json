@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "comments.schema.json",
+  "title": "Game comment lines",
+  "description": "content/games/<id>/comments.yaml (NAPROTI_PLAN 8.3, specs/guides.md): event label → number of lines.",
+  "type": "object",
+  "propertyNames": {"pattern": "^[a-zA-Z]+(\\.[a-z0-9]+)?$"},
+  "additionalProperties": {"type": "integer", "minimum": 1}
+}

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:dice_kit/dice_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -11,6 +12,7 @@ import 'package:table_kit/table_kit.dart';
 import 'board.dart';
 import 'painter.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 /// Závod šneků at the table (specs/games/sneci.md): six lanes across the seesaw; first each seat picks two snails
 /// by tapping their lanes, then each taps its own colour die and the rolled colour's snail crawls one field.
@@ -62,21 +64,90 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
     _start(first: true);
   }
 
-  Map<String, Object?> get _config => {'length': _g.length, 'head': _g.head};
+  Map<String, Object?> get _config => {
+    'length': _g.length,
+    'head': _g.head,
+    // Fair play (8.4): the helped seat rolls a face of another snail again, extra_rolls[edge] times.
+    'extraRolls': [for (final r in Seat.values) _s.tuning.handicap.dice.extraRolls[handicapEdge(phys(r))]],
+  };
 
   @override
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
     _cancelTimers();
-    _st = _rules.init(_config, roundSeed);
     resetShell(first: first);
+    _st = _rules.init(_config, roundSeed);
     _roll = null;
     _crawl = null;
     _wave = null;
     _hint = null;
     _shown.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['sneci']!, SneciTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<SneciState, SneciAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step || _busy) return;
+      final a = tut.playDemo();
+      _apply(a, to: tut.state);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null || !mounted) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _cancelTimers();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _roll = null;
+      _crawl = null;
+      _wave = null;
+      _shown.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's move: in the tutorial only the expected one plays (8.1), otherwise any legal one.
+  void _human(SneciAction a) {
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a);
+    } else if (tut.tryMove(a)) {
+      _apply(a, to: tut.state);
+      Future.delayed(Duration(milliseconds: _s.tuning.dice.rollMs + _g.stepMs + 900), _tutorialNext);
+    }
   }
 
   void _cancelTimers() {
@@ -101,7 +172,7 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted) return;
+    if (!mounted || _tut != null) return;
     if (finishIfOver(_st.over)) {
       final w = resignedWinner ?? (_st.winner == null ? null : phys(_st.winner!));
       if (w != null) _wins[w] = _wins[w]! + 1;
@@ -120,10 +191,12 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
 
   Duration _ms(double s) => Duration(milliseconds: (s * 1000).round());
 
-  void _apply(SneciAction a) {
+  /// Applies [a]; [to] is the state the tutorial already computed (8.1), shown the same way.
+  void _apply(SneciAction a, {SneciState? to}) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    _st = to ?? _rules.apply(prev, a);
     widget.onState?.call(_st);
+    if (to == null) shellEvents(_rules.events(prev, a, _st));
     _hint = null;
     final now = _frame.value;
     if (a.op == SneciOp.timeout) {
@@ -170,10 +243,10 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
     final seat = rulesOf(p.seat);
     if (_st.drafting) {
       final lane = board.laneAt(at);
-      if (lane != null && _st.owner[lane] == null) _apply(SneciAction.pick(seat, lane));
+      if (lane != null && _st.owner[lane] == null) _human(SneciAction.pick(seat, lane));
       return;
     }
-    if ((at - board.die(p.seat)).distance <= board.dieSide) _apply(SneciAction.roll(seat));
+    if ((at - board.die(p.seat)).distance <= board.dieSide) _human(SneciAction.roll(seat));
   }
 
   void _askHint(Seat p) {
@@ -219,7 +292,9 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, _projection(side)),
             ),
           );
@@ -277,6 +352,20 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final notice = _hint != null && _hint!.seat == p
@@ -292,7 +381,7 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

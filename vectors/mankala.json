@@ -1,7 +1,7 @@
 {
  "module": "mankala",
- "specVersion": 1,
- "$comment": "specs/games/mankala.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module mankala`.",
+ "specVersion": 2,
+ "$comment": "specs/games/mankala.md v2. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module mankala`.",
  "cases": [
   {
    "name": "extra-turn-capture-timeout",
@@ -1650,6 +1650,227 @@
     },
     "stars": 0,
     "plies": 10
+   }
+  },
+  {
+   "name": "fair-play-fewer-b",
+   "config": {
+    "stones": 4,
+    "aiDepth": [
+     1,
+     2,
+     4,
+     6,
+     8
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargin": 10,
+    "fewerB": 2
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "pit": 2
+     },
+     "state": {
+      "pits": [
+       4,
+       4,
+       0,
+       5,
+       5,
+       5,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       0
+      ],
+      "turn": "a",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        6
+       ],
+       "detail": "extra"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "pit": 5
+     },
+     "state": {
+      "pits": [
+       4,
+       4,
+       0,
+       5,
+       5,
+       0,
+       2,
+       3,
+       3,
+       3,
+       3,
+       2,
+       2,
+       0
+      ],
+      "turn": "b",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        6,
+        7,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "pit": 7
+     },
+     "state": {
+      "pits": [
+       4,
+       4,
+       0,
+       5,
+       5,
+       0,
+       2,
+       0,
+       4,
+       4,
+       4,
+       2,
+       2,
+       0
+      ],
+      "turn": "a",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "pits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       20,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       16
+      ],
+      "turn": "a",
+      "plies": 3,
+      "over": true,
+      "winner": "a",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 20,
+     "b": 16
+    },
+    "stars": 2,
+    "plies": 3
    }
   }
  ]

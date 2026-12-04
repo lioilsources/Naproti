@@ -126,6 +126,7 @@ class _ZajicGameState extends State<ZajicGame> with TickerProviderStateMixin, Ta
     if (_s.tutorial && !_tutorialSeen) {
       // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
       _tut = TutorialRun(tutorials['zajic']!, ZajicTutorial(_game.rules, config), _game.state);
+      tutorialActive = true;
       flip = false;
       phase = TablePhase.play;
       _tutorialStep();
@@ -160,6 +161,7 @@ class _ZajicGameState extends State<ZajicGame> with TickerProviderStateMixin, Ta
 
   void _endTutorial() => setState(() {
     _tut = null;
+    tutorialActive = false;
     _tutorialSeen = true;
     _start(first: true);
   });
@@ -230,6 +232,7 @@ class _ZajicGameState extends State<ZajicGame> with TickerProviderStateMixin, Ta
   void _play(ZajicAction a) {
     final before = _st.board;
     final events = _game.play(a);
+    shellEvents(events);
     widget.onState?.call(_st);
     _hint = null;
     _cues.move(a.from, a.to);
@@ -311,7 +314,7 @@ class _ZajicGameState extends State<ZajicGame> with TickerProviderStateMixin, Ta
 
   void _undo(Seat p, {bool confirmed = false}) {
     if (!_game.canUndo || _anim != null) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(p) && !confirmed) {
       setState(() => _undoAsk = p);
       return;
     }

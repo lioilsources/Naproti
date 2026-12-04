@@ -1,6 +1,6 @@
 # Mankala
 
-**version: 1** · engine `board` · tahy `turns` · vektory `vectors/mankala.json`
+**version: 2** · engine `board` · tahy `turns` · vektory `vectors/mankala.json`
 
 ## Účel
 
@@ -17,9 +17,12 @@ anglické Wikipedie). Začíná sedadlo A (rozlosování dělá UI).
 
 ## Config
 
-`content/tuning.yaml` → `games.mankala`; ve vektoru `{stones, aiDepth, aiErrorPct, aiNodes, starMargin}`.
+`content/tuning.yaml` → `games.mankala`; ve vektoru `{stones, aiDepth, aiErrorPct, aiNodes, starMargin}` a volitelně
+`{fewerA, fewerB}` (v2).
 
 - `stones`: kamínků v důlku na začátku, 4 (`stones_junior` 3 = junior varianta, kratší partie).
+- `fewerA`, `fewerB` (v2, default 0): Fér hra. O tolik kamínků méně má na začátku **každý** důlek sedadla A (B);
+  v důlku zůstane aspoň 1 kamínek. Pravidla jinak beze změny (konec, braní i hodnocení počítají se skutečnými počty).
 - Jen pro UI: `time_cap_s` (480), `aspect` (poměr stolu šířka / výška), `sow_ms` (let jednoho kamínku),
   `take_ms` (braní a odnesení na konci).
 - Telefon i tablet stejně: řada má 8 sloupců (6 důlků a 2 kalahy), na 360 dp je sloupec 45 dp.
@@ -103,4 +106,17 @@ Avatar v zástěře: zástupný kruh týmu.
 
 Sova (deskovky a logika, 5.1). Důvody nápovědy: `capture` (tah bere), `score` (poslední kamínek doma = tah navíc),
 `risk` (po tahu může soupeř hned brát z tvé strany víc než 2 kamínky), `generic`. Nápověda zvýrazní doporučený
-důlek. Tutoriál zatím není (M5). Handicap (M5): slabší sedadlo začíná s o kamínek plnějšími důlky.
+důlek.
+
+- **Tutoriál** (`content/games/mankala/tutorial.yaml`, adaptér `MankalaTutorial`): setup `{a, b, stores, turn}`
+  (bez `a`/`b` základní rozestavení), demo a expect `{by, pit}`. Kroky: rozsev (ukázka), tah navíc (zkus), braní
+  (zkus), konec a odnesení (ukázka).
+- **Komentáře** (`comments.yaml`): `captured`, `scored.extra`, `nearWin`, `won`, `draw`; hra volá
+  `shellEvents(rules.events(…))` po každém tahu.
+- **Fér hra** (table.md 4.9, druh `board`): silnější sedadlo (soupeř zvýhodněného s rozdílem `e = handicapEdge`)
+  má v každém důlku o `handicap.board.fewer_pieces[e]` kamínků méně (`fewerA`/`fewerB`, od `e ≥ 2`). Hra to
+  počítá po rozlosování podle fyzických sedadel.
+
+## Změny
+
+- 2: config `fewerA`, `fewerB` (Fér hra); bez nich beze změny proti v1. Nový vektor `fair-play-fewer-b`.

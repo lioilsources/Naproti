@@ -27,7 +27,8 @@ a volitelně `start` (jen testy a vektory).
 - `junior` (bool): deska 5×6 místo 8×8. Appka ho bere z parametru `junior` widgetu (jako piškvorky).
 - `drawHalfmoves` (100): tolik půltahů bez braní a bez tahu pěšcem = remíza (pravidlo 50 tahů).
 - `start`: řetězec desky (tvar jako `board`) místo výchozí pozice; tah má A. Práva rošády dostane jen král a věž,
-  které stojí na výchozích polích plné desky. Pro testy a vektory (mat, pat, proměna).
+  které stojí na výchozích polích plné desky. Pro testy a vektory (mat, pat, proměna), tutoriál a Fér hru
+  (`oddsStart`, viz Průvodce).
 - Telefon 360 dp: pole 45 dp (8×8), po náklonu aspoň 36 dp jako dáma; tablet totéž, jen větší.
 
 ## Stav
@@ -119,6 +120,17 @@ sedadlo A, tým 1 = sedadlo B. L0 je zástupná figurka.
 
 ## Průvodce
 
-Sova. Tutoriál ve v1 není (pohyby figur jsou na samostatnou lekci v M5, PrincessChess). Nápověda ukáže tah AI úrovně
-`ai.hint_level`; důvody: `capture` (tah bere), `threat` (tah dává šach), `safe` (rošáda, nebo napadená figura uteče
-na nenapadené pole), `develop` (jezdec nebo střelec opouští výchozí řadu), `generic`. Handicap ve v1 není.
+Sova (`specs/guides.md`). Pravidla se nemění (verze 1): tutoriál i Fér hra jen volí výchozí desku přes `start`.
+
+- **Tutoriál** (`content/games/sachy/tutorial.yaml`, `SachyTutorial`): 5 kroků nad skutečnými pravidly, jen plná
+  deska (junior tutoriál nemá). 1 ukázka věže, 2 hráč táhne střelcem, 3 ukázka jezdce z výchozí pozice, 4 hráč bere
+  pěšcem šikmo, 5 hráč dá mat věží na zadní řadě. `setup {fen}` (deskové pole FEN, táhne A), `demo {by, from, to}`,
+  `expect {by, from, to, piece}`; pole šachově (`e2`). Pohyby dámy a krále a rošáda zůstávají na kartu pravidel.
+- **Nápověda**: tah AI úrovně `ai.hint_level`; důvody `capture` (tah bere), `threat` (tah dává šach), `safe`
+  (rošáda, nebo napadená figura uteče na nenapadené pole), `develop` (jezdec nebo střelec opouští výchozí řadu),
+  `generic`.
+- **Komentáře** (`content/games/sachy/comments.yaml`): `threatened` (šach), `captured`, `promoted`, `won`, `draw`.
+- **Fér hra** (`specs/table.md` 4.9): nápovědy bez limitu dělá shell (vrácení tahu šachy nemají). Od rozdílu 2 začne
+  silnější sedadlo bez `handicap.board.fewer_pieces[e]` figur zadní řady v pořadí `oddsColumns`: nejdřív jezdec ze
+  sloupce b, pak věž ze sloupce a (klasický „jezdec a věž náskoku“, na junior desce stejné sloupce). UI pošle
+  `start = oddsStart(junior, fewerA, fewerB)`; chybějící věž prostě nemá právo rošády. Pořád začíná bílý (A).

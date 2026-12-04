@@ -5,6 +5,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart' show SpriteSheet;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -12,6 +13,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'board.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'painter.dart';
 
@@ -95,7 +97,58 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
     _roll = null;
     _noMove = null;
     _hint = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw, the dice already rolled.
+      _tut = TutorialRun(tutorials['vrhcaby']!, VrhcabyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<VrhcabyState, VrhcabyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    _timer?.cancel();
+    _timer = Timer(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _selected = -1;
+      _last = const [];
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -113,7 +166,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const VrhcabyAction.timeout());
       return;
@@ -127,15 +180,32 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
 
   void _apply(VrhcabyAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
-    _hint = null;
-    _selected = -1;
+    final next = _rules.apply(prev, a);
     if (a.by == null) {
+      _st = next;
+      widget.onState?.call(_st);
+      _hint = null;
+      _selected = -1;
       afterMove();
       return;
     }
-    final events = _rules.events(prev, a, _st);
+    final events = _rules.events(prev, a, next);
+    shellEvents(events);
+    _show(prev, a, next, events: events, then: afterMove);
+  }
+
+  /// Shows [a] from [prev] to [next]: the dice roll or a checker moves, then [then] (the game flow, or the tutorial).
+  void _show(
+    VrhcabyState prev,
+    VrhcabyAction a,
+    VrhcabyState next, {
+    List<GameEvent>? events,
+    required VoidCallback then,
+  }) {
+    _st = next;
+    widget.onState?.call(_st);
+    _hint = null;
+    _selected = -1;
     if (a.roll) {
       _s.sound.play('roll');
       setState(() => _roll = _frame.value);
@@ -143,7 +213,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
         if (!mounted) return;
         setState(() => _roll = null);
         if (_st.turn == a.by || _st.over) {
-          afterMove();
+          then();
           return;
         }
         // No legal move: tell the roller before the turn moves on.
@@ -151,12 +221,12 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
         _timer = Timer(Duration(milliseconds: _g.passMs), () {
           if (!mounted) return;
           setState(() => _noMove = null);
-          afterMove();
+          then();
         });
       });
       return;
     }
-    final hit = events.any((e) => e.type == GameEventType.captured);
+    final hit = (events ?? _rules.events(prev, a, next)).any((e) => e.type == GameEventType.captured);
     _s.sound.play(hit ? 'capture' : 'place');
     setState(() {
       _last = [a.from, a.to];
@@ -165,7 +235,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
     _timer = Timer(Duration(milliseconds: _g.moveMs + 40), () {
       if (!mounted) return;
       setState(() => _anim = null);
-      afterMove();
+      then();
     });
   }
 
@@ -201,7 +271,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
   List<int> get _lastCells => _anim == null ? _last : const [];
 
   void _rollNow(Seat p) {
-    if (_physToMove != p || !_human || _st.dice.isNotEmpty) return;
+    if (_tut != null || _physToMove != p || !_human || _st.dice.isNotEmpty) return;
     _apply(VrhcabyAction.roll(_st.turn));
   }
 
@@ -214,7 +284,21 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
     final code = geo.hit(p.local);
     if (code < 0) return;
     if (_targets.contains(code)) {
-      _apply(_moves.firstWhere((a) => a.from == _from && a.to == code));
+      final a = _moves.firstWhere((a) => a.from == _from && a.to == code);
+      final tut = _tut;
+      if (tut == null) {
+        _apply(a);
+      } else if (tut.tryMove(a)) {
+        _show(
+          _st,
+          a,
+          tut.state,
+          then: () => _timer = Timer(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null),
+        );
+      } else {
+        // A wrong try changes nothing (8.1).
+        setState(() => _selected = -1);
+      }
       return;
     }
     final own = _moves.any((a) => a.from == code);
@@ -262,7 +346,9 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, _geo(side)),
             ),
           );
@@ -283,6 +369,20 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final mine = toMove && !isGuide(p);
@@ -313,7 +413,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
                 onTap: _human ? () => _rollNow(p) : null,
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: mine && _st.dice.isNotEmpty ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

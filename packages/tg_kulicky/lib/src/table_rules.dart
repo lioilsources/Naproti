@@ -17,6 +17,12 @@ KulickyConfig kulickyConfigFromJson(Map<String, Object?> j) => KulickyConfig.fro
   'aiScatter': j['scatterB'] ?? j['aiScatter'],
 });
 
+/// Hole radius of each seat's shots (version 3, "Fér hra" 8.4): `holeRA` / `holeRB`, default `holeR`.
+({int a, int b}) kulickyHolesFromJson(Map<String, Object?> j) {
+  final r = j['holeR'] as int;
+  return (a: j['holeRA'] as int? ?? r, b: j['holeRB'] as int? ?? r);
+}
+
 /// The config the table plays with: [scatterA] / [scatterB] are the rows of the two seats.
 KulickyConfig kulickyConfigOf(TuningGamesKulicky t, {required List<int> scatterA, required List<int> scatterB}) {
   final base = KulickyConfig.fromTuning(t);
@@ -99,12 +105,16 @@ class KulickyV2Result extends TableResult {
 }
 
 class KulickyTable extends TableRules<KulickyV2State, KulickyV2Action, KulickyV2Result> {
+  /// The vendored rules with seat A's hole; [_rulesB] has the same config with seat B's hole. Each shot is
+  /// resolved by the shooter's rules, so a helped seat can have a bigger hole (8.4) without touching rules.dart.
   final rules = KulickyRules();
+  final _rulesB = KulickyRules();
+  int _holeA = 0, _holeB = 0;
 
   @override
   String get id => 'kulicky';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
 
   /// TF: turns with physics; the shot is resolved inside [apply], the UI only plays the roll back.
   @override
@@ -113,9 +123,31 @@ class KulickyTable extends TableRules<KulickyV2State, KulickyV2Action, KulickyV2
   KulickyConfig get config => rules.config;
 
   @override
-  KulickyV2State init(Map<String, Object?> config, int seed) => start(kulickyConfigFromJson(config), seed);
+  KulickyV2State init(Map<String, Object?> config, int seed) {
+    final holes = kulickyHolesFromJson(config);
+    return start(kulickyConfigFromJson(config), seed, holeRA: holes.a, holeRB: holes.b);
+  }
 
-  KulickyV2State start(KulickyConfig c, int seed) => KulickyV2State(rules.start(c, seed));
+  /// [holeRA] / [holeRB]: the hole radius for each seat's shots (default `holeR` of [c]).
+  KulickyV2State start(KulickyConfig c, int seed, {int? holeRA, int? holeRB}) {
+    _holeA = holeRA ?? c.holeR;
+    _holeB = holeRB ?? c.holeR;
+    _rulesB.start(_withHole(c, _holeB), seed);
+    return KulickyV2State(rules.start(_withHole(c, _holeA), seed));
+  }
+
+  static KulickyConfig _withHole(KulickyConfig c, int holeR) => KulickyConfig(
+    rounds: c.rounds,
+    holeR: holeR,
+    holePoints: c.holePoints,
+    closerPoints: c.closerPoints,
+    scatter: c.scatter,
+    aiScatter: c.aiScatter,
+    starMargins: c.starMargins,
+  );
+
+  /// The hole radius (mm) that counts for [seat]'s shots.
+  int holeROf(Seat seat) => seat == Seat.a ? _holeA : _holeB;
 
   @override
   Seat? toMove(KulickyV2State s) => s.over ? null : s.turn;
@@ -127,7 +159,7 @@ class KulickyTable extends TableRules<KulickyV2State, KulickyV2Action, KulickyV2
   @override
   List<KulickyV2Action> legalActions(KulickyV2State s, Seat seat) {
     if (s.over || seat != s.turn) return const [];
-    final d = 2 * config.holeR;
+    final d = 2 * holeROf(seat);
     return [
       for (var level = 1; level <= _row(seat).length; level++)
         for (final (x, y) in [(0, 0), (-d, 0), (d, 0), (0, -d), (0, d)]) KulickyV2Action(seat, x, y, level),
@@ -137,7 +169,7 @@ class KulickyTable extends TableRules<KulickyV2State, KulickyV2Action, KulickyV2
   @override
   KulickyV2State apply(KulickyV2State s, KulickyV2Action action) {
     try {
-      return KulickyV2State(rules.apply(s.inner, action.inner));
+      return KulickyV2State((action.by == Seat.b ? _rulesB : rules).apply(s.inner, action.inner));
     } on IllegalAction {
       throw IllegalAction(id, action.toJson());
     }

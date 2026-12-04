@@ -25,6 +25,17 @@ class PiskvorkySession {
   int picked = -1;
   int lastMove = -1;
 
+  /// Asked before a tapped stone is placed (the guide's tutorial, 8.1); false drops the move.
+  bool Function(PiskvorkyV2Action action)? accept;
+
+  /// Starts over from [s] (a tutorial step): no history, nothing picked.
+  void resetTo(PiskvorkyV2State s) {
+    state = s;
+    history.clear();
+    picked = -1;
+    lastMove = -1;
+  }
+
   int get size => config.size;
   Seat? get toMove => rules.toMove(state);
   PiskvorkyV2Result? get result => rules.result(state);
@@ -47,7 +58,12 @@ class PiskvorkySession {
       picked = cell;
       return null;
     }
-    return play(PiskvorkyV2Action(seat, cell));
+    final a = PiskvorkyV2Action(seat, cell);
+    if (accept != null && !accept!(a)) {
+      picked = -1;
+      return null;
+    }
+    return play(a);
   }
 
   List<GameEvent> play(PiskvorkyV2Action a) {
@@ -84,5 +100,5 @@ class PiskvorkySession {
     lastMove = -1;
   }
 
-  void timeout() => play(const PiskvorkyV2Action.timeout());
+  List<GameEvent> timeout() => play(const PiskvorkyV2Action.timeout());
 }

@@ -1,0 +1,23 @@
+# Kdo dřív tutorial (NAPROTI_PLAN 8.1, specs/games/kdodriv.md "Průvodce"). One frozen round each step (no ticks
+# run): setup kind (wake|find|count), phase (go by default, or ready), grid and target (find: animal kinds 0–7,
+# the target once in the grid), count, options and look (count); demo/expect: by, pick, right. `say` is an i18n
+# key and a voice file.
+guide: veverka
+steps:
+  - say: kdodriv_t1               # The figure woke up! Whoever taps it first gets a point.
+    setup: {kind: wake}
+    demo: {by: a, pick: 0}
+  - say: kdodriv_t2               # Your turn: it is awake, tap it!
+    setup: {kind: wake}
+    expect: {by: a, right: true}
+    highlight: legal
+  - say: kdodriv_t3               # Find the same animal as in the frame!
+    setup: {kind: find, grid: [0, 1, 2, 3, 6, 4, 7, 2, 1], target: 6}
+    expect: {by: a, right: true}
+    highlight: legal
+  - say: kdodriv_t4               # How many marbles? Tap the right number.
+    setup: {kind: count, count: 3, options: [2, 3, 4, 5], look: 7}
+    expect: {by: a, right: true}
+    highlight: legal
+  - say: kdodriv_t5               # While it sleeps, don't tap! Too early gives the point away.
+    setup: {kind: wake, phase: ready}

@@ -1,0 +1,20 @@
+# Krtek tutorial (NAPROTI_PLAN 8.1, specs/games/krtek.md "Průvodce"). Holes 0–8 by rows of the 3 × 3 grid from the
+# centre line; the board is frozen (no ticks) while the guide teaches. setup: moles, gold, bomb (holes, the same in
+# both halves); demo/expect: by, hole, kind (mole|gold|bomb). `say` is an i18n key and a voice file.
+guide: veverka
+steps:
+  - say: krtek_t1                 # Moles pop out of the holes. Whack one and you score!
+    setup: {moles: [4]}
+    demo: {by: a, hole: 4}
+  - say: krtek_t2                 # Your turn: whack the mole!
+    setup: {moles: [6]}
+    expect: {by: a, kind: mole}
+    highlight: legal
+  - say: krtek_t3                 # A golden mole gives more points.
+    setup: {moles: [0], gold: [8]}
+    expect: {by: a, kind: gold}
+    highlight: legal
+  - say: krtek_t4                 # Leave the bomb alone! Whack only moles.
+    setup: {moles: [2], bomb: [4]}
+    expect: {by: a, kind: mole}
+    highlight: legal

@@ -5,6 +5,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -13,6 +14,7 @@ import 'package:table_kit/table_kit.dart';
 import 'painter.dart';
 import 'path.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'stage.dart';
 
@@ -124,12 +126,63 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
     _hint = null;
     _shown.clear();
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['zebriky']!, ZebrikyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<ZebrikyState, ZebrikyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    _timers.add(
+      Timer(const Duration(milliseconds: 900), () {
+        if (!mounted || _tut != tut || _busy) return;
+        final before = tut.state;
+        final a = tut.playDemo();
+        _show(before, a, tut.state, then: () {});
+      }),
+    );
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _shown.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   /// Before the first roll the die can change: d4 → d6 → d8 (spec "Config").
   void _chooseDie() {
-    if (_st.plies != 0 || _busy) return;
+    if (_st.plies != 0 || _busy || _tut != null) return;
     setState(() {
       _faces = switch (_faces) {
         4 => 6,
@@ -174,7 +227,7 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
 
   @override
   void afterMove() {
-    if (!mounted) return;
+    if (!mounted || _tut != null) return;
     if (finishIfOver(_st.over)) {
       final w = resignedWinner ?? (_st.winner == null ? null : phys(_st.winner!));
       if (w != null) _wins[w] = _wins[w]! + 1;
@@ -193,13 +246,21 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
 
   void _apply(ZebrikyAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    final next = _rules.apply(prev, a);
+    if (a.by != null) shellEvents(_rules.events(prev, a, next));
+    _show(prev, a, next, then: afterMove);
+  }
+
+  /// Shows [a] from [prev] to [next]: the die rolls, the figure walks and jumps, then [then] (the game flow, or the
+  /// tutorial).
+  void _show(ZebrikyState prev, ZebrikyAction a, ZebrikyState next, {required VoidCallback then}) {
+    _st = next;
     widget.onState?.call(_st);
     _hint = null;
     final m = ZebrikyRules.moveOf(prev, _st);
     final board = _board;
     if (a.by == null || m == null || board == null) {
-      afterMove();
+      then();
       return;
     }
     final seat = a.by!;
@@ -246,13 +307,16 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
           };
         });
         _cues.apply(d, _frame.value);
+        // The Director's guide line goes under the comment gap (8.3).
+        final line = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+        if (line != null && _tut == null) guideCommentLine(line);
       }),
     );
     _timers.add(
       Timer(ms(totalS + 0.06), () {
         if (!mounted) return;
         setState(() => _walk = null);
-        afterMove();
+        then();
       }),
     );
   }
@@ -260,8 +324,21 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
   void _onTable(SeatPointer p, TableProjection pr) {
     final board = _board;
     if (p.phase != PointerPhase.down || board == null || _busy || p.seat != _physToMove) return;
-    if ((pr.toBoard(p.local) - board.die(p.seat)).distance <= board.dieSide) {
+    if ((pr.toBoard(p.local) - board.die(p.seat)).distance > board.dieSide) return;
+    final tut = _tut;
+    if (tut == null) {
       _apply(ZebrikyAction.roll(rulesOf(p.seat)));
+      return;
+    }
+    final before = _st;
+    final a = ZebrikyAction.roll(rulesOf(p.seat));
+    if (tut.tryMove(a)) {
+      _show(
+        before,
+        a,
+        tut.state,
+        then: () => _timers.add(Timer(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null)),
+      );
     }
   }
 
@@ -304,7 +381,9 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, _projection(side)),
             ),
           );
@@ -317,12 +396,26 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
       TableProjection(Size.square(side), deg: seesaw.deg, camera: _t.tilt.camera);
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final notice = _hint != null && _hint!.seat == p
         ? _hint!.text
         : (toMove ? tr(locale, MessageKey.zebrikyRoll) : null);
-    final choose = playing && _st.plies == 0 && !_busy && !isGuide(p) && (toMove || _s.mode == SeatMode.solo);
+    final choose = _tut == null && playing && _st.plies == 0 && !_busy && !isGuide(p) && (toMove || _s.mode == SeatMode.solo);
     return Apron(
       turned: _s.mode == SeatMode.naproti && p == Seat.b,
       buttonDp: _t.buttonDp,
@@ -342,7 +435,7 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
                 onTap: _chooseDie,
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

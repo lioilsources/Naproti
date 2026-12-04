@@ -1,7 +1,7 @@
 {
  "module": "kdodriv",
- "specVersion": 1,
- "$comment": "specs/games/kdodriv.md v1. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module kdodriv`.",
+ "specVersion": 2,
+ "$comment": "specs/games/kdodriv.md v2. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module kdodriv`.",
  "cases": [
   {
    "name": "wake-early-ai-race-extra",
@@ -1504,6 +1504,376 @@
     }
    ],
    "result": null
+  },
+  {
+   "name": "fair-delay-a-early-then-win",
+   "config": {
+    "rounds": 2,
+    "extraRounds": 1,
+    "kinds": [
+     0
+    ],
+    "waitMin": 10,
+    "waitMax": 10,
+    "goTicks": 80,
+    "showTicks": 20,
+    "cells": 9,
+    "animals": 8,
+    "countMin": 2,
+    "countMax": 9,
+    "choices": 4,
+    "aiErrorPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "starLead": [
+     4,
+     2
+    ],
+    "delay": [
+     6,
+     0
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 12
+     },
+     "state": {
+      "round": 1,
+      "extra": 0,
+      "kind": "wake",
+      "phase": "go",
+      "left": 78,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 3025432647,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "last": {
+       "seat": "",
+       "pick": -1,
+       "outcome": "none"
+      },
+      "tick": 12,
+      "over": false,
+      "rng": 3025432647
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "pick": 0
+     },
+     "state": {
+      "round": 1,
+      "extra": 0,
+      "kind": "wake",
+      "phase": "done",
+      "left": 20,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 3025432647,
+      "score": {
+       "a": 0,
+       "b": 1
+      },
+      "last": {
+       "seat": "a",
+       "pick": 0,
+       "outcome": "early"
+      },
+      "tick": 12,
+      "over": false,
+      "rng": 3025432647
+     },
+     "events": [
+      {
+       "type": "mismatched",
+       "seat": "a",
+       "cells": [
+        0
+       ],
+       "detail": "early"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "detail": "gift"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "round": 2,
+      "extra": 0,
+      "kind": "wake",
+      "phase": "ready",
+      "left": 10,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 482289907,
+      "score": {
+       "a": 0,
+       "b": 1
+      },
+      "last": {
+       "seat": "a",
+       "pick": 0,
+       "outcome": "early"
+      },
+      "tick": 32,
+      "over": false,
+      "rng": 482289907
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "round": 2,
+      "extra": 0,
+      "kind": "wake",
+      "phase": "go",
+      "left": 73,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 482289907,
+      "score": {
+       "a": 0,
+       "b": 1
+      },
+      "last": {
+       "seat": "a",
+       "pick": 0,
+       "outcome": "early"
+      },
+      "tick": 49,
+      "over": false,
+      "rng": 482289907
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "pick": 0
+     },
+     "state": {
+      "round": 2,
+      "extra": 0,
+      "kind": "wake",
+      "phase": "done",
+      "left": 20,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 482289907,
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "last": {
+       "seat": "a",
+       "pick": 0,
+       "outcome": "win"
+      },
+      "tick": 49,
+      "over": false,
+      "rng": 482289907
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        0
+       ],
+       "detail": "wake"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "round": 3,
+      "extra": 1,
+      "kind": "wake",
+      "phase": "ready",
+      "left": 10,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 1057047055,
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "last": {
+       "seat": "a",
+       "pick": 0,
+       "outcome": "win"
+      },
+      "tick": 69,
+      "over": false,
+      "rng": 1057047055
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 13
+     },
+     "state": {
+      "round": 3,
+      "extra": 1,
+      "kind": "wake",
+      "phase": "go",
+      "left": 77,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 1057047055,
+      "score": {
+       "a": 1,
+       "b": 1
+      },
+      "last": {
+       "seat": "a",
+       "pick": 0,
+       "outcome": "win"
+      },
+      "tick": 82,
+      "over": false,
+      "rng": 1057047055
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "round": 3,
+      "extra": 1,
+      "kind": "wake",
+      "phase": "done",
+      "left": 20,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 1057047055,
+      "score": {
+       "a": 1,
+       "b": 2
+      },
+      "last": {
+       "seat": "b",
+       "pick": 0,
+       "outcome": "win"
+      },
+      "tick": 82,
+      "over": false,
+      "rng": 1057047055
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "cells": [
+        0
+       ],
+       "detail": "wake"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "round": 3,
+      "extra": 1,
+      "kind": "wake",
+      "phase": "done",
+      "left": 0,
+      "grid": [],
+      "target": -1,
+      "count": -1,
+      "options": [],
+      "look": 1057047055,
+      "score": {
+       "a": 1,
+       "b": 2
+      },
+      "last": {
+       "seat": "b",
+       "pick": 0,
+       "outcome": "win"
+      },
+      "tick": 102,
+      "over": true,
+      "rng": 1057047055
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 1,
+     "b": 2
+    },
+    "stars": 0,
+    "rounds": 3
+   }
   }
  ]
 }

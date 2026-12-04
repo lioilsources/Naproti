@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_view.dart';
+import 'tutorial.dart';
 
 /// Rychlík at the table (specs/games/rychlik.md): both seats play at once from their open rows onto the two centre
 /// piles. Drag a card onto a pile, or tap it (one fitting pile = played, two = selected, then tap a pile).
@@ -65,6 +67,15 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
   ({Seat phys, String text})? _hintText;
   Timer? _hintTimer;
 
+  /// Play time of the last change of the pile tops: "Fér hra" (postřeh) counts from it.
+  int _topsAt = 0;
+
+  /// Plays of the stronger seat waiting for its delay ("Fér hra"), by rules seat.
+  final Map<Seat, ({int slot, int pile, int due})> _held = {};
+
+  TutorialRun<RychlikState, RychlikAction>? _tut;
+  bool _tutorialSeen = false;
+
   @override
   void initState() {
     super.initState();
@@ -93,13 +104,66 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
     }, roundSeed);
     _ms = 0;
     _stallSince = null;
-    _aiAt = _react;
+    _topsAt = 0;
+    _aiAt = _react + _delayFor(Seat.b);
     _drags.clear();
     _selected.clear();
     _shaking.clear();
+    _held.clear();
     _clearHint();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['rychlik']!, RychlikTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
   }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut) return;
+      final a = tut.playDemo();
+      _s.sound.play(a.op == RychlikOp.flip ? 'flip' : 'place');
+      setState(() => _st = tut.state);
+      widget.onState?.call(_st);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _selected.clear();
+      _drags.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// "Fér hra" (postřeh, specs/table.md 4.9): the stronger physical seat sees each new top this much later.
+  int _delayFor(Seat physSeat) => _s.tuning.handicap.postreh.delayMs[handicapEdge(physSeat.other)];
 
   @override
   void dispose() {
@@ -123,6 +187,10 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
     _last = elapsed;
     if (!playing || _st.over) return;
     _ms += dt;
+    if (_tut != null) {
+      _frame.value++;
+      return;
+    }
     if (_ms >= _g.timeCapS * 1000) {
       _apply(const RychlikAction.timeout());
       return;
@@ -137,11 +205,17 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
     } else {
       if (_stallSince != null) setState(() => _stallSince = null);
     }
+    for (final e in _held.entries.where((e) => _ms >= e.value.due).toList()) {
+      _held.remove(e.key);
+      _tryPlay(e.key, e.value.slot, e.value.pile);
+      if (_st.over) return;
+    }
     if (_s.mode == SeatMode.solo && _ms >= _aiAt) {
       final seat = rulesOf(Seat.b);
       final a = _rules.aiAction(_st, seat, _s.aiLevel, _ai[seat]!);
       _aiAt = _ms + _react;
       if (a.op == RychlikOp.play) _apply(a);
+      if (_st.over) return;
     }
     _frame.value++;
   }
@@ -149,7 +223,8 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
   void _apply(RychlikAction a) {
     final prev = _st;
     final next = _rules.apply(prev, a);
-    for (final e in _rules.events(prev, a, next)) {
+    final events = _rules.events(prev, a, next);
+    for (final e in events) {
       switch (e.type) {
         case GameEventType.moved:
           _s.sound.play('place');
@@ -167,8 +242,12 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
         _drags.removeWhere((_, d) => d.seat == a.by && d.slot == a.slot);
       }
     });
-    if (a.op == RychlikOp.play || a.op == RychlikOp.flip) _aiAt = _ms + _react;
+    if (a.op == RychlikOp.play || a.op == RychlikOp.flip) {
+      _topsAt = _ms;
+      _aiAt = _ms + _react + _delayFor(Seat.b);
+    }
     widget.onState?.call(_st);
+    shellEvents(events);
     if (next.over) afterMove();
   }
 
@@ -176,6 +255,28 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
   void _tryPlay(Seat seat, int slot, int pile) {
     final card = _st.rowOf(seat)[slot];
     if (card < 0) return;
+    final tut = _tut;
+    if (tut != null) {
+      if (tut.tryMove(RychlikAction.play(seat, slot, pile))) {
+        _s.sound.play('place');
+        setState(() {
+          _st = tut.state;
+          _selected.remove(seat);
+        });
+        widget.onState?.call(_st);
+        Future.delayed(const Duration(milliseconds: 600), () => mounted && _tut == tut ? _tutorialNext() : null);
+      } else {
+        // A wrong try changes nothing: the card only shakes (8.1).
+        _shake(seat, slot);
+      }
+      return;
+    }
+    final due = _topsAt + _delayFor(phys(seat));
+    if (_ms < due) {
+      // Fér hra: the stronger seat's play counts only after its delay, if it still fits then.
+      _held[seat] = (slot: slot, pile: pile, due: due);
+      return;
+    }
     if (_st.config.fits(card, _st.top(pile))) {
       _apply(RychlikAction.play(seat, slot, pile));
     } else {
@@ -195,6 +296,7 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
 
   void _onTable(SeatPointer p, RychlikTable view) {
     if (!playing || _st.over || isGuide(p.seat)) return;
+    if (_tut != null && (p.seat != Seat.a || _tut!.done || !_tut!.waitsForPlayer)) return;
     final seat = rulesOf(p.seat);
     final at = flip ? Offset(view.size.width - p.local.dx, view.size.height - p.local.dy) : p.local;
     switch (p.phase) {
@@ -262,7 +364,7 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
   }
 
   void _askHint(Seat phys) {
-    if (!playing || !takeHint(phys, phys)) return;
+    if (!playing || _tut != null || !takeHint(phys, phys)) return;
     final seat = rulesOf(phys);
     final ai = seatAiPrng(_s.seed ^ (_st.plays[0] + _st.plays[1]), seat);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, ai);
@@ -334,6 +436,20 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final on = phase == TablePhase.play;
     String? notice;
@@ -356,7 +472,7 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
         toMove: playing,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: on && !isGuide(p) ? () => _askHint(p) : null,
         onPause: on ? () => setPaused(true) : null,
       ),

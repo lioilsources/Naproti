@@ -4,6 +4,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart' show SpriteSheet;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -11,6 +12,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table.dart';
+import 'tutorial.dart';
 
 /// Macháček at the table (specs/games/machacek.md): the cup in the holder's apron (`PeekCup`), the claim menu and
 /// the answer buttons in each player's half of the table.
@@ -50,6 +52,9 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
   Timer? _rollTimer, _revealTimer, _hintTimer;
   ({MachacekAction action, String text, Seat seat})? _hint;
 
+  TutorialRun<MachacekState, MachacekAction>? _tut;
+  bool _tutorialSeen = false;
+
   @override
   void initState() {
     super.initState();
@@ -63,6 +68,9 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
+    resetShell(first: first);
+    // Fér hra (8.4 dice): the helped seat may roll again under its cup; config per rules seat.
+    final extra = _s.tuning.handicap.dice.extraRolls;
     _st = _rules.init({
       'lives': _g.lives,
       'machacekLoss': _g.machacekLoss,
@@ -70,14 +78,81 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
       'aiErrorPct': _g.aiErrorPct,
       'aiBluffPct': _g.aiBluffPct,
       'aiDoubtPermille': _g.aiDoubtPermille,
+      'extraRollsA': extra[handicapEdge(phys(Seat.a))],
+      'extraRollsB': extra[handicapEdge(phys(Seat.b))],
     }, roundSeed);
-    resetShell(first: first);
     _rollTimer?.cancel();
     _revealTimer?.cancel();
     _rollT0 = null;
     _revealing = false;
     _hint = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['machacek']!, MachacekTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final prev = tut.state;
+      final a = tut.playDemo();
+      _show(prev, a, tut.state, then: () => setState(() {}));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _rollTimer?.cancel();
+    _revealTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// A move by the player: the rules in the game, the tutorial's check during the lesson (a wrong try changes
+  /// nothing, 8.1).
+  void _act(MachacekAction a) {
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a);
+      return;
+    }
+    final prev = tut.state;
+    if (!tut.waitsForPlayer || !tut.tryMove(a)) return;
+    _show(
+      prev,
+      a,
+      tut.state,
+      then: () =>
+          Future.delayed(const Duration(milliseconds: 600), () => mounted && _tut == tut ? _tutorialNext() : null),
+    );
   }
 
   @override
@@ -100,7 +175,7 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const MachacekAction.timeout());
       return;
@@ -114,7 +189,14 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
 
   void _apply(MachacekAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    final next = _rules.apply(prev, a);
+    _show(prev, a, next, then: afterMove);
+    shellEvents(_rules.events(prev, a, next));
+  }
+
+  /// Puts [next] on the table: the cup shakes after a roll, the lifted cup stays `reveal_ms`; then [then] runs.
+  void _show(MachacekState prev, MachacekAction a, MachacekState next, {required VoidCallback then}) {
+    _st = next;
     widget.onState?.call(_st);
     _hint = null;
     _hintTimer?.cancel();
@@ -124,7 +206,7 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
       _rollTimer = Timer(Duration(milliseconds: _s.tuning.dice.rollMs), () {
         if (!mounted) return;
         setState(() => _rollT0 = null);
-        afterMove();
+        then();
       });
       return;
     }
@@ -135,28 +217,33 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
       _revealTimer = Timer(Duration(milliseconds: _g.revealMs), () {
         if (!mounted) return;
         setState(() => _revealing = false);
-        afterMove();
+        then();
       });
       return;
     }
     if (a.by != null) _s.sound.play('place');
     setState(() {});
-    afterMove();
+    then();
   }
 
   void _onTable(SeatPointer p, MachacekTableLayout l) {
     if (p.phase != PointerPhase.down || _busy || p.seat != _physToMove) return;
+    if (_tut != null && p.seat != Seat.a) return;
     final at = l.toFrame(p.local, top: p.seat == Seat.b, turned: _turned(p.seat));
     final seat = rulesOf(p.seat);
     switch (_st.phase) {
       case MachacekPhase.roll:
-        if (l.rollButton.contains(at)) _apply(MachacekAction(seat, MachacekOp.roll));
+        if (l.rollButton.contains(at)) _act(MachacekAction(seat, MachacekOp.roll));
       case MachacekPhase.claim:
+        if (_st.canReroll && l.rerollButton.inflate(l.rerollButton.width * 0.2).contains(at)) {
+          _act(MachacekAction(seat, MachacekOp.roll));
+          return;
+        }
         final r = l.menuAt(at);
-        if (r > rankOf(_st.claim)) _apply(MachacekAction(seat, MachacekOp.claim, machacekOrder[r]));
+        if (r > rankOf(_st.claim)) _act(MachacekAction(seat, MachacekOp.claim, machacekOrder[r]));
       case MachacekPhase.answer:
-        if (l.believeButton.contains(at)) _apply(MachacekAction(seat, MachacekOp.believe));
-        if (l.doubtButton.contains(at)) _apply(MachacekAction(seat, MachacekOp.doubt));
+        if (l.believeButton.contains(at)) _act(MachacekAction(seat, MachacekOp.believe));
+        if (l.doubtButton.contains(at)) _act(MachacekAction(seat, MachacekOp.doubt));
       case MachacekPhase.over:
         break;
     }
@@ -166,7 +253,7 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
 
   /// Hints only while answering: a hinted claim would show the other player the dice (spec "AI").
   void _askHint(Seat p) {
-    if (_busy || _st.phase != MachacekPhase.answer || !takeHint(p, _physToMove)) return;
+    if (_busy || _tut != null || _st.phase != MachacekPhase.answer || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.turns, seat));
     final reason = hintKey(_rules.explain(_st, a));
@@ -221,10 +308,25 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
       controls: human ? mover : null,
       rolling: _rollT0 == null ? null : _frame.value - _rollT0!,
       hint: _hint?.action,
+      reroll: human && _st.canReroll,
     );
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer && !_busy ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     return Apron(
@@ -238,7 +340,7 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
         notice: _notice(p, toMove),
         guide: isGuide(p),
         hand: _st.holder == seat && !_st.over ? _cup(p, seat) : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && _st.phase == MachacekPhase.answer ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

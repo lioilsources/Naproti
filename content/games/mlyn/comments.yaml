@@ -1,0 +1,6 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key mlyn_comment_<label>_<n>.
+scored.mill: 3
+captured: 2
+nearWin: 2
+draw: 1

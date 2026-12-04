@@ -1,6 +1,6 @@
 import 'package:table_api/table_api.dart';
 
-/// Pinkání, specs/games/pinkani.md version 1: config, state, actions and result of the pure rules (rules.dart).
+/// Pinkání, specs/games/pinkani.md version 2: config, state, actions and result of the pure rules (rules.dart).
 /// Integers only. Pure Dart: no Flutter here (a test checks it).
 
 /// Integer square root (floor) of [n] ≥ 0 (Newton, integers only).
@@ -34,7 +34,10 @@ class PinkaniConfig {
     this.starMargins = const [5, 3],
     this.speedA = 500,
     this.speedB = 500,
-  });
+    int? halfA,
+    int? halfB,
+  }) : halfA = halfA ?? paddleHalf,
+       halfB = halfB ?? paddleHalf;
 
   factory PinkaniConfig.fromJson(Map<String, Object?> j) {
     const d = PinkaniConfig();
@@ -59,6 +62,8 @@ class PinkaniConfig {
       starMargins: l('starMargins', d.starMargins),
       speedA: i('speedA', d.speedA),
       speedB: i('speedB', d.speedB),
+      halfA: j['halfA'] as int?,
+      halfB: j['halfB'] as int?,
     );
   }
 
@@ -69,16 +74,23 @@ class PinkaniConfig {
   final int points, pointPause, rallyStreak;
   final List<int> starMargins;
 
-  /// Top paddle speed per tick of each seat (human or guide; handicap later).
+  /// Top paddle speed per tick of each seat (human or guide; fair play slows the stronger seat).
   final int speedA, speedB;
 
+  /// Half width of each seat's paddle (version 2, fair play): `paddleHalf` unless the config narrows one.
+  final int halfA, halfB;
+
   int speedOf(Seat s) => s == Seat.a ? speedA : speedB;
+  int halfOf(Seat s) => s == Seat.a ? halfA : halfB;
 
   /// The line the ball's centre touches a seat's paddle on.
   int lineOf(Seat s) => s == Seat.a ? paddleY + ballR : h - paddleY - ballR;
 
-  /// A paddle centre always stays on the field.
-  int clipPaddle(int x) => x < paddleHalf ? paddleHalf : (x > w - paddleHalf ? w - paddleHalf : x);
+  /// A paddle centre of [seat] always stays on the field.
+  int clipPaddle(int x, Seat seat) {
+    final half = halfOf(seat);
+    return x < half ? half : (x > w - half ? w - half : x);
+  }
 }
 
 class PinkaniBall {

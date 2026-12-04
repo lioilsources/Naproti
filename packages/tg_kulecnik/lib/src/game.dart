@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'table_painter.dart';
 
@@ -65,14 +67,81 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.init(kulecnikConfigJson(_g, junior: widget.junior), roundSeed);
     resetShell(first: first);
+    // Fér hra (8.4): the helped seat's shots fall into bigger pockets (per mille of `pockets`).
+    _st = _rules.init(
+      kulecnikConfigJson(
+        _g,
+        junior: widget.junior,
+        pocketPmA: (1000 * _targetScale(phys(Seat.a))).round(),
+        pocketPmB: (1000 * _targetScale(phys(Seat.b))).round(),
+      ),
+      roundSeed,
+    );
     _playback.cancel();
     _shown = null;
     _drag = null;
     _hint = null;
     _foul = false;
+    _tutTry = false;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['kulecnik']!, KulecnikTutorial(_rules, kulecnikTutorialConfig(_g)), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, `handicap.flick`): aim line length and pocket size of a physical seat.
+  double _aimScale(Seat p) => _s.tuning.handicap.flick.aimScale[handicapEdge(p)];
+  double _targetScale(Seat p) => _s.tuning.handicap.flick.targetScale[handicapEdge(p)];
+
+  TutorialRun<KulecnikV2State, KulecnikV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// True while the player's tutorial shot plays out (the next step follows when the balls stop).
+  bool _tutTry = false;
+
+  /// Plays the guide's demo shot of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final prev = tut.state;
+      final a = tut.playDemo();
+      _play(prev, tut.state, a);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+      _foul = false;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -105,18 +174,28 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
   void _apply(KulecnikV2Action a) {
     final prev = _st;
     _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
-    _hint = null;
-    _drag = null;
+    shellEvents(_rules.events(prev, a, _st));
     if (!a.isShot) {
+      widget.onState?.call(_st);
+      _hint = null;
+      _drag = null;
       afterMove();
       return;
     }
+    _play(prev, _st, a);
+  }
+
+  /// Plays a shot from [prev] to [next] step by step, then goes on (the next turn, or the tutorial).
+  void _play(KulecnikV2State prev, KulecnikV2State next, KulecnikV2Action a) {
+    _st = next;
+    widget.onState?.call(_st);
+    _hint = null;
+    _drag = null;
     _s.sound.play('place');
     final frames = <List<Ball>>[];
     var step = 0;
     simulateShot(
-      _rules.rules.config,
+      prev.config.shotConfig(a.by!),
       prev.balls,
       a.x,
       a.y,
@@ -146,6 +225,14 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
             () => mounted ? setState(() => _foul = false) : null,
           );
         }
+        if (_tut != null) {
+          // The tutorial: praise follows the player's shot; the guide's demo waits for "next".
+          if (_tutTry) {
+            _tutTry = false;
+            Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+          }
+          return;
+        }
         afterMove();
       },
     );
@@ -169,7 +256,9 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
   }
 
   void _onTable(SeatPointer p, Size size) {
-    if (!playing || _busy || _physToMove != p.seat || isGuide(p.seat)) return;
+    final tut = _tut;
+    if (tut != null && (!tut.waitsForPlayer || _tutTry || p.seat != Seat.a)) return;
+    if (!playing || _busy || _physToMove != p.seat || (tut == null && isGuide(p.seat))) return;
     final at = _toWorld(p.local, size);
     final d = _drag;
     switch (p.phase) {
@@ -182,7 +271,17 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
         if (d == null || d.pointer != p.pointer) return;
         final aim = _aimOf(d);
         setState(() => _drag = null);
-        if (d.power > 0 && aim != null) _apply(KulecnikV2Action.shot(_st.turn, aim.x, aim.y, d.power));
+        if (d.power == 0 || aim == null) return;
+        final a = KulecnikV2Action.shot(_st.turn, aim.x, aim.y, d.power);
+        if (tut != null) {
+          final prev = _st;
+          if (tut.tryMove(a)) {
+            _tutTry = true;
+            _play(prev, tut.state, a);
+          }
+          return;
+        }
+        _apply(a);
       case PointerPhase.cancel:
         if (d != null && d.pointer == p.pointer) setState(() => _drag = null);
     }
@@ -269,6 +368,20 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
   };
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !_busy && !_tutTry && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     final String notice;
@@ -291,7 +404,7 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !isGuide(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

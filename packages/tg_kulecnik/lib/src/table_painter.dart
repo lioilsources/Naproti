@@ -37,9 +37,11 @@ class _TablePainter extends CustomPainter {
     );
     canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorKulecnikRail));
     canvas.drawRect(felt, Paint()..color = const Color(Tokens.colorKulecnikFelt));
+    // The pockets as big as they count for the seat to move (a helped seat has bigger ones, 8.4).
+    final pockets = g._st.config.shotConfig(g._st.turn).pockets;
     final pocket = Paint()..color = const Color(Tokens.colorKulecnikPocket);
-    for (var i = 0; i < c.pockets.length; i += 3) {
-      canvas.drawCircle(view.p(c.pockets[i], c.pockets[i + 1]), view.k * c.pockets[i + 2], pocket);
+    for (var i = 0; i < pockets.length; i += 3) {
+      canvas.drawCircle(view.p(pockets[i], pockets[i + 1]), view.k * pockets[i + 2], pocket);
     }
     final balls = g._shown ?? g._st.balls;
     final cue = view.p(balls[0].x, balls[0].y);
@@ -58,9 +60,12 @@ class _TablePainter extends CustomPainter {
     if (d != null && d.power > 0) {
       final aim = g._aimOf(d);
       if (aim != null) {
+        // A helped seat's line is longer (× aim_scale, 8.4); the shot itself only takes the direction.
+        final b = g._st.balls[0];
+        final k = g._aimScale(g.phys(g._st.turn));
         canvas.drawLine(
           cue,
-          view.p(aim.x, aim.y),
+          view.p(b.x + (aim.x - b.x) * k, b.y + (aim.y - b.y) * k),
           Paint()
             ..color = const Color(Tokens.colorKulecnikAim)
             ..strokeWidth = math.max(1.5, view.k * c.ballR * 0.35),

@@ -4,7 +4,7 @@ import 'package:tg_kulicky/tg_kulicky.dart' show DuelResult;
 
 import 'rules.dart';
 
-/// specs/games/cara.md, version 2: the vendored GTT rules (rules.dart, version 1) behind contract v2.
+/// specs/games/cara.md, version 3: the vendored GTT rules (rules.dart, version 1) behind contract v2.
 /// GTT's `player` is seat A, `ai` is seat B. Each seat has its own scatter in the config (handicap-ready),
 /// so the inner rules always get level 1 of a one-entry table. Pure Dart: no Flutter here.
 
@@ -22,6 +22,8 @@ class CaraV2Config {
     required this.aimMin,
     required this.aimMax,
     required this.starMargins,
+    this.lineTolA = 0,
+    this.lineTolB = 0,
   });
 
   factory CaraV2Config.fromJson(Map<String, Object?> j) {
@@ -36,11 +38,19 @@ class CaraV2Config {
       aimMin: j['aimMin'] as int,
       aimMax: j['aimMax'] as int,
       starMargins: ints('starMargins'),
+      lineTolA: j['lineTolA'] as int? ?? 0,
+      lineTolB: j['lineTolB'] as int? ?? 0,
     );
   }
 
-  /// From tuning.yaml `games.cara` with the scatter (mm) of each seat.
-  factory CaraV2Config.fromTuning(TuningGamesCara t, {required int scatterA, required int scatterB}) => CaraV2Config(
+  /// From tuning.yaml `games.cara` with the scatter and the line tolerance (mm) of each seat.
+  factory CaraV2Config.fromTuning(
+    TuningGamesCara t, {
+    required int scatterA,
+    required int scatterB,
+    int lineTolA = 0,
+    int lineTolB = 0,
+  }) => CaraV2Config(
     rounds: t.rounds,
     linePoints: t.linePoints,
     roundPoints: t.roundPoints,
@@ -50,12 +60,18 @@ class CaraV2Config {
     aimMin: t.aimMin,
     aimMax: t.aimMax,
     starMargins: List.unmodifiable(t.starMargins),
+    lineTolA: lineTolA,
+    lineTolB: lineTolB,
   );
 
   final int rounds, linePoints, roundPoints, scatterA, scatterB, aimMin, aimMax;
   final List<int> aiAim, starMargins;
 
+  /// Version 3 ("Fér hra", 8.4): a coin of the seat landing at most this many mm from the line counts as on it.
+  final int lineTolA, lineTolB;
+
   int scatterOf(Seat s) => s == Seat.a ? scatterA : scatterB;
+  int lineTolOf(Seat s) => s == Seat.a ? lineTolA : lineTolB;
 
   /// The GTT config: `scatter` is seat A's, `aiScatter` seat B's, both used at level 1.
   CaraConfig get inner => CaraConfig(
@@ -78,6 +94,8 @@ class CaraV2Config {
     'aimMin': aimMin,
     'aimMax': aimMax,
     'starMargins': starMargins,
+    if (lineTolA != 0) 'lineTolA': lineTolA,
+    if (lineTolB != 0) 'lineTolB': lineTolB,
   };
 }
 
@@ -156,7 +174,7 @@ class CaraTable extends TableRules<CaraV2State, CaraV2Action, CaraV2Result> {
   @override
   String get id => 'cara';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -186,10 +204,23 @@ class CaraTable extends TableRules<CaraV2State, CaraV2Action, CaraV2Result> {
       throw IllegalAction(id, action.toJson());
     }
     try {
-      return CaraV2State(rules.apply(s.inner, action.inner));
+      return CaraV2State(rules.apply(s.inner, _withTolerance(s, action).inner));
     } on IllegalAction {
       throw IllegalAction(id, action.toJson());
     }
+  }
+
+  /// The line tolerance of the thrower (8.4) without touching rules.dart: the landing is foreseen from the same
+  /// stream and scatter as the rules use; within the tolerance the aim shifts by the landing, so the coin lands
+  /// exactly on the line. Otherwise the action is passed on unchanged.
+  CaraV2Action _withTolerance(CaraV2State s, CaraV2Action action) {
+    final by = action.by;
+    if (by == null || s.over || by != s.turn) return action;
+    final tol = config.lineTolOf(by);
+    if (tol <= 0) return action;
+    final sc = config.scatterOf(by);
+    final land = withRng(s.inner.rng, (p) => action.y + p.nextInt(2 * sc + 1) - sc).value;
+    return land != 0 && land.abs() <= tol ? CaraV2Action(by, action.y - land) : action;
   }
 
   /// GTT's AI aims `aiAim[level − 1]` short of the line; it does not look at the state, so it serves both seats.

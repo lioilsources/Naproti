@@ -29,6 +29,8 @@ var Targets = []Target{
 	{"catalog.schema.json", repo.Catalog},
 	{"reactions.schema.json", repo.Reactions},
 	{"tutorial.schema.json", "content/games/*/tutorial.yaml"},
+	{"guides.schema.json", repo.Guides},
+	{"comments.schema.json", "content/games/*/comments.yaml"},
 }
 
 // Load reads JSON or YAML into the generic form jsonschema expects.

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -11,6 +12,7 @@ import 'board_painter.dart';
 import 'rules.dart';
 import 'session.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 /// Piškvorky at the table (specs/games/piskvorky.md): squared paper on the seesaw, team tokens, hints, undo,
 /// solo guide. The board side follows the smallest touch target (4.1): `size` when its cells fit, else
@@ -51,7 +53,7 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
   @override
   VoidCallback get onExit => widget.onExit;
   @override
-  TableResult? get rulesResult => _game.result;
+  TableResult? get rulesResult => _tut != null ? null : _game.result;
   TableSetup get _s => widget.setup;
   TuningTable get _t => tableTuning;
   TuningGamesPiskvorky get _g => _s.tuning.games.piskvorky;
@@ -100,6 +102,7 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
+    resetShell(first: first); // the draw decides who starts (4.7); a rematch lets the other seat start
     final cfg = PiskvorkyConfig.fromTuning(_s.tuning.games.piskvorky);
     _game = PiskvorkySession(
       config: PiskvorkyConfig(
@@ -111,11 +114,62 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
       seed: roundSeed,
       line: widget.junior ? _g.lineJunior : gttLine,
     );
-    widget.onSession?.call(_game);
-    resetShell(first: first); // the draw decides who starts (4.7); a rematch lets the other seat start
     _undoAsk = null;
     _hint = null;
     _dropping = false;
+    if (_s.tutorial && !_tutorialSeen && !widget.junior && _size! >= tutorialSide) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw. Five in a row only.
+      final tut = _tut = TutorialRun(tutorials['piskvorky']!, PiskvorkyTutorial(_game.rules), _game.state);
+      tutorialActive = true;
+      _game.resetTo(tut.state);
+      // A wrong try changes nothing (8.1): the stone is not placed.
+      _game.accept = (a) => _tutorialMoved = tut.tryMove(a);
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
+    widget.onSession?.call(_game);
+  }
+
+  TutorialRun<PiskvorkyV2State, PiskvorkyV2Action>? _tut;
+  bool _tutorialSeen = false;
+  bool _tutorialMoved = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final a = tut.adapter.demo(tut.step.demo, tut.state);
+      tut.playDemo();
+      _play(() => _game.play(a));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _game.resetTo(tut.state);
+    });
+    widget.onSession?.call(_game);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _tutorialMoved = false;
+      _start(first: true);
+    });
   }
 
   @override
@@ -132,9 +186,18 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_game.result != null)) return;
+    if (!mounted) return;
+    if (_tut != null) {
+      // The player did what the step asked: praise, then the next step.
+      if (_tutorialMoved) {
+        _tutorialMoved = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
+    if (finishIfOver(_game.result != null)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
-      setState(_game.timeout);
+      setState(() => shellEvents(_game.timeout()));
       afterMove();
       return;
     }
@@ -149,6 +212,7 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
       return;
     }
     _hint = null;
+    shellEvents(events); // the guide comments (8.3)
     _s.sound.play('place');
     if (events.any((e) => e.type == GameEventType.blocked || e.type == GameEventType.nearWin)) {
       _s.sound.play('capture');
@@ -183,7 +247,7 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
 
   void _undo(Seat phys, {bool confirmed = false}) {
     if (!_game.canUndo || _dropping) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(phys) && !confirmed) {
       setState(() => _undoAsk = phys);
       return;
     }
@@ -225,7 +289,9 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _dropping || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy && !_tutorialMoved ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _dropping || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -262,7 +328,23 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
     },
   );
 
+  bool get _busy => _dropping;
+
   Widget _apron(Seat phys) {
+    final tut = _tut;
+    if (tut != null && phys == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(phys);
     final toMove = phase == TablePhase.play && _physToMove == phys;
     String? notice;
@@ -285,9 +367,9 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
         toMove: toMove,
         notice: notice,
         guide: isGuide(phys),
-        hintsLeft: hints[phys],
+        hintsLeft: hintBadge(phys),
         onHint: toMove ? () => _askHint(phys) : null,
-        onUndo: phase == TablePhase.play && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
+        onUndo: phase == TablePhase.play && _tut == null && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),
       overlay: asked

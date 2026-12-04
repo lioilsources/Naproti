@@ -1,6 +1,6 @@
 import 'package:table_api/table_api.dart';
 
-/// Závod šneků, specs/games/sneci.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Závod šneků, specs/games/sneci.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 /// Snails on the track, one per face of the colour die.
 const sneciSnails = 6;
@@ -12,13 +12,19 @@ const sneciPicksPerSeat = 2;
 const sneciDraftOrder = [Seat.a, Seat.b, Seat.b, Seat.a];
 
 class SneciConfig {
-  SneciConfig({this.length = 8, this.head = 1}) {
+  SneciConfig({this.length = 8, this.head = 1, this.extraRolls = const [0, 0]}) {
     if (length < 4 || length > 20) throw ArgumentError.value(length, 'length', '4..20');
     if (head < 0 || head > length - 2) throw ArgumentError.value(head, 'head', '0..length-2');
+    if (extraRolls.length != 2 || extraRolls.any((n) => n < 0)) {
+      throw ArgumentError.value(extraRolls, 'extraRolls', 'two counts ≥ 0');
+    }
   }
 
-  factory SneciConfig.fromJson(Map<String, Object?> j) =>
-      SneciConfig(length: j['length'] as int? ?? 8, head: j['head'] as int? ?? 1);
+  factory SneciConfig.fromJson(Map<String, Object?> j) => SneciConfig(
+    length: j['length'] as int? ?? 8,
+    head: j['head'] as int? ?? 1,
+    extraRolls: (j['extraRolls'] as List?)?.cast<int>() ?? const [0, 0],
+  );
 
   /// Steps from the start (0) to the finish ([length]).
   final int length;
@@ -26,7 +32,10 @@ class SneciConfig {
   /// The largest head start a snail gets at the start.
   final int head;
 
-  Map<String, Object?> toJson() => {'length': length, 'head': head};
+  /// Fair play (8.4, version 2): how often seat A and B roll again when the die shows a snail that is not theirs.
+  final List<int> extraRolls;
+
+  Map<String, Object?> toJson() => {'length': length, 'head': head, 'extraRolls': extraRolls};
 }
 
 class SneciState {
@@ -154,7 +163,7 @@ class SneciRules extends TableRules<SneciState, SneciAction, SneciResult> {
   @override
   String get id => 'sneci';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -218,7 +227,11 @@ class SneciRules extends TableRules<SneciState, SneciAction, SneciResult> {
     }
     if (s.drafting) throw IllegalAction(id, a.toJson());
     final r = Prng(s.rng);
-    final face = 1 + r.nextInt(sneciSnails);
+    var face = 1 + r.nextInt(sneciSnails);
+    // Fair play (spec "Průvodce"): a face of somebody else's snail is rolled again, at most extraRolls times.
+    for (var k = 0; k < s.config.extraRolls[s.turn.index] && s.owner[face - 1] != s.turn; k++) {
+      face = 1 + r.nextInt(sneciSnails);
+    }
     final i = face - 1;
     final pos = [...s.pos];
     if (pos[i] < s.config.length) pos[i]++;
@@ -287,7 +300,13 @@ class SneciRules extends TableRules<SneciState, SneciAction, SneciResult> {
     final owner = prev.owner[m.snail];
     final len = prev.config.length;
     return [
-      GameEvent(GameEventType.rolled, seat: seat, pieces: [m.snail]),
+      GameEvent(
+        GameEventType.rolled,
+        seat: seat,
+        pieces: [m.snail],
+        // A fair-play reroll changed the first face (spec "Události").
+        detail: 1 + Prng(prev.rng).nextInt(sneciSnails) != next.last ? 'again' : '',
+      ),
       if (m.to != m.from) GameEvent(GameEventType.moved, seat: owner, pieces: [m.snail], cells: [m.from, m.to]),
       if (owner != null && m.to == len - 1 && m.from != len - 1)
         GameEvent(GameEventType.nearWin, seat: owner, pieces: [m.snail]),

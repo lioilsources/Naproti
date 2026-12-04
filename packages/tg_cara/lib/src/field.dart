@@ -97,7 +97,12 @@ class _FieldPainter extends CustomPainter {
     }
 
     final aim = g._aim;
-    if (aim != null && aim.far) _target(canvas, aim.seat, aim.x, aim.y, Tokens.colorUiAccent);
+    if (aim != null && aim.far) {
+      // A helped seat's line runs on past the aim (× aim_scale), so the way to the line is easier to read (8.4).
+      final scale = g._aimScale(g.phys(aim.seat));
+      if (scale > 1) _reach(canvas, aim.seat, aim.x, aim.y, scale);
+      _target(canvas, aim.seat, aim.x, aim.y, Tokens.colorUiAccent);
+    }
     final hint = g._hint;
     if (hint != null) {
       final seat = g.rulesOf(hint.phys);
@@ -131,6 +136,20 @@ class _FieldPainter extends CustomPainter {
       canvas.drawLine(Offset.lerp(from, to, d / len)!, Offset.lerp(from, to, math.min(1, (d + dash) / len))!, line);
     }
     canvas.drawCircle(to, r * 1.1, line);
+  }
+
+  /// The aim line of a helped seat drawn [scale] times as long, faintly, from the thrower's edge.
+  void _reach(Canvas canvas, Seat seat, double x, int y, double scale) {
+    final r = v.k * g._g.coinMm / 2;
+    final y0 = f.edgeY(seat), y1 = f.worldY(seat, y);
+    final to = (y0 + (y1 - y0) * scale).clamp(0.0, 2 * f.half);
+    canvas.drawLine(
+      v.p(x, y0),
+      v.p(x, to),
+      Paint()
+        ..color = const Color(Tokens.colorBoardHighlight).withValues(alpha: 0.6)
+        ..strokeWidth = math.max(2, r * 0.25),
+    );
   }
 
   @override

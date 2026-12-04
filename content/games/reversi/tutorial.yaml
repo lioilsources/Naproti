@@ -1,0 +1,22 @@
+# Reversi tutorial (NAPROTI_PLAN 8.1, specs/games/reversi.md "Průvodce"). Cells 0–63 by rows from seat B's side.
+# setup: a, b (discs), turn; demo: by, at; expect: by, at.
+guide: sova
+steps:
+  - say: reversi_t1               # Trap the other's discs between yours: they turn over.
+    setup: {a: [28, 35], b: [27, 36], turn: a}
+    demo: {by: a, at: 19}
+  - say: reversi_t2               # Your turn: the glowing cells are where you can go.
+    setup: {a: [28, 35], b: [27, 36], turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: reversi_t3               # A whole line turns at once.
+    setup: {a: [24], b: [25, 26, 27, 63], turn: a}
+    demo: {by: a, at: 28}
+  - say: reversi_t4               # One disc can turn two lines. Try it!
+    setup: {a: [11, 25], b: [19, 26, 63], turn: a}
+    expect: {by: a, at: 27}
+    highlight: legal
+  - say: reversi_t5               # Corners are the best: nobody can turn them. Take the corner!
+    setup: {a: [18, 19], b: [9, 10, 63], turn: a}
+    expect: {by: a, at: 0}
+    highlight: legal

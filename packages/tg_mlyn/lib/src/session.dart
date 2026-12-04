@@ -6,8 +6,8 @@ import 'table_rules.dart';
 /// One game of Mlýn at the table, without UI: history for undo, the taps that compose one action
 /// (stone, target, stone to take), AI streams per seat. Seats here are rules seats.
 class MlynSession {
-  MlynSession({required this.config, required this.seed}) : rules = MlynTable() {
-    state = rules.start(config, seed);
+  MlynSession({required this.config, required this.seed, int fewerA = 0, int fewerB = 0}) : rules = MlynTable() {
+    state = rules.start(config, seed, fewerA: fewerA, fewerB: fewerB);
     ai = {for (final s in Seat.values) s: seatAiPrng(seed, s)};
   }
 
@@ -25,6 +25,19 @@ class MlynSession {
   /// The target that closed a mill; the next tap picks the stone to take (-1 = not yet).
   int to = -1;
   MlynV2Action? lastMove;
+
+  /// Asked before a tapped action is played (the guide's tutorial, 8.1); false drops the action.
+  bool Function(MlynV2Action action)? accept;
+
+  /// Starts over from [s] (a tutorial step): no history, nothing picked.
+  void resetTo(MlynV2State s) {
+    state = s;
+    history.clear();
+    eventLog.clear();
+    from = -1;
+    to = -1;
+    lastMove = null;
+  }
 
   Seat? get toMove => rules.toMove(state);
   MlynV2Result? get result => rules.result(state);
@@ -69,7 +82,7 @@ class MlynSession {
   List<GameEvent>? tap(int point) {
     if (removing) {
       if (!targets.contains(point)) return null;
-      return play(legal.firstWhere((a) => a.from == from && a.to == to && a.remove == point));
+      return _commit(legal.firstWhere((a) => a.from == from && a.to == to && a.remove == point));
     }
     if (!placing && movable.contains(point)) {
       from = point == from ? -1 : point;
@@ -84,9 +97,18 @@ class MlynSession {
       from = -1;
       return null;
     }
-    if (c.length == 1) return play(c.single);
+    if (c.length == 1) return _commit(c.single);
     to = point;
     return null;
+  }
+
+  List<GameEvent>? _commit(MlynV2Action a) {
+    if (accept != null && !accept!(a)) {
+      from = -1;
+      to = -1;
+      return null;
+    }
+    return play(a);
   }
 
   /// Drops a half-composed action (not after a mill: the stone must be taken).
@@ -132,5 +154,5 @@ class MlynSession {
     lastMove = null;
   }
 
-  void timeout() => play(const MlynV2Action.timeout());
+  List<GameEvent> timeout() => play(const MlynV2Action.timeout());
 }

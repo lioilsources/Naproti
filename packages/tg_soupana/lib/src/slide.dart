@@ -3,7 +3,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// The physics, scoring and AI of Šoupaná (specs/games/soupana.md v1 "Průběh", "AI"). Pure Dart, integers only.
+/// The physics, scoring and AI of Šoupaná (specs/games/soupana.md v2 "Průběh", "AI"). Pure Dart, integers only.
 
 /// A stone on the field, rules frame (target at (0, 0), seat A's edge at negative y). [id] = throw index in the end.
 class Stone {
@@ -76,9 +76,9 @@ SlideOutcome slide(
   return (stones: left, out: out);
 }
 
-/// True when [s] touches the target.
+/// True when [s] touches the target (of its seat: Fér hra may make it bigger, `targetScale`).
 bool inHouse(SoupanaConfig c, Stone s) {
-  final r = c.houseR + c.stoneR;
+  final r = c.houseOf(s.seat) + c.stoneR;
   return s.d2 <= r * r;
 }
 

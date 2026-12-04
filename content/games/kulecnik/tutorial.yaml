@@ -1,0 +1,18 @@
+# Kulečník tutorial (NAPROTI_PLAN 8.1, specs/games/kulecnik.md "Průvodce"). Table in u (0.01 mm), A breaks from the
+# bottom (y = 0), side pockets at y = 99000. The rules have no scatter, so a demo plays exactly as written.
+# setup: cue [x, y], balls [[n, x, y], …] (only these are on the table, the break is over), turn (a|b), group (A's
+# group: solid|stripe, none = open table); demo: by, x, y (aim point), power 1–100; expect: by (any shot counts).
+guide: bobr
+steps:
+  - say: kulecnik_t1               # Watch: the white ball knocks a coloured one into the pocket.
+    setup: {cue: [49500, 99000], balls: [[1, 80000, 99000]], turn: a}
+    demo: {by: a, x: 80000, y: 99000, power: 50}
+  - say: kulecnik_t2               # Your turn: drag on the table; the line shows the way, longer = harder.
+    setup: {cue: [49500, 99000], balls: [[1, 80000, 99000]], turn: a}
+    expect: {by: a}
+  - say: kulecnik_t3               # The black eight comes last: pot it when your balls are gone and you win.
+    setup: {cue: [49500, 99000], balls: [[8, 80000, 99000], [9, 30000, 150000]], turn: a, group: solid}
+    demo: {by: a, x: 80000, y: 99000, power: 50}
+  - say: kulecnik_t4               # Once more: hit a coloured ball with the white one.
+    setup: {cue: [49500, 60000], balls: [[2, 49500, 120000], [3, 20000, 140000]], turn: a}
+    expect: {by: a}

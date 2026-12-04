@@ -2,16 +2,20 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/prase.md, version 2: the vendored GTT rules (rules.dart, version 1) behind contract v2.
+/// specs/games/prase.md, version 3: the vendored GTT rules (rules.dart, version 1) behind contract v2, plus the
+/// extra rolls of "Fér hra" (config `extraRollsA`, `extraRollsB`: a one that does not end the turn) done here.
 /// GTT's `player` is seat A, `ai` is seat B. Pure Dart: no Flutter here.
 
 String _sideOf(Seat s) => s == Seat.a ? 'player' : 'ai';
 Seat _seatOf(String side) => side == 'player' ? Seat.a : Seat.b;
 
 class PraseV2State {
-  const PraseV2State(this.inner);
+  const PraseV2State(this.inner, {this.saved = 0});
 
   final PraseState inner;
+
+  /// Ones of this turn that an extra roll took back ("Fér hra"): the turn went on with its gain.
+  final int saved;
 
   Seat get turn => _seatOf(inner.turn);
   bool get over => inner.over;
@@ -91,7 +95,7 @@ class PraseTable extends TableRules<PraseV2State, PraseV2Action, PraseV2Result> 
   @override
   String get id => 'prase';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -101,19 +105,27 @@ class PraseTable extends TableRules<PraseV2State, PraseV2Action, PraseV2Result> 
   /// Banked total from which a write is a `nearWin` (config `nearWin`; absent in GTT configs = never).
   int? _nearWin;
 
+  /// Extra rolls per turn of seats A and B ("Fér hra", spec "Config"); 0 without handicap.
+  List<int> _extra = const [0, 0];
+
   @override
   PraseV2State init(Map<String, Object?> config, int seed) {
     _config = PraseConfig.fromJson(config);
     _nearWin = config['nearWin'] as int?;
+    _extra = [config['extraRollsA'] as int? ?? 0, config['extraRollsB'] as int? ?? 0];
     return PraseV2State(rules.init(config, seed));
   }
 
-  /// Starts from a config object (the UI reads tuning.yaml).
-  PraseV2State start(PraseConfig c, int seed, {int? nearWin}) {
+  /// Starts from a config object (the UI reads tuning.yaml); [extraRolls] per seat A, B.
+  PraseV2State start(PraseConfig c, int seed, {int? nearWin, List<int> extraRolls = const [0, 0]}) {
     _config = c;
     _nearWin = nearWin;
+    _extra = List.unmodifiable(extraRolls);
     return PraseV2State(rules.start(c, seed));
   }
+
+  /// Extra rolls per turn of [seat].
+  int extraRolls(Seat seat) => _extra[seat.index];
 
   @override
   Seat? toMove(PraseV2State s) => s.over ? null : s.turn;
@@ -125,11 +137,20 @@ class PraseTable extends TableRules<PraseV2State, PraseV2Action, PraseV2Result> 
   @override
   PraseV2State apply(PraseV2State s, PraseV2Action action) {
     try {
-      return PraseV2State(rules.apply(s.inner, action.inner));
+      final next = rules.apply(s.inner, action.inner);
+      final seat = s.turn;
+      if (action.isRoll && next.bust && next.die == 1 && s.saved < extraRolls(seat)) {
+        // An extra roll: the one costs only this roll, the turn and its gain stay (same rng call as the rules).
+        return PraseV2State(s.inner.copyWith(die: 1, bust: false, rng: next.rng), saved: s.saved + 1);
+      }
+      return PraseV2State(next, saved: _seatOf(next.turn) == seat && !next.over ? s.saved : 0);
     } on IllegalAction {
       throw IllegalAction(id, action.toJson());
     }
   }
+
+  /// True when [next] came from a roll whose one an extra roll took back.
+  bool savedOne(PraseV2State prev, PraseV2State next) => next.saved > prev.saved;
 
   /// The state as GTT's AI sees it when seat A plays: the AI only knows the `ai` side.
   PraseState _mirror(PraseState s) => s.copyWith(player: s.ai, ai: s.player, turn: s.turn == 'ai' ? 'player' : 'ai');
@@ -158,7 +179,9 @@ class PraseTable extends TableRules<PraseV2State, PraseV2Action, PraseV2Result> 
           GameEventType.rolled,
           seat: by,
           pieces: [next.die],
-          detail: busted
+          detail: savedOne(prev, next)
+              ? 'saved'
+              : busted
               ? 'low'
               : next.die == 6
               ? 'high'
@@ -190,8 +213,11 @@ class PraseTable extends TableRules<PraseV2State, PraseV2Action, PraseV2Result> 
     return HintReason.generic;
   }
 
+  /// The state JSON; `saved` only when a seat has extra rolls, so v2 games read the same.
+  Map<String, Object?> _json(PraseV2State s) => {...s.toJson(), if (_extra.any((e) => e > 0)) 'saved': s.saved};
+
   @override
-  Map<String, Object?> view(PraseV2State s, Seat? seat) => s.toJson()..remove('rng');
+  Map<String, Object?> view(PraseV2State s, Seat? seat) => _json(s)..remove('rng');
 
   @override
   PraseV2Action actionFromJson(Map<String, Object?> json) {
@@ -208,5 +234,5 @@ class PraseTable extends TableRules<PraseV2State, PraseV2Action, PraseV2Result> 
   Map<String, Object?> actionToJson(PraseV2Action action) => action.toJson();
 
   @override
-  Map<String, Object?> stateToJson(PraseV2State s) => s.toJson();
+  Map<String, Object?> stateToJson(PraseV2State s) => _json(s);
 }

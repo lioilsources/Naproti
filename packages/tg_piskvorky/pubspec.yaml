@@ -11,16 +11,18 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  guide_kit:
+    path: ../guide_kit
   rules_core:
     path: ../rules_core
   shared_gen:
     path: ../shared_gen
+  skin_kit:
+    path: ../skin_kit
   table_api:
     path: ../table_api
   table_kit:
     path: ../table_kit
-  skin_kit:
-    path: ../skin_kit
 
 dev_dependencies:
   flutter_test:

@@ -1,9 +1,10 @@
 # Mlýn
 
-**version: 2** · engine `board` · tahy `turns` · vektory `vectors/mlyn.json` (v2), `vectors/gtt/mlyn.json` (v1 z GTT)
+**version: 3** · engine `board` · tahy `turns` · vektory `vectors/mlyn.json` (v3), `vectors/gtt/mlyn.json` (v1 z GTT)
 
 Pravidla jsou převzatá z GTT beze změny (`specs/games/mlyn.gtt.md`, `packages/tg_mlyn/lib/src/rules.dart`).
 Verze 2 je jen kontrakt v2 (`specs/README.md`): sedadla místo hráče a AI, události, pohled, důvod nápovědy.
+Verze 3 přidává Fér hru: volitelný klíč `fewer` v configu (méně kamenů v ruce, viz Config a Průvodce).
 
 ## Účel
 
@@ -13,7 +14,10 @@ uzavřený mlýn bere soupeři kámen. Partie kolem 6 minut, věk 6+.
 ## Config
 
 `content/tuning.yaml` → `games.mlyn` (převzato z GTT `minigames.mlyn`); ve vektoru
-`{aiDepth, aiErrorPct, quietLimit, flying, star3Pieces}`. Časový strop `time_cap_s` (480) měří UI a pak pošle `timeout`.
+`{aiDepth, aiErrorPct, quietLimit, flying, star3Pieces}` a volitelně `fewer: {a, b}` (v3): o kolik kamenů má sedadlo
+v ruce méně než 9, 0–3 (`maxFewer`; šest kamenů stačí na mlýny i na běžný konec). Bez klíče jako v2. Stav pak má
+navíc `fewer: {a, b}` (jen když není nulový). Kladení končí pro každé sedadlo, až mu dojde ruka; kdo už nemá co
+klást, posouvá (pravidla v1 to tak dělají vždy). Časový strop `time_cap_s` (480) měří UI a pak pošle `timeout`.
 
 Deska: 24 bodů na mřížce 7 × 7. Telefon: na šířce 360 dp je krok mřížky 51 dp, takže i po náklonu
 zůstává vzdálený bod nad `cell_min_tilted_dp` (`TableProjection.safeDeg` s krokem `side / 7`).
@@ -46,7 +50,8 @@ soupeřovy kameny k odebrání se orámují a další ťuknutí vybere jeden. Je
 
 ## Konec a výsledek
 
-`{winner, score: {a, b}, stars, byPieces, plies}`. `score.a = 100 × (9 − kamenů B na desce a v ruce)`, `score.b` obráceně.
+`{winner, score: {a, b}, stars, byPieces, plies}`. `score.a = 100 × (9 − fewer.b − kamenů B na desce a v ruce)`,
+`score.b` obráceně (vynechané kameny se nepočítají jako sebrané).
 `stars` (0–3) počítá v1 pro sedadlo A; UI je ukáže jen v `solo`, když člověk sedí na sedadle A.
 Vzdání (pauza → vlajka) zná jen UI; pravidla ho nevidí.
 
@@ -87,7 +92,15 @@ Pořadí v jednom tahu:
 
 ## Průvodce
 
-Sova. Tutoriál (M5): kladení, mlýn a braní, posun, skákání se třemi kameny. Důvody nápovědy:
-`capture` (tah uzavře mlýn), `block` (zaplní bod, kde soupeř má dva v mlýně), `risk` (soupeř hned může uzavřít mlýn),
-`threat` (tah vytvoří novou dvojici s volným třetím bodem), `safe`, `generic` (tah končí hru).
-Handicap (M5): nápovědy bez limitu, vrácení tahu bez potvrzení.
+Sova (`specs/guides.md`).
+
+- **Tutoriál** (`content/games/mlyn/tutorial.yaml`, `MlynTutorial`): 6 kroků nad skutečnými pravidly. 1 ukázka
+  kladení, 2 hráč položí kámen, 3 ukázka mlýna a braní, 4 hráč udělá mlýn, 5 ukázka posunu po čáře, 6 hráč se třemi
+  kameny skočí do mlýna. `setup {a, b, handA, handB, turn}`, `demo {by, from, to, remove}`,
+  `expect {by, from, to, place, mill}`. V tutoriálu `MlynSession.accept` pustí jen akci, kterou krok čeká.
+- **Nápověda**: `capture` (tah uzavře mlýn), `block` (zaplní bod, kde soupeř má dva v mlýně), `risk` (soupeř hned
+  může uzavřít mlýn), `threat` (tah vytvoří novou dvojici s volným třetím bodem), `safe`, `generic` (tah končí hru).
+- **Komentáře** (`content/games/mlyn/comments.yaml`): `scored.mill`, `captured`, `nearWin`, `draw`; věty Režiséra jdou
+  přes `guideCommentLine`.
+- **Fér hra** (`specs/table.md` 4.9): nápovědy bez limitu a vrácení bez potvrzení dělá shell. Od rozdílu 2 má
+  silnější sedadlo v ruce o `handicap.board.fewer_pieces[e]` kamenů méně (`fewer` v configu, v3).

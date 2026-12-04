@@ -1,5 +1,5 @@
 name: tg_hokej
-description: Vzdušný hokej (specs/games/hokej.md v3). Vendored GTT rules v2 in lib/src/rules.dart, two-seat rules v3 in lib/src/table_rules.dart, UI in lib/src/game.dart.
+description: Vzdušný hokej (specs/games/hokej.md v4). Vendored GTT rules v2 in lib/src/rules.dart, two-seat rules v4 in lib/src/table_rules.dart, UI in lib/src/game.dart.
 version: 0.1.0
 publish_to: none
 resolution: workspace
@@ -13,6 +13,8 @@ dependencies:
     sdk: flutter
   figure_kit:
     path: ../figure_kit
+  guide_kit:
+    path: ../guide_kit
   mg_physics:
     path: ../mg_physics
   rules_core:

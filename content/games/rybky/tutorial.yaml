@@ -1,0 +1,18 @@
+# Rybičky tutorial (NAPROTI_PLAN 8.1, specs/games/rybky.md "Průvodce"). The pond stands still while the guide
+# teaches. Pond units of seat A's frame: 1000 × 1400, A's half is y ≥ 700. setup: fish [{size 0|1|2, x, y}];
+# demo: by, fish (index); expect: by, catch, size. `say` is an i18n key and a voice file.
+guide: veverka
+steps:
+  - say: rybky_t1                 # Fish swim in the pond. Tap a fish on your side to catch it.
+    setup: {fish: [{size: 0, x: 500, y: 1000}]}
+    demo: {by: a, fish: 0}
+  - say: rybky_t2                 # Your turn: catch the fish!
+    setup: {fish: [{size: 1, x: 320, y: 1050}]}
+    expect: {by: a, catch: true}
+    highlight: legal
+  - say: rybky_t3                 # A big fish gives more points. Catch the big one!
+    setup: {fish: [{size: 0, x: 250, y: 950}, {size: 2, x: 700, y: 1100}]}
+    expect: {by: a, size: 2}
+    highlight: legal
+  - say: rybky_t4                 # Tap into empty water and your line is out for a moment. Aim at the fish!
+    setup: {fish: [{size: 1, x: 600, y: 900}]}

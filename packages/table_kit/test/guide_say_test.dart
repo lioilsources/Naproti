@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:sound_kit/sound_kit.dart';
+import 'package:table_kit/table_kit.dart';
 
 class _Ear extends TableSound {
   final heard = <String>[];
@@ -46,5 +47,22 @@ void main() {
     await tester.pumpWidget(say(MessageKey.oveckyT1)); // a rebuild does not repeat it
     await tester.pumpWidget(say(MessageKey.oveckyT2));
     expect(ear.heard, ['say ovecky_t1', 'say ovecky_t2', 'babble velky']);
+  });
+
+  testWidgets('without a voice GuideSay speaks with the guide of the scope', (tester) async {
+    final ear = _Ear();
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: GuideScope(
+          guide: const Guide(GuideId.bobr),
+          voice: 'brucoun',
+          child: GuideSay(say: MessageKey.oveckyT2, locale: 'en', buttonDp: 48, sound: ear),
+        ),
+      ),
+    );
+    expect(ear.heard, ['say ovecky_t2', 'babble brucoun']);
+    expect(find.byType(GuideAvatar), findsOneWidget);
+    expect(tester.widget<GuideAvatar>(find.byType(GuideAvatar)).guide, GuideId.bobr);
   });
 }

@@ -1,0 +1,21 @@
+# Černý Petr tutorial (NAPROTI_PLAN 8.1, specs/games/petr.md "Průvodce"). Cards are picture ids, 8 = Black Peter.
+# setup: a, b (hands in their owner's order), turn (a|b), knows (the seat that knows where Peter is);
+# demo: by, op (draw|shuffle), card (index in the other hand); expect: by, op, card, peter (false = misses Peter).
+# `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: petr_t1                  # Hold your finger on your cards to look at them. Only you can see them.
+    setup: {a: [1, 4, 6], b: [4, 8, 1, 7], turn: a}
+  - say: petr_t2                  # Pull one card out of my hand. A pair goes down by itself.
+    expect: {by: a, op: draw}
+    highlight: legal
+  - say: petr_t3                  # Oh no, I took Black Peter! Whoever has him at the end loses.
+    setup: {a: [2, 8, 5], b: [2, 5], turn: b}
+    demo: {by: b, op: draw, card: 1}
+  - say: petr_t4                  # You know where Peter is now: at the end. Pick another card!
+    expect: {by: a, op: draw, peter: false}
+    highlight: legal
+  - say: petr_t5                  # I saw where your Peter went. Shuffle your cards!
+    setup: {a: [3, 8], b: [3, 6], turn: b, knows: b}
+    expect: {by: a, op: shuffle}
+    highlight: legal

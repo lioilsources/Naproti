@@ -1,6 +1,6 @@
 # Kdo dřív
 
-**version: 1** · engine `arcade` · tahy `simultaneous` · vektory `vectors/kdodriv.json`
+**version: 2** · engine `arcade` · tahy `simultaneous` · vektory `vectors/kdodriv.json`
 
 ## Účel
 
@@ -16,7 +16,7 @@ hrám typu „kdo dřív plácne“; z nich je převzato jen to, že trest je bo
 
 `content/tuning.yaml` → `games.kdodriv`; ve vektoru
 `{rounds, extraRounds, kinds, waitMin, waitMax, goTicks, showTicks, cells, animals, countMin, countMax, choices,
-aiErrorPct, starLead}`.
+aiErrorPct, starLead, delay}`.
 
 - `rounds` 7 kol; `extraRounds` nejvýš 3 kola prodloužení při rovnosti.
 - `kinds` druhy výzev, ze kterých se losuje: 0 = probuzení, 1 = najdi zvíře, 2 = kuličky (default všechny).
@@ -25,6 +25,8 @@ aiErrorPct, starLead}`.
 - `cells` počet zvířat v mřížce (9 = 3 × 3, junior `cells_junior` 6 = 3 × 2), `animals` počet druhů zvířat (8).
 - `countMin`..`countMax` počet kuliček (junior `count_max_junior`), `choices` tlačítek s čísly (junior
   `choices_junior` 3).
+- `delay` `[A, B]` tiky fáze `go`, než sedadlo výzvu uvidí (v2, Fér hra); chybí = `[0, 0]`. UI ho počítá
+  z `handicap.postreh.delay_ms[e]` × `tick_hz` ÷ 1000 pro silnější sedadlo (soupeř zvýhodněného), slabší má 0.
 - Telefon i tablet stejně; stůl obdélník s poměrem `table_aspect`, každá polovina patří jednomu hráči.
 
 ## Stav
@@ -66,7 +68,8 @@ aiErrorPct, starLead}`.
   - `ready` → `go`, `left = goTicks` (figurka se probudí, ukáže se mřížka nebo kuličky);
   - `go` → nikdo nestihl: `done`, `left = showTicks`, `last = {"", −1, "none"}`, bod nikdo;
   - `done` → konec partie (viz níže), jinak `round += 1` (v prodloužení i `extra += 1`) a rozdání kola.
-- Ťuk ve `ready`: **předčasný**, bod soupeři, `outcome = early`. Ťuk v `go`: správný (`wake` vždy; `find`
+- Sedadlo **vidí výzvu** ve fázi `go`, když `goTicks − left ≥ delay` sedadla (v2); s `delay` 0 hned.
+- Ťuk ve `ready` nebo v `go`, kdy sedadlo výzvu ještě nevidí: **předčasný**, bod soupeři, `outcome = early`. Ťuk v `go`: správný (`wake` vždy; `find`
   `grid[pick] == target`; `count` `options[pick] == count`) = bod sobě, `win`; jinak bod soupeři, `wrong`.
   Po každém ťuku `phase = done`, `left = showTicks`, `last = {seat, pick, outcome}`. Ťuky obou ve stejném tiku
   rozhodne pořadí akcí; druhý už je nelegální (UI ho zahodí).
@@ -83,7 +86,7 @@ kolo prodloužení (první bod rozhodne). Rovnost po všech prodlouženích → 
 Úroveň L, bez hledání (rozpočet 0). UI čeká od začátku `go` reakční dobu: u `wake` `ai_react_ms[L−1]`, u `find`
 a `count` `ai_find_ms[L−1]`, obojí `± ai_jitter_ms`; pak zavolá `aiAction`. U `wake` může UI s pravděpodobností
 `ai_early_pct[L−1]` (z proudu reakcí UI) zavolat `aiAction` už ve `ready` v náhodném tiku čekání. `aiAction`:
-ve `ready` vrátí ťuk 0 (předčasný); v `go` u `wake` ťuk 0; u `find` a `count` vezme `ai.nextInt(100)`, a když je menší
+ve `ready` (a v `go`, dokud sedadlo výzvu nevidí) vrátí ťuk 0 (předčasný); v `go` u `wake` ťuk 0; u `find` a `count` vezme `ai.nextInt(100)`, a když je menší
 než `aiErrorPct[L−1]`, ťukne na `others[ai.nextInt(|others|)]` (špatné indexy vzestupně), jinak na správný index.
 Nápověda (jen `find` a `count` v `go`): rozsvítí správné políčko nebo tlačítko na `hint_ms`; `explain` dává `score`
 za správný ťuk, `risk` za špatný nebo předčasný.
@@ -108,7 +111,8 @@ za správný ťuk, `risk` za špatný nebo předčasný.
   (posun v procentech místa).
 - Dotyk `HalfTouch`: prst patří polovině, kde začal; ťuk mimo cíl nic nedělá. Text jen v zástěře.
 - Po kole se v obou polovinách ukáže, kdo bral (správné políčko svítí, předčasný ťuk zčervená).
-- Nic skrytého před soupeřem; `view` skrývá `rng` a ve `ready` obsah výzvy.
+- Nic skrytého před soupeřem; `view` skrývá `rng` a ve `ready` obsah výzvy (pro sedadlo i v `go`, dokud ji
+  nevidí). Polovina, které `delay` výzvu ještě drží, se kreslí jako ve `ready`.
 
 ## Sloty
 
@@ -117,5 +121,13 @@ a kuličky kreslí kód (8 hlav zvířat, barvy z `design/tokens.json` → `kdod
 
 ## Průvodce
 
-Veverka (postřeh). Tutoriál zatím není. Nápovědy `hints_per_game` na sedadlo. Handicap (8.4: silnějšímu se výzva
-ukáže o 0,3–1,0 s později) přijde s handicapy v M5.
+Veverka (postřeh). Nápovědy `hints_per_game` na sedadlo.
+
+- **Tutoriál** (8.1, `content/games/kdodriv/tutorial.yaml`, `KdodrivTutorial`): 5 kroků, každý jedno zmrazené
+  kolo (tiky neběží): Veverka ťukne na probuzenou figurku, hráč ťukne na figurku, najde zvíře, spočítá kuličky,
+  nakonec „dokud spí, neťukej“ nad spící figurkou. Špatný ťuk nic nezmění. Hráč je sedadlo A dole, bez
+  rozlosování; průvodce mluví v zástěře B.
+- **Komentáře** (8.3, `content/games/kdodriv/comments.yaml`): `mismatched.early`, `mismatched.wrong`,
+  `scored.find`, `scored.count`, `missed`, `draw`; hra volá `shellEvents` po každé akci pravidel.
+- **Fér hra** (8.4, `postreh`): silnějšímu se každá výzva ukáže o `delay_ms[e]` později (pravidla v2 `delay`),
+  průvodce jako silnější reaguje až od té chvíle. Zvýhodněný ji vidí hned.

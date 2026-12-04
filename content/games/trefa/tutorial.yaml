@@ -1,0 +1,19 @@
+# Trefa tutorial (NAPROTI_PLAN 8.1, specs/games/trefa.md "Průvodce"). Seat A starts the round.
+# setup: target, turn (a|b), rolledA {dice, faces} (A already threw), score, rng; demo: by, dice;
+# expect: by, reach (the dice can hit the target exactly), count (number of dice). `say` is an i18n key.
+guide: zajic
+steps:
+  - say: trefa_t1                 # The target is in the middle. Pick dice and roll to get close to it.
+    setup: {target: 7, turn: a, rng: 5}
+    demo: {by: a, dice: [4, 6]}
+  - say: trefa_t2                 # A big number? Take big dice!
+    setup: {target: 25, turn: a, rng: 7}
+    expect: {by: a, reach: true}
+    highlight: legal
+  - say: trefa_t3                 # A small number? One die is enough.
+    setup: {target: 3, turn: a, rng: 9}
+    expect: {by: a, reach: true, count: 1}
+    highlight: legal
+  - say: trefa_t4                 # Closer takes a point. Hitting it exactly gives two!
+    setup: {target: 10, turn: b, rolledA: {dice: [4, 6], faces: [3, 4]}, rng: 11}
+    demo: {by: b, dice: [4, 6]}

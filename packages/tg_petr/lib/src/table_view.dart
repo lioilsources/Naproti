@@ -24,6 +24,15 @@ class _MiddlePainter extends CustomPainter {
         final i = reversed ? n - 1 - k : k;
         final r = lay.fan(i, n, reversed: reversed);
         g._tiles.back(canvas, r);
+        if (g._glowDraws.contains(i)) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(r.inflate(r.width * 0.04), Radius.circular(r.width * 0.14)),
+            Paint()
+              ..color = const Color(Tokens.colorBoardHighlight)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = r.width * 0.06,
+          );
+        }
         if (g._hint?.card == i) {
           canvas.drawRRect(
             RRect.fromRectAndRadius(r.inflate(r.width * 0.06), Radius.circular(r.width * 0.15)),

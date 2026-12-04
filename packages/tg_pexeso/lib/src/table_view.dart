@@ -71,6 +71,16 @@ class _TablePainter extends CustomPainter {
         g._tiles.back(canvas, local);
       }
       if (alpha < 1) canvas.restore();
+      final glow = g._glow(i);
+      if (glow > 0) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(local.inflate(r.width * 0.04), Radius.circular(r.width * 0.14)),
+          Paint()
+            ..color = const Color(Tokens.colorBoardHighlight).withValues(alpha: glow)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = r.width * 0.06,
+        );
+      }
       if (g._hint?.card == i) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(local.inflate(r.width * 0.06), Radius.circular(r.width * 0.15)),

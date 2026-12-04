@@ -3,6 +3,7 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 
 import 'glyphs.dart';
+import 'guide_say.dart';
 
 /// What one apron shows (specs/table.md 4.1), left to right from its player's view.
 class ApronData {
@@ -35,7 +36,7 @@ class ApronData {
   /// A short text line (must capture, your turn), already translated.
   final String? notice;
 
-  /// The seat is played by the guide (solo): no buttons.
+  /// The seat is played by the guide (solo): its portrait, no buttons.
   final bool guide;
 }
 
@@ -63,15 +64,18 @@ class Apron extends StatelessWidget {
           AnimatedScale(
             scale: d.toMove ? 1.12 : 1,
             duration: const Duration(milliseconds: 250),
-            child: Container(
-              width: buttonDp,
-              height: buttonDp,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: teamColor,
-                border: Border.all(color: Color(d.toMove ? Tokens.colorUiAccent : Tokens.colorUiApron), width: 4),
-              ),
-            ),
+            child: d.guide
+                // The guide plays this seat (solo): its portrait instead of the team avatar (8).
+                ? ScopedGuideAvatar(size: buttonDp)
+                : Container(
+                    width: buttonDp,
+                    height: buttonDp,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: teamColor,
+                      border: Border.all(color: Color(d.toMove ? Tokens.colorUiAccent : Tokens.colorUiApron), width: 4),
+                    ),
+                  ),
           ),
           const SizedBox(width: Tokens.spaceSm),
           Expanded(

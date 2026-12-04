@@ -52,14 +52,17 @@ class _PitchPainter extends CustomPainter {
     }
   }
 
-  /// The nets behind both goal lines, each edged in its defender's team colour.
+  /// The nets behind both goal lines, each edged in its defender's team colour; a mouth widened by Fér hra
+  /// (`goalHalfOf`) is drawn as wide as the rules play it.
   void _goals(Canvas canvas, WorldView view) {
     final c = g._g;
-    final l = c.w / 2 - c.goalHalf, r = c.w / 2 + c.goalHalf;
-    for (final (y0, y1, color) in [
-      (-c.goalDepth.toDouble(), 0.0, Tokens.colorTeamA),
-      (c.h.toDouble(), (c.h + c.goalDepth).toDouble(), Tokens.colorTeamB),
+    final rc = g._st.config;
+    for (final (y0, y1, color, seat) in [
+      (-c.goalDepth.toDouble(), 0.0, Tokens.colorTeamA, Seat.a),
+      (c.h.toDouble(), (c.h + c.goalDepth).toDouble(), Tokens.colorTeamB, Seat.b),
     ]) {
+      final half = rc.goalHalfOf(seat);
+      final l = c.w / 2 - half, r = c.w / 2 + half;
       final net = Rect.fromPoints(view.p(l, y0), view.p(r, y1));
       canvas.drawRect(net, Paint()..color = const Color(Tokens.colorKnoflikyNet));
       canvas.drawRect(
@@ -116,13 +119,14 @@ class _PitchPainter extends CustomPainter {
     canvas.drawCircle(o, r * 0.3, Paint()..color = const Color(Tokens.colorKnoflikyBallEdge));
   }
 
-  /// The aiming line of the pull and the guide's hint: direction of the flick, length by power.
+  /// The aiming line of the pull and the guide's hint: direction of the flick, length by power (Fér hra: × the
+  /// seat's `aim_scale`).
   void _aim(Canvas canvas, WorldView view) {
     final c = g._g;
     final st = g._st;
     void arrow(int piece, Seat seat, double angle, int power, int color, double width) {
       final b = st.bodies[bodyOf(seat, piece)];
-      final len = c.aimLen * power / 100;
+      final len = c.aimLen * power / 100 * g._aimScale(seat);
       final end = Offset(b.x + math.cos(angle) * len, b.y + math.sin(angle) * len);
       canvas.drawLine(
         view.p(b.x, b.y),

@@ -1,0 +1,10 @@
+# Guide comments (NAPROTI_PLAN 8.3, specs/guides.md). Which guide leads which engine is in games/catalog.yaml.
+# A pool maps an event label to how many lines it has; line n of <label> is the i18n key
+# guide_<guide>_<label>_<n> (a dot in the label becomes _). Labels are GameEventType names, optionally with the
+# event detail: "rolled.special". A game adds its own lines in content/games/<id>/comments.yaml.
+pools:
+  sova: {won: 4, lost: 4, draw: 2, nearWin: 4, comeback: 4, streak: 4, captured: 5, promoted: 3, blocked: 4, threatened: 3, scored: 3}
+  lisak: {won: 4, lost: 4, draw: 2, nearWin: 4, comeback: 4, streak: 4, matched: 5, mismatched: 4, scored: 3, bluffCalled: 3, captured: 3}
+  zajic: {won: 4, lost: 4, draw: 2, nearWin: 4, comeback: 4, streak: 4, "rolled.special": 5, "rolled.high": 3, "rolled.low": 3, scored: 4, missed: 3}
+  bobr: {won: 4, lost: 4, draw: 2, nearWin: 4, comeback: 4, streak: 4, scored: 6, missed: 6, captured: 3, blocked: 3}
+  veverka: {won: 4, lost: 4, draw: 2, nearWin: 4, comeback: 4, streak: 4, scored: 5, missed: 5, matched: 4, captured: 2, mismatched: 2}

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -9,6 +10,7 @@ import 'package:table_kit/table_kit.dart';
 import 'cards.dart';
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -70,7 +72,103 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
     _hint = null;
     _queen = null;
     _flash.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): fixed hands over the real (vendored) rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['prsi']!, PrsiTutorial(_rules), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<PrsiV2State, PrsiV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// A demo is about to play, or the player's move is done: input waits for the next step.
+  bool _tutBusy = false;
+
+  /// Plays the guide's demo move of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    _tutBusy = true;
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      _tutBusy = false;
+      _s.sound.play('place');
+      tut.playDemo();
+      setState(() => _st = tut.state);
+      widget.onState?.call(_st);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _tutBusy = false;
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _queen = null;
+      _flash.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's move: in the tutorial it must be the step's move (a wrong try changes nothing), else the game's.
+  void _act(PrsiV2Action a) {
+    final tut = _tut;
+    if (tut == null) return _apply(a);
+    if (!tut.tryMove(a)) {
+      setState(() => _queen = null);
+      return;
+    }
+    _tutBusy = true;
+    _s.sound.play(a.isPlay ? 'place' : 'flip');
+    setState(() {
+      _st = tut.state;
+      _queen = null;
+    });
+    widget.onState?.call(_st);
+    Future.delayed(const Duration(milliseconds: 1000), () {
+      if (mounted && _tut == tut) _tutorialNext();
+    });
+  }
+
+  /// Cards of physical seat [p] that glow, with their strength: the moves a tutorial step expects, or Fér hra (8.4,
+  /// `handicap.cards`): the playable cards of the helped seat on its turn (seen only while it peeks).
+  ({Set<int> cards, bool pile, double alpha}) _glow(Seat p) {
+    const none = (cards: <int>{}, pile: false, alpha: 0.0);
+    final tut = _tut;
+    if (tut != null) {
+      if (p != Seat.a || !tut.waitsForPlayer || _tutBusy || tut.step.highlight != 'legal') return none;
+      final ok = tut.adapter.legal(_st).where((a) => tut.adapter.matches(tut.step.expect, a, _st));
+      return (cards: {for (final a in ok) if (a.isPlay) a.card}, pile: ok.any((a) => !a.isPlay), alpha: 1.0);
+    }
+    if (!playing || _physToMove != p || isGuide(p)) return none;
+    final h = _s.tuning.handicap.cards;
+    final e = handicapEdge(p);
+    if (e <= 0 || e < h.highlightFrom) return none;
+    final legal = _rules.legalActions(_st, _st.turn);
+    return (cards: {for (final a in legal) if (a.isPlay) a.card}, pile: false, alpha: h.highlightAlpha[e]);
   }
 
   @override
@@ -88,7 +186,7 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const PrsiV2Action.timeout());
       return;
@@ -103,7 +201,9 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
   void _apply(PrsiV2Action a) {
     final prev = _st;
     final next = _rules.apply(prev, a);
-    for (final e in _rules.events(prev, a, next)) {
+    final events = _rules.events(prev, a, next);
+    shellEvents(events);
+    for (final e in events) {
       switch (e.type) {
         case GameEventType.moved:
           _s.sound.play('place');
@@ -124,7 +224,10 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
     afterMove();
   }
 
-  bool _canAct(Seat p) => playing && _physToMove == p && !isGuide(p);
+  bool _canAct(Seat p) {
+    if (_tut != null) return playing && p == Seat.a && _tut!.waitsForPlayer && !_tutBusy && _physToMove == p;
+    return playing && _physToMove == p && !isGuide(p);
+  }
 
   /// PeekHand played card [index] of physical seat [p]: the rules decide; a svršek first asks for the suit.
   void _onPlay(Seat p, int index) {
@@ -143,13 +246,13 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
       setState(() => _queen = (card: card, seat: p));
       return;
     }
-    _apply(legal.first);
+    _act(legal.first);
   }
 
   void _pickSuit(Seat p, int suit) {
     final q = _queen;
     if (q == null || q.seat != p || !_canAct(p)) return;
-    _apply(PrsiV2Action.play(_st.turn, q.card, suit));
+    _act(PrsiV2Action.play(_st.turn, q.card, suit));
   }
 
   /// A tap on the draw pile: draw (also the seven penalty), or stand on an ace.
@@ -157,11 +260,11 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
     if (p.phase != PointerPhase.down || _queen != null || !_canAct(p.seat)) return;
     if (!view.layout.drawPile.inflate(view.layout.card.width * 0.15).contains(view.board(p.local))) return;
     final other = _rules.legalActions(_st, _st.turn).where((a) => !a.isPlay);
-    if (other.isNotEmpty) _apply(other.first);
+    if (other.isNotEmpty) _act(other.first);
   }
 
   void _askHint(Seat p) {
-    if (_queen != null || !takeHint(p, _physToMove)) return;
+    if (_tut != null || _queen != null || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(
       _st,
@@ -244,13 +347,26 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
     final hand = _handOf(p);
     final hinted = _hint != null && _hint!.seat == p ? _hint!.card : null;
     final peekable = canPeek(p, _s.mode);
+    final glow = _glow(p);
     return PeekHand(
       key: ValueKey('prsi-hand-${p.id}'),
       seat: p,
       mode: _s.mode,
       tuning: _t.peek,
       count: hand.length,
-      paintFace: (c, r, i) => peekable ? _cards.face(c, r, hand[i]) : _cards.back(c, r),
+      paintFace: (c, r, i) {
+        if (!peekable) return _cards.back(c, r);
+        _cards.face(c, r, hand[i]);
+        if (glow.cards.contains(hand[i])) {
+          c.drawRRect(
+            RRect.fromRectAndRadius(r.deflate(r.width * 0.03), Radius.circular(r.width * 0.1)),
+            Paint()
+              ..color = const Color(Tokens.colorBoardHighlight).withValues(alpha: glow.alpha)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = r.width * 0.07,
+          );
+        }
+      },
       paintBack: (c, r, i) => _cards.back(c, r),
       selected: {
         if (hinted != null) hand.indexOf(hinted),
@@ -272,6 +388,20 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final key = _noticeKey(p, toMove);
@@ -298,7 +428,7 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

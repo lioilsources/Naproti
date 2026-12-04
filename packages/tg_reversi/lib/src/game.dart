@@ -11,6 +11,7 @@ import 'package:table_kit/table_kit.dart';
 import 'disc_painter.dart';
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 /// Reversi at the table (specs/games/reversi.md): 8×8 board on the seesaw, discs with a team face on each
 /// side that turn over when captured, legal cells marked, hints, undo, the guide in solo.
@@ -33,7 +34,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
   @override
   VoidCallback get onExit => widget.onExit;
   @override
-  TableResult? get rulesResult => _rules.result(_st);
+  TableResult? get rulesResult => _tut != null ? null : _rules.result(_st);
   TableSetup get _s => widget.setup;
   TuningTable get _t => tableTuning;
   TuningGamesReversi get _g => _s.tuning.games.reversi;
@@ -54,8 +55,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
   int _last = -1;
   ({int cell, String text, Seat seat})? _hint;
   Seat? _undoAsk, _passing; // physical seats: waiting for the other's yes; shown "no move"
-  Timer? _hintTimer, _commentTimer, _passTimer;
-  String? _comment;
+  Timer? _hintTimer, _passTimer;
 
   @override
   void initState() {
@@ -79,14 +79,65 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
     _undoAsk = null;
     _passing = null;
     _passTimer?.cancel();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      final tut = _tut = TutorialRun(tutorials['reversi']!, ReversiTutorial(_rules), _st);
+      tutorialActive = true;
+      _st = tut.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<ReversiV2State, ReversiV2Action>? _tut;
+  bool _tutorialSeen = false;
+  bool _tutorialMoved = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final a = tut.adapter.demo(tut.step.demo, tut.state);
+      tut.playDemo();
+      _apply(a);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _history.clear();
+      _last = -1;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _tutorialMoved = false;
+      _start(first: true);
+    });
   }
 
   @override
   void dispose() {
     disposeShell();
     _hintTimer?.cancel();
-    _commentTimer?.cancel();
     _passTimer?.cancel();
     _ticker.dispose();
     _frame.dispose();
@@ -105,7 +156,16 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
   @override
   void afterMove() {
     _passTimer?.cancel();
-    if (!mounted || finishIfOver(_rules.result(_st) != null)) return;
+    if (!mounted) return;
+    if (_tut != null) {
+      // The player did what the step asked: praise, then the next step.
+      if (_tutorialMoved) {
+        _tutorialMoved = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
+    if (finishIfOver(_rules.result(_st) != null)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const ReversiV2Action.timeout());
       return;
@@ -129,6 +189,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
     final prev = _st;
     final next = _rules.apply(prev, a);
     final events = _rules.events(prev, a, next);
+    shellEvents(events);
     _history.add(prev);
     _st = next;
     widget.onState?.call(_st);
@@ -158,14 +219,9 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
     for (final sfx in d.sfx) {
       _s.sound.play(sfx);
     }
+    // The Director's line goes under the same limit as the game's events (8.3).
     final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
-    if (key != null) {
-      // The guide comments (8.3): both aprons show it for a moment.
-      _commentTimer?.cancel();
-      _comment = tr(locale, key);
-      guideSpeak(key);
-      _commentTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _comment = null) : null);
-    }
+    if (key != null) guideCommentLine(key);
     final span = flipSpan(anim, _g.flipMs / 1000, _g.flipStaggerMs / 1000);
     Future.delayed(Duration(milliseconds: _g.flipMs ~/ 2), () {
       if (mounted) _s.sound.play('flip');
@@ -186,7 +242,15 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
     if (p.phase != PointerPhase.down) return;
     final targets = _targets;
     final sq = view.cellAt(p.local, targets: targets, snapCells: _t.snapCells);
-    if (targets.contains(sq)) _apply(ReversiV2Action(_st.turn, sq));
+    if (!targets.contains(sq)) return;
+    final a = ReversiV2Action(_st.turn, sq);
+    final tut = _tut;
+    if (tut != null) {
+      // A wrong try changes nothing (8.1).
+      if (!tut.tryMove(a)) return;
+      _tutorialMoved = true;
+    }
+    _apply(a);
   }
 
   void _askHint(Seat p) {
@@ -203,7 +267,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
   /// Takes back moves until it is [p]'s turn again (one ply in naproti, two in solo).
   void _undo(Seat p, {bool confirmed = false}) {
     if (_history.isEmpty || _anim != null) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(p) && !confirmed) {
       setState(() => _undoAsk = p);
       return;
     }
@@ -253,7 +317,9 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null && !_tutorialMoved ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -309,6 +375,20 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     String? notice;
@@ -316,8 +396,6 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
       notice = _hint!.text;
     } else if (_passing == p) {
       notice = tr(locale, MessageKey.reversiPass);
-    } else if (_comment != null) {
-      notice = _comment;
     } else if (toMove) {
       notice = tr(locale, MessageKey.yourTurn);
     }
@@ -332,9 +410,9 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && _targets.isNotEmpty ? () => _askHint(p) : null,
-        onUndo: phase == TablePhase.play && _history.isNotEmpty && _undoAsk == null ? () => _undo(p) : null,
+        onUndo: phase == TablePhase.play && _tut == null && _history.isNotEmpty && _undoAsk == null ? () => _undo(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),
       overlay: asked

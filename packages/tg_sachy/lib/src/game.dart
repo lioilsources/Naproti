@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -11,6 +12,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'figures.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 /// Šachy at the table (specs/games/sachy.md): checker board on the seesaw, the pieces as Farma figures.
 class SachyGame extends StatefulWidget {
@@ -36,7 +38,7 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
   @override
   VoidCallback get onExit => widget.onExit;
   @override
-  TableResult? get rulesResult => _rules.result(_st);
+  TableResult? get rulesResult => _tut != null ? null : _rules.result(_st);
   TableSetup get _s => widget.setup;
   TuningTable get _t => tableTuning;
 
@@ -101,21 +103,82 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
+    resetShell(first: first); // the draw decides who plays white (4.7); the rules seats follow from it
     final g = _s.tuning.games.sachy;
+    final fewerA = _fewer(Seat.a), fewerB = _fewer(Seat.b);
     _st = _rules.init({
       'junior': widget.junior,
       'aiDepth': g.aiDepth,
       'aiErrorPct': g.aiErrorPct,
       'aiNodes': g.aiNodes,
       'drawHalfmoves': g.drawHalfmoves,
+      if (fewerA > 0 || fewerB > 0) 'start': oddsStart(junior: widget.junior, fewerA: fewerA, fewerB: fewerB),
     }, roundSeed);
-    resetShell(first: first);
     _selected = -1;
     _last = null;
     _anim = null;
     _hint = null;
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen && !widget.junior) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw. Full board only.
+      final tut = _tut = TutorialRun(tutorials['sachy']!, SachyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = tut.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (specs/table.md 4.9, sachy.md "Průvodce"): pieces the rules seat [rulesSeat] starts without because
+  /// the other physical seat is helped by 2 or more.
+  int _fewer(Seat rulesSeat) {
+    final helped = phys(rulesSeat).other;
+    return _s.tuning.handicap.board.fewerPieces[handicapEdge(helped)];
+  }
+
+  TutorialRun<SachyState, SachyAction>? _tut;
+  bool _tutorialSeen = false;
+  bool _tutorialMoved = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final a = tut.adapter.demo(tut.step.demo, tut.state);
+      tut.playDemo();
+      _apply(a);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _selected = -1;
+      _last = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _tutorialMoved = false;
+      _start(first: true);
+    });
   }
 
   List<int> _piecesOf(Seat seat) => [
@@ -164,6 +227,14 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
   @override
   void afterMove() {
     if (!mounted) return;
+    if (_tut != null) {
+      // The player did what the step asked: praise, then the next step.
+      if (_tutorialMoved) {
+        _tutorialMoved = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
     if (finishIfOver(_st.over)) {
       final w = resignedWinner ?? (_st.winner == null ? null : phys(_st.winner!));
       if (w != null) _wins[w] = _wins[w]! + 1;
@@ -192,6 +263,7 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
       return;
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     final moved = events.first.cells;
     setState(() {
       _last = (from: a.from, to: a.to);
@@ -233,7 +305,20 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
     final sq = view.cellAt(p.local, targets: _targets, snapCells: _t.snapCells);
     if (sq < 0) return;
     if (_targets.contains(sq)) {
-      _apply(SachyAction(_st.turn, _selected, sq));
+      final a = SachyAction(_st.turn, _selected, sq);
+      final tut = _tut;
+      if (tut != null) {
+        if (!tut.tryMove(a)) {
+          // A wrong try changes nothing: the piece only shakes its head (8.1).
+          setState(() {
+            _selected = -1;
+            _cues.apply(Direction(cues: [Cue(a.from, clip: 'sad')]), _frame.value);
+          });
+          return;
+        }
+        _tutorialMoved = true;
+      }
+      _apply(a);
       return;
     }
     final own = _rules.legalActions(_st, _st.turn).any((a) => a.from == sq);
@@ -281,7 +366,9 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null && !_tutorialMoved ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -381,6 +468,20 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final check = toMove && _st.pos.inCheck;
@@ -397,7 +498,7 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

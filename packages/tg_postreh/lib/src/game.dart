@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'card.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 /// The rules config from the tuning (spec "Config"); [junior] picks order 3.
 Map<String, Object?> postrehConfig(TuningGamesPostreh g, {required bool junior}) => {
@@ -64,7 +66,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
       this,
       hz: _g.tickHz,
       paused: () => paused,
-      running: () => phase == TablePhase.play,
+      running: () => phase == TablePhase.play && _tut == null,
       ticks: _ticks,
       frame: () {},
     );
@@ -80,8 +82,98 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
     _ai = {for (final s in Seat.values) s: seatAiPrng(roundSeed, s)};
     _react = Prng(roundSeed ^ 0x2E51);
     _aiDue = null;
+    _shownAt = 0;
     _hint.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): small cards over the real rules, seat A at the bottom, no draw, no clock.
+      _tut = TutorialRun(tutorials['postreh']!, PostrehTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<PostrehState, PostrehAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// A demo is about to play, or the player's tap is done: taps wait for the next step.
+  bool _tutBusy = false;
+
+  /// Plays the guide's demo tap of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    _tutBusy = true;
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted || _tut != tut || tut.index != step) return;
+      _tutBusy = false;
+      final a = tut.playDemo();
+      _showTutorial(a);
+    });
+  }
+
+  void _showTutorial(PostrehAction a) {
+    final next = _tut!.state;
+    _s.sound.play(next.scoreOf(a.by!) > _st.scoreOf(a.by!) ? 'capture' : 'flip');
+    setState(() => _st = next);
+    widget.onState?.call(_st);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _tutBusy = false;
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  void _tutorialTap(PostrehAction a) {
+    final tut = _tut!;
+    if (!tut.waitsForPlayer || _tutBusy) return;
+    if (tut.tryMove(a)) {
+      _tutBusy = true;
+      _showTutorial(a);
+      Future.delayed(const Duration(milliseconds: 1200), () {
+        if (mounted && _tut == tut) _tutorialNext();
+      });
+    } else {
+      _s.sound.play('flip'); // a wrong try changes nothing (8.1)
+    }
+  }
+
+  /// Tick at which the current middle card turned face up.
+  int _shownAt = 0;
+
+  /// Fér hra (8.4, `handicap.postreh`): the stronger physical seat [p] (the other seat is helped by `e`) sees each new
+  /// middle card `delay_ms[e]` later: its own card stays face down and does not take taps until then. UI only; the
+  /// rules and the vectors do not change.
+  bool _held(Seat p) {
+    if (_tut != null || _st.pause > 0 || _st.middle < 0) return false;
+    final e = handicapEdge(p.other);
+    if (e <= 0) return false;
+    final ms = _s.tuning.handicap.postreh.delayMs[e];
+    return _st.tick < _shownAt + (ms * _g.tickHz + 999) ~/ 1000;
   }
 
   @override
@@ -100,13 +192,19 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
 
   void _apply(PostrehAction a) {
     final prev = _st;
+    final heldBefore = [for (final p in Seat.values) _held(p)];
     _st = _rules.apply(prev, a);
+    if ((prev.pause > 0 || prev.middle != _st.middle) && _st.pause == 0) _shownAt = _st.tick;
+    final heldNow = [for (final p in Seat.values) _held(p)];
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     for (final e in events) {
       if (e.type == GameEventType.matched) _s.sound.play('capture');
       if (e.type == GameEventType.mismatched) _s.sound.play('flip');
     }
     if (a.op != PostrehOp.tick ||
+        heldBefore[0] != heldNow[0] ||
+        heldBefore[1] != heldNow[1] ||
         prev.pause != _st.pause ||
         prev.isFrozen(Seat.a) != _st.isFrozen(Seat.a) ||
         prev.isFrozen(Seat.b) != _st.isFrozen(Seat.b)) {
@@ -131,7 +229,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
   void _guide() {
     if (_s.mode != SeatMode.solo || _st.over) return;
     final seat = rulesOf(Seat.b);
-    if (!_rules.canTap(_st, seat)) {
+    if (!_rules.canTap(_st, seat) || _held(Seat.b)) {
       _aiDue = null;
       return;
     }
@@ -147,7 +245,10 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
     return math.max(1, ms * _g.tickHz ~/ 1000);
   }
 
-  bool _canTouch(Seat phys) => playing && !isGuide(phys) && _rules.canTap(_st, rulesOf(phys));
+  bool _canTouch(Seat phys) {
+    if (_tut != null) return playing && phys == Seat.a && _tut!.waitsForPlayer && !_tutBusy;
+    return playing && !isGuide(phys) && _rules.canTap(_st, rulesOf(phys)) && !_held(phys);
+  }
 
   PostrehLook _look(int card) => postrehLook(
     _st.look,
@@ -162,12 +263,13 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
     final seat = rulesOf(phys);
     final c = _cardGeometry(zone);
     final sym = symbolAt(_look(_st.cardOf(seat)), c.centre, c.radius, local);
-    if (sym != null) _apply(PostrehAction.tap(seat, sym));
+    if (sym == null) return;
+    if (_tut != null) return _tutorialTap(PostrehAction.tap(seat, sym));
+    _apply(PostrehAction.tap(seat, sym));
   }
 
   void _askHint(Seat phys) {
-    if (!_canTouch(phys) || (hints[phys] ?? 0) <= 0) return;
-    hints[phys] = hints[phys]! - 1;
+    if (_tut != null || !_canTouch(phys) || !spendHint(phys)) return;
     final action = PostrehAction.tap(rulesOf(phys), _rules.answer(_st, rulesOf(phys)));
     guideSpeak(hintKey(_rules.explain(_st, action)));
     setState(() => _hint[phys] = (middle: _st.middle, symbol: action.symbol));
@@ -208,6 +310,20 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final seat = rulesOf(p);
     final frozen = playing && _st.isFrozen(seat);
     final start = _st.scoreA + _st.scoreB == 0 && !isGuide(p);
@@ -225,13 +341,18 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
             : start
             ? tr(locale, MessageKey.postrehFind)
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: _canTouch(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),
     );
-    final hint = _hint[p];
+    var hint = _hint[p];
     final won = _st.pause > 0 && _st.lastSeat == seat;
+    // A tutorial step with `highlight: legal` lights the shared symbol like a hint.
+    if (tut != null && tut.waitsForPlayer && !_tutBusy && tut.step.highlight == 'legal' && p == Seat.a) {
+      hint = (middle: _st.middle, symbol: _rules.answer(_st, seat));
+    }
+    final held = _held(p);
     final card = LayoutBuilder(
       builder: (context, c) {
         final zone = c.biggest;
@@ -244,7 +365,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
           child: CustomPaint(
             size: zone,
             painter: _OwnPainter(
-              look: _look(_st.cardOf(seat)),
+              look: held ? null : _look(_st.cardOf(seat)),
               geometry: _cardGeometry(zone),
               mark: won ? _st.lastSymbol : (hint != null && hint.middle == _st.middle ? hint.symbol : null),
               markColor: Color(won ? Tokens.colorPostrehMatch : Tokens.colorPostrehHint),
@@ -289,7 +410,8 @@ class _MiddlePainter extends CustomPainter {
 class _OwnPainter extends CustomPainter {
   _OwnPainter({required this.look, required this.geometry, this.mark, required this.markColor, required this.dim});
 
-  final PostrehLook look;
+  /// Null: the card lies face down.
+  final PostrehLook? look;
   final ({Offset centre, double radius}) geometry;
   final int? mark;
   final Color markColor;

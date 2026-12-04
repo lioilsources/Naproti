@@ -1,0 +1,18 @@
+# Hadi tutorial (NAPROTI_PLAN 8.1, specs/games/had.md "Průvodce"). Cells [x, y] in seat A's frame (x right, y up,
+# A at the bottom), field 15 × 21; directions 0 up, 1 right, 2 down, 3 left. The clock stands while the guide
+# teaches; each turn plays until snake A takes one step. setup: a (body, head first), dir, food;
+# demo/expect: by, dir, dirs. `say` is an i18n key and a voice file.
+guide: veverka
+steps:
+  - say: had_t1                   # Your snake goes by itself. Swipe and it turns.
+    setup: {a: [[7, 5], [7, 4], [7, 3]], dir: 0, food: [11, 5]}
+    demo: {by: a, dir: 1}
+  - say: had_t2                   # Your turn: turn towards the food!
+    setup: {a: [[7, 5], [7, 4], [7, 3]], dir: 0, food: [3, 5]}
+    expect: {by: a, dir: 3}
+  - say: had_t3                   # Eat the food and the snake grows.
+    setup: {a: [[7, 5], [7, 4], [7, 3]], dir: 0, food: [7, 6]}
+    demo: {by: a, dir: 0}
+  - say: had_t4                   # Mind the wall! Turn up or down.
+    setup: {a: [[14, 8], [13, 8], [12, 8]], dir: 1, food: [10, 15]}
+    expect: {by: a, dirs: [0, 2]}

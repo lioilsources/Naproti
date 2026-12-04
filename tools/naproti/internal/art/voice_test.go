@@ -140,7 +140,8 @@ func TestGuideKeys(t *testing.T) {
 		t.Fatal(err)
 	}
 	all := strings.Join(keys, " ")
-	for _, k := range []string{"ovecky_t1", "guide_capture", "hintCapture", "hintGeneric", "tutorialDone"} {
+	for _, k := range []string{"ovecky_t1", "guide_capture", "hintCapture", "hintGeneric", "tutorialDone",
+		"guide_zajic_rolled_special_1", "guide_bobr_missed_6", "ovecky_comment_won_a_1"} {
 		if !strings.Contains(" "+all+" ", " "+k+" ") {
 			t.Errorf("%s missing from %v", k, keys)
 		}

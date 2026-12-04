@@ -71,6 +71,20 @@ extension _Stage on _KrabickaGameState {
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final mine = toMove && !isGuide(p);
@@ -86,7 +100,8 @@ extension _Stage on _KrabickaGameState {
     } else {
       notice = null;
     }
-    final choose = playing && _st.plies == 0 && !_busy && !isGuide(p) && (toMove || _s.mode == SeatMode.solo);
+    final choose =
+        _tut == null && playing && _st.plies == 0 && !_busy && !isGuide(p) && (toMove || _s.mode == SeatMode.solo);
     Widget? hand;
     if (choose) {
       final name = tr(locale, switch (_variant) {
@@ -123,7 +138,7 @@ extension _Stage on _KrabickaGameState {
         notice: notice,
         guide: isGuide(p),
         hand: hand,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: mine && _st.need > 0 ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

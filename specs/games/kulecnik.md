@@ -1,11 +1,12 @@
 # Kulečník
 
-**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/kulecnik.json` (v2), `vectors/gtt/kulecnik.json`
+**version: 3** · engine `flick` · tahy `turns` (TF) · vektory `vectors/kulecnik.json` (v3), `vectors/gtt/kulecnik.json`
 (v1 z GTT) · fyzika `specs/games/fyzika.gtt.md` v1
 
 Převzatá pravidla GTT v1 (`specs/games/kulecnik.gtt.md`, `packages/tg_kulecnik/lib/src/rules.dart`) beze změny za
 adaptérem kontraktu v2 (`packages/tg_kulecnik/lib/src/table_rules.dart`, NAPROTI_PLAN 6.3 bod 1): GTT `player` = sedadlo
 A, `ai` = sedadlo B. Verze 2 přidává sedadla, junior variantu (méně koulí), události, nápovědu a výsledek `{a, b}`.
+Verze 3 přidává velikost kapes pro každé sedadlo (Fér hra, 8.4).
 
 ## Účel
 
@@ -19,6 +20,10 @@ Bez falše a bez „koule do ruky". Partie 5–10 minut, věk 8+, junior 6+.
 - `removed`: čísla koulí, které od začátku leží mimo stůl (`on = false`, poloha z trojúhelníku). Stejně plných jako
   půlených, ne osmička ani `rack[0]`; jinak `init` selže. Chybí = `[]`.
 - `sampleAimR`, `samplePowers`: vzorek tahů pro `legalActions` (viz Akce).
+- `pocketPmA`, `pocketPmB` (verze 3): poloměr záchytu kapes pro úder sedadla v promile `pockets` (celé číslo, chybí =
+  1000). Adaptér zahraje úder převzatou funkcí `playShot` s configem střelce (`KulecnikV2Config.shotConfig`), legalitu
+  zkontroluje sám (`isLegal`, stejné podmínky jako GTT `apply`); `timeout` jde dál přes `rules.apply`. S 1000 je
+  výsledek totožný s GTT, `rules.dart` se nemění. AI míří podle společného configu.
 
 **Junior:** `removed = junior_removed` (`[4, 5, 6, 12, 13, 15]`, zbudou plné 1, 2, 3, 7 a půlené 9, 10, 11, 14) a
 `starLeft = star_left_junior`. Widget `KulecnikGame(junior: true)`. Pravidla jinak stejná.
@@ -97,4 +102,17 @@ Bez slotů světa (L0): plátno, mantinel a koule kreslí kód v barvách `color
 
 Bobr (kategorie flick) v sólu hraje B. Nápověda: `aiAction(stav, sedadlo, hint_level)` se proudem `seatAiPrng(seed ^ shots)`;
 zobrazí se jako zlatá čára od bílé na 3 s. `explain`: výhra nebo vlastní koule dolů = `score`, bez faulu = `safe`,
-jinak `generic`. Tutoriál zatím není. Handicap (M5, 8.4 flick): delší vodicí čára pro slabšího.
+jinak `generic`.
+
+- **Tutoriál** (`content/games/kulecnik/tutorial.yaml`, `KulecnikTutorial`): malý stůl jen s vypsanými koulemi, po
+  lámání; pravidla rozptyl nemají, ukázka tedy dopadne přesně. 1. Bobr srazí kouli 1 do boční kapsy; 2. dítě udělá
+  úder (platí jakýkoli úder A); 3. A má plné a žádnou na stole, Bobr shodí osmičku a vyhraje; 4. dítě ještě jednou.
+  Úder je spojitý: `legal` vrací vzorek pravidel, jehož `contains` se ptá `isLegal`.
+- **Věty** (`comments.yaml`): `scored`, `missed.foul`, `missed`, `nearWin`. Hra volá `shellEvents` po každém kroku.
+- **Fér hra** (`handicap.flick`): zvýhodněné sedadlo s rozdílem `e` má kapsy `× target_scale[e]` (config
+  `pocketPmA`/`pocketPmB`, kreslí se kapsy sedadla na tahu, přehrávání simuluje s configem střelce) a vodicí čáru
+  `guide_len × aim_scale[e]` (úder bere jen směr, takže se síla ani bod míření nemění).
+
+## Změny
+
+- 3: `pocketPmA`, `pocketPmB` (Fér hra), nové vektory `handicap-*`.

@@ -5,12 +5,14 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'court.dart';
 
@@ -90,6 +92,8 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
     'maxRounds': _g.maxRounds,
     'aiErrorPct': _g.aiErrorPct,
     'aiAwareLevel': _g.aiAwareLevel,
+    // Fair play (8.4): the helped seat throws extra_rolls[edge] times more, the nearest throw counts.
+    'extraRolls': [for (final r in Seat.values) _s.tuning.handicap.dice.extraRolls[handicapEdge(phys(r))]],
   };
 
   @override
@@ -97,15 +101,69 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
 
   void _start({required bool first}) {
     _cancelTimers();
-    _st = _rules.init(_config, roundSeed);
     resetShell(first: first);
+    _st = _rules.init(_config, roundSeed);
     _roll = null;
     _reveal = null;
     _hint = null;
     for (final p in Seat.values) {
       _picked[p] = [];
     }
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['trefa']!, TrefaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<TrefaState, TrefaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step || _busy) return;
+      final a = tut.playDemo();
+      _apply(a, to: tut.state);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null || !mounted) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _cancelTimers();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _roll = null;
+      _reveal = null;
+      for (final p in Seat.values) {
+        _picked[p] = [];
+      }
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   void _cancelTimers() {
@@ -131,7 +189,7 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted) return;
+    if (!mounted || _tut != null) return;
     if (finishIfOver(_st.over)) return;
     final mover = _physToMove!;
     swingAndGuide(mover, () => _busy ? null : _physToMove, () {
@@ -140,10 +198,12 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
     });
   }
 
-  void _apply(TrefaAction a) {
+  /// Applies [a]; [to] is the state the tutorial already computed (8.1), shown the same way.
+  void _apply(TrefaAction a, {TrefaState? to}) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    _st = to ?? _rules.apply(prev, a);
     widget.onState?.call(_st);
+    if (to == null) shellEvents(_rules.events(prev, a, _st));
     final owner = phys(a.by);
     final ended = _st.round != prev.round;
     final now = _frame.value;
@@ -184,7 +244,19 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
       });
       return;
     }
-    if (picked.isNotEmpty && court.trayHit(p.seat, p.local, pr)) _apply(TrefaAction(rulesOf(p.seat), picked));
+    if (picked.isNotEmpty && court.trayHit(p.seat, p.local, pr)) {
+      final a = TrefaAction(rulesOf(p.seat), picked);
+      final tut = _tut;
+      if (tut == null) {
+        _apply(a);
+      } else if (tut.tryMove(a)) {
+        _apply(a, to: tut.state);
+        Future.delayed(Duration(milliseconds: _s.tuning.dice.rollMs + 900), _tutorialNext);
+      } else {
+        // A wrong try changes nothing (8.1): the dice go back to the row.
+        setState(() => _picked[p.seat] = []);
+      }
+    }
   }
 
   void _askHint(Seat p) {
@@ -296,7 +368,9 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, court, _projection(size)),
             ),
           );
@@ -332,6 +406,20 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     return Apron(
@@ -344,7 +432,7 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: _notice(p, toMove),
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

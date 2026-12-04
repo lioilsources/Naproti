@@ -1,0 +1,17 @@
+# Pétanque tutorial (NAPROTI_PLAN 8.1, specs/games/petanque.md "Průvodce"). Units u, seat A's frame (A at y = 0).
+# setup: jack [x, y], a, b ([[x, y]] balls), turn; demo: by, angle, power; expect: by, point (after the throw the
+# seat holds the point). `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: petanque_t1              # Throw a ball close to the jack.
+    setup: {jack: [50000, 90000], turn: a}
+    demo: {by: a, angle: 0, power: 61}
+  - say: petanque_t2              # Your turn: drag towards the jack and let go.
+    setup: {jack: [50000, 90000], turn: a}
+    expect: {by: a}
+  - say: petanque_t3              # The ball closest to the jack holds the point.
+    setup: {jack: [50000, 90000], a: [[50000, 80000]], turn: b}
+    demo: {by: b, angle: 50, power: 56}
+  - say: petanque_t4              # The opponent is closer: get closer than them!
+    setup: {jack: [50000, 90000], b: [[57000, 97000]], turn: a}
+    expect: {by: a, point: true}

@@ -12,6 +12,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'board.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 import 'widgets.dart';
 
 part 'game_table.dart';
@@ -118,7 +119,62 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
     _swungTo = null;
     _stepTimer?.cancel();
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw, the die already thrown.
+      _tut = TutorialRun(tutorials['clovece']!, CloveceTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      _faces[_st.turn] = _st.roll;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<CloveceState, CloveceAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    _stepTimer?.cancel();
+    _stepTimer = Timer(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) {
+        _st = tut.state;
+        _faces[_st.turn] = _st.roll;
+      }
+      _last = const [];
+      _notice = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -145,7 +201,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
   @override
   void afterMove() {
     // A pause levels the table; resuming calls this again.
-    if (!mounted || paused) return;
+    if (!mounted || paused || _tut != null) return;
     if (finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const CloveceAction.timeout());
@@ -172,13 +228,23 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
 
   void _apply(CloveceAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
-    _hint = null;
+    final next = _rules.apply(prev, a);
     if (a.op == CloveceOp.timeout) {
+      _st = next;
+      widget.onState?.call(_st);
+      _hint = null;
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    _show(prev, a, next, then: afterMove);
+  }
+
+  /// Shows [a] from [prev] to [next]: the die rolls or a figure walks, then [then] (the game flow, or the tutorial).
+  void _show(CloveceState prev, CloveceAction a, CloveceState next, {required VoidCallback then}) {
+    _st = next;
+    widget.onState?.call(_st);
+    _hint = null;
     final events = _rules.events(prev, a, _st);
     _react(events, a);
     final seat = a.by!;
@@ -197,7 +263,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
             _notice = (seat: phys(seat), key: _st.turn == seat ? MessageKey.cloveceAgain : MessageKey.cloveceNoMove);
           }
         });
-        afterMove();
+        then();
       });
       return;
     }
@@ -215,7 +281,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
       if (!mounted) return;
       _s.sound.play('place');
       setState(() => _anim = null);
-      afterMove();
+      then();
     });
   }
 
@@ -236,8 +302,9 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
     for (final sfx in d.sfx) {
       _s.sound.play(sfx);
     }
+    // The Director's guide line goes under the comment gap (8.3); the tutorial stays quiet.
     final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
-    if (key != null) guideSpeak(key);
+    if (key != null && _tut == null) guideCommentLine(key);
   }
 
   /// Cells of the mover's figures that can move now, and where they would land.
@@ -251,7 +318,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
   }
 
   void _roll(Seat p) {
-    if (!playing || _busy || _physToMove != p || isGuide(p) || _st.moving) return;
+    if (_tut != null || !playing || _busy || _physToMove != p || isGuide(p) || _st.moving) return;
     _apply(CloveceAction.roll(_st.turn));
   }
 
@@ -268,7 +335,21 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
     if (!targets.contains(cell)) return;
     for (final (i, t) in CloveceRules.moves(_st, seat, _st.roll)) {
       if (cellOf(seat, i, _st.of(seat)[i]) == cell || cellOf(seat, i, t) == cell) {
-        _apply(CloveceAction.move(seat, i));
+        final a = CloveceAction.move(seat, i);
+        final tut = _tut;
+        if (tut == null) {
+          _apply(a);
+        } else if (tut.tryMove(a)) {
+          _show(
+            _st,
+            a,
+            tut.state,
+            then: () => _stepTimer = Timer(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null),
+          );
+        } else {
+          // A wrong try changes nothing: the figure only shakes its head (8.1).
+          _cues.apply(Direction(cues: [Cue(pieceId(seat, i), clip: 'sad')]), _frame.value);
+        }
         return;
       }
     }
@@ -315,7 +396,9 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -325,6 +408,20 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final canRoll = toMove && !_busy && !_st.moving && !isGuide(p) && playing;
@@ -346,7 +443,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
                 onTap: () => _roll(p),
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

@@ -1,0 +1,20 @@
+# Čára tutorial (NAPROTI_PLAN 8.1, specs/games/cara.md "Průvodce"). y is mm from the line as the thrower sees it,
+# negative short of it. The tutorial config has no scatter, so a demo coin stops exactly on its aim.
+# setup: turn (a|b), coinA (A's coin already lying y mm from the line); demo: by, y; expect: by (any throw).
+guide: bobr
+steps:
+  - say: cara_t1                # Look: I throw my coin close to the line.
+    setup: {turn: a}
+    demo: {by: a, y: -20}
+  - say: cara_t2                # Your turn: drag from your half towards the line and let go.
+    setup: {turn: a}
+    expect: {by: a}
+  - say: cara_t3                # A coin over the line does not count.
+    setup: {turn: b, coinA: -40}
+    demo: {by: b, y: 20}
+  - say: cara_t4                # A coin right on the line: three points!
+    setup: {turn: b, coinA: -60}
+    demo: {by: b, y: 0}
+  - say: cara_t5                # Once more: close to the line, but not over it.
+    setup: {turn: a}
+    expect: {by: a}

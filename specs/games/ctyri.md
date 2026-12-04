@@ -81,6 +81,14 @@ Mříž: `board` (tmavé pole = rám, okraj = dno).
 
 ## Průvodce
 
-Tutoriál (M5): dopad žetonu, čtyři v řadě, blokování. Důvody nápovědy: `score` (tah hned vyhrává), `block`
-(zabere soupeři vítěznou díru), `risk` (soupeř může hned potom vyhrát), `threat` (otevře vlastní vítěznou díru),
-jinak `safe`. Nápověda zvýrazní pruh sloupce. Handicap (M5): nápovědy bez limitu, vrácení tahu bez potvrzení.
+Sova (`specs/guides.md`). Pravidla ani verze se kvůli průvodci nemění.
+
+- **Tutoriál** (`content/games/ctyri/tutorial.yaml`, `CtyriTutorial`): 5 kroků nad skutečnými pravidly. 1 ukázka
+  dopadu žetonu, 2 hráč pustí žeton, 3 ukázka čtyř v řadě, 4 hráč dokončí čtyřku, 5 hráč zablokuje soupeřovu trojici.
+  `setup {cols, turn}` (sedm řetězců, žetony sloupce ode dna), `demo {by, col}`, `expect {by, col, wins}`.
+  V tutoriálu `CtyriSession.accept` pustí jen tah, který krok čeká.
+- **Nápověda**: `score` (tah hned vyhrává), `block` (zabere soupeři vítěznou díru), `risk` (soupeř může hned potom
+  vyhrát), `threat` (otevře vlastní vítěznou díru), jinak `safe`. Nápověda zvýrazní pruh sloupce.
+- **Komentáře** (`content/games/ctyri/comments.yaml`): `blocked`, `threatened`, `won`, `draw`.
+- **Fér hra** (`specs/table.md` 4.9): nápovědy bez limitu a vrácení bez potvrzení dělá shell. Méně kamenů soupeře
+  **nedává smysl**: hra začíná prázdnou mříží a žetonů má každý dost (21), takže od rozdílu 2 se nic navíc nemění.

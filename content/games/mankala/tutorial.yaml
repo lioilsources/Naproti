@@ -1,0 +1,19 @@
+# Mankala tutorial (NAPROTI_PLAN 8.1, specs/games/mankala.md "Průvodce"). Pits in seat A coordinates:
+# setup: a (pits 0–5), b (pits 7–12), stores [A, B], turn (a|b); without a/b the start position.
+# demo/expect: by, pit. `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: mankala_t1               # Take all stones from a pit and sow them one by one to the right.
+    setup: {turn: a}
+    demo: {by: a, pit: 0}
+  - say: mankala_t2               # The last stone in your store: play again. Try it!
+    setup: {turn: a}
+    expect: {by: a, pit: 2}
+    highlight: legal
+  - say: mankala_t3               # The last stone in your empty pit takes the stones opposite.
+    setup: {a: [0, 2, 0, 0, 3, 1], b: [4, 4, 5, 4, 4, 4], stores: [5, 3], turn: a}
+    expect: {by: a, pit: 1}
+    highlight: legal
+  - say: mankala_t4               # One side empty: the game ends. More stones at home wins.
+    setup: {a: [0, 0, 0, 0, 0, 1], b: [2, 1, 0, 3, 0, 1], stores: [24, 16], turn: a}
+    demo: {by: a, pit: 5}

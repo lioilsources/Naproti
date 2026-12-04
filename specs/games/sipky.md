@@ -104,4 +104,14 @@ a letky šipek. Avatar v zástěře: `king`.
 ## Průvodce
 
 Bobr (fyzikální hry). Důvody nápovědy: `score` (cíl dá body nebo zavře), `risk` (nominální hodnota cíle by přehodila).
-Tutoriál zatím není. Handicap (M5): menší rozptyl nebo delší kolébání pro slabšího (`handicap.sport`).
+
+- **Tutoriál** (`content/games/sipky/tutorial.yaml`, `SipkyTutorial`): bez rozptylu (`sipkyTutorialConfig`) a bez
+  kolébání zaměřovače, takže ukázka dopadne, kam Bobr řekne. 1. Bobr hodí do středu (50); 2. dítě hodí (platí
+  jakákoli šipka A); 3. ze 20 dvojitá 10 → přesně nula, výhra; 4. z 10 jednoduchá 20 → přehoz, číslo se vrátí;
+  5. dítě hodí ze 40. Hod je spojitý: `legal` vrací vzorek pravidel, jehož `contains` přijme každou šipku sedadla
+  na tahu. Ukázka v kroku je `{by, value, ring}` (bod na ose výseče) nebo `{by, x, y}`.
+- **Věty** (`comments.yaml`): `scored.bull`, `scored.triple`, `missed.out`, `missed.bust`, `nearWin`. Hra volá
+  `shellEvents` po každém kroku pravidel.
+- **Fér hra** (`handicap.sport`): rozptyl je už v configu pro každé sedadlo (`scatterA`, `scatterB`), takže
+  pravidla, config ani vektory se nemění. Zvýhodněné sedadlo s rozdílem `e` má rozptyl `÷ target_scale[e]` (terč je
+  pro jeho šipky jako by větší) a zaměřovač se kolébá `÷ aim_scale[e]` (klidnější míření; jen UI).

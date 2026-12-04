@@ -1,0 +1,17 @@
+# Šoupaná tutorial (NAPROTI_PLAN 8.1, specs/games/soupana.md "Průvodce"). Units u, target at (0, 0), A at negative y.
+# setup: a, b ([[x, y]] stones), starter, thrown; demo: by, angle, power; expect: by, house (the stone ends in the
+# target). `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: soupana_t1               # Slide a stone into the middle of the target.
+    setup: {starter: a}
+    demo: {by: a, angle: 0, power: 57}
+  - say: soupana_t2               # Your turn: drag towards the middle and let go.
+    setup: {starter: a}
+    expect: {by: a}
+  - say: soupana_t3               # Stones push each other; the closest to the middle scores.
+    setup: {a: [[0, -4000]], starter: a, thrown: 1}
+    demo: {by: b, angle: 0, power: 60}
+  - say: soupana_t4               # The opponent's stone is in the target: knock it out or get closer.
+    setup: {b: [[1000, -1000]], starter: b, thrown: 1}
+    expect: {by: a, house: true}

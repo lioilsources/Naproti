@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -11,6 +12,7 @@ import 'hand.dart';
 import 'line_layout.dart';
 import 'rules.dart';
 import 'tile_paint.dart';
+import 'tutorial.dart';
 
 part 'table_view.dart';
 
@@ -73,6 +75,9 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
   Timer? _hintTimer, _autoTimer, _roundTimer;
   late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
 
+  TutorialRun<DominoState, DominoAction>? _tut;
+  bool _tutorialSeen = false;
+
   @override
   void initState() {
     super.initState();
@@ -99,7 +104,102 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
     _roundShow = null;
     _autoTimer?.cancel();
     _roundTimer?.cancel();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['domino']!, DominoTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Plays the guide's demo of the current step, if any; a step that waits for a draw or a pass does it by itself
+  /// after `auto_ms`, as in the game.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.hasDemo) {
+      Future.delayed(const Duration(milliseconds: 900), () {
+        if (!mounted || _tut != tut) return;
+        final a = tut.playDemo();
+        _show(a, tut.state);
+        _tutorialAuto();
+      });
+      return;
+    }
+    _tutorialAuto();
+  }
+
+  void _tutorialAuto() {
+    final tut = _tut;
+    if (tut == null || !tut.waitsForPlayer) return;
+    final legal = _rules.legalActions(_st, _st.turn);
+    if (legal.length != 1 || legal.single.op == DominoOp.play) return;
+    final index = tut.index;
+    _autoTimer?.cancel();
+    _autoTimer = Timer(Duration(milliseconds: _g.autoMs), () {
+      if (mounted && _tut == tut && tut.index == index) _act(legal.single);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _pending = null;
+      _note = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _autoTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// A move by the player: the rules in the game, the tutorial's check during the lesson (a wrong try changes
+  /// nothing, 8.1).
+  void _act(DominoAction a) {
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a);
+      return;
+    }
+    if (!tut.tryMove(a)) {
+      setState(() => _pending = null);
+      return;
+    }
+    _show(a, tut.state);
+    Future.delayed(const Duration(milliseconds: 900), () => mounted && _tut == tut ? _tutorialNext() : null);
+  }
+
+  /// Puts [next] on the table after [a]: the placed tile pops, the sound plays.
+  void _show(DominoAction a, DominoState next) {
+    final prev = _st;
+    _st = next;
+    widget.onState?.call(_st);
+    setState(() {
+      _pending = null;
+      _hint = null;
+      _note = null;
+      if (a.op == DominoOp.play && a.by != null) _pop = (right: a.right || prev.line.isEmpty, t0: _frame.value);
+    });
+    if (a.by != null) _s.sound.play(a.op == DominoOp.play ? 'place' : 'flip');
   }
 
   @override
@@ -122,7 +222,7 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
 
   @override
   void afterMove() {
-    if (!mounted || _busy) return;
+    if (!mounted || _busy || _tut != null) return;
     if (finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const DominoAction.timeout());
@@ -147,20 +247,14 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
 
   void _apply(DominoAction a) {
     final prev = _st;
-    _st = _rules.apply(_st, a);
-    widget.onState?.call(_st);
+    final next = _rules.apply(_st, a);
     _autoTimer?.cancel();
-    setState(() {
-      _pending = null;
-      _hint = null;
-      _note = null;
-      if (a.op == DominoOp.play && a.by != null) _pop = (right: a.right || prev.line.isEmpty, t0: _frame.value);
-    });
+    _show(a, next);
+    shellEvents(_rules.events(prev, a, next));
     if (a.by == null) {
       afterMove();
       return;
     }
-    _s.sound.play(a.op == DominoOp.play ? 'place' : 'flip');
     if (_st.round != prev.round || _st.over) {
       // The finished line and both hands stay face up for a moment (spec "Naproti").
       setState(() => _roundShow = _st.lastRound);
@@ -179,6 +273,7 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
   /// Physical seat [p] chose hand tile [i] (tap in the open hand, or played from the peek).
   void _tapTile(Seat p, int i) {
     if (!playing || _busy || _physToMove != p || isGuide(p) || seesaw.swinging) return;
+    if (_tut != null && (p != Seat.a || !_tut!.waitsForPlayer)) return;
     final hand = _hand(p);
     if (i < 0 || i >= hand.length) return;
     final id = hand[i];
@@ -195,7 +290,7 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
       return;
     }
     if (acts.length == 1) {
-      _apply(acts.single);
+      _act(acts.single);
       return;
     }
     setState(() {
@@ -212,11 +307,11 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
     final at = flip ? Offset(size.width - board.dx, size.height - board.dy) : board;
     final lay = LineLayout(size.width, _g.lineCols, _st.line, _st.origin);
     final right = (at - lay.rightEnd).distance <= (at - lay.leftEnd).distance;
-    _apply(DominoAction.play(_st.turn, id, right));
+    _act(DominoAction.play(_st.turn, id, right));
   }
 
   void _askHint(Seat p) {
-    if (_busy || !takeHint(p, _physToMove)) return;
+    if (_busy || _tut != null || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ _st.plays, seat));
     _hintTimer?.cancel();
@@ -271,6 +366,21 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
   }
 
   Widget _apron(Seat p, Rect rect) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      // Upright for the learner at the bottom, as in every tutorial.
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     final legal = toMove ? _rules.legalActions(_st, rulesSeat) : const <DominoAction>[];
@@ -300,7 +410,7 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
               toMove: toMove,
               notice: notice,
               guide: isGuide(p),
-              hintsLeft: hints[p],
+              hintsLeft: hintBadge(p),
               onHint: toMove ? () => _askHint(p) : null,
               onPause: phase == TablePhase.play ? () => setPaused(true) : null,
             ),
@@ -314,6 +424,21 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
     return turned ? RotatedBox(quarterTurns: 2, child: body) : body;
   }
 
+  /// "Fér hra" (8.4 cards): hand indices of the tiles the helped seat [p] can play now; empty below `highlight_from`.
+  Set<int> _glow(Seat p, List<int> hand) {
+    final e = handicapEdge(p);
+    final h = _s.tuning.handicap.cards;
+    if (e <= 0 || e < h.highlightFrom) return const {};
+    final tiles = {
+      for (final a in _rules.legalActions(_st, rulesOf(p)))
+        if (a.op == DominoOp.play) a.tile,
+    };
+    return {
+      for (var i = 0; i < hand.length; i++)
+        if (tiles.contains(hand[i])) i,
+    };
+  }
+
   Widget _handOf(Seat p) {
     final shown = _roundShow;
     if (shown != null) return OpenHand(seat: p, tiles: shown.hands[rulesOf(p)]!, painter: _painter);
@@ -322,6 +447,8 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
     final mark = _pending ?? hinted;
     final selected = mark == null ? -1 : hand.indexOf(mark);
     final mine = _physToMove == p && !isGuide(p);
+    final glow = mine && playing && !_busy ? _glow(p, hand) : const <int>{};
+    final glowAlpha = _s.tuning.handicap.cards.highlightAlpha[handicapEdge(p)];
     if (_st.config.open) {
       return OpenHand(
         seat: p,
@@ -329,6 +456,8 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
         painter: _painter,
         selected: selected < 0 ? null : selected,
         onTap: mine && playing ? (i) => _tapTile(p, i) : null,
+        glow: glow,
+        glowAlpha: glowAlpha,
       );
     }
     final peek = _s.tuning.table.peek;
@@ -338,7 +467,8 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
       tuning: peek,
       count: hand.length,
       selected: selected < 0 ? const {} : {selected},
-      paintFace: (c, r, i) => paintHandTile(_painter, c, r, hand[i], cardAspect: peek.cardAspect),
+      paintFace: (c, r, i) =>
+          paintHandTile(_painter, c, r, hand[i], cardAspect: peek.cardAspect, glow: glow.contains(i) ? glowAlpha : 0),
       paintBack: (c, r, i) => paintHandTile(_painter, c, r, -1, cardAspect: peek.cardAspect),
       onPlay: (i) => _tapTile(p, i),
       enabled: playing && !_busy,

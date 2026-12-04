@@ -1,7 +1,7 @@
 {
  "module": "rybky",
- "specVersion": 1,
- "$comment": "specs/games/rybky.md v1. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module rybky`.",
+ "specVersion": 2,
+ "$comment": "specs/games/rybky.md v2. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module rybky`.",
  "cases": [
   {
    "name": "casts-hit-miss-and-ai",
@@ -6571,6 +6571,583 @@
      "b": 0
     }
    }
+  },
+  {
+   "name": "fair-delay-b-line-back-later",
+   "config": {
+    "gameTicks": 1800,
+    "width": 1000,
+    "height": 1400,
+    "bank": 100,
+    "out": 120,
+    "maxFish": 10,
+    "startPairs": 2,
+    "spawnEvery": 30,
+    "sizePct": [
+     55,
+     30
+    ],
+    "points": [
+     1,
+     2,
+     3
+    ],
+    "fishR": [
+     50,
+     65,
+     85
+    ],
+    "speed": [
+     8,
+     10,
+     12
+    ],
+    "maxVy": 4,
+    "reach": 40,
+    "reelTicks": 6,
+    "missTicks": 15,
+    "aiMissPct": [
+     35,
+     25,
+     15,
+     8,
+     3
+    ],
+    "aiBigPct": [
+     0,
+     30,
+     55,
+     80,
+     100
+    ],
+    "starLead": [
+     8,
+     3
+    ],
+    "delay": [
+     0,
+     9
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "cast",
+      "x": 500,
+      "y": 1300
+     },
+     "state": {
+      "tick": 0,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": 377,
+        "y": 891,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 623,
+        "y": 509,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 847,
+        "y": 568,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 153,
+        "y": 832,
+        "vx": 10,
+        "vy": 2
+       }
+      ],
+      "nextId": 4,
+      "nextSpawn": 30,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 15,
+       "b": 9
+      },
+      "over": false,
+      "rng": 344924426
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {
+      "tick": 10,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": 277,
+        "y": 881,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 723,
+        "y": 519,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 747,
+        "y": 548,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 253,
+        "y": 852,
+        "vx": 10,
+        "vy": 2
+       }
+      ],
+      "nextId": 4,
+      "nextSpawn": 20,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 15,
+       "b": 9
+      },
+      "over": false,
+      "rng": 344924426
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "cast",
+      "x": 500,
+      "y": 100
+     },
+     "state": {
+      "tick": 10,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": 277,
+        "y": 881,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 723,
+        "y": 519,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 747,
+        "y": 548,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 253,
+        "y": 852,
+        "vx": 10,
+        "vy": 2
+       }
+      ],
+      "nextId": 4,
+      "nextSpawn": 20,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 15,
+       "b": 34
+      },
+      "over": false,
+      "rng": 344924426
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 30
+     },
+     "state": {
+      "tick": 40,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": -23,
+        "y": 851,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 1023,
+        "y": 549,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 447,
+        "y": 488,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 553,
+        "y": 912,
+        "vx": 10,
+        "vy": 2
+       },
+       {
+        "id": 4,
+        "size": 0,
+        "x": -40,
+        "y": 397,
+        "vx": 8,
+        "vy": -4
+       },
+       {
+        "id": 5,
+        "size": 0,
+        "x": 1040,
+        "y": 1003,
+        "vx": -8,
+        "vy": 4
+       }
+      ],
+      "nextId": 6,
+      "nextSpawn": 20,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 15,
+       "b": 34
+      },
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "cast",
+      "x": 500,
+      "y": 1300
+     },
+     "state": {
+      "tick": 40,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": -23,
+        "y": 851,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 1023,
+        "y": 549,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 447,
+        "y": 488,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 553,
+        "y": 912,
+        "vx": 10,
+        "vy": 2
+       },
+       {
+        "id": 4,
+        "size": 0,
+        "x": -40,
+        "y": 397,
+        "vx": 8,
+        "vy": -4
+       },
+       {
+        "id": 5,
+        "size": 0,
+        "x": 1040,
+        "y": 1003,
+        "vx": -8,
+        "vy": 4
+       }
+      ],
+      "nextId": 6,
+      "nextSpawn": 20,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 55,
+       "b": 34
+      },
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "cast",
+      "x": 500,
+      "y": 100
+     },
+     "state": {
+      "tick": 40,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": -23,
+        "y": 851,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 1023,
+        "y": 549,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 447,
+        "y": 488,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 553,
+        "y": 912,
+        "vx": 10,
+        "vy": 2
+       },
+       {
+        "id": 4,
+        "size": 0,
+        "x": -40,
+        "y": 397,
+        "vx": 8,
+        "vy": -4
+       },
+       {
+        "id": 5,
+        "size": 0,
+        "x": 1040,
+        "y": 1003,
+        "vx": -8,
+        "vy": 4
+       }
+      ],
+      "nextId": 6,
+      "nextSpawn": 20,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 55,
+       "b": 64
+      },
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 5
+     },
+     "state": {
+      "tick": 45,
+      "fish": [
+       {
+        "id": 0,
+        "size": 1,
+        "x": -73,
+        "y": 846,
+        "vx": -10,
+        "vy": -1
+       },
+       {
+        "id": 1,
+        "size": 1,
+        "x": 1073,
+        "y": 554,
+        "vx": 10,
+        "vy": 1
+       },
+       {
+        "id": 2,
+        "size": 1,
+        "x": 397,
+        "y": 478,
+        "vx": -10,
+        "vy": -2
+       },
+       {
+        "id": 3,
+        "size": 1,
+        "x": 603,
+        "y": 922,
+        "vx": 10,
+        "vy": 2
+       },
+       {
+        "id": 4,
+        "size": 0,
+        "x": 0,
+        "y": 377,
+        "vx": 8,
+        "vy": -4
+       },
+       {
+        "id": 5,
+        "size": 0,
+        "x": 1000,
+        "y": 1023,
+        "vx": -8,
+        "vy": 4
+       }
+      ],
+      "nextId": 6,
+      "nextSpawn": 15,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "caught": {
+       "a": 0,
+       "b": 0
+      },
+      "ready": {
+       "a": 55,
+       "b": 64
+      },
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": []
+    }
+   ],
+   "result": null
   }
  ]
 }

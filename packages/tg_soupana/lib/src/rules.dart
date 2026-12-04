@@ -2,7 +2,7 @@ import 'package:table_api/table_api.dart';
 
 import 'slide.dart';
 
-/// Šoupaná, specs/games/soupana.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Šoupaná, specs/games/soupana.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 List<int> _ints(Object? v, List<int> d) => (v as List?)?.cast<int>() ?? d;
 
@@ -29,11 +29,14 @@ class SoupanaConfig {
     this.aiHitPower = 18,
     this.sampleAngles = const [-200, 0, 200],
     this.samplePowers = const [45, 57, 70],
+    this.targetA = 1000,
+    this.targetB = 1000,
   });
 
   factory SoupanaConfig.fromJson(Map<String, Object?> j) {
     const d = SoupanaConfig();
     int i(String k, int v) => j[k] as int? ?? v;
+    final ts = (j['targetScale'] as Map?) ?? const {};
     return SoupanaConfig(
       rounds: i('rounds', d.rounds),
       stones: i('stones', d.stones),
@@ -56,12 +59,20 @@ class SoupanaConfig {
       aiHitPower: i('aiHitPower', d.aiHitPower),
       sampleAngles: _ints(j['sampleAngles'], d.sampleAngles),
       samplePowers: _ints(j['samplePowers'], d.samplePowers),
+      targetA: ts['a'] as int? ?? d.targetA,
+      targetB: ts['b'] as int? ?? d.targetB,
     );
   }
 
   final int rounds, stones, extraEnds, fieldW, fieldH, zoneY, startY, stoneR, houseR;
   final int maxSpeed, dec, eStone, maxSteps, angleMax, starMargin, aiHitPower;
   final List<int> aiCandidates, aiScatterAngle, aiScatterPower, sampleAngles, samplePowers;
+
+  /// Fér hra (8.4): the target of each seat's own stones in per mille of `houseR` (`targetScale: {a, b}`).
+  final int targetA, targetB;
+
+  /// The target radius for [seat]'s stones.
+  int houseOf(Seat seat) => houseR * (seat == Seat.a ? targetA : targetB) ~/ 1000;
 
   Map<String, Object?> toJson() => {
     'rounds': rounds,
@@ -85,6 +96,7 @@ class SoupanaConfig {
     'aiHitPower': aiHitPower,
     'sampleAngles': sampleAngles,
     'samplePowers': samplePowers,
+    'targetScale': {'a': targetA, 'b': targetB},
   };
 }
 
@@ -208,7 +220,7 @@ class SoupanaRules extends TableRules<SoupanaState, SoupanaAction, SoupanaResult
   @override
   String get id => 'soupana';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
 
   /// TF: turns with physics; the throw is resolved inside [apply], the UI only plays it back.
   @override

@@ -1,7 +1,10 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:sound_kit/sound_kit.dart';
+import 'package:table_api/table_api.dart' show Seat;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_blechy/tg_blechy.dart' show BlechyGame;
 import 'package:tg_bowling/tg_bowling.dart' show BowlingGame;
@@ -57,6 +60,8 @@ import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 import 'audio.dart';
 import 'bench.dart';
 import 'credits.dart';
+import 'rules.dart';
+import 'fair_chip.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
 final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin skin)> playableGames = {
@@ -116,6 +121,11 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
 Future<Skin> openSkin(WorldId world, Tuning tuning) =>
     Skin.open(world.id, AssetPackSource('assets/packs/${world.id}'), tuning: tuning);
 
+/// The guides' stills from pack-guides when it is bundled (`assets/packs/guides/`, specs/pack.md); empty = L0.
+Future<Map<GuideId, ui.Image>> loadGuideArt(Skin guides) async => {
+  for (final g in GuideId.values) g: ?await guides.guidePortrait(g),
+};
+
 /// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.
 class Gallery extends StatefulWidget {
   const Gallery({super.key, required this.tuning, required this.locale, this.sound = const SilentSound()});
@@ -135,13 +145,19 @@ class _GalleryState extends State<Gallery> {
   TiltFigures _tilt = TiltFigures.owner;
   bool _noSwing = false;
   bool _tutorial = false;
+  bool _comments = true;
+  bool _rules = false;
+  Handicap _handicap = Handicap.none;
   final Map<WorldId, Skin> _skins = {};
+  Skin? _guides;
+  Map<GuideId, ui.Image> _guideArt = const {};
 
   @override
   void dispose() {
     for (final s in _skins.values) {
       s.dispose();
     }
+    _guides?.dispose();
     super.dispose();
   }
 
@@ -158,6 +174,9 @@ class _GalleryState extends State<Gallery> {
     noSwing: _noSwing || MediaQuery.of(context).disableAnimations,
     tutorial: _tutorial,
     sound: widget.sound,
+    handicap: _handicap,
+    comments: _comments,
+    guideArt: _guideArt,
   );
 
   void _open(Widget Function(BuildContext) page) =>
@@ -218,6 +237,26 @@ class _GalleryState extends State<Gallery> {
                   on: _tutorial,
                   onTap: () => setState(() => _tutorial = !_tutorial),
                 ),
+                _Chip(label: t(MessageKey.galleryRules), on: _rules, onTap: () => setState(() => _rules = !_rules)),
+                _Chip(
+                  label: t(MessageKey.galleryComments),
+                  glyph: Glyph.talk,
+                  on: _comments,
+                  onTap: () => setState(() => _comments = !_comments),
+                ),
+                // Fér hra per seat (8.4): the arrow points at the seat, the dots are its level 0–3.
+                for (final seat in Seat.values)
+                  FairChip(
+                    seat: seat,
+                    level: _handicap.of(seat),
+                    levels: widget.tuning.handicap.levels,
+                    onTap: () => setState(
+                      () => _handicap = _handicap.withLevel(
+                        seat,
+                        (_handicap.of(seat) + 1) % (widget.tuning.handicap.levels + 1),
+                      ),
+                    ),
+                  ),
                 _Chip(
                   label: t(MessageKey.galleryBench),
                   on: true,
@@ -243,9 +282,23 @@ class _GalleryState extends State<Gallery> {
                     _GameTile(
                       name: t(MessageKey.values.byName('game${_cap(g.id.id)}')),
                       meta: g,
-                      onTap: playableGames.containsKey(g.id)
+                      onTap: _rules
+                          ? () => _open(
+                              (ctx) =>
+                                  RulesScreen(game: g.id, locale: widget.locale, onBack: () => Navigator.of(ctx).pop()),
+                            )
+                          : playableGames.containsKey(g.id)
                           ? () async {
-                              final setup = _setup;
+                              if (_guides == null) {
+                                _guides = await Skin.open(
+                                  'guides',
+                                  AssetPackSource('assets/packs/guides'),
+                                  tuning: widget.tuning,
+                                );
+                                _guideArt = await loadGuideArt(_guides!);
+                              }
+                              if (!mounted) return;
+                              final setup = _setup.copyWith(game: g.id);
                               final skin = _skins[_world] ??= await openSkin(_world, widget.tuning);
                               await useWorldSounds(widget.sound, skin);
                               if (!mounted) return;
@@ -266,11 +319,12 @@ class _GalleryState extends State<Gallery> {
 String _cap(String id) => id[0].toUpperCase() + id.substring(1);
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.on, required this.onTap});
+  const _Chip({required this.label, required this.on, required this.onTap, this.glyph});
 
   final String label;
   final bool on;
   final VoidCallback onTap;
+  final Glyph? glyph;
 
   @override
   Widget build(BuildContext context) => GestureDetector(
@@ -282,7 +336,19 @@ class _Chip extends StatelessWidget {
         color: Color(on ? Tokens.colorUiApronActive : Tokens.colorUiButton),
         borderRadius: BorderRadius.circular(Tokens.radiusMd),
       ),
-      child: Text(label),
+      child: glyph == null
+          ? Text(label)
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox.square(
+                  dimension: 24,
+                  child: CustomPaint(painter: GlyphPainter(glyph!, const Color(Tokens.colorUiText))),
+                ),
+                const SizedBox(width: Tokens.spaceSm),
+                Text(label),
+              ],
+            ),
     ),
   );
 }

@@ -94,5 +94,13 @@ Kartičky `tiles` jako pexeso (17 obrázků bez 8); Černý Petr = `heavy` týmu
 
 ## Průvodce
 
-Lišák (karty). Tutoriál (M5): podívej se do ruky, vytáhni kartu, pár se odloží sám, zamíchej, když soupeř ví.
-Důvody nápovědy: `safe` (vyhne se známému Petrovi), `risk` (tam je Petr), `generic`.
+Lišák (karty). Důvody nápovědy: `safe` (vyhne se známému Petrovi), `risk` (tam je Petr), `generic`.
+
+- **Tutoriál (8.1)** `content/games/petr/tutorial.yaml`, `PetrTutorial`: pevné ruce (`a, b, turn, knows`). Kroky:
+  kukátko (podívej se do ruky), vytáhni kartu (pár se odloží sám), průvodce si vytáhne Černého Petra, hráč ví, kde
+  Petr je, a vytáhne jinou kartu (`expect: {peter: false}`), průvodce ví, kde je hráčův Petr, hráč zamíchá. `legal`
+  dává tahy obou sedadel (míchat smí i ten, kdo není na tahu). Během tutoriálu není rozlosování, hodiny, AI ani komentáře; zástěra B ukazuje průvodce (`GuideSay`), špatný pokus nic nezmění, krok s `highlight: legal` rozsvítí tahy, které krok čeká.
+- **Komentáře (8.3)** `comments.yaml`: `missed.peter`, `matched`, `moved.shuffle`, `won`.
+- **Fér hra (8.4)**: druh `cards`, ale tahá se naslepo: hratelná je každá karta soupeře a zvýraznit „dobrou“ by
+  prozradilo skrytou ruku. Handicap proto nedělá nic navíc kromě obecného (nápovědy bez omezení; nápověda `safe`
+  zvýhodněnému říká, kde Petr je, když to ví).

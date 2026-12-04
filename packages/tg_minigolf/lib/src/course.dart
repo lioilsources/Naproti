@@ -65,7 +65,9 @@ class _CoursePainter extends CustomPainter {
     canvas.drawCircle(v.p(h.sx, h.sy), v.k * 3000, _fill(Tokens.colorMinigolfGrassStripe));
     final cup = v.p(h.cx, h.cy);
     final cfg = g._st.config.base;
-    canvas.drawCircle(cup, math.max(3, v.k * cfg.cupR), _fill(Tokens.colorMinigolfCup));
+    // The cup as big as it counts for the seat to move (a helped seat has a bigger one, 8.4).
+    final shooter = (g._anim?.before ?? g._st).turn;
+    canvas.drawCircle(cup, math.max(3, v.k * g._st.config.cupROf(shooter)), _fill(Tokens.colorMinigolfCup));
     final pole = Paint()
       ..color = const Color(Tokens.colorMinigolfBallEdge)
       ..strokeWidth = math.max(1.5, v.k * 600);
@@ -131,6 +133,11 @@ class _CoursePainter extends CustomPainter {
           ..color = const Color(Tokens.colorMinigolfBallEdge)
           ..strokeWidth = paint.strokeWidth * 0.5;
         canvas.drawLine(ball, drag, pullPaint);
+        // A helped seat's shot line runs on × aim_scale (thin), so the way to the cup is easier to read (8.4).
+        final scale = g._aimScale(g.phys(st.turn));
+        if (scale > 1) {
+          canvas.drawLine(ball, ball + pull / pull.distance * (full * power / 100 * scale), pullPaint);
+        }
         shot(pull / pull.distance, power);
       }
     }

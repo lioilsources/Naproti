@@ -2,16 +2,18 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'field.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'field_painter.dart';
 
-/// Pétanque at the table (specs/games/petanque.md v1): the field is symmetric around the centre and stays put,
+/// Pétanque at the table (specs/games/petanque.md v2): the field is symmetric around the centre and stays put,
 /// the seat to throw drags from its own edge towards the jack (direction and power), the throw plays out step by
 /// step and only when everything rests does the table tilt to the next thrower.
 class PetanqueGame extends StatefulWidget {
@@ -66,15 +68,87 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.init(petanqueConfigJson(_g), roundSeed);
     resetShell(first: first);
+    _st = _rules.init({...petanqueConfigJson(_g), 'targetScale': _targetScale}, roundSeed);
     _playback.cancel();
     _roundTimer?.cancel();
     _shown = null;
     _drag = null;
     _hint = null;
     _roundEnd = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['petanque']!, PetanqueTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, flick): the helped seat's jack zone is bigger (rules `targetScale`, per mille) ...
+  Map<String, int> get _targetScale => {
+    for (final s in Seat.values) s.id: (_s.tuning.handicap.flick.targetScale[handicapEdge(phys(s))] * 1000).round(),
+  };
+
+  /// ... and its aim line longer.
+  double _aimScale(Seat rulesSeat) => _s.tuning.handicap.flick.aimScale[handicapEdge(phys(rulesSeat))];
+
+  TutorialRun<PetanqueState, PetanqueAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _play(before, a, tut.state, () => setState(() => _shown = null));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _playback.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's throw in the tutorial: played when the step accepts it, otherwise nothing changes (8.1).
+  void _tutorialThrow(PetanqueAction a) {
+    final tut = _tut!;
+    final before = tut.state;
+    if (!tut.tryMove(a)) {
+      _s.sound.play('flip');
+      return;
+    }
+    _play(before, a, tut.state, () {
+      setState(() => _shown = null);
+      Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+    });
   }
 
   @override
@@ -92,7 +166,7 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const PetanqueAction.timeout());
       return;
@@ -106,14 +180,43 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
 
   void _apply(PetanqueAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
+    final next = _rules.apply(prev, a);
     _hint = null;
     _drag = null;
     if (!a.isThrow) {
+      _st = next;
+      widget.onState?.call(_st);
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    _play(prev, a, next, () {
+      final ended = _st.lastRound != prev.lastRound;
+      setState(() {
+        _shown = ended && !_st.over ? (jack: _st.lastRound!.jack, balls: _st.lastRound!.balls) : null;
+        _roundEnd = ended ? _st.lastRound : null;
+      });
+      if (!ended) {
+        afterMove();
+        return;
+      }
+      if ((_st.lastRound!.points) > 0) _s.sound.play('goal');
+      _roundTimer?.cancel();
+      _roundTimer = Timer(Duration(milliseconds: _g.roundPauseMs), () {
+        if (!mounted) return;
+        setState(() {
+          _shown = null;
+          _roundEnd = null;
+        });
+        afterMove();
+      });
+    });
+  }
+
+  /// Plays the throw [a] from [prev] step by step, then [then] with the state already [next].
+  void _play(PetanqueState prev, PetanqueAction a, PetanqueState next, VoidCallback then) {
+    _st = next;
+    widget.onState?.call(_st);
     _s.sound.play('place');
     final frames = <_Shown>[];
     var step = 0;
@@ -146,26 +249,7 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
         _frame.value++;
       },
       () {
-        if (!mounted) return;
-        final ended = _st.lastRound != prev.lastRound;
-        setState(() {
-          _shown = ended && !_st.over ? (jack: _st.lastRound!.jack, balls: _st.lastRound!.balls) : null;
-          _roundEnd = ended ? _st.lastRound : null;
-        });
-        if (!ended) {
-          afterMove();
-          return;
-        }
-        if ((_st.lastRound!.points) > 0) _s.sound.play('goal');
-        _roundTimer?.cancel();
-        _roundTimer = Timer(Duration(milliseconds: _g.roundPauseMs), () {
-          if (!mounted) return;
-          setState(() {
-            _shown = null;
-            _roundEnd = null;
-          });
-          afterMove();
-        });
+        if (mounted) then();
       },
     );
   }
@@ -201,7 +285,13 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
         if (d == null || d.pointer != p.pointer) return;
         final angle = _angleOf(d);
         setState(() => _drag = null);
-        if (d.power > 0 && angle != null) _apply(PetanqueAction(_st.turn, angle, d.power));
+        if (d.power <= 0 || angle == null) return;
+        final a = PetanqueAction(_st.turn, angle, d.power);
+        if (_tut != null) {
+          if (_tut!.waitsForPlayer) _tutorialThrow(a);
+        } else {
+          _apply(a);
+        }
       case PointerPhase.cancel:
         if (d != null && d.pointer == p.pointer) setState(() => _drag = null);
     }
@@ -289,13 +379,27 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
     }
     if (toMove && _st.throws == 0 && !isGuide(p)) return tr(locale, MessageKey.petanqueAim);
     if (!_busy) {
-      final h = holder(_st.balls, _st.jack);
+      final h = holder(_st.config, _st.balls, _st.jack);
       if (h != null && !toMove) return tr(locale, h == rulesSeat ? MessageKey.petanqueMine : MessageKey.petanqueTheirs);
     }
     return tr(locale, MessageKey.petanqueBalls, {'n': _st.left(rulesSeat), 'r': _st.round});
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     return Apron(
@@ -308,7 +412,7 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
         toMove: toMove,
         notice: _notice(p, rulesSeat, toMove),
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !isGuide(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

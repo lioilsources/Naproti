@@ -3,7 +3,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/desetitisic.md, version 2: the vendored GTT rules (rules.dart, version 1) behind contract v2.
+/// specs/games/desetitisic.md, version 3: the vendored GTT rules (rules.dart, version 1) behind contract v2.
 /// GTT's `player` is seat A, `ai` is seat B. Pure Dart: no Flutter here.
 
 String _sideOf(Seat s) => s == Seat.a ? 'player' : 'ai';
@@ -19,9 +19,14 @@ DesetitisicConfig desetitisicConfig(TuningGamesDesetitisic t, {bool junior = fal
 );
 
 class DesetitisicV2State {
-  const DesetitisicV2State(this.inner);
+  const DesetitisicV2State(this.inner, {this.spare = const [0, 0]});
 
   final DesetitisicState inner;
+
+  /// Fair play (8.4, version 3): rerolls of a bust each seat has left in its current turn, `[a, b]`.
+  final List<int> spare;
+
+  int spareOf(Seat s) => spare[s.index];
 
   Seat get turn => _seatOf(inner.turn);
   bool get over => inner.over;
@@ -45,6 +50,7 @@ class DesetitisicV2State {
     'lastBust': inner.lastBust,
     'over': inner.over,
     'rng': inner.rng,
+    'spare': [...spare],
   };
 }
 
@@ -84,7 +90,11 @@ class DesetitisicV2Action {
   }
 
   Map<String, Object?> toJson() => switch (op) {
-    'keep' => {'by': by!.id, 'op': 'keep', 'dice': [...dice]},
+    'keep' => {
+      'by': by!.id,
+      'op': 'keep',
+      'dice': [...dice],
+    },
     '' => {'by': 'timeout'},
     _ => {'by': by!.id, 'op': op},
   };
@@ -125,6 +135,10 @@ class DesetitisicV2Result extends TableResult {
 /// The values a roll from [prev] threw; for a bust the rules clear `roll`, so the UI and the events recompute it.
 List<int> thrownBy(DesetitisicV2State prev) => rollDice(prev.inner.rng, prev.dice).values;
 
+/// True when the roll from [prev] to [next] busted but a spare roll (fair play) kept the turn going.
+bool rescued(DesetitisicV2State prev, DesetitisicV2State next) =>
+    next.lastBust && !next.over && next.turn == prev.turn && next.spareOf(next.turn) < prev.spareOf(prev.turn);
+
 /// The best value any selection of [roll] scores (0 for none).
 int bestValue(List<int> roll) {
   var best = 0;
@@ -141,24 +155,33 @@ class DesetitisicTable extends TableRules<DesetitisicV2State, DesetitisicV2Actio
   @override
   String get id => 'desetitisic';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
   DesetitisicConfig? _config;
   DesetitisicConfig get config => _config ?? (throw StateError('desetitisic: init first'));
 
+  /// Fair play (8.4): rerolls of a bust per turn for seat A and B (config `extraRolls`, default `[0, 0]`).
+  List<int> extraRolls = const [0, 0];
+
   @override
   DesetitisicV2State init(Map<String, Object?> config, int seed) {
     _config = DesetitisicConfig.fromJson(config);
-    return DesetitisicV2State(rules.init(config, seed));
+    extraRolls = List.unmodifiable((config['extraRolls'] as List?)?.cast<int>() ?? const [0, 0]);
+    return DesetitisicV2State(rules.init(config, seed), spare: extraRolls);
   }
 
-  /// Starts from a config object (the UI reads tuning.yaml, see [desetitisicConfig]).
-  DesetitisicV2State start(DesetitisicConfig c, int seed) {
+  /// Starts from a config object (the UI reads tuning.yaml, see [desetitisicConfig]); [extraRolls] per rules seat.
+  DesetitisicV2State start(DesetitisicConfig c, int seed, {List<int> extraRolls = const [0, 0]}) {
     _config = c;
-    return DesetitisicV2State(rules.start(c, seed));
+    this.extraRolls = List.unmodifiable(extraRolls);
+    return DesetitisicV2State(rules.start(c, seed), spare: this.extraRolls);
   }
+
+  /// True when the roll of the seat to move in [s] would bust and it has a spare roll left (fair play).
+  bool rescues(DesetitisicV2State s) =>
+      s.spareOf(s.turn) > 0 && selections(rollDice(s.inner.rng, s.dice).values).isEmpty;
 
   @override
   Seat? toMove(DesetitisicV2State s) => s.over ? null : s.turn;
@@ -170,11 +193,27 @@ class DesetitisicTable extends TableRules<DesetitisicV2State, DesetitisicV2Actio
 
   @override
   DesetitisicV2State apply(DesetitisicV2State s, DesetitisicV2Action action) {
+    if (action.isRoll && !s.over && action.by == s.turn && (s.phase == 'roll' || s.phase == 'decide') && rescues(s)) {
+      // Fair play (spec "Průvodce"): the bust is thrown away, the turn score stays and the same seat rolls again.
+      final r = rollDice(s.inner.rng, s.dice);
+      return DesetitisicV2State(
+        s.inner.copyWith(rng: r.rng, roll: const [], lastBust: true),
+        spare: List.unmodifiable([...s.spare]..[s.turn.index] -= 1),
+      );
+    }
+    final DesetitisicState next;
     try {
-      return DesetitisicV2State(rules.apply(s.inner, action.inner));
+      next = rules.apply(s.inner, action.inner);
     } on IllegalAction {
       throw IllegalAction(id, action.toJson());
     }
+    var spare = s.spare;
+    if (next.turn != s.inner.turn) {
+      // A new turn: the seat now to move gets its spare rolls back.
+      final to = _seatOf(next.turn);
+      spare = List.unmodifiable([...spare]..[to.index] = extraRolls[to.index]);
+    }
+    return DesetitisicV2State(next, spare: spare);
   }
 
   /// GTT's AI decides for the side on turn (`by = turn`, its own banked score), so it plays either seat as is.
@@ -195,6 +234,20 @@ class DesetitisicTable extends TableRules<DesetitisicV2State, DesetitisicV2Actio
     final out = <GameEvent>[];
     final by = action.by;
     var turnEnds = false;
+    if (action.isRoll && rescued(prev, next)) {
+      // A rescued bust (fair play): the roll shows, nothing is lost, the same seat rolls again.
+      final thrown = thrownBy(prev);
+      return [
+        GameEvent(
+          GameEventType.rolled,
+          seat: by,
+          pieces: thrown,
+          cells: [for (var i = 0; i < thrown.length; i++) i],
+          detail: 'low',
+        ),
+        GameEvent(GameEventType.blocked, seat: by, pieces: [prev.turnScore], detail: 'again'),
+      ];
+    }
     if (action.isRoll) {
       final bust = next.lastBust;
       final thrown = bust ? thrownBy(prev) : next.roll;
@@ -226,14 +279,7 @@ class DesetitisicTable extends TableRules<DesetitisicV2State, DesetitisicV2Actio
         ),
       );
     } else if (action.isBank) {
-      out.add(
-        GameEvent(
-          GameEventType.scored,
-          seat: by,
-          pieces: [prev.turnScore, next.score(by!)],
-          detail: 'bank',
-        ),
-      );
+      out.add(GameEvent(GameEventType.scored, seat: by, pieces: [prev.turnScore, next.score(by!)], detail: 'bank'));
       turnEnds = true;
     }
     if (next.over) {

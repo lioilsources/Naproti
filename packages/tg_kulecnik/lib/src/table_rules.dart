@@ -3,7 +3,7 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/kulecnik.md, version 2: the vendored GTT rules (rules.dart, version 1) behind contract v2.
+/// specs/games/kulecnik.md, version 3: the vendored GTT rules (rules.dart, version 1) behind contract v2.
 /// GTT's `player` is seat A (breaks from the bottom), `ai` is seat B. Junior removes balls before the break.
 /// Pure Dart: no Flutter here.
 
@@ -13,13 +13,23 @@ String _sideId(String side) => side == '' || side == 'draw' ? side : _seatOf(sid
 String _otherGroup(String g) => g == 'solid' ? 'stripe' : (g == 'stripe' ? 'solid' : '');
 
 class KulecnikV2Config {
-  KulecnikV2Config(this.base, {required this.removed, required this.sampleAimR, required this.samplePowers}) {
+  KulecnikV2Config(
+    this.base, {
+    required this.removed,
+    required this.sampleAimR,
+    required this.samplePowers,
+    this.pocketPmA = 1000,
+    this.pocketPmB = 1000,
+  }) {
     final solids = removed.where((n) => groupOf(n) == 'solid').length;
     final stripes = removed.where((n) => groupOf(n) == 'stripe').length;
     if (solids != stripes || solids + stripes != removed.length || removed.contains(base.rack[0])) {
       throw ArgumentError('kulecnik: removed balls $removed must be as many solids as stripes, not the head ball');
     }
     groupSize = 7 - solids;
+    if (pocketPmA < 1 || pocketPmB < 1) throw ArgumentError('kulecnik: pocketPmA/B must be positive');
+    _shotA = _scaled(base, pocketPmA);
+    _shotB = _scaled(base, pocketPmB);
   }
 
   factory KulecnikV2Config.fromJson(Map<String, Object?> j) => KulecnikV2Config(
@@ -27,6 +37,8 @@ class KulecnikV2Config {
     removed: List.unmodifiable(((j['removed'] as List?) ?? const []).cast<int>()),
     sampleAimR: j['sampleAimR'] as int,
     samplePowers: List.unmodifiable((j['samplePowers'] as List).cast<int>()),
+    pocketPmA: j['pocketPmA'] as int? ?? 1000,
+    pocketPmB: j['pocketPmB'] as int? ?? 1000,
   );
 
   final KulecnikConfig base;
@@ -38,10 +50,49 @@ class KulecnikV2Config {
 
   /// Balls of one group at the start (7, junior fewer).
   late final int groupSize;
+
+  /// Pocket capture radius of each seat's shots in per mille of `pockets` (version 3, "Fér hra" 8.4); default 1000.
+  final int pocketPmA, pocketPmB;
+
+  late final KulecnikConfig _shotA, _shotB;
+
+  /// The vendored config [seat]'s shots play with: [base] with that seat's pocket radii.
+  KulecnikConfig shotConfig(Seat seat) => seat == Seat.a ? _shotA : _shotB;
+
+  static KulecnikConfig _scaled(KulecnikConfig c, int pm) {
+    if (pm == 1000) return c;
+    return KulecnikConfig(
+      tableW: c.tableW,
+      tableH: c.tableH,
+      ballR: c.ballR,
+      pockets: List.unmodifiable([
+        for (var i = 0; i < c.pockets.length; i++) i % 3 == 2 ? c.pockets[i] * pm ~/ 1000 : c.pockets[i],
+      ]),
+      rackDx: c.rackDx,
+      rackDy: c.rackDy,
+      rack: c.rack,
+      maxSpeed: c.maxSpeed,
+      dec: c.dec,
+      eBall: c.eBall,
+      eCushion: c.eCushion,
+      maxSteps: c.maxSteps,
+      aiCandidates: c.aiCandidates,
+      aiScatter: c.aiScatter,
+      aiPowerBase: c.aiPowerBase,
+      aiPowerPerM: c.aiPowerPerM,
+      starLeft: c.starLeft,
+    );
+  }
 }
 
-/// The vector config of `games.kulecnik`; [junior] takes `junior_removed` and `star_left_junior`.
-Map<String, Object?> kulecnikConfigJson(TuningGamesKulecnik t, {bool junior = false}) => {
+/// The vector config of `games.kulecnik`; [junior] takes `junior_removed` and `star_left_junior`; [pocketPmA] /
+/// [pocketPmB] scale the pockets for each seat's shots (per mille, "Fér hra").
+Map<String, Object?> kulecnikConfigJson(
+  TuningGamesKulecnik t, {
+  bool junior = false,
+  int pocketPmA = 1000,
+  int pocketPmB = 1000,
+}) => {
   'tableW': t.tableW,
   'tableH': t.tableH,
   'ballR': t.ballR,
@@ -62,6 +113,8 @@ Map<String, Object?> kulecnikConfigJson(TuningGamesKulecnik t, {bool junior = fa
   'removed': junior ? t.juniorRemoved : const <int>[],
   'sampleAimR': t.sampleAimR,
   'samplePowers': t.samplePowers,
+  'pocketPmA': pocketPmA,
+  'pocketPmB': pocketPmB,
 };
 
 class KulecnikV2State {
@@ -144,7 +197,7 @@ class KulecnikTable extends TableRules<KulecnikV2State, KulecnikV2Action, Kulecn
   @override
   String get id => 'kulecnik';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -203,8 +256,18 @@ class KulecnikTable extends TableRules<KulecnikV2State, KulecnikV2Action, Kulecn
         (action.x != cue.x || action.y != cue.y);
   }
 
+  /// A shot plays with the shooter's pockets ([KulecnikV2Config.shotConfig]); the vendored `playShot` is the same
+  /// one `rules.apply` calls, so without a handicap nothing changes.
   @override
   KulecnikV2State apply(KulecnikV2State s, KulecnikV2Action action) {
+    if (action.isShot) {
+      if (!isLegal(s, action.by!, action)) throw IllegalAction(id, action.toJson());
+      final by = action.by!;
+      return KulecnikV2State(
+        s.config,
+        playShot(s.config.shotConfig(by), s.inner, _sideOf(by), action.x, action.y, action.power),
+      );
+    }
     try {
       return KulecnikV2State(s.config, rules.apply(s.inner, action.inner));
     } on IllegalAction {
