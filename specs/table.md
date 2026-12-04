@@ -1,6 +1,6 @@
 # Stůl a pohled hráče
 
-**version: 1** · plán: NAPROTI_PLAN kap. 4 · kód `packages/table_kit` · čísla `content/tuning.yaml` → `table`
+**version: 2** · plán: NAPROTI_PLAN kap. 4 · kód `packages/table_kit` · čísla `content/tuning.yaml` → `table`
 
 ## 4.1 Rozložení (`TableLayout`)
 
@@ -49,7 +49,41 @@ otočenou (`flip`), aby pravidla mohla dál začínat sedadlem A. Odveta prohod�
 
 ## 4.4 Skrytá informace
 
-Kukátko (`PeekHand`, `PeekCup`), výběr naslepo, otevřená varianta. Přijde v M3.
+Tři postupy: kukátko (níže), výběr naslepo (Černý Petr, kreslí hra), otevřená varianta (hra hraje s otevřenými kartami).
+
+### Kukátko (`PeekHand`, `PeekCup`)
+
+Skryté věci leží rubem v zástěře majitele. Přidržený prst je ukáže malé u hrany majitele, dokud drží; hráč si je
+kryje dlaní. Puštění je skryje. Čísla `table.peek`, barvy `color.peek`, žádný text.
+
+- **Co kreslí:** jen to, co hra předá z `view(state, seat)` pro majitele; plný stav nikdy. Líc kreslí hra
+  (`paintFace` / `paintDie`), widget ho zavolá jen během odkrytí (`reveal > 0`), jinak kreslí rub (`paintBack`)
+  nebo kelímek. Karty tedy v kódu kukátka nikdy nejsou.
+- **Otočení:** v zástěře `Apron` (už otočené) `turned: false`. Samostatně v pásu zástěry `turned: true` u sedadla B
+  v režimu `naproti`: kreslení i dotyk otočí `SeatTransform` (`peekTurned(seat, mode)`; `canPeek` pro průvodce).
+- **Dotyk:** surové události přes `SeatPointerRouter` nad plochou widgetu (`TurnTouch(seat)`, nebo `null`, když
+  nejde kukat). První prst drží: po `hold_ms` se odkryje (otočení karet / zvednutí kelímku za `reveal_ms`, se
+  `disableAnimations` hned). Prst puštěný dřív nic neodkryje (jen zhoupne znamení kukátka). Puštění držícího prstu
+  skryje vše. Ostatní prsty (víc naráz) ťukají.
+- **Hraní (jen `PeekHand`):** během odkrytí (a) ťuknutí jiným prstem na kartu (posun < `slop_dp`), nebo (b) tah
+  držící karty od majitele o `play_drag_dp` → `onPlay(index)`, nejvýš jednou za přidržení. Zda je tah legální,
+  rozhoduje hra. Karta pod držícím prstem se pozvedne o půl `select_lift`.
+- **Výběr:** `selected` (od hry) se pozvedne o `select_lift` výšky karty a dostane obrys `color.peek.selected`.
+- **Rozložení ruky** (souřadnice majitele, jeho hrana dole): skrytá karta má výšku `hand_share` × výška a poměr
+  `card_aspect`; karty se překrývají, aby se vešly, index 0 vlevo, poslední navrchu. Odkryté: `reveal_scale`,
+  dolní hrana `edge_inset` nad hranou majitele.
+- **Kelímek:** výška `cup_share`; při držení se zvedne o `cup_lift` své výšky a nakloní k majiteli, kostky se ukážou
+  v řadě u hrany v `reveal_scale`.
+- **Znamení:** malý glyf `Glyph.peek` (oko) v rohu, `hint_share` výšky, jen když lze kukat a nic není odkryto.
+- **Režimy (4.5):** `naproti` každý své; `solo`: ruka/kelímek průvodce (B) se neodkryje nikdy; `loutky`: obě
+  zástěry dole, kuká se dál po sedadlech. `enabled: false` (pauza, rozlosování) odkrytí zruší.
+- `onPeek(bool)`: odkrytí začalo / skončilo (průvodce v tutoriálu, zvuk).
+- **API:** `PeekHand(seat, mode, tuning: table.peek, count, paintFace, paintBack, selected, onPlay, onPeek, turned,
+  enabled)`, `PeekCup(seat, mode, tuning, count, paintDie, onPeek, turned, enabled)`; společné jádro `PeekSurface`,
+  rozložení `PeekHandLayout`, `PeekCup.dieRect`. Widget potřebuje omezenou velikost (např. `ApronData.hand`).
+
+Testy (`packages/table_kit/test/peek_test.dart`): přidržení odkryje, puštění skryje, rychlé ťuknutí neodkryje,
+otočené B zrcadlí dotyk, ruka průvodce v sólu se neodkryje, ťuknutí během odkrytí volá `onPlay`.
 
 ## 4.5 Režimy sedadel (`SeatMode`)
 
@@ -92,3 +126,7 @@ pro `x̂ = (X − cx)/k`, `ŷ = (Y − cy)/k`. Stejné zobrazení jako matice 4�
 
 Testy (`packages/table_kit/test`): `toBoard(toScreen(p)) == p` pro mřížku a úhly ±25°; náklon k B otočený o 180° je
 náklon k A; matice = `toScreen`; 8×8 na 360 dp drží 36 dp; zástěra B otočená = zástěra A (pixely).
+
+## Změny
+
+- 2: kukátko `PeekHand` a `PeekCup` (4.4), čísla `table.peek`, barvy `color.peek`, `Glyph.peek`.

@@ -28,6 +28,19 @@ table:
   undo:
     confirm: true # the opponent confirms an undo (4.3); off with handicap
   hints_per_game: 3 # guide hints per game (8.2)
+  peek: # the peephole: PeekHand and PeekCup in the owner's apron (4.4, specs/table.md)
+    hold_ms: 250 # a finger held this long reveals; a quicker tap does not
+    reveal_ms: 160 # flip of the cards, lift of the cup; instant with reduced motion
+    reveal_scale: 0.8 # revealed things are this share of their hidden size
+    edge_inset: 0.06 # revealed things sit this share of the box height above the owner's edge
+    hand_share: 0.8 # hidden card height, share of the box height
+    card_aspect: 0.7273 # card width / height (8 : 11)
+    select_lift: 0.18 # a selected card rises by this share of its height
+    slop_dp: 12.0 # a finger moving less than this still taps
+    play_drag_dp: 40.0 # dragging the held card this far away from the owner plays it
+    cup_share: 0.8 # cup height, share of the box height
+    cup_lift: 0.3 # the held cup rises by this share of its height
+    hint_share: 0.32 # the hold-to-peek glyph, share of the box height
 ai:
   think_ms: 600 # the guide pauses before its move in solo
   hint_level: 5 # AI level used for hints (8.2)
