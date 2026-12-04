@@ -24,7 +24,7 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - `packages/table_api/` – kontrakt v2 (`specs/README.md`): `Seat`, `TableRules`, `GameEvent`, `HintReason`, přehrávání vektorů.
 - `packages/table_kit/` – stůl (`specs/table.md`): `TableLayout`, `SeatTransform`, `TableProjection` (houpačka),
   `SeesawController`, `SeatPointerRouter`, zástěry, pauza, výsledek, rozlosování, `TickLoop`,
-  `TableShell` (společná kostra tahové hry: rozlosování, pauza, vzdání, nápovědy, průvodce, odveta),
+  `TableShell` (společná kostra tahové hry: rozlosování, pauza, vzdání, nápovědy, průvodce, odveta), kukátko `PeekHand`/`PeekCup`,
   `GridBoardView` a `CheckerBoardPainter` (šachovnice n × n).
 - `packages/figure_kit/` – figurky L0–L2, `FigurePainter` (`drawAtlas` na obrázek), `ClipBudget`, `SpriteSheet`,
   Režisér reakcí (`Director`, `StageCues`) z `content/reactions.yaml` (generuje `naproti gen`), bubliny.

@@ -41,3 +41,26 @@ dlaždice v Galerii, zápis do soaku (`app/test/soak_test.dart`, jen tahové hry
 
 1. Převzetí (S1) a `PeekHand`/`PeekCup` (S2) souběžně s hrami bez kukátka (S3, S4, S8, S9, S12–S16).
 2. Hry s kukátkem (S5–S7, S10, S11) nad hotovým `PeekHand`/`PeekCup`.
+
+## Rozhodnutí v specifikacích (k potvrzení Ol1nem)
+
+Default platí, dokud Ol1n nerozhodne jinak; podrobnosti v `specs/games/<id>.md`.
+
+- **Ruce s kukátkem** (Prší, Kvarteto, Domino, Černý Petr) leží v pásu u hrany stolu, ne v řádku zástěry: tam by
+  na telefonu zbylo asi 45 dp. Nabídky (Kvarteto, Macháček) a výběr kostek (Trefa) jsou na stole u hráče.
+- **Postřeh:** vzatá prostřední karta je tvoje nová karta; vyhrává víc karet; špatný ťuk = 1 s stop.
+- **Přebíjená:** čísla 1–8 ve 4 českých barvách (junior 1–5); válka 1 rubem + 1 lícem.
+- **Prší:** svršek mění barvu výběrem ze 4 symbolů; líce karet bez písmen.
+- **Černý Petr:** 12 párů; páry se odkládají samy; tahá se z vějíře soupeře uprostřed stolu; míchat smí majitel
+  jednou mezi dvěma taháními.
+- **Kvarteto:** rozdání 7 karet + balíček (Go Fish); výběr ukazuje všechny 4 karty čtveřice, aby neprozradil ruku.
+- **Rychlík:** 1–10 ve 4 barvách, 10 a 1 sousedí; řada 4 míst; když nikdo nemůže, stůl sám otočí boční karty.
+- **Plácačka:** jedna hromádka, planý plác = karta soupeři; bez sendviče.
+- **Domino:** lízací, do 3 vyhraných kol (junior 2, otevřené ruce a obrázky).
+- **Macháček:** kdo uvěří, musí hodit znovu a ohlásit víc; 21 se nedá přebít, nevěřit pravdivé 21 = −2 životy.
+- **Prase, Desetitisíc:** pravidla GTT; Desetitisíc junior do 2000.
+- **Trefa:** hází se střídavě na stejný cíl; přesně 2 body, bližší 1; do 5 bodů, při shodě se hraje dál.
+- **Závod šneků:** výběr hadem A, B, B, A; šnekům se losuje náskok 0–1 pole; dráha 8 polí.
+- **Zavři krabičku:** 3 kola, menší součet vyhrává; jedna kostka smí, když jsou 7–9 sklopené; d12 = destičky 1–12
+  a jedna d12.
+- U Plácačky, Macháčka, Mankaly a Domina jsou pravidla z paměti autorů specifikací, označená OVĚŘ.
