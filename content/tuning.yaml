@@ -273,3 +273,16 @@ games:
     target_junior: 2000 # junior variant: play to 2000 (specs/games/desetitisic.md v2)
     star_margins_junior: [600, 200] # junior lead for 3 and 2 stars
     bust_ms: 1300 # a busted roll stays on the table this long (UI only)
+  placacka:
+    pictures: 8 # different pictures in the deck (specs/games/placacka.md)
+    pictures_junior: 6
+    copies: 4 # copies of each picture
+    ai_false_pct: [15, 10, 6, 3, 0] # false slap on the AI's own flip, per level 1..5
+    ai_react_ms: [1600, 1250, 950, 700, 500] # AI slap delay after a match (UI only)
+    ai_flip_ms: 700 # the AI flips its card (UI only)
+    auto_flip_ms: 0 # 0 = off; else the UI flips for a human who waits this long (UI only)
+    out_ms: 1500 # last chance to slap before an empty seat is out (UI only)
+    flip_ms: 220 # a card flies to the pile (UI only)
+    take_ms: 450 # the pile slides to the taker (UI only)
+    notice_ms: 1200 # "you take it" / "false slap" in the apron (UI only)
+    time_cap_s: 300 # then more face-down cards wins

@@ -176,5 +176,9 @@
   "praseScore": "{n} z {target}",
   "praseHintRoll": "Máš málo, ještě jednou hoď.",
   "praseHintHold": "Zapiš si body, ať o ně nepřijdeš.",
-  "praseHintWin": "Zapiš to, vyhraješ!"
+  "praseHintWin": "Zapiš to, vyhraješ!",
+  "placackaFlip": "Otoč kartu",
+  "placackaTake": "Plác! Hromádka je tvoje.",
+  "placackaFalse": "Planý plác, karta soupeři.",
+  "placackaOut": "Došly ti karty. Plácni, dokud můžeš!"
 }

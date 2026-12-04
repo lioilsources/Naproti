@@ -561,7 +561,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        placacka = TuningGamesPlacacka._(r.sub('placacka'));
 
   final TuningGamesDama dama;
 
@@ -609,6 +610,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesPlacacka placacka;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -633,6 +636,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'placacka': placacka.toJson(),
       };
 }
 
@@ -1634,5 +1638,71 @@ class TuningGamesDesetitisic {
         'target_junior': targetJunior,
         'star_margins_junior': starMarginsJunior,
         'bust_ms': bustMs,
+      };
+}
+
+class TuningGamesPlacacka {
+  TuningGamesPlacacka._(_R r)
+      : pictures = r.i('pictures'),
+        picturesJunior = r.i('pictures_junior'),
+        copies = r.i('copies'),
+        aiFalsePct = r.il('ai_false_pct'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiFlipMs = r.i('ai_flip_ms'),
+        autoFlipMs = r.i('auto_flip_ms'),
+        outMs = r.i('out_ms'),
+        flipMs = r.i('flip_ms'),
+        takeMs = r.i('take_ms'),
+        noticeMs = r.i('notice_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// different pictures in the deck (specs/games/placacka.md)
+  int pictures;
+
+  int picturesJunior;
+
+  /// copies of each picture
+  int copies;
+
+  /// false slap on the AI's own flip, per level 1..5
+  List<int> aiFalsePct;
+
+  /// AI slap delay after a match (UI only)
+  List<int> aiReactMs;
+
+  /// the AI flips its card (UI only)
+  int aiFlipMs;
+
+  /// 0 = off; else the UI flips for a human who waits this long (UI only)
+  int autoFlipMs;
+
+  /// last chance to slap before an empty seat is out (UI only)
+  int outMs;
+
+  /// a card flies to the pile (UI only)
+  int flipMs;
+
+  /// the pile slides to the taker (UI only)
+  int takeMs;
+
+  /// "you take it" / "false slap" in the apron (UI only)
+  int noticeMs;
+
+  /// then more face-down cards wins
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'pictures': pictures,
+        'pictures_junior': picturesJunior,
+        'copies': copies,
+        'ai_false_pct': aiFalsePct,
+        'ai_react_ms': aiReactMs,
+        'ai_flip_ms': aiFlipMs,
+        'auto_flip_ms': autoFlipMs,
+        'out_ms': outMs,
+        'flip_ms': flipMs,
+        'take_ms': takeMs,
+        'notice_ms': noticeMs,
+        'time_cap_s': timeCapS,
       };
 }

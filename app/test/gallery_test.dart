@@ -41,6 +41,7 @@ void main() {
       GameId.prebijena,
       GameId.desetitisic,
       GameId.prase,
+      GameId.placacka,
     });
   });
 

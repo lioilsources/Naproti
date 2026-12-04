@@ -71,6 +71,8 @@ dependencies:
     path: ../packages/tg_desetitisic
   tg_prase:
     path: ../packages/tg_prase
+  tg_placacka:
+    path: ../packages/tg_placacka
 
 dev_dependencies:
   flutter_test:
