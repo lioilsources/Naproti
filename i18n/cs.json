@@ -32,6 +32,7 @@
   "hint": "Nápověda",
   "hintsLeft": "Nápovědy: {n}",
   "damaMustCapture": "Musíš brát",
+  "piskvorkyConfirm": "Ťukni ještě jednou a položíš kámen",
   "benchFps": "{fps} fps · {n} figurek",
   "game_dama": "Dáma",
   "game_mlyn": "Mlýn",

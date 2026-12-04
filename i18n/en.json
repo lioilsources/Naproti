@@ -32,6 +32,7 @@
   "hint": "Hint",
   "hintsLeft": "Hints: {n}",
   "damaMustCapture": "You must capture",
+  "piskvorkyConfirm": "Tap again to place your stone",
   "benchFps": "{fps} fps · {n} figures",
   "game_dama": "Checkers",
   "game_mlyn": "Mill",

@@ -17,6 +17,7 @@ workspace:
   - packages/tg_kostky
   - packages/tg_ovecky
   - packages/tg_hokej
+  - packages/tg_piskvorky
   - packages/guide_kit
   - packages/sound_kit
   - packages/tg_dama
