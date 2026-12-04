@@ -32,6 +32,8 @@
   "hint": "Hint",
   "hintsLeft": "Hints: {n}",
   "damaMustCapture": "You must capture",
+  "mlynTake": "Mill! Take a stone",
+  "mlynPlace": "Place a stone",
   "benchFps": "{fps} fps · {n} figures",
   "game_dama": "Checkers",
   "game_mlyn": "Mill",

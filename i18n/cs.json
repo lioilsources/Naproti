@@ -32,6 +32,8 @@
   "hint": "Nápověda",
   "hintsLeft": "Nápovědy: {n}",
   "damaMustCapture": "Musíš brát",
+  "mlynTake": "Mlýn! Vezmi soupeři kámen",
+  "mlynPlace": "Polož kámen",
   "benchFps": "{fps} fps · {n} figurek",
   "game_dama": "Dáma",
   "game_mlyn": "Mlýn",
