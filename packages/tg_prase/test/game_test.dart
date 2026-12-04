@@ -81,17 +81,22 @@ void main() {
     final st = await start(tester, SeatMode.solo);
     expect(st().turn, Seat.a);
     await tester.tapAt(trayOnScreen());
-    await settle(tester);
+    // The state changes on the tap; the die lands after dice.roll_ms (900), before a busted turn's guide acts
+    // (roll_ms + ai.think_ms), so look right after the landing.
     expect(st().die, inInclusiveRange(1, 6));
-    if (st().turn == Seat.a) {
+    final bust = st().turn == Seat.b;
+    await settle(tester, 10);
+    if (!bust) {
+      expect(st().turn, Seat.a);
       await tester.tap(find.bySemanticsLabel(tr('cs', MessageKey.praseHold)));
-      await settle(tester);
+      await tester.pump();
+      expect(st().turn, Seat.b);
     }
-    expect(st().turn, Seat.b);
     // The guide thinks ai.think_ms before each action and every roll tumbles dice.roll_ms; then seat A waits.
     await settle(tester, 400);
     expect(st().over, isFalse);
     expect(st().turn, Seat.a);
     expect(st().turnScore, 0);
+    expect(find.bySemanticsLabel(tr('cs', MessageKey.praseRoll)), findsOneWidget);
   });
 }
