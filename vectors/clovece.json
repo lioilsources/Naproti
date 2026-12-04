@@ -24,33 +24,201 @@
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4186867549
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 6,
+      "sixes": 1,
+      "tries": 1,
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 96685583
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "special"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "move",
       "piece": 0
-     }
+     },
+     "state": {
+      "a": [
+       0,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 6,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 96685583
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        89,
+        114
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       0,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 5,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 3964770766
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "high"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "a": [
+       0,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 5,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 5,
+      "over": true,
+      "winner": "a",
+      "rng": 3964770766
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 3,
+    "plies": 5
+   }
   },
   {
    "name": "no-six-three-tries",
@@ -73,32 +241,209 @@
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4187121594
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 432725000
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 187979917
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 2224204671
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 5,
+      "over": true,
+      "winner": "draw",
+      "rng": 2224204671
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 5
+   }
   },
   {
    "name": "capture",
@@ -135,33 +480,221 @@
      "action": {
       "by": "a",
       "op": "roll"
-     }
+     },
+     "state": {
+      "a": [
+       0,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       21,
+       22,
+       23,
+       24
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4187121594
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "op": "move",
       "piece": 0
-     }
+     },
+     "state": {
+      "a": [
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       22,
+       23,
+       24
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 4187121594
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        114,
+        103
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        103
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       22,
+       23,
+       24
+      ],
+      "turn": "b",
+      "phase": "move",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 432725000
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       22,
+       23,
+       27
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 432725000
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        70,
+        67
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "a": [
+       1,
+       -1,
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       22,
+       23,
+       27
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 5,
+      "over": true,
+      "winner": "b",
+      "rng": 432725000
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 0,
+    "plies": 5
+   }
   },
   {
    "name": "exact-goal",
@@ -194,57 +727,355 @@
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       42,
+       38
+      ],
+      "b": [
+       -1,
+       30
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4188268086
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       30
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 4188268086
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        82,
+        71
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       30
+      ],
+      "turn": "b",
+      "phase": "move",
+      "roll": 5,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 701101060
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       35
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 5,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 701101060
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        44,
+        37
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       35
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 5,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "rng": 4268133280
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       35
+      ],
+      "turn": "b",
+      "phase": "move",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "rng": 3443595529
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       37
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "rng": 3443595529
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        37,
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       38
+      ],
+      "b": [
+       -1,
+       37
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "rng": 577341721
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": [
+       43,
+       40
+      ],
+      "b": [
+       -1,
+       37
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 9,
+      "over": true,
+      "winner": "a",
+      "rng": 577341721
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        116,
+        104
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 2,
+     "b": 0
+    },
+    "stars": 3,
+    "plies": 9
+   }
   },
   {
    "name": "ai-short-timeout",
@@ -267,188 +1098,1146 @@
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4186613628
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 30099470
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 1906127115
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 540762229
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "rng": 3397987215
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "rng": 284111379
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "rng": 587727333
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       -1,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 6,
+      "sixes": 1,
+      "tries": 1,
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "rng": 1168293791
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "special"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       0,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 6,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "rng": 1168293791
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        89,
+        114
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       0,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 4,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "rng": 1484488791
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "high"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       4,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "rng": 1484488791
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        114,
+        70
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       4,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "rng": 643824015
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       4,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 5,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "rng": 4104180280
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       4,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "rng": 840109099
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       4,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "rng": 559872480
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       5,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "rng": 559872480
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        70,
+        69
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       5,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "rng": 842161393
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       5,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "rng": 1277445319
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       5,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "rng": 1394873785
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       5,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "rng": 3824743280
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "rng": 3824743280
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        69,
+        66
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 2,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "rng": 1330068187
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 4,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "rng": 2879247477
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 5,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 24,
+      "over": false,
+      "winner": "",
+      "rng": 863822716
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "high"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       -1
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 6,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 25,
+      "over": false,
+      "winner": "",
+      "rng": 1299556949
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "special"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       0
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "roll",
+      "roll": 6,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 26,
+      "over": false,
+      "winner": "",
+      "rng": 1299556949
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        90,
+        114
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       8,
+       0
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "a",
+      "phase": "move",
+      "roll": 3,
+      "sixes": 1,
+      "tries": 0,
+      "plies": 27,
+      "over": false,
+      "winner": "",
+      "rng": 4291936010
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "detail": "low"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
-     }
+     },
+     "state": {
+      "a": [
+       11,
+       0
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 0,
+      "plies": 28,
+      "over": false,
+      "winner": "",
+      "rng": 4291936010
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        66,
+        45
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       11,
+       0
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 3,
+      "sixes": 0,
+      "tries": 1,
+      "plies": 29,
+      "over": false,
+      "winner": "",
+      "rng": 3458464082
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": [
+       11,
+       0
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 30,
+      "over": false,
+      "winner": "",
+      "rng": 2419448598
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "detail": "low"
+      },
+      {
+       "type": "missed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "a": [
+       11,
+       0
+      ],
+      "b": [
+       -1,
+       -1
+      ],
+      "turn": "b",
+      "phase": "roll",
+      "roll": 1,
+      "sixes": 0,
+      "tries": 2,
+      "plies": 31,
+      "over": true,
+      "winner": "a",
+      "rng": 2419448598
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 3,
+    "plies": 31
+   }
   }
  ]
 }

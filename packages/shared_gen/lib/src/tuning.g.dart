@@ -471,6 +471,7 @@ class TuningGames {
         kostky = TuningGamesKostky._(r.sub('kostky')),
         ovecky = TuningGamesOvecky._(r.sub('ovecky')),
         sachy = TuningGamesSachy._(r.sub('sachy')),
+        zajic = TuningGamesZajic._(r.sub('zajic')),
         hokej = TuningGamesHokej._(r.sub('hokej')),
         mlyn = TuningGamesMlyn._(r.sub('mlyn')),
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
@@ -493,6 +494,8 @@ class TuningGames {
   final TuningGamesOvecky ovecky;
 
   final TuningGamesSachy sachy;
+
+  final TuningGamesZajic zajic;
 
   final TuningGamesHokej hokej;
 
@@ -524,6 +527,7 @@ class TuningGames {
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
         'sachy': sachy.toJson(),
+        'zajic': zajic.toJson(),
         'hokej': hokej.toJson(),
         'mlyn': mlyn.toJson(),
         'piskvorky': piskvorky.toJson(),
@@ -704,6 +708,41 @@ class TuningGamesSachy {
         'ai_error_pct': aiErrorPct,
         'ai_nodes': aiNodes,
         'draw_halfmoves': drawHalfmoves,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesZajic {
+  TuningGamesZajic._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        stallLimit = r.i('stall_limit'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s');
+
+  /// plies per AI level 1..5; 0 = exact search to the end (specs/games/zajic.md)
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move (positions for the exact search)
+  int aiNodes;
+
+  /// sideways hound moves in a row = the hare wins
+  int stallLimit;
+
+  /// hounds win within this many plies = 3 stars
+  int fastPlies;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'stall_limit': stallLimit,
+        'fast_plies': fastPlies,
         'time_cap_s': timeCapS,
       };
 }

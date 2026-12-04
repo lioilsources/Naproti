@@ -79,21 +79,31 @@ items:
      started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/reversi.json v2; tg_reversi testy (otočení žetonů)"}
   - {id: M2-S6, milestone: M2, name: "sirky: Sirky (převzato)", size: S, status: hotovo,
      started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/sirky.json v2; tg_sirky testy"}
-  - {id: M2-S7, milestone: M2, name: "sachy: Šachy, junior 5×6 (nová)", size: L, status: todo}
-  - {id: M2-S8, milestone: M2, name: "vrhcaby: Vrhcáby (nová)", size: L, status: todo}
-  - {id: M2-S9, milestone: M2, name: "clovece: Člověče, nezlob se (nová)", size: M, status: todo}
-  - {id: M2-S10, milestone: M2, name: "mankala: Mankala (nová)", size: M, status: todo}
-  - {id: M2-S11, milestone: M2, name: "zajic: Zajíc a psi (nová)", size: M, status: todo}
-  - {id: M2-S12, milestone: M2, name: "halma: Halma (nová)", size: M, status: todo}
-  - {id: M2-S13, milestone: M2, name: "tecky: Tečky a čtverečky (nová)", size: M, status: todo}
-  - {id: M2-S14, milestone: M2, name: "zebriky: Hadi a žebříky (nová)", size: M, status: todo}
+  - {id: M2-S7, milestone: M2, name: "sachy: Šachy, junior 5×6 (nová)", size: L, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/sachy.md v1; vectors/sachy.json; tg_sachy testy (perft 20/400/8902)"}
+  - {id: M2-S8, milestone: M2, name: "vrhcaby: Vrhcáby (nová)", size: L, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/vrhcaby.md v1; vectors/vrhcaby.json; tg_vrhcaby testy"}
+  - {id: M2-S9, milestone: M2, name: "clovece: Člověče, nezlob se (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/clovece.md v1; vectors/clovece.json; tg_clovece testy"}
+  - {id: M2-S10, milestone: M2, name: "mankala: Mankala (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/mankala.md v1; vectors/mankala.json; tg_mankala testy"}
+  - {id: M2-S11, milestone: M2, name: "zajic: Zajíc a psi (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/zajic.md v1; vectors/zajic.json; tg_zajic testy včetně tutoriálu"}
+  - {id: M2-S12, milestone: M2, name: "halma: Halma (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/halma.md v1; vectors/halma.json; tg_halma testy"}
+  - {id: M2-S13, milestone: M2, name: "tecky: Tečky a čtverečky (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/tecky.md v1; vectors/tecky.json; tg_tecky testy"}
+  - {id: M2-S14, milestone: M2, name: "zebriky: Hadi a žebříky (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/zebriky.md v1; vectors/zebriky.json; tg_zebriky testy"}
   - {id: M2-S15, milestone: M2, name: "naproti soak: náhodné partie všech her", size: M, status: hotovo,
      started: 2026-12-04T04:00, done: 2026-12-04T04:09, evidence: "table_api/soak_support.dart, app/test/soak_test.dart (5 seedů v gate), naproti soak --seeds N; 100 seedů na 9 hrách bez chyby"}
   # ---------- M2 – Deskovky (acceptance)
-  - {id: M2-A1, milestone: M2, name: "všech 15 deskovek naproti, solo i loutky", size: M, status: todo}
-  - {id: M2-A2, milestone: M2, name: "vektory všech 15 her projdou", size: S, status: todo}
+  - {id: M2-A1, milestone: M2, name: "všech 15 deskovek naproti, solo i loutky", size: M, status: "čeká na Ol1na",
+     started: 2026-12-04T03:38, done: 2026-12-04T04:26, evidence: "Galerie: 15 deskovek; widget testy naproti i solo u každé hry; chybí partie na zařízení"}
+  - {id: M2-A2, milestone: M2, name: "vektory všech 15 her projdou", size: S, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T04:26, evidence: "naproti vectors check; vectors_test v každém tg_*; naproti soak --seeds 50 na 17 hrách"}
 
 counters:
-  tests: {total: 238, passing: 238, measured: 2026-12-04T03:59}
+  tests: {total: 382, passing: 382, measured: 2026-12-04T04:32}
   fps:
     referenční telefon: {}

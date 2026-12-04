@@ -47,3 +47,23 @@ naproti i solo a dlaždici v Galerii.
 1. Převzetí (S1), pak pět převzatých her (S2–S6): adaptér v2 a UI nad `GridBoardView`.
 2. Nové hry (S7–S14), jednodušší dřív: `sirky` → `zajic` → `mankala` → `tecky` → `zebriky` → `clovece` → `vrhcaby` → `halma` → `sachy`.
 3. Soak (S15) nad všemi hrami.
+
+## Rozhodnutí v specifikacích (k potvrzení Ol1nem)
+
+Default platí, dokud Ol1n nerozhodne jinak; podrobnosti v `specs/games/<id>.md`.
+
+- **Šachy:** pěšec se mění vždy na dámu; remízy (trojí opakování, 50 tahů, nedostatek materiálu, pat) končí samy;
+  po časovém stropu rozhoduje materiál. Junior = Gardnerovy minišachy 5×6 bez dvojkroku a rošády.
+- **Vrhcáby:** bez úvodního hodu (začíná A podle rozlosování), skóre = vyvedené kameny, gammon jen jako 3. hvězda.
+  Junior 8 kamenů.
+- **Člověče:** do cíle jen přesným hodem, nasazení není povinné, 3 pokusy o šestku, nejvýš 3 šestky za sebou.
+- **Mankala:** braní jen když protější důlek není prázdný; po vyprázdnění strany si zbytek bere jeho majitel.
+- **Zajíc a psi:** zajíc startuje náhodně na jednom ze 4 bodů; psi jsou `pawn`, zajíc `runner` (odchylka od 9.2).
+  Psi při dokonalé hře vyhrají, proto úroveň 5 jako psi neprohraje.
+- **Halma:** proti blokování se cizí figurky v cíli počítají až od 60. půltahu (junior 36.); po 240 půltazích
+  rozhoduje počet figurek v cíli.
+- **Tečky:** telefon 4×4, tablet 5×5, junior 3×3; tah navíc je povinný.
+- **Hadi a žebříky:** přestřelení cíle se počítá jako cíl (odraz je volba); tři pevná rozložení, jedno se losuje.
+- **Piškvorky:** telefon 9×9 místo 15×15; junior 3×3 s řadou tří přes adaptér.
+- **Sirky:** shoda po časovém stropu je remíza (GTT dával výhru B).
+- Junior varianty jsou parametr widgetu; Galerie je zatím nepřepíná.

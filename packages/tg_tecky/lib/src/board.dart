@@ -84,13 +84,13 @@ class TeckyView {
   /// Table-local screen point → rules point.
   Offset rules(Offset local) => physical(projection.toBoard(local));
 
-  /// The free edge nearest to [local] within half a box (a diamond around each line, 4.1), or −1.
+  /// The edge nearest to [local] within half a box (a diamond around each line, 4.1) when it is still free, else −1:
+  /// a tap on a drawn line does nothing instead of drawing its neighbour.
   int edgeAt(Offset local, String lines) {
     final p = rules(local);
     var best = -1;
     var bestD = box * 0.5;
     for (var e = 0; e < lines.length; e++) {
-      if (lines[e] != '.') continue;
       final (a, b) = ends(e);
       final d = _segmentDistance(p, a, b);
       if (d < bestD) {
@@ -98,7 +98,7 @@ class TeckyView {
         bestD = d;
       }
     }
-    return best;
+    return best >= 0 && lines[best] == '.' ? best : -1;
   }
 
   static double _segmentDistance(Offset p, Offset a, Offset b) {

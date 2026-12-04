@@ -157,6 +157,10 @@ enum MessageKey {
   vrhcabyRoll('vrhcabyRoll'),
   vrhcabyPick('vrhcabyPick'),
   vrhcabyNoMove('vrhcabyNoMove'),
+  zajicT1('zajic_t1'),
+  zajicT2('zajic_t2'),
+  zajicT3('zajic_t3'),
+  zajicT4('zajic_t4'),
   ;
 
   const MessageKey(this.key);
@@ -319,6 +323,10 @@ const Map<String, Map<String, String>> _messages = {
     'vrhcabyRoll': 'Hoď kostkami',
     'vrhcabyPick': 'Ťukni na kámen, pak kam půjde',
     'vrhcabyNoMove': 'Nemáš tah, hraje soupeř',
+    'zajic_t1': 'Psi chodí dopředu nebo do strany, nikdy zpátky.',
+    'zajic_t2': 'Teď ty. Posuň psa.',
+    'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
+    'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -473,6 +481,10 @@ const Map<String, Map<String, String>> _messages = {
     'vrhcabyRoll': 'Roll the dice',
     'vrhcabyPick': 'Tap a checker, then where it goes',
     'vrhcabyNoMove': 'No move, the other player goes',
+    'zajic_t1': 'Hounds move forward or sideways, never back.',
+    'zajic_t2': 'Your turn. Move a hound.',
+    'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
+    'zajic_t4': 'The hare has one way out. Close it!',
   },
 };
 

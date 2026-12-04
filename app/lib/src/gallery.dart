@@ -19,8 +19,8 @@ import 'package:tg_sachy/tg_sachy.dart' show SachyGame;
 import 'package:tg_sirky/tg_sirky.dart';
 import 'package:tg_tecky/tg_tecky.dart' show TeckyGame;
 import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyGame;
-import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 import 'package:tg_zajic/tg_zajic.dart' show ZajicGame;
+import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 
 import 'audio.dart';
 import 'bench.dart';

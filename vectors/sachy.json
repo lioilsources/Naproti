@@ -31,62 +31,377 @@
       "by": "a",
       "from": 52,
       "to": 36
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp....................P...........PPPP.PPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": 44,
+      "half": 0,
+      "plies": 1,
+      "seen": [
+       383824323
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        52
+       ],
+       "cells": [
+        52,
+        36
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 12,
       "to": 28
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppp.ppp............p.......P...........PPPP.PPPRNBQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": 20,
+      "half": 0,
+      "plies": 2,
+      "seen": [
+       2989725268
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        12
+       ],
+       "cells": [
+        12,
+        28
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 62,
       "to": 45
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppp.ppp............p.......P........N..PPPP.PPPRNBQKB.R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 1,
+      "plies": 3,
+      "seen": [
+       2989725268,
+       1671732785
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        62
+       ],
+       "cells": [
+        62,
+        45
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 1,
       "to": 18
-     }
+     },
+     "state": {
+      "board": "r.bqkbnrpppp.ppp..n.........p.......P........N..PPPP.PPPRNBQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 2,
+      "plies": 4,
+      "seen": [
+       2989725268,
+       1671732785,
+       3019271536
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1,
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 61,
       "to": 34
-     }
+     },
+     "state": {
+      "board": "r.bqkbnrpppp.ppp..n.........p.....B.P........N..PPPP.PPPRNBQK..R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 3,
+      "plies": 5,
+      "seen": [
+       2989725268,
+       1671732785,
+       3019271536,
+       209778841
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        61
+       ],
+       "cells": [
+        61,
+        34
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 5,
       "to": 26
-     }
+     },
+     "state": {
+      "board": "r.bqk.nrpppp.ppp..n.......b.p.....B.P........N..PPPP.PPPRNBQK..R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 4,
+      "plies": 6,
+      "seen": [
+       2989725268,
+       1671732785,
+       3019271536,
+       209778841,
+       2162799936
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        5,
+        26
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 60,
       "to": 62
-     }
+     },
+     "state": {
+      "board": "r.bqk.nrpppp.ppp..n.......b.p.....B.P........N..PPPP.PPPRNBQ.RK.",
+      "turn": "b",
+      "castle": "kq",
+      "ep": -1,
+      "half": 5,
+      "plies": 7,
+      "seen": [
+       2989725268,
+       1671732785,
+       3019271536,
+       209778841,
+       2162799936,
+       2952273409
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "cells": [
+        60,
+        62,
+        63,
+        61
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "board": "r.bqk..rppppnppp..n.......b.p.....B.P........N..PPPP.PPPRNBQ.RK.",
+      "turn": "a",
+      "castle": "kq",
+      "ep": -1,
+      "half": 6,
+      "plies": 8,
+      "seen": [
+       2989725268,
+       1671732785,
+       3019271536,
+       209778841,
+       2162799936,
+       2952273409,
+       1412732560
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6,
+        12
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "board": "r.bqk..rppppnppp..n.......b.p.....B.P........N..PPPP.PPPRNBQ.RK.",
+      "turn": "a",
+      "castle": "kq",
+      "ep": -1,
+      "half": 6,
+      "plies": 8,
+      "seen": [
+       2989725268,
+       1671732785,
+       3019271536,
+       209778841,
+       2162799936,
+       2952273409,
+       1412732560
+      ],
+      "over": true,
+      "winner": "draw",
+      "reason": "timeout",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 8,
+    "reason": "timeout"
+   }
   },
   {
    "name": "en-passant",
@@ -116,42 +431,243 @@
       "by": "a",
       "from": 52,
       "to": 36
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp....................P...........PPPP.PPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": 44,
+      "half": 0,
+      "plies": 1,
+      "seen": [
+       383824323
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        52
+       ],
+       "cells": [
+        52,
+        36
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 8,
       "to": 16
-     }
+     },
+     "state": {
+      "board": "rnbqkbnr.pppppppp...................P...........PPPP.PPPRNBQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 0,
+      "plies": 2,
+      "seen": [
+       3653519984
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 36,
       "to": 28
-     }
+     },
+     "state": {
+      "board": "rnbqkbnr.pppppppp...........P...................PPPP.PPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 0,
+      "plies": 3,
+      "seen": [
+       812200241
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        36
+       ],
+       "cells": [
+        36,
+        28
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 11,
       "to": 27
-     }
+     },
+     "state": {
+      "board": "rnbqkbnr.pp.ppppp..........pP...................PPPP.PPPRNBQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": 19,
+      "half": 0,
+      "plies": 4,
+      "seen": [
+       2362263380
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        11
+       ],
+       "cells": [
+        11,
+        27
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 28,
       "to": 19
-     }
+     },
+     "state": {
+      "board": "rnbqkbnr.pp.ppppp..P............................PPPP.PPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 0,
+      "plies": 5,
+      "seen": [
+       1897916367
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        28
+       ],
+       "cells": [
+        28,
+        19
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        27
+       ],
+       "cells": [
+        27
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "board": "rnbqkbnr.pp.ppppp..P............................PPPP.PPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 0,
+      "plies": 5,
+      "seen": [
+       1897916367
+      ],
+      "over": true,
+      "winner": "a",
+      "reason": "timeout",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1,
+     "b": 0
+    },
+    "stars": 2,
+    "plies": 5,
+    "reason": "timeout"
+   }
   },
   {
    "name": "promotion-check",
@@ -182,20 +698,134 @@
       "by": "a",
       "from": 12,
       "to": 4
-     }
+     },
+     "state": {
+      "board": "k...Q.......................................................K...",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 1,
+      "seen": [
+       1681391195
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        12
+       ],
+       "cells": [
+        12,
+        4
+       ]
+      },
+      {
+       "type": "promoted",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        4
+       ]
+      },
+      {
+       "type": "threatened",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "....Q...k...................................................K...",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 1,
+      "plies": 2,
+      "seen": [
+       1681391195,
+       2892288264
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0,
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "board": "....Q...k...................................................K...",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 1,
+      "plies": 2,
+      "seen": [
+       1681391195,
+       2892288264
+      ],
+      "over": true,
+      "winner": "a",
+      "reason": "timeout",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1,
+     "b": 0
+    },
+    "stars": 2,
+    "plies": 2,
+    "reason": "timeout"
+   }
   },
   {
    "name": "scholars-mate",
@@ -225,51 +855,312 @@
       "by": "a",
       "from": 52,
       "to": 36
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp....................P...........PPPP.PPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": 44,
+      "half": 0,
+      "plies": 1,
+      "seen": [
+       383824323
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        52
+       ],
+       "cells": [
+        52,
+        36
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 12,
       "to": 28
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppp.ppp............p.......P...........PPPP.PPPRNBQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": 20,
+      "half": 0,
+      "plies": 2,
+      "seen": [
+       2989725268
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        12
+       ],
+       "cells": [
+        12,
+        28
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 61,
       "to": 34
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppp.ppp............p.....B.P...........PPPP.PPPRNBQK.NR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 1,
+      "plies": 3,
+      "seen": [
+       2989725268,
+       3549173785
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        61
+       ],
+       "cells": [
+        61,
+        34
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 1,
       "to": 18
-     }
+     },
+     "state": {
+      "board": "r.bqkbnrpppp.ppp..n.........p.....B.P...........PPPP.PPPRNBQK.NR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 2,
+      "plies": 4,
+      "seen": [
+       2989725268,
+       3549173785,
+       3185405784
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1,
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 59,
       "to": 31
-     }
+     },
+     "state": {
+      "board": "r.bqkbnrpppp.ppp..n.........p..Q..B.P...........PPPP.PPPRNB.K.NR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 3,
+      "plies": 5,
+      "seen": [
+       2989725268,
+       3549173785,
+       3185405784,
+       2945255409
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        59
+       ],
+       "cells": [
+        59,
+        31
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 6,
       "to": 21
-     }
+     },
+     "state": {
+      "board": "r.bqkb.rpppp.ppp..n..n......p..Q..B.P...........PPPP.PPPRNB.K.NR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 4,
+      "plies": 6,
+      "seen": [
+       2989725268,
+       3549173785,
+       3185405784,
+       2945255409,
+       200955440
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6,
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 31,
       "to": 13
-     }
+     },
+     "state": {
+      "board": "r.bqkb.rpppp.Qpp..n..n......p.....B.P...........PPPP.PPPRNB.K.NR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 0,
+      "plies": 7,
+      "seen": [
+       1034911619
+      ],
+      "over": true,
+      "winner": "a",
+      "reason": "mate",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        31
+       ],
+       "cells": [
+        31,
+        13
+       ]
+      },
+      {
+       "type": "captured",
+       "seat": "a",
+       "pieces": [
+        13
+       ],
+       "cells": [
+        13
+       ]
+      },
+      {
+       "type": "threatened",
+       "seat": "a",
+       "cells": [
+        4
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1,
+     "b": 0
+    },
+    "stars": 3,
+    "plies": 7,
+    "reason": "mate"
+   }
   },
   {
    "name": "stalemate",
@@ -300,9 +1191,51 @@
       "by": "a",
       "from": 34,
       "to": 10
-     }
+     },
+     "state": {
+      "board": "k.........Q......K..............................................",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 1,
+      "plies": 1,
+      "seen": [
+       1851904898,
+       1715381993
+      ],
+      "over": true,
+      "winner": "draw",
+      "reason": "stalemate",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        34
+       ],
+       "cells": [
+        34,
+        10
+       ]
+      },
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 1,
+    "reason": "stalemate"
+   }
   },
   {
    "name": "repetition",
@@ -332,58 +1265,359 @@
       "by": "a",
       "from": 62,
       "to": 45
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp.............................N..PPPPPPPPRNBQKB.R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 1,
+      "plies": 1,
+      "seen": [
+       400647088,
+       2017198513
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        62
+       ],
+       "cells": [
+        62,
+        45
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 6,
       "to": 21
-     }
+     },
+     "state": {
+      "board": "rnbqkb.rpppppppp.....n.......................N..PPPPPPPPRNBQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 2,
+      "plies": 2,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6,
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 45,
       "to": 62
-     }
+     },
+     "state": {
+      "board": "rnbqkb.rpppppppp.....n..........................PPPPPPPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 3,
+      "plies": 3,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512,
+       709509617
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        45
+       ],
+       "cells": [
+        45,
+        62
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 21,
       "to": 6
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 4,
+      "plies": 4,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512,
+       709509617,
+       400647088
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        21
+       ],
+       "cells": [
+        21,
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 62,
       "to": 45
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp.............................N..PPPPPPPPRNBQKB.R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 5,
+      "plies": 5,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512,
+       709509617,
+       400647088,
+       2017198513
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        62
+       ],
+       "cells": [
+        62,
+        45
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 6,
       "to": 21
-     }
+     },
+     "state": {
+      "board": "rnbqkb.rpppppppp.....n.......................N..PPPPPPPPRNBQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 6,
+      "plies": 6,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512,
+       709509617,
+       400647088,
+       2017198513,
+       822566512
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6,
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "from": 45,
       "to": 62
-     }
+     },
+     "state": {
+      "board": "rnbqkb.rpppppppp.....n..........................PPPPPPPPRNBQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 7,
+      "plies": 7,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512,
+       709509617,
+       400647088,
+       2017198513,
+       822566512,
+       709509617
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        45
+       ],
+       "cells": [
+        45,
+        62
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "from": 21,
       "to": 6
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 8,
+      "plies": 8,
+      "seen": [
+       400647088,
+       2017198513,
+       822566512,
+       709509617,
+       400647088,
+       2017198513,
+       822566512,
+       709509617,
+       400647088
+      ],
+      "over": true,
+      "winner": "draw",
+      "reason": "repetition",
+      "rng": 6
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        21
+       ],
+       "cells": [
+        21,
+        6
+       ]
+      },
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 8,
+    "reason": "repetition"
+   }
   },
   {
    "name": "ai-5-vs-1",
@@ -412,56 +1646,352 @@
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "board": "rnbqkbnrpppppppp..........................N.....PPPPPPPPR.BQKBNR",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 1,
+      "plies": 1,
+      "seen": [
+       400647088,
+       3462948529
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        57
+       ],
+       "cells": [
+        57,
+        42
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "board": "r.bqkbnrpppppppp..n.......................N.....PPPPPPPPR.BQKBNR",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 2,
+      "plies": 2,
+      "seen": [
+       400647088,
+       3462948529,
+       2898874736
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1,
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "board": "r.bqkbnrpppppppp..n.......................N..N..PPPPPPPPR.BQKB.R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 3,
+      "plies": 3,
+      "seen": [
+       400647088,
+       3462948529,
+       2898874736,
+       2137854961
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        62
+       ],
+       "cells": [
+        62,
+        45
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "board": "r.bqkb.rpppppppp..n..n....................N..N..PPPPPPPPR.BQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": -1,
+      "half": 4,
+      "plies": 4,
+      "seen": [
+       400647088,
+       3462948529,
+       2898874736,
+       2137854961,
+       1305167536
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6,
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "board": "r.bqkb.rpppppppp..n..n..........P.........N..N...PPPPPPPR.BQKB.R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": 40,
+      "half": 0,
+      "plies": 5,
+      "seen": [
+       3895952655
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        48
+       ],
+       "cells": [
+        48,
+        32
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "board": "r.bqkb.r.ppppppp..n..n..p.......P.........N..N...PPPPPPPR.BQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": 16,
+      "half": 0,
+      "plies": 6,
+      "seen": [
+       3455776489
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        24
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "board": "r.bqkb.r.ppppppp..n..n..p.......P..P......N..N...PP.PPPPR.BQKB.R",
+      "turn": "b",
+      "castle": "KQkq",
+      "ep": 43,
+      "half": 0,
+      "plies": 7,
+      "seen": [
+       398100130
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        51
+       ],
+       "cells": [
+        51,
+        35
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "board": "r.bqkb.r.pp.pppp..n..n..p..p....P..P......N..N...PP.PPPPR.BQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": 19,
+      "half": 0,
+      "plies": 8,
+      "seen": [
+       3111884564
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        11
+       ],
+       "cells": [
+        11,
+        27
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "board": "r.bqkb.r.pp.pppp..n..n..p..p....P..P......N..N...PP.PPPPR.BQKB.R",
+      "turn": "a",
+      "castle": "KQkq",
+      "ep": 19,
+      "half": 0,
+      "plies": 8,
+      "seen": [
+       3111884564
+      ],
+      "over": true,
+      "winner": "draw",
+      "reason": "timeout",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 8,
+    "reason": "timeout"
+   }
   },
   {
    "name": "junior-ai-3-vs-3",
@@ -490,68 +2020,421 @@
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqkppppp........P.PPP.PRNBQK",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 1,
+      "seen": [
+       1208518462
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        23
+       ],
+       "cells": [
+        23,
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqkp.ppp.p......P.PPP.PRNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 2,
+      "seen": [
+       2118076565
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6,
+        11
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqkp.ppp.p...P..P..PP.PRNBQK",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 3,
+      "seen": [
+       4085961342
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        20
+       ],
+       "cells": [
+        20,
+        15
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqkp.p.p.p.p.P..P..PP.PRNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 4,
+      "seen": [
+       2178570773
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqkp.p.p.p.p.PP.P...P.PRNBQK",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 5,
+      "seen": [
+       93508606
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        21
+       ],
+       "cells": [
+        21,
+        16
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqk..p.ppp.p.PP.P...P.PRNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 6,
+      "seen": [
+       2181275733
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        5,
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "rnbqk..p.ppp.p.PP.PP..P..RNBQK",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 7,
+      "seen": [
+       3390173758
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        24
+       ],
+       "cells": [
+        24,
+        19
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "r.bqk..pnppp.p.PP.PP..P..RNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 1,
+      "plies": 8,
+      "seen": [
+       3390173758,
+       910580053
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1,
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "r.bqk..pnppp.pPPP.P...P..RNBQK",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 9,
+      "seen": [
+       2196376382
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        19
+       ],
+       "cells": [
+        19,
+        14
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "board": "r.bqk..p.ppp.pPPPnP...P..RNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 1,
+      "plies": 10,
+      "seen": [
+       2196376382,
+       1127912277
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "board": "r.bqk..p.ppp.pPPPnP...P..RNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 1,
+      "plies": 10,
+      "seen": [
+       2196376382,
+       1127912277
+      ],
+      "over": true,
+      "winner": "draw",
+      "reason": "timeout",
+      "rng": 8
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 10,
+    "reason": "timeout"
+   }
   },
   {
    "name": "junior-moves",
@@ -581,20 +2464,114 @@
       "by": "a",
       "from": 22,
       "to": 17
-     }
+     },
+     "state": {
+      "board": "rnbqkppppp.......P..PP.PPRNBQK",
+      "turn": "b",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 1,
+      "seen": [
+       1394903614
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 9
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        22
+       ],
+       "cells": [
+        22,
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "board": "rnbqk.ppppp......P..PP.PPRNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 2,
+      "seen": [
+       3397438357
+      ],
+      "over": false,
+      "winner": "",
+      "reason": "",
+      "rng": 9
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        5,
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "board": "rnbqk.ppppp......P..PP.PPRNBQK",
+      "turn": "a",
+      "castle": "-",
+      "ep": -1,
+      "half": 0,
+      "plies": 2,
+      "seen": [
+       3397438357
+      ],
+      "over": true,
+      "winner": "draw",
+      "reason": "timeout",
+      "rng": 9
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 1,
+    "plies": 2,
+    "reason": "timeout"
+   }
   }
  ]
 }

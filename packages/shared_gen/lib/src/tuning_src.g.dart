@@ -93,6 +93,13 @@ games:
     ai_nodes: 30000 # search budget per move, quiescence included
     draw_halfmoves: 100 # plies without a capture or a pawn move = draw (50-move rule)
     time_cap_s: 600 # then more material wins
+  zajic:
+    ai_depth: [1, 2, 6, 0, 0] # plies per AI level 1..5; 0 = exact search to the end (specs/games/zajic.md)
+    ai_error_pct: [40, 25, 15, 10, 0]
+    ai_nodes: 40000 # search budget per move (positions for the exact search)
+    stall_limit: 10 # sideways hound moves in a row = the hare wins
+    fast_plies: 30 # hounds win within this many plies = 3 stars
+    time_cap_s: 300
   hokej:
     w: 6000
     h: 10000

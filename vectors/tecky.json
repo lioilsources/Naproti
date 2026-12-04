@@ -30,32 +30,155 @@
      "action": {
       "by": "a",
       "edge": 0
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a...........",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 6
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a.....b.....",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "edge": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a.a...b.....",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 7
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a.a...bb....",
+      "boxes": "b...",
+      "turn": "b",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a.a...bb....",
+      "boxes": "b...",
+      "turn": "b",
+      "plies": 4,
+      "over": true,
+      "winner": "b",
+      "rng": 1
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 1
+    },
+    "stars": 0,
+    "size": 2
+   }
   },
   {
    "name": "double-box-one-line",
@@ -84,50 +207,252 @@
      "action": {
       "by": "a",
       "edge": 0
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a...........",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 1
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "ab..........",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "edge": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aba.........",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab........",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "edge": 6
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..a.....",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 8
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..a.b...",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "edge": 7
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..aab...",
+      "boxes": "aa..",
+      "turn": "a",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..aab...",
+      "boxes": "aa..",
+      "turn": "a",
+      "plies": 7,
+      "over": true,
+      "winner": "a",
+      "rng": 2
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 2,
+     "b": 0
+    },
+    "stars": 2,
+    "size": 2
+   }
   },
   {
    "name": "extra-turn-chain",
@@ -156,56 +481,277 @@
      "action": {
       "by": "a",
       "edge": 0
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "a...........",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 1
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "ab..........",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "edge": 6
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "ab....a.....",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 8
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "ab....a.b...",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "edge": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aba...a.b...",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 7
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aba...abb...",
+      "boxes": "b...",
+      "turn": "b",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "edge": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..abb...",
+      "boxes": "bb..",
+      "turn": "b",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..abb.b.",
+      "boxes": "bb..",
+      "turn": "a",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "abab..abb.b.",
+      "boxes": "bb..",
+      "turn": "a",
+      "plies": 8,
+      "over": true,
+      "winner": "b",
+      "rng": 3
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 2
+    },
+    "stars": 0,
+    "size": 2
+   }
   },
   {
    "name": "full-game-2x2-ai",
@@ -234,75 +780,392 @@
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "..a.........",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "..a......b..",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": ".aa......b..",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": ".aab.....b..",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaab.....b..",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaab.b...b..",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaabab...b..",
+      "boxes": "....",
+      "turn": "b",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaabab..bb..",
+      "boxes": "....",
+      "turn": "a",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        8
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaabab.abb..",
+      "boxes": ".a..",
+      "turn": "a",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaababaabb..",
+      "boxes": "aa..",
+      "turn": "a",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaababaabba.",
+      "boxes": "aaa.",
+      "turn": "a",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        10
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 2,
+      "lines": "aaababaabbaa",
+      "boxes": "aaaa",
+      "turn": "a",
+      "plies": 12,
+      "over": true,
+      "winner": "a",
+      "rng": 4
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        11
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 4,
+     "b": 0
+    },
+    "stars": 3,
+    "size": 2
+   }
   },
   {
    "name": "full-game-3x3-ai",
@@ -331,147 +1194,774 @@
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "...a....................",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "...ab...................",
+      "boxes": ".........",
+      "turn": "a",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a..ab...................",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a..ab......b............",
+      "boxes": ".........",
+      "turn": "a",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        11
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a..ab......b......a.....",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        18
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a..ab......b......a...b.",
+      "boxes": ".........",
+      "turn": "a",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        22
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a..ab......b..a...a...b.",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        14
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a..ab......b..a...ab..b.",
+      "boxes": ".........",
+      "turn": "a",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        19
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a.aab......b..a...ab..b.",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a.aab.....bb..a...ab..b.",
+      "boxes": ".........",
+      "turn": "a",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        10
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a.aab.a...bb..a...ab..b.",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a.aab.a..bbb..a...ab..b.",
+      "boxes": ".........",
+      "turn": "a",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        9
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "a.aab.a..bbb.aa...ab..b.",
+      "boxes": ".........",
+      "turn": "b",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaab.a..bbb.aa...ab..b.",
+      "boxes": ".b.......",
+      "turn": "b",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaab.a..bbbbaa...ab..b.",
+      "boxes": "bb.......",
+      "turn": "b",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        12
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabba..bbbbaa...ab..b.",
+      "boxes": "bb.......",
+      "turn": "a",
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabba..bbbbaaa..ab..b.",
+      "boxes": "bba......",
+      "turn": "a",
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        15
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabba..bbbbaaa..ab..ba",
+      "boxes": "bba......",
+      "turn": "b",
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        23
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabba.bbbbbaaa..ab..ba",
+      "boxes": "bba..b..b",
+      "turn": "b",
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        8
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabbabbbbbbaaa..ab..ba",
+      "boxes": "bba..b..b",
+      "turn": "a",
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabbabbbbbbaaa.aab..ba",
+      "boxes": "bba.ab..b",
+      "turn": "a",
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        17
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabbabbbbbbaaaaaab..ba",
+      "boxes": "bbaaab..b",
+      "turn": "a",
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        16
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabbabbbbbbaaaaaab.aba",
+      "boxes": "bbaaab.ab",
+      "turn": "a",
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        21
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
-     }
+     },
+     "state": {
+      "size": 3,
+      "lines": "abaabbabbbbbbaaaaaabaaba",
+      "boxes": "bbaaabaab",
+      "turn": "a",
+      "plies": 24,
+      "over": true,
+      "winner": "a",
+      "rng": 5
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        20
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        6
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 4
+    },
+    "stars": 2,
+    "size": 3
+   }
   }
  ]
 }
