@@ -515,6 +515,19 @@ games:
   posuvne:
     shuffle_moves: [10, 20, 35, 60, 100]
     time_cap_s: 300
+    size: 3 # the race board n × n (specs/games/posuvne.md v2); GTT's single-player board is 4 × 4
+    race_shuffle: [8, 12, 18, 26, 40] # shuffle moves of the race per level 1..5
+    naproti_level: 2 # shuffle level when two people play
+    ai_move_ms: [1800, 1400, 1100, 850, 650] # the guide's time per move, level 1..5
+    ai_error_pct: [45, 30, 18, 8, 0] # a random move instead of the solver's, level 1..5
+    ai_budget: 200000 # solver nodes per move, then the greedy move
+    near_dist: 3 # Manhattan distance to solved that raises nearWin
+    aspect: 0.6 # table width / height (UI only)
+    board_share: 0.9 # puzzle side in its half of the table
+    tile_gap: 0.04 # gap between tiles, share of a cell
+    beat_ms: 100 # UI step of the guide and the time cap
+    slide_dp: 12 # a drag longer than this slides in its direction, shorter is a tap
+    hint_ms: 1500 # a hint lights the solver's tile this long
   had:
     w: 15
     h: 21

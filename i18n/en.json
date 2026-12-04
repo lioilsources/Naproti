@@ -183,6 +183,8 @@
   "placackaOut": "Out of cards. Slap while you can!",
   "postrehFind": "Find the same picture on your card!",
   "postrehWait": "Oops! Wait a moment.",
+  "posuvneGoal": "Put the picture together before your opponent!",
+  "posuvneDone": "Done! The picture is complete.",
   "trefaPick": "Target {target}: pick 1 to 3 different dice",
   "trefaRoll": "Target {target}: tap your tray to roll!",
   "trefaBeat": "Target {target}, the other has {theirs}: pick dice and roll!",

@@ -2829,15 +2829,80 @@ class TuningGamesKrtek {
 class TuningGamesPosuvne {
   TuningGamesPosuvne._(_R r)
       : shuffleMoves = r.il('shuffle_moves'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        size = r.i('size'),
+        raceShuffle = r.il('race_shuffle'),
+        naprotiLevel = r.i('naproti_level'),
+        aiMoveMs = r.il('ai_move_ms'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiBudget = r.i('ai_budget'),
+        nearDist = r.i('near_dist'),
+        aspect = r.d('aspect'),
+        boardShare = r.d('board_share'),
+        tileGap = r.d('tile_gap'),
+        beatMs = r.i('beat_ms'),
+        slideDp = r.i('slide_dp'),
+        hintMs = r.i('hint_ms');
 
   List<int> shuffleMoves;
 
   int timeCapS;
 
+  /// the race board n × n (specs/games/posuvne.md v2); GTT's single-player board is 4 × 4
+  int size;
+
+  /// shuffle moves of the race per level 1..5
+  List<int> raceShuffle;
+
+  /// shuffle level when two people play
+  int naprotiLevel;
+
+  /// the guide's time per move, level 1..5
+  List<int> aiMoveMs;
+
+  /// a random move instead of the solver's, level 1..5
+  List<int> aiErrorPct;
+
+  /// solver nodes per move, then the greedy move
+  int aiBudget;
+
+  /// Manhattan distance to solved that raises nearWin
+  int nearDist;
+
+  /// table width / height (UI only)
+  double aspect;
+
+  /// puzzle side in its half of the table
+  double boardShare;
+
+  /// gap between tiles, share of a cell
+  double tileGap;
+
+  /// UI step of the guide and the time cap
+  int beatMs;
+
+  /// a drag longer than this slides in its direction, shorter is a tap
+  int slideDp;
+
+  /// a hint lights the solver's tile this long
+  int hintMs;
+
   Map<String, Object> toJson() => {
         'shuffle_moves': shuffleMoves,
         'time_cap_s': timeCapS,
+        'size': size,
+        'race_shuffle': raceShuffle,
+        'naproti_level': naprotiLevel,
+        'ai_move_ms': aiMoveMs,
+        'ai_error_pct': aiErrorPct,
+        'ai_budget': aiBudget,
+        'near_dist': nearDist,
+        'aspect': aspect,
+        'board_share': boardShare,
+        'tile_gap': tileGap,
+        'beat_ms': beatMs,
+        'slide_dp': slideDp,
+        'hint_ms': hintMs,
       };
 }
 
