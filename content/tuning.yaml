@@ -581,3 +581,9 @@ games:
     star_scores: [250, 150, 80]
     tick_hz: 60
     time_cap_s: 300
+    speed_level: 2 # start/min interval index for both snakes at the table (1-5)
+    goal: 10 # food to eat for a win
+    star_eaten: [8, 4] # seat A's food for 3 and 2 stars after a win
+    ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
+    ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
+    swipe_dp: 18.0 # finger travel that turns the snake

@@ -58,6 +58,7 @@ void main() {
       GameId.krtek,
       GameId.sipky,
       GameId.minigolf,
+      GameId.had,
     });
   });
 

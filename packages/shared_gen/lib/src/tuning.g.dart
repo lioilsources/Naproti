@@ -3123,7 +3123,13 @@ class TuningGamesHad {
         foodPoints = r.i('food_points'),
         starScores = r.il('star_scores'),
         tickHz = r.i('tick_hz'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        speedLevel = r.i('speed_level'),
+        goal = r.i('goal'),
+        starEaten = r.il('star_eaten'),
+        aiFill = r.il('ai_fill'),
+        aiMiss = r.il('ai_miss'),
+        swipeDp = r.d('swipe_dp');
 
   int w;
 
@@ -3143,6 +3149,24 @@ class TuningGamesHad {
 
   int timeCapS;
 
+  /// start/min interval index for both snakes at the table (1-5)
+  int speedLevel;
+
+  /// food to eat for a win
+  int goal;
+
+  /// seat A's food for 3 and 2 stars after a win
+  List<int> starEaten;
+
+  /// flood-fill cells the guide may count per choice
+  List<int> aiFill;
+
+  /// percent of moves the guide does not react
+  List<int> aiMiss;
+
+  /// finger travel that turns the snake
+  double swipeDp;
+
   Map<String, Object> toJson() => {
         'w': w,
         'h': h,
@@ -3153,5 +3177,11 @@ class TuningGamesHad {
         'star_scores': starScores,
         'tick_hz': tickHz,
         'time_cap_s': timeCapS,
+        'speed_level': speedLevel,
+        'goal': goal,
+        'star_eaten': starEaten,
+        'ai_fill': aiFill,
+        'ai_miss': aiMiss,
+        'swipe_dp': swipeDp,
       };
 }
