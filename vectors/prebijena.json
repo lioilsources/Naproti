@@ -1,0 +1,272 @@
+{
+ "module": "prebijena",
+ "specVersion": 1,
+ "$comment": "specs/games/prebijena.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module prebijena`.",
+ "cases": [
+  {
+   "name": "plain-win",
+   "config": {
+    "ranks": 4,
+    "suits": 1,
+    "warHidden": 1
+   },
+   "seed": 22,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    }
+   ]
+  },
+  {
+   "name": "war-then-timeout",
+   "config": {
+    "ranks": 8,
+    "suits": 4,
+    "warHidden": 1
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "tie-runs-out",
+   "config": {
+    "ranks": 3,
+    "suits": 2,
+    "warHidden": 1
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    }
+   ]
+  },
+  {
+   "name": "war-both-out-draw",
+   "config": {
+    "ranks": 2,
+    "suits": 3,
+    "warHidden": 1
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    }
+   ]
+  }
+ ]
+}

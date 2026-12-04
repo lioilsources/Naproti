@@ -31,6 +31,8 @@ dependencies:
     path: ../packages/tg_dama
   tg_pexeso:
     path: ../packages/tg_pexeso
+  tg_prebijena:
+    path: ../packages/tg_prebijena
   tg_kostky:
     path: ../packages/tg_kostky
   tg_ovecky:

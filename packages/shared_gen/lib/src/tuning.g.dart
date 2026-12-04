@@ -541,6 +541,7 @@ class TuningGames {
   TuningGames._(_R r)
       : dama = TuningGamesDama._(r.sub('dama')),
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
+        prebijena = TuningGamesPrebijena._(r.sub('prebijena')),
         kostky = TuningGamesKostky._(r.sub('kostky')),
         ovecky = TuningGamesOvecky._(r.sub('ovecky')),
         sachy = TuningGamesSachy._(r.sub('sachy')),
@@ -564,6 +565,8 @@ class TuningGames {
   final TuningGamesDama dama;
 
   final TuningGamesPexeso pexeso;
+
+  final TuningGamesPrebijena prebijena;
 
   final TuningGamesKostky kostky;
 
@@ -606,6 +609,7 @@ class TuningGames {
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
+        'prebijena': prebijena.toJson(),
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
         'sachy': sachy.toJson(),
@@ -701,6 +705,61 @@ class TuningGamesPexeso {
         'reveal_ms': revealMs,
         'flip_ms': flipMs,
         'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesPrebijena {
+  TuningGamesPrebijena._(_R r)
+      : ranks = r.i('ranks'),
+        ranksJunior = r.i('ranks_junior'),
+        suits = r.i('suits'),
+        warHidden = r.i('war_hidden'),
+        timeCapS = r.i('time_cap_s'),
+        aiFlipMs = r.i('ai_flip_ms'),
+        flipMs = r.i('flip_ms'),
+        revealMs = r.i('reveal_ms'),
+        collectMs = r.i('collect_ms'),
+        tableAspect = r.d('table_aspect');
+
+  /// card values 1..ranks per suit (specs/games/prebijena.md)
+  int ranks;
+
+  int ranksJunior;
+
+  int suits;
+
+  /// face-down cards before the open one in a war
+  int warHidden;
+
+  /// then the card count decides
+  int timeCapS;
+
+  /// the guide flips this long after it may (UI only)
+  int aiFlipMs;
+
+  /// a card slides from the pile and turns over (UI only)
+  int flipMs;
+
+  /// a decided battle stays in the middle (UI only)
+  int revealMs;
+
+  /// the battle slides to the winner's pile (UI only)
+  int collectMs;
+
+  /// table width over height (UI only)
+  double tableAspect;
+
+  Map<String, Object> toJson() => {
+        'ranks': ranks,
+        'ranks_junior': ranksJunior,
+        'suits': suits,
+        'war_hidden': warHidden,
+        'time_cap_s': timeCapS,
+        'ai_flip_ms': aiFlipMs,
+        'flip_ms': flipMs,
+        'reveal_ms': revealMs,
+        'collect_ms': collectMs,
+        'table_aspect': tableAspect,
       };
 }
 

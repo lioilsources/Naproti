@@ -87,6 +87,17 @@ games:
     reveal_ms: 1100 # a mismatched pair stays face up this long
     flip_ms: 220
     time_cap_s: 600
+  prebijena:
+    ranks: 8 # card values 1..ranks per suit (specs/games/prebijena.md)
+    ranks_junior: 5
+    suits: 4
+    war_hidden: 1 # face-down cards before the open one in a war
+    time_cap_s: 300 # then the card count decides
+    ai_flip_ms: 700 # the guide flips this long after it may (UI only)
+    flip_ms: 260 # a card slides from the pile and turns over (UI only)
+    reveal_ms: 1200 # a decided battle stays in the middle (UI only)
+    collect_ms: 450 # the battle slides to the winner's pile (UI only)
+    table_aspect: 0.72 # table width over height (UI only)
   kostky:
     bonus_at: 63 # upper section total for the bonus
     bonus: 35
