@@ -82,6 +82,15 @@ abstract final class Tokens {
   static const int colorVrhcabyPointLight = 0xFFE8D2A6;
   static const int colorVrhcabyPointDark = 0xFFA0522D;
   static const int colorVrhcabyGutter = 0xFF1F3D2E;
+  static const int colorKrabickaFelt = 0xFF2F6B4F;
+  static const int colorKrabickaBox = 0xFF8A5A34;
+  static const int colorKrabickaBoxInner = 0xFF3E7A5C;
+  static const int colorKrabickaTile = 0xFFF6E7C8;
+  static const int colorKrabickaTileEdge = 0xFF8A5A34;
+  static const int colorKrabickaTileInk = 0xFF2B2420;
+  static const int colorKrabickaTileDown = 0xFFB07A3E;
+  static const int colorKrabickaTilePick = 0xFFF4C430;
+  static const int colorKrabickaTray = 0xFF5B4A36;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

@@ -486,7 +486,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        krabicka = TuningGamesKrabicka._(r.sub('krabicka'));
 
   final TuningGamesDama dama;
 
@@ -530,6 +531,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesKrabicka krabicka;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -552,6 +555,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'krabicka': krabicka.toJson(),
       };
 }
 
@@ -1434,5 +1438,69 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesKrabicka {
+  TuningGamesKrabicka._(_R r)
+      : tiles = r.i('tiles'),
+        dice = r.il('dice'),
+        d12Tiles = r.i('d12_tiles'),
+        d12Dice = r.il('d12_dice'),
+        juniorTiles = r.i('junior_tiles'),
+        juniorDice = r.il('junior_dice'),
+        oneDie = r.b('one_die'),
+        rounds = r.i('rounds'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        flipMs = r.i('flip_ms'),
+        passMs = r.i('pass_ms');
+
+  /// classic box 1..9 with two d6 (specs/games/krabicka.md)
+  int tiles;
+
+  List<int> dice;
+
+  /// variant d12: tiles 1..12, one d12
+  int d12Tiles;
+
+  List<int> d12Dice;
+
+  /// junior: tiles 1..6, one d6
+  int juniorTiles;
+
+  List<int> juniorDice;
+
+  /// roll one die once every tile above 6 is down
+  bool oneDie;
+
+  /// a round = a full turn of A, then of B; lower total wins
+  int rounds;
+
+  /// random action per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// then only full rounds count
+  int timeCapS;
+
+  /// a tile flips down (UI only)
+  int flipMs;
+
+  /// "nothing to shut" notice before the turn passes (UI only)
+  int passMs;
+
+  Map<String, Object> toJson() => {
+        'tiles': tiles,
+        'dice': dice,
+        'd12_tiles': d12Tiles,
+        'd12_dice': d12Dice,
+        'junior_tiles': juniorTiles,
+        'junior_dice': juniorDice,
+        'one_die': oneDie,
+        'rounds': rounds,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'flip_ms': flipMs,
+        'pass_ms': passMs,
       };
 }

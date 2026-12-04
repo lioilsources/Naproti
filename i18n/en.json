@@ -154,5 +154,16 @@
   "zajic_t1": "Hounds move forward or sideways, never back.",
   "zajic_t2": "Your turn. Move a hound.",
   "zajic_t3": "The hare runs along the lines in every direction. It must slip past the hounds.",
-  "zajic_t4": "The hare has one way out. Close it!"
+  "zajic_t4": "The hare has one way out. Close it!",
+  "krabickaRoll": "Tap the dice to roll!",
+  "krabickaPick": "Flip down tiles that make {need}",
+  "krabickaNoMove": "Nothing to flip, your opponent plays",
+  "krabickaShut": "Box shut!",
+  "krabickaOneDie": "Roll one die",
+  "krabickaTwoDice": "Roll two dice",
+  "krabickaVariant": "Box: {variant}",
+  "krabickaVariantClassic": "1–9, two dice",
+  "krabickaVariantD12": "1–12, d12 die",
+  "krabickaVariantJunior": "1–6, one die",
+  "krabickaHint": "Flip the big numbers first, small ones help at the end."
 }

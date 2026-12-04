@@ -245,6 +245,19 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+  krabicka:
+    tiles: 9 # classic box 1..9 with two d6 (specs/games/krabicka.md)
+    dice: [6, 6]
+    d12_tiles: 12 # variant d12: tiles 1..12, one d12
+    d12_dice: [12]
+    junior_tiles: 6 # junior: tiles 1..6, one d6
+    junior_dice: [6]
+    one_die: true # roll one die once every tile above 6 is down
+    rounds: 3 # a round = a full turn of A, then of B; lower total wins
+    ai_error_pct: [100, 20, 10, 4, 0] # random action per AI level 1..5
+    time_cap_s: 480 # then only full rounds count
+    flip_ms: 260 # a tile flips down (UI only)
+    pass_ms: 1400 # "nothing to shut" notice before the turn passes (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

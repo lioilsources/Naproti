@@ -154,5 +154,16 @@
   "zajic_t1": "Psi chodí dopředu nebo do strany, nikdy zpátky.",
   "zajic_t2": "Teď ty. Posuň psa.",
   "zajic_t3": "Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.",
-  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!"
+  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!",
+  "krabickaRoll": "Ťukni na kostky a hoď!",
+  "krabickaPick": "Sklop destičky, které dají {need}",
+  "krabickaNoMove": "Nejde nic sklopit, hraje soupeř",
+  "krabickaShut": "Krabička zavřená!",
+  "krabickaOneDie": "Házet jednou kostkou",
+  "krabickaTwoDice": "Házet dvěma kostkami",
+  "krabickaVariant": "Krabička: {variant}",
+  "krabickaVariantClassic": "1–9, dvě kostky",
+  "krabickaVariantD12": "1–12, kostka d12",
+  "krabickaVariantJunior": "1–6, jedna kostka",
+  "krabickaHint": "Sklop nejdřív velká čísla, malá se hodí na konec."
 }
