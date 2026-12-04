@@ -46,6 +46,15 @@ abstract final class Tokens {
   static const int colorCardPuck = 0xFF26262C;
   static const int colorCardMarble = 0xFF5AA9E6;
   static const int colorCardFish = 0xFFF2A541;
+  static const int colorPrsiFelt = 0xFF3F6E8A;
+  static const int colorPrsiFeltEdge = 0xFF2C4F63;
+  static const int colorPrsiInk = 0xFF2B2420;
+  static const int colorPrsiSuit0 = 0xFFD2423A;
+  static const int colorPrsiSuit1 = 0xFF3C9A4E;
+  static const int colorPrsiSuit2 = 0xFFE2A23B;
+  static const int colorPrsiSuit3 = 0xFF8A5A2B;
+  static const int colorPrsiFigure = 0xFFF6E7C8;
+  static const int colorPrsiPenalty = 0xFFE0483A;
   static const int colorPrebijenaFelt = 0xFF3F7A55;
   static const int colorPrebijenaFeltEdge = 0xFF2C5A3D;
   static const int colorPrebijenaInk = 0xFF2B2420;

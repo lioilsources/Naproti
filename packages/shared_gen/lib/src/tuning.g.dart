@@ -1590,7 +1590,11 @@ class TuningGamesPrsi {
         roundsToWin = r.i('rounds_to_win'),
         aiErrorPct = r.il('ai_error_pct'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        aspect = r.d('aspect'),
+        handShare = r.d('hand_share'),
+        pileShare = r.d('pile_share'),
+        hintMs = r.i('hint_ms');
 
   int hand;
 
@@ -1602,12 +1606,28 @@ class TuningGamesPrsi {
 
   double aiThinkS;
 
+  /// table width / height
+  double aspect;
+
+  /// each hand strip at the table edge, share of the table height (4.4)
+  double handShare;
+
+  /// card height on the piles, share of the middle band
+  double pileShare;
+
+  /// how long a hint stays marked
+  int hintMs;
+
   Map<String, Object> toJson() => {
         'hand': hand,
         'rounds_to_win': roundsToWin,
         'ai_error_pct': aiErrorPct,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'aspect': aspect,
+        'hand_share': handShare,
+        'pile_share': pileShare,
+        'hint_ms': hintMs,
       };
 }
 

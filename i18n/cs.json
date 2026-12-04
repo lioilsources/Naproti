@@ -209,5 +209,11 @@
   "rychlikNothing": "Teď ti nic nesedí, počkej.",
   "rychlikLeft": "Karty: {n}",
   "petrDraw": "Vytáhni si kartu od soupeře.",
-  "petrWait": "Soupeř tahá. Můžeš zamíchat."
+  "petrWait": "Soupeř tahá. Můžeš zamíchat.",
+  "prsiPeek": "Přidrž kartičky a ťukni na tu, kterou dáš.",
+  "prsiNo": "Tuhle kartu teď dát nejde.",
+  "prsiDrawN": "Sedma! Dej sedmu, nebo si lízni {n}.",
+  "prsiAce": "Eso! Dej eso, nebo stůj: ťukni na balíček.",
+  "prsiSuit": "Vyber barvu.",
+  "prsiWins": "Kola: {n} z {of}"
 }

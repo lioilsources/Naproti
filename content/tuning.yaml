@@ -261,6 +261,10 @@ games:
     ai_error_pct: [40, 25, 12, 5, 0]
     time_cap_s: 360
     ai_think_s: 0.7
+    aspect: 0.72 # table width / height
+    hand_share: 0.26 # each hand strip at the table edge, share of the table height (4.4)
+    pile_share: 0.62 # card height on the piles, share of the middle band
+    hint_ms: 3000 # how long a hint stays marked
   prase:
     target: 100
     max_rounds: 15

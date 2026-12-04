@@ -47,6 +47,7 @@ void main() {
       GameId.krabicka,
       GameId.rychlik,
       GameId.petr,
+      GameId.prsi,
     });
   });
 

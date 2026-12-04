@@ -209,5 +209,11 @@
   "rychlikNothing": "Nothing fits now, wait.",
   "rychlikLeft": "Cards: {n}",
   "petrDraw": "Draw a card from your friend.",
-  "petrWait": "Your friend is drawing. You may shuffle."
+  "petrWait": "Your friend is drawing. You may shuffle.",
+  "prsiPeek": "Hold your cards and tap the one to play.",
+  "prsiNo": "You can't play that card now.",
+  "prsiDrawN": "A seven! Play a seven or draw {n}.",
+  "prsiAce": "An ace! Play an ace or stand: tap the deck.",
+  "prsiSuit": "Pick a suit.",
+  "prsiWins": "Rounds: {n} of {of}"
 }
