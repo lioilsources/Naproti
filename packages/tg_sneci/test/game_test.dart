@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_sneci/tg_sneci.dart';
 
@@ -13,7 +17,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<SneciState Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<SneciState Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -24,7 +28,7 @@ Future<SneciState Function()> start(WidgetTester tester, SeatMode mode) async {
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: SneciGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: SneciGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -66,6 +70,21 @@ Offset laneOnScreen(int i, Seat p) => tiltedTo(p).toScreen(board.at(i, board.len
 Future<void> tapAndSettle(WidgetTester tester, Offset at) async {
   await tester.tapAt(at);
   await tester.pump();
+}
+
+/// The real Farma pack from the app's assets.
+Future<Skin> farma(WidgetTester tester) async =>
+    (await tester.runAsync(() => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')))))!;
+
+/// Lets the game decode its pack images (real IO) and answers how many it took from the pack.
+Future<int> artLoaded(WidgetTester tester, Finder game) async {
+  for (var i = 0; i < 200; i++) {
+    final n = (tester.state(game) as dynamic).skinImages as int;
+    if (n > 0) return n;
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+  }
+  return 0;
 }
 
 void main() {
@@ -116,5 +135,17 @@ void main() {
     await tapAndSettle(tester, dieOnScreen(Seat.a));
     expect(st().plies, 5);
     await settle(tester);
+  });
+
+  testWidgets('world pack: Farma ground, fields and racer snails; a lane tap still drafts', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(await artLoaded(tester, find.byType(SneciGame)), greaterThan(0));
+    expect(st().drafting, isTrue);
+    await tapAndSettle(tester, laneOnScreen(1, Seat.a));
+    expect(st().owner[1], Seat.a);
+    await settle(tester);
+    await tester.pumpWidget(const SizedBox());
+    skin.dispose();
   });
 }

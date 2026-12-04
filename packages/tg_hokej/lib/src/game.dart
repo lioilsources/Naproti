@@ -1,11 +1,16 @@
 import 'dart:math' as math;
 
+import 'dart:ui' as ui;
+
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
+import 'art.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';
@@ -13,11 +18,14 @@ import 'tutorial.dart';
 /// Vzdušný hokej at the table (specs/games/hokej.md v3): both seats lead a mallet in their half with any finger;
 /// in solo the guide sends the same move actions every `aiReact` ticks.
 class HokejGame extends StatefulWidget {
-  const HokejGame({super.key, required this.setup, required this.onExit, this.onState});
+  const HokejGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
   final void Function(HokejV2State state)? onState;
+
+  /// The world's art (rink, rim, puck, the teams' players); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<HokejGame> createState() => _HokejGameState();
@@ -53,6 +61,36 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
       frame: () => _frame.value++,
     );
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _table, _edge, _puck;
+  final Map<int, SpriteSheet> _players = {};
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_table, _edge, _puck].whereType<ui.Image>().length + _players.length;
+
+  /// The rink surface and rim, the puck and each team's player standing on its mallet, decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final table = await skin.image('board.table');
+    final edge = await skin.image('board.edge');
+    final puck = await skin.image('props.puck');
+    final players = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, Role.runner);
+      if (sheet != null) players[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _table = table;
+      _edge = edge;
+      _puck = puck;
+      _players.addAll(players);
+    });
   }
 
   @override
@@ -324,14 +362,19 @@ class _RinkPainter extends CustomPainter {
       canvas.rotate(math.pi);
     }
     final rink = Rect.fromPoints(view.p(0, 0), view.p(c.w, c.h));
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rink.inflate(6), Radius.circular(view.k * 400)),
-      Paint()..color = const Color(Tokens.colorBoardEdge),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rink, Radius.circular(view.k * 350)),
-      Paint()..color = const Color(Tokens.colorBoardLight),
-    );
+    final rim = RRect.fromRectAndRadius(rink.inflate(6), Radius.circular(view.k * 400));
+    final ice = RRect.fromRectAndRadius(rink, Radius.circular(view.k * 350));
+    final edge = g._edge, table = g._table;
+    if (edge != null) {
+      paintTexture(canvas, edge, rim, tile: rink.shortestSide / 3);
+    } else {
+      canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorBoardEdge));
+    }
+    if (table != null) {
+      paintTexture(canvas, table, ice);
+    } else {
+      canvas.drawRRect(ice, Paint()..color = const Color(Tokens.colorBoardLight));
+    }
     final line = Paint()
       ..color = const Color(Tokens.colorBoardDark)
       ..style = PaintingStyle.stroke
@@ -357,7 +400,22 @@ class _RinkPainter extends CustomPainter {
 
     mallet(s.a.x, s.a.y, s.config.malletA, Tokens.colorTeamA, Tokens.colorTeamADark);
     mallet(s.b.x, s.b.y, s.config.malletB, Tokens.colorTeamB, Tokens.colorTeamBDark);
-    canvas.drawCircle(view.p(s.puck.x, s.puck.y), view.k * c.puckR, Paint()..color = const Color(Tokens.colorCardPuck));
+    // The team's player rides its mallet, facing its own seat (rules A = team 0 at the bottom).
+    for (final (team, m, r, facing) in [(0, s.a, s.config.malletA, 0.0), (1, s.b, s.config.malletB, math.pi)]) {
+      final sheet = g._players[team];
+      if (sheet != null) paintFigure(canvas, sheet, view.p(m.x, m.y), view.k * r * 1.8, facing: facing);
+    }
+    // The puck stays on top, so it never hides behind a player.
+    final puck = g._puck;
+    if (puck != null) {
+      paintDisc(canvas, puck, view.p(s.puck.x, s.puck.y), view.k * c.puckR);
+    } else {
+      canvas.drawCircle(
+        view.p(s.puck.x, s.puck.y),
+        view.k * c.puckR,
+        Paint()..color = const Color(Tokens.colorCardPuck),
+      );
+    }
   }
 
   @override

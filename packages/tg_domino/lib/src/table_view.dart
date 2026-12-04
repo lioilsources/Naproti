@@ -21,14 +21,18 @@ class _TablePainter extends CustomPainter {
 
     canvas.save();
     canvas.transform(g._projection(size).matrix);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03)),
-      Paint()..color = const Color(Tokens.colorVrhcabyFelt),
-    );
+    final felt = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
+    final feltArt = g._felt;
+    if (feltArt != null) {
+      paintTexture(canvas, feltArt, felt);
+    } else {
+      canvas.drawRRect(felt, Paint()..color = const Color(Tokens.colorVrhcabyFelt));
+    }
     if (g.flip) {
       canvas.translate(size.width, size.height);
       canvas.rotate(math.pi);
     }
+    _kings(canvas, lay.unit);
     _boneyard(canvas, (g._view(null)['boneyard'] as int), lay.unit);
     final popAt = _popIndex(line.length, origin);
     for (var i = 0; i < lay.slots.length; i++) {
@@ -68,6 +72,25 @@ class _TablePainter extends CustomPainter {
     final paint = Paint()..color = const Color(Tokens.colorDominoEnd);
     for (final right in ends) {
       canvas.drawCircle(right ? lay.rightEnd : lay.leftEnd, lay.unit * 0.9, paint);
+    }
+  }
+
+  /// Who plays (world art only): each team's king picture in its seat's right corner (rules A = team 0 at the
+  /// bottom), upright for that seat, in a ring of the team colour.
+  void _kings(Canvas canvas, double unit) {
+    final r = unit * 1.1;
+    for (final (team, at, turn) in [
+      (0, Offset(size.width - r * 1.4, size.height - r * 1.4), 0.0),
+      (1, Offset(r * 1.4, r * 1.4), math.pi),
+    ]) {
+      final img = g._kings[team];
+      if (img == null) continue;
+      canvas.drawCircle(at, r * 1.12, Paint()..color = Color(team == 0 ? Tokens.colorTeamA : Tokens.colorTeamB));
+      canvas.save();
+      canvas.translate(at.dx, at.dy);
+      canvas.rotate(turn);
+      paintPortrait(canvas, img, Offset.zero, r);
+      canvas.restore();
     }
   }
 

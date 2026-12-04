@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
+import 'art.dart';
 import 'hand.dart';
 import 'line_layout.dart';
 import 'rules.dart';
@@ -32,6 +36,7 @@ class DominoGame extends StatefulWidget {
     this.onState,
     this.junior = false,
     this.pictures,
+    this.skin,
   });
 
   final TableSetup setup;
@@ -43,6 +48,9 @@ class DominoGame extends StatefulWidget {
 
   /// Seven picture symbols instead of dots; null = junior.
   final bool? pictures;
+
+  /// The world's art (felt, tiles, pictures, who plays); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<DominoGame> createState() => _DominoGameState();
@@ -84,6 +92,52 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
     initShell();
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _felt;
+
+  /// The live picture of each team's king, shown at its seat's corner of the table as "who plays".
+  final Map<int, ui.Image> _kings = {};
+
+  /// The seven characters standing for 0–6 on picture tiles.
+  static const _pictureCast = [
+    (0, Role.pawn),
+    (0, Role.heavy),
+    (0, Role.queen),
+    (0, Role.king),
+    (1, Role.runner),
+    (1, Role.sage),
+    (1, Role.queen),
+  ];
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_felt, _painter.faceArt, ..._painter.pictureArt].whereType<ui.Image>().length + _kings.length;
+
+  /// Felt, tile body, the seven tile pictures and the two kings' pictures, decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final felt = await skin.image('board.table');
+    final face = await skin.image('props.domino');
+    final pictures = <ui.Image?>[];
+    for (final (team, role) in _pictureCast) {
+      pictures.add(_painter.pictures ? (await skin.portrait(team, role))?.still : null);
+    }
+    final kings = <int, ui.Image>{};
+    for (final team in [0, 1]) {
+      final p = await skin.portrait(team, Role.king);
+      if (p != null) kings[team] = p.still;
+    }
+    if (!mounted) return;
+    setState(() {
+      _felt = felt;
+      _painter.faceArt = face;
+      _painter.pictureArt.setAll(0, pictures);
+      _kings.addAll(kings);
+    });
   }
 
   @override

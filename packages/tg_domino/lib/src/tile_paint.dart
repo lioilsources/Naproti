@@ -1,8 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+
+import 'art.dart';
 
 /// Draws domino tiles from code (L0): dots 0–6 or seven picture symbols (spec "Config"), backs from card_kit.
 class DominoPainter {
@@ -10,6 +13,11 @@ class DominoPainter {
 
   final bool pictures;
   final _tiles = TilePainter();
+
+  /// World art: the tile body (`props.domino`) and the seven pictures (live pictures of the world's characters,
+  /// spec "Sloty" `tiles`); a null entry is drawn by code.
+  ui.Image? faceArt;
+  final List<ui.Image?> pictureArt = List.filled(7, null);
   final Paint _p = Paint()..isAntiAlias = true;
 
   static const _symbols = [
@@ -29,7 +37,15 @@ class DominoPainter {
   void face(Canvas canvas, Rect r, int first, int second, {double angle = 0}) {
     final vertical = r.height >= r.width;
     final rr = RRect.fromRectAndRadius(r, Radius.circular(r.shortestSide * 0.14));
-    canvas.drawRRect(rr, _p..color = const Color(Tokens.colorDominoFace));
+    final body = faceArt;
+    if (body != null) {
+      canvas.save();
+      canvas.clipRRect(rr);
+      paintCover(canvas, body, r);
+      canvas.restore();
+    } else {
+      canvas.drawRRect(rr, _p..color = const Color(Tokens.colorDominoFace));
+    }
     final a = vertical
         ? Rect.fromLTRB(r.left, r.top, r.right, r.center.dy)
         : Rect.fromLTRB(r.left, r.top, r.center.dx, r.bottom);
@@ -69,7 +85,12 @@ class DominoPainter {
     canvas.save();
     canvas.translate(c.dx, c.dy);
     canvas.rotate(angle);
-    _symbol(canvas, n, s * 0.36);
+    final art = pictureArt[n];
+    if (art != null) {
+      paintPortrait(canvas, art, Offset.zero, s * 0.42);
+    } else {
+      _symbol(canvas, n, s * 0.36);
+    }
     canvas.restore();
   }
 
