@@ -47,6 +47,8 @@ dependencies:
     path: ../packages/tg_piskvorky
   tg_sirky:
     path: ../packages/tg_sirky
+  tg_zebriky:
+    path: ../packages/tg_zebriky
 
 dev_dependencies:
   flutter_test:

@@ -154,6 +154,17 @@ games:
     aspect: 0.8 # table width / height (UI only)
     take_ms: 450 # taken matches slide to the taker's edge (UI only)
     round_pause_ms: 900 # empty table before the next round is laid out (UI only)
+  zebriky:
+    faces: 6 # die d4, d6 or d8 (specs/games/zebriky.md); chosen in the apron before the first roll
+    bounce: false # true = overshooting the finish bounces back
+    # Layouts: flat from, to pairs on fields 1..49; ladders up, snakes down; one is drawn per game.
+    layout_1: [4, 14, 9, 22, 20, 31, 28, 40, 18, 7, 35, 24, 43, 30, 47, 36]
+    layout_2: [2, 13, 11, 25, 23, 34, 32, 45, 16, 5, 29, 18, 39, 27, 48, 37]
+    layout_3: [6, 17, 14, 27, 24, 36, 37, 46, 21, 10, 33, 19, 42, 31, 49, 38]
+    time_cap_s: 420 # then the figure further on the path wins
+    step_ms: 170 # the figure hops one field (UI only)
+    jump_ms: 750 # climbing a ladder or sliding down a snake (UI only)
+    turns: 3.0 # spiral turns of the path (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

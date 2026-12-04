@@ -54,6 +54,9 @@ const reactionTable = <String, ReactionRow>{
   'idle': ReactionRow(1, {
     'pair_adjacent': ReactionSpec(clip: 'talk', bubbles: ['question', 'heart'], babble: true),
   }),
+  'missed': ReactionRow(6, {
+    'actor': ReactionSpec(clip: 'sad', bubble: 'sweat'),
+  }),
   'moved': ReactionRow(2, {
     'actor': ReactionSpec(clip: 'hop'),
   }),

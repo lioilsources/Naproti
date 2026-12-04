@@ -475,7 +475,8 @@ class TuningGames {
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
         ctyri = TuningGamesCtyri._(r.sub('ctyri')),
         reversi = TuningGamesReversi._(r.sub('reversi')),
-        sirky = TuningGamesSirky._(r.sub('sirky'));
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        zebriky = TuningGamesZebriky._(r.sub('zebriky'));
 
   final TuningGamesDama dama;
 
@@ -497,6 +498,8 @@ class TuningGames {
 
   final TuningGamesSirky sirky;
 
+  final TuningGamesZebriky zebriky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -508,6 +511,7 @@ class TuningGames {
         'ctyri': ctyri.toJson(),
         'reversi': reversi.toJson(),
         'sirky': sirky.toJson(),
+        'zebriky': zebriky.toJson(),
       };
 }
 
@@ -951,5 +955,55 @@ class TuningGamesSirky {
         'aspect': aspect,
         'take_ms': takeMs,
         'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesZebriky {
+  TuningGamesZebriky._(_R r)
+      : faces = r.i('faces'),
+        bounce = r.b('bounce'),
+        layout1 = r.il('layout_1'),
+        layout2 = r.il('layout_2'),
+        layout3 = r.il('layout_3'),
+        timeCapS = r.i('time_cap_s'),
+        stepMs = r.i('step_ms'),
+        jumpMs = r.i('jump_ms'),
+        turns = r.d('turns');
+
+  /// die d4, d6 or d8 (specs/games/zebriky.md); chosen in the apron before the first roll
+  int faces;
+
+  /// true = overshooting the finish bounces back
+  bool bounce;
+
+  /// Layouts: flat from, to pairs on fields 1..49; ladders up, snakes down; one is drawn per game.
+  List<int> layout1;
+
+  List<int> layout2;
+
+  List<int> layout3;
+
+  /// then the figure further on the path wins
+  int timeCapS;
+
+  /// the figure hops one field (UI only)
+  int stepMs;
+
+  /// climbing a ladder or sliding down a snake (UI only)
+  int jumpMs;
+
+  /// spiral turns of the path (UI only)
+  double turns;
+
+  Map<String, Object> toJson() => {
+        'faces': faces,
+        'bounce': bounce,
+        'layout_1': layout1,
+        'layout_2': layout2,
+        'layout_3': layout3,
+        'time_cap_s': timeCapS,
+        'step_ms': stepMs,
+        'jump_ms': jumpMs,
+        'turns': turns,
       };
 }

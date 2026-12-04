@@ -1,0 +1,579 @@
+{
+ "module": "zebriky",
+ "specVersion": 1,
+ "$comment": "specs/games/zebriky.md v1. Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module zebriky`.",
+ "cases": [
+  {
+   "name": "d6-ladder-snake-timeout",
+   "config": {
+    "faces": 6,
+    "bounce": false,
+    "layouts": [
+     [
+      4,
+      14,
+      9,
+      22,
+      20,
+      31,
+      28,
+      40,
+      18,
+      7,
+      35,
+      24,
+      43,
+      30,
+      47,
+      36
+     ],
+     [
+      2,
+      13,
+      11,
+      25,
+      23,
+      34,
+      32,
+      45,
+      16,
+      5,
+      29,
+      18,
+      39,
+      27,
+      48,
+      37
+     ],
+     [
+      6,
+      17,
+      14,
+      27,
+      24,
+      36,
+      37,
+      46,
+      21,
+      10,
+      33,
+      19,
+      42,
+      31,
+      49,
+      38
+     ]
+    ]
+   },
+   "seed": 10,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "d4-first-ladder-ai-timeout",
+   "config": {
+    "faces": 4,
+    "bounce": false,
+    "layouts": [
+     [
+      4,
+      14,
+      9,
+      22,
+      20,
+      31,
+      28,
+      40,
+      18,
+      7,
+      35,
+      24,
+      43,
+      30,
+      47,
+      36
+     ],
+     [
+      2,
+      13,
+      11,
+      25,
+      23,
+      34,
+      32,
+      45,
+      16,
+      5,
+      29,
+      18,
+      39,
+      27,
+      48,
+      37
+     ],
+     [
+      6,
+      17,
+      14,
+      27,
+      24,
+      36,
+      37,
+      46,
+      21,
+      10,
+      33,
+      19,
+      42,
+      31,
+      49,
+      38
+     ]
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "d8-snake-timeout",
+   "config": {
+    "faces": 8,
+    "bounce": false,
+    "layouts": [
+     [
+      4,
+      14,
+      9,
+      22,
+      20,
+      31,
+      28,
+      40,
+      18,
+      7,
+      35,
+      24,
+      43,
+      30,
+      47,
+      36
+     ],
+     [
+      2,
+      13,
+      11,
+      25,
+      23,
+      34,
+      32,
+      45,
+      16,
+      5,
+      29,
+      18,
+      39,
+      27,
+      48,
+      37
+     ],
+     [
+      6,
+      17,
+      14,
+      27,
+      24,
+      36,
+      37,
+      46,
+      21,
+      10,
+      33,
+      19,
+      42,
+      31,
+      49,
+      38
+     ]
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "d8-full-game-ai",
+   "config": {
+    "faces": 8,
+    "bounce": false,
+    "layouts": [
+     [
+      4,
+      14,
+      9,
+      22,
+      20,
+      31,
+      28,
+      40,
+      18,
+      7,
+      35,
+      24,
+      43,
+      30,
+      47,
+      36
+     ],
+     [
+      2,
+      13,
+      11,
+      25,
+      23,
+      34,
+      32,
+      45,
+      16,
+      5,
+      29,
+      18,
+      39,
+      27,
+      48,
+      37
+     ],
+     [
+      6,
+      17,
+      14,
+      27,
+      24,
+      36,
+      37,
+      46,
+      21,
+      10,
+      33,
+      19,
+      42,
+      31,
+      49,
+      38
+     ]
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "d6-reach-finish-overshoot",
+   "config": {
+    "faces": 6,
+    "bounce": false,
+    "layouts": [
+     [
+      1,
+      47,
+      2,
+      47,
+      3,
+      47,
+      4,
+      47,
+      5,
+      47,
+      6,
+      47,
+      7,
+      47,
+      8,
+      47
+     ]
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    }
+   ]
+  },
+  {
+   "name": "d8-bounce-back",
+   "config": {
+    "faces": 8,
+    "bounce": true,
+    "layouts": [
+     [
+      1,
+      47,
+      2,
+      47,
+      3,
+      47,
+      4,
+      47,
+      5,
+      47,
+      6,
+      47,
+      7,
+      47,
+      8,
+      47
+     ]
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}
