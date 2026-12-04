@@ -1,8 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -11,14 +14,18 @@ import 'swipe.dart';
 import 'table_rules.dart';
 import 'table_state.dart';
 import 'tutorial.dart';
+import 'world_art.dart';
 
 /// Hadi at the table (specs/games/had.md v2): each player steers a snake by swiping in the own apron pad or the
 /// own half of the field, relative to where they sit. In solo the guide turns its snake just before each step.
 class HadGame extends StatefulWidget {
-  const HadGame({super.key, required this.setup, required this.onExit, this.onState});
+  const HadGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (field cells, rim, the snakes' heads, food); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(HadV2State state)? onState;
 
   @override
@@ -42,6 +49,17 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
   final _frame = ValueNotifier<int>(0);
   late Prng _ai;
 
+  /// World art (specs/pack.md): light and dark cells, the rim, food and each team's figure on its snake's head.
+  ui.Image? _lightImg, _darkImg, _edgeImg, _foodImg;
+  final Map<int, SpriteSheet> _heads = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_lightImg, _darkImg, _edgeImg, _foodImg].nonNulls.length + _heads.length;
+
+  /// The snake head's role in the world's cast.
+  static const _headRole = Role.runner;
+
   @override
   void initState() {
     super.initState();
@@ -55,6 +73,30 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
       frame: () => _frame.value++,
     );
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final light = await skin.image('board.light');
+    final dark = await skin.image('board.dark');
+    final edge = await skin.image('board.edge');
+    final food = await skin.image('props.food');
+    final heads = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, _headRole);
+      if (sheet != null) heads[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _lightImg = light;
+      _darkImg = dark;
+      _edgeImg = edge;
+      _foodImg = food;
+      _heads.addAll(heads);
+    });
   }
 
   @override
@@ -286,19 +328,36 @@ class _FieldPainter extends CustomPainter {
     }
     Rect cell(int x, int y) => Rect.fromPoints(view.p(x, y + 1), view.p(x + 1, y));
     final field = Rect.fromPoints(view.p(0, c.h), view.p(c.w, 0));
-    canvas.drawRect(field.inflate(4), Paint()..color = const Color(Tokens.colorBoardEdge));
-    canvas.drawRect(field, Paint()..color = const Color(Tokens.colorBoardLight));
+    final edge = g._edgeImg, light = g._lightImg, dark = g._darkImg;
+    if (edge != null) {
+      paintTexture(canvas, edge, field.inflate(4), tileDp: view.k * 4);
+    } else {
+      canvas.drawRect(field.inflate(4), Paint()..color = const Color(Tokens.colorBoardEdge));
+    }
+    if (light != null) {
+      paintTexture(canvas, light, field, tileDp: view.k * 2);
+    } else {
+      canvas.drawRect(field, Paint()..color = const Color(Tokens.colorBoardLight));
+    }
     final alt = Paint()..color = const Color(Tokens.colorBoardDark).withValues(alpha: 0.25);
+    final cells = Path();
     for (var y = 0; y < c.h; y++) {
       for (var x = (y % 2); x < c.w; x += 2) {
-        canvas.drawRect(cell(x, y), alt);
+        if (dark != null) {
+          cells.addRect(cell(x, y));
+        } else {
+          canvas.drawRect(cell(x, y), alt);
+        }
       }
     }
-    canvas.drawCircle(
-      cell(s.food.$1, s.food.$2).center,
-      view.k * 0.38,
-      Paint()..color = const Color(Tokens.colorCardBall),
-    );
+    if (dark != null) paintTexture(canvas, dark, field, tileDp: view.k * 2, path: cells, opacity: 0.3);
+    final food = cell(s.food.$1, s.food.$2).center;
+    final foodImg = g._foodImg;
+    if (foodImg != null) {
+      paintProp(canvas, foodImg, Rect.fromCircle(center: food, radius: view.k * 0.48));
+    } else {
+      canvas.drawCircle(food, view.k * 0.38, Paint()..color = const Color(Tokens.colorCardBall));
+    }
     for (final seat in Seat.values) {
       final m = s.snake(seat);
       if (m == null) continue;
@@ -309,7 +368,14 @@ class _FieldPainter extends CustomPainter {
         final r = cell(m.body[i].$1, m.body[i].$2).deflate(view.k * (i == 0 ? 0.02 : 0.1));
         canvas.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(view.k * 0.3)), i == 0 ? dark : body);
       }
-      _eyes(canvas, cell(m.head.$1, m.head.$2), m.dir, view.k, m.crash);
+      final head = g._heads[a ? 0 : 1];
+      if (head != null) {
+        // The team's figure rides the head, upright for its own seat; a crashed one fades.
+        final box = cell(m.head.$1, m.head.$2).inflate(view.k * 0.25);
+        paintFigureIn(canvas, head, box, angle: a ? 0 : math.pi, opacity: m.crash ? 0.5 : 1);
+      } else {
+        _eyes(canvas, cell(m.head.$1, m.head.$2), m.dir, view.k, m.crash);
+      }
     }
   }
 

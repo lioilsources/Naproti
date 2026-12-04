@@ -1,27 +1,33 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:mg_physics/mg_physics.dart' show aimR;
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';
+import 'world_art.dart';
 
 part 'course.dart';
 
 /// Minigolf at the table (specs/games/minigolf.md v2): six holes seen from above, strokes alternate. The course
 /// turns to the seat to move (directional court, 4.2) and tilts to it once the ball has stopped (4.8).
 class MinigolfGame extends StatefulWidget {
-  const MinigolfGame({super.key, required this.setup, required this.onExit, this.onState});
+  const MinigolfGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, rim, ball); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(MinigolfV2State state)? onState;
 
   @override
@@ -55,6 +61,13 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
   MessageKey? _toast;
   Timer? _hintTimer, _toastTimer;
 
+  /// World art (specs/pack.md): the table under the course, its rim and the balls.
+  ui.Image? _tableImg, _edgeImg, _ballImg;
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_tableImg, _edgeImg, _ballImg].nonNulls.length;
+
   @override
   void initState() {
     super.initState();
@@ -65,6 +78,22 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
     );
     _ticker = createTicker(_onFrame)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final table = await skin.image('board.table');
+    final edge = await skin.image('board.edge');
+    final ball = await skin.image('props.ball');
+    if (!mounted) return;
+    setState(() {
+      _tableImg = table;
+      _edgeImg = edge;
+      _ballImg = ball;
+    });
   }
 
   @override

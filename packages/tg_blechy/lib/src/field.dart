@@ -38,11 +38,18 @@ class _FieldPainter extends CustomPainter {
     }
     final w = c.widthMm.toDouble(), h = c.lengthMm.toDouble();
     final field = Rect.fromPoints(v.p(0, 0), v.p(w, h));
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(field.inflate(v.k * 6), Radius.circular(v.k * 14)),
-      _fill(Tokens.colorBoardEdge),
-    );
-    canvas.drawRect(field, _fill(Tokens.colorBoardLight));
+    final rim = RRect.fromRectAndRadius(field.inflate(v.k * 6), Radius.circular(v.k * 14));
+    final edgeImg = g._edgeImg, lightImg = g._lightImg;
+    if (edgeImg != null) {
+      paintTexture(canvas, edgeImg, rim.outerRect, tileDp: field.width / 2, rrect: rim);
+    } else {
+      canvas.drawRRect(rim, _fill(Tokens.colorBoardEdge));
+    }
+    if (lightImg != null) {
+      paintTexture(canvas, lightImg, field, tileDp: field.width / 3);
+    } else {
+      canvas.drawRect(field, _fill(Tokens.colorBoardLight));
+    }
     // Each seat's edge in the team colour, its start spot, and the bowl in the middle.
     final band = v.k * c.counterR * 0.7;
     canvas.drawRect(
@@ -55,8 +62,17 @@ class _FieldPainter extends CustomPainter {
       canvas.drawCircle(_start(seat), r * 1.3, _fill(Tokens.colorBoardDark, 0.25));
     }
     final mid = v.p(w / 2, h / 2);
-    canvas.drawCircle(mid, v.k * (c.bowlR + c.counterR * 0.6), _fill(Tokens.colorBoardDark));
-    canvas.drawCircle(mid, v.k * c.bowlR, _fill(Tokens.colorBoardEdge));
+    final pitImg = g._pitImg;
+    if (pitImg != null) {
+      // The pit tile has its hole in the middle (about [_pitShare] of the tile): sized so the hole is the bowl.
+      canvas.save();
+      canvas.clipPath(Path()..addOval(Rect.fromCircle(center: mid, radius: v.k * (c.bowlR + c.counterR * 0.6))));
+      paintProp(canvas, pitImg, Rect.fromCircle(center: mid, radius: v.k * c.bowlR / _pitShare));
+      canvas.restore();
+    } else {
+      canvas.drawCircle(mid, v.k * (c.bowlR + c.counterR * 0.6), _fill(Tokens.colorBoardDark));
+      canvas.drawCircle(mid, v.k * c.bowlR, _fill(Tokens.colorBoardEdge));
+    }
 
     final st = g._st;
     final hop = g._hop;
@@ -97,6 +113,9 @@ class _FieldPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// The hole's diameter as a share of the pit tile's side.
+  static const _pitShare = 0.48;
+
   Paint _fill(int color, [double alpha = 1]) => Paint()..color = Color(color).withValues(alpha: alpha);
 
   Offset _start(Seat seat) => v.p(c.widthMm / 2, seat == Seat.a ? c.startMm : c.lengthMm - c.startMm);
@@ -128,6 +147,15 @@ class _FieldPainter extends CustomPainter {
     final r = v.k * c.counterR * scale;
     canvas.drawCircle(o, r, _fill(seat == Seat.a ? Tokens.colorTeamADark : Tokens.colorTeamBDark));
     canvas.drawCircle(o, r * 0.75, _fill(seat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB));
+    final flea = g._fleas[seat == Seat.a ? 0 : 1];
+    if (flea != null) {
+      paintFigureIn(
+        canvas,
+        flea,
+        Rect.fromCircle(center: o, radius: r * 0.8),
+        angle: seat == Seat.a ? 0 : math.pi,
+      );
+    }
   }
 
   /// A dashed line from the counter and a ring where it is meant to land.

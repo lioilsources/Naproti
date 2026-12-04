@@ -1,15 +1,19 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'pitch.dart';
 import 'rules.dart';
 import 'tutorial.dart';
+import 'world_art.dart';
 
 part 'pitch_painter.dart';
 
@@ -17,10 +21,13 @@ part 'pitch_painter.dart';
 /// the goal at A's edge), the seat to move puts a finger on one of its buttons, pulls back and lets go; the flick
 /// plays out step by step and only then the table tilts to the next seat (4.8).
 class KnoflikyGame extends StatefulWidget {
-  const KnoflikyGame({super.key, required this.setup, required this.onExit, this.onState});
+  const KnoflikyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (rim, ball, buttons, the players on them); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(KnoflikyState state)? onState;
 
   @override
@@ -53,11 +60,46 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
   MessageKey? _toast;
   Timer? _hintTimer, _toastTimer;
 
+  /// World art (specs/pack.md): the rim, the ball, the button face and a team figure on each button.
+  ui.Image? _edgeImg, _ballImg, _buttonImg;
+  final Map<(int, Role), SpriteSheet> _players = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_edgeImg, _ballImg, _buttonImg].nonNulls.length + _players.length;
+
+  /// The roles of a team's three buttons in the world's cast.
+  static const _roles = [Role.pawn, Role.runner, Role.heavy];
+
   @override
   void initState() {
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final edge = await skin.image('board.edge');
+    final ball = await skin.image('props.ball');
+    final button = await skin.image('props.button');
+    final players = <(int, Role), SpriteSheet>{};
+    for (final team in [0, 1]) {
+      for (final role in _roles) {
+        final sheet = await skin.figure(team, role);
+        if (sheet != null) players[(team, role)] = sheet;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _edgeImg = edge;
+      _ballImg = ball;
+      _buttonImg = button;
+      _players.addAll(players);
+    });
   }
 
   @override

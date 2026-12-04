@@ -1,7 +1,12 @@
+import 'dart:io';
+
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_bowling/tg_bowling.dart';
 
@@ -14,7 +19,7 @@ int seedWhere({required bool bottom}) {
   }
 }
 
-Future<BowlingV2State Function()> start(WidgetTester tester, SeatMode mode, int seed) async {
+Future<BowlingV2State Function()> start(WidgetTester tester, SeatMode mode, int seed, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -26,7 +31,7 @@ Future<BowlingV2State Function()> start(WidgetTester tester, SeatMode mode, int 
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: BowlingGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: BowlingGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -64,7 +69,43 @@ Future<void> unmount(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
+/// The Farma pack from the repo with its art decoded up front (real I/O), so the game's own loads answer from the
+/// skin's cache inside the test's fake time.
+Future<Skin> farma(WidgetTester tester) async => (await tester.runAsync(() async {
+  final skin = await Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')));
+  for (final slot in skin.pack.slots.keys) {
+    if (slot.startsWith('board.') || slot.startsWith('props.')) await skin.image(slot);
+  }
+  for (final team in [0, 1]) {
+    for (final role in Role.values) {
+      await skin.figure(team, role);
+    }
+  }
+  return skin;
+}))!;
+
+/// World images the game draws (its @visibleForTesting `worldArt`).
+int worldArt(WidgetTester tester) => (tester.state(find.byType(BowlingGame)) as dynamic).worldArt as int;
+
 void main() {
+  testWidgets('world pack: only the seat to move rolls, by swiping from its own end', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, seedWhere(bottom: true), skin: skin);
+    expect(worldArt(tester), greaterThan(0));
+    expect(st().turn, Seat.a);
+    // The top player swipes out of turn: nothing happens.
+    await swipe(tester, bottom: false);
+    expect(st().a.rolls, isEmpty);
+    expect(st().b.rolls, isEmpty);
+    await swipe(tester, bottom: true);
+    expect(st().a.rolls, hasLength(1));
+    expect(st().b.rolls, isEmpty);
+    // While the roll plays back the table takes no touch.
+    await swipe(tester, bottom: true);
+    expect(st().a.rolls, hasLength(1));
+    await unmount(tester);
+  });
+
   testWidgets('naproti: only the seat to move rolls, by swiping from its own end', (tester) async {
     final st = await start(tester, SeatMode.naproti, seedWhere(bottom: true));
     expect(st().turn, Seat.a);

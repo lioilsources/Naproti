@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  figure_kit:
+    path: ../figure_kit
   guide_kit:
     path: ../guide_kit
   mg_physics:
@@ -19,6 +21,8 @@ dependencies:
     path: ../rules_core
   shared_gen:
     path: ../shared_gen
+  skin_kit:
+    path: ../skin_kit
   table_api:
     path: ../table_api
   table_kit:
