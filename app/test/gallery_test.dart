@@ -39,6 +39,7 @@ void main() {
       GameId.sneci,
       GameId.zajic,
       GameId.prebijena,
+      GameId.desetitisic,
     });
   });
 

@@ -269,3 +269,6 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+    target_junior: 2000 # junior variant: play to 2000 (specs/games/desetitisic.md v2)
+    star_margins_junior: [600, 200] # junior lead for 3 and 2 stars
+    bust_ms: 1300 # a busted roll stays on the table this long (UI only)

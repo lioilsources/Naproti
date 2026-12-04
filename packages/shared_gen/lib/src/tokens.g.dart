@@ -79,6 +79,8 @@ abstract final class Tokens {
   static const int colorDiceSheetInk = 0xFF2B2420;
   static const int colorDiceSheetPreview = 0xFF3D8B4A;
   static const int colorDiceSheetMuted = 0xFF8E8070;
+  static const int colorDesetitisicBust = 0xFFC8553D;
+  static const int colorDesetitisicKept = 0x26000000;
   static const int colorZebrikyGround = 0xFF7FAE5A;
   static const int colorZebrikyField = 0xFFF6E7C8;
   static const int colorZebrikyFieldAlt = 0xFFE8D2A6;
