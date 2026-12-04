@@ -453,6 +453,14 @@ games:
     steps_per_frame: 4
     time_cap_s: 600
     ai_think_s: 0.8
+    junior_removed: [4, 5, 6, 12, 13, 15] # junior variant: four balls per group, off the table from the start
+    star_left_junior: [3, 1]
+    foul_toast_ms: 2500 # UI: the foul notice in both aprons
+    drag_full_share: 0.6 # a drag of this share of the table height = power 100
+    drag_min_dp: 12.0 # shorter drags do not shoot
+    guide_len: 40000 # u, aiming line from the cue ball (direction only)
+    sample_aim_r: 40000 # legalActions sample: the eight compass directions at this distance ...
+    sample_powers: [35, 70, 100] # ... with these powers; plus every ball on the table at the last one
   bowling:
     lane_w: 106600 # u = 0.01 mm
     head_y: 1829000

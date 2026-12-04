@@ -24,6 +24,7 @@ void main() {
       GameId.kostky,
       GameId.ovecky,
       GameId.hokej,
+      GameId.kulecnik,
       GameId.ctyri,
       GameId.reversi,
       GameId.mlyn,

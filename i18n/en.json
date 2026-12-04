@@ -236,5 +236,10 @@
   "caraAim": "Drag from your edge towards the line and let go.",
   "caraLine": "Line! The coin lies right on the line.",
   "caraBurnt": "Over the line, that one does not count.",
-  "caraRound": "Round {n} of {m}"
+  "caraRound": "Round {n} of {m}",
+  "kulecnikSolids": "Solids",
+  "kulecnikStripes": "Stripes",
+  "kulecnikOpen": "Open table",
+  "kulecnikFoul": "Foul! Your opponent plays.",
+  "kulecnikAim": "Drag on the table: direction and power."
 }

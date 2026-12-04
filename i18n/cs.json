@@ -236,5 +236,10 @@
   "caraAim": "Táhni prstem od své hrany k čáře a pusť.",
   "caraLine": "Čára! Mince leží přesně na čáře.",
   "caraBurnt": "Přes čáru, ta se nepočítá.",
-  "caraRound": "Kolo {n} z {m}"
+  "caraRound": "Kolo {n} z {m}",
+  "kulecnikSolids": "Plné koule",
+  "kulecnikStripes": "Půlené koule",
+  "kulecnikOpen": "Stůl je otevřený",
+  "kulecnikFoul": "Faul! Hraje soupeř.",
+  "kulecnikAim": "Táhni prstem po stole: směr a síla."
 }
