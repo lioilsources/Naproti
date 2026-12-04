@@ -192,17 +192,27 @@ items:
      started: 2026-12-04T05:30, done: 2026-12-04T06:41, evidence: "naproti vectors check; naproti soak --seeds 10 na 38 tahových hrách bez chyby"}
 
   # ---------- M5 – Průvodci (scope), plans/M5_PRUVODCI.md
-  - {id: M5-S1, milestone: M5, name: "5 průvodců podle kategorie, portrét, hlas", size: M, status: todo}
-  - {id: M5-S2, milestone: M5, name: "komentáře: zásoba kategorie a věty hry, limit 20 s, vypínač", size: M, status: todo}
-  - {id: M5-S3, milestone: M5, name: "Fér hra: handicap 0–3 pro sedadlo, nastavení", size: M, status: todo}
-  - {id: M5-S4, milestone: M5, name: "deskovky: tutoriál, handicap, věty (13 her)", size: L, status: todo}
-  - {id: M5-S5, milestone: M5, name: "karty a kostky: tutoriál, handicap, věty (18 her)", size: L, status: todo}
-  - {id: M5-S6, milestone: M5, name: "fyzikální a postřeh: tutoriál, handicap, věty (19 her)", size: L, status: todo}
-  - {id: M5-S7, milestone: M5, name: "karty pravidel pro rodiče", size: S, status: todo}
-  - {id: M5-S8, milestone: M5, name: "hlas cs a en: seznam vět a objednávka pro @L40S", size: S, status: todo}
+  - {id: M5-S1, milestone: M5, name: "5 průvodců podle kategorie, portrét, hlas", size: M, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "specs/guides.md; content/guides.yaml → guides.g.dart; guide_kit Guide, portréty L0; průvodce podle kategorie v TableShell; hlas jen Sova, ostatní čekají na M5-S8"}
+  - {id: M5-S2, milestone: M5, name: "komentáře: zásoba kategorie a věty hry, limit 20 s, vypínač", size: M, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "content/games/*/comments.yaml (50); GuideCommentator, limit z tuning.guides; vypínač komentářů v Galerii; flutter test guide_kit, table_kit"}
+  - {id: M5-S3, milestone: M5, name: "Fér hra: handicap 0–3 pro sedadlo, nastavení", size: M, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "TableSetup.handicap, handicapEdge, tuning.handicap; Fér hra v Galerii; flutter test table_kit"}
+  - {id: M5-S4, milestone: M5, name: "deskovky: tutoriál, handicap, věty (13 her)", size: L, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "tutorial.yaml, tutorial.dart a věty u 13 deskovek; tutorial_test.dart v každém balíčku"}
+  - {id: M5-S5, milestone: M5, name: "karty a kostky: tutoriál, handicap, věty (18 her)", size: L, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "tutorial.yaml, tutorial.dart a věty u 18 her karet a kostek; handicap: zvýraznění karet, hody navíc; vektory s handicapem"}
+  - {id: M5-S6, milestone: M5, name: "fyzikální a postřeh: tutoriál, handicap, věty (19 her)", size: L, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "tutorial.yaml, tutorial.dart a věty u 19 fyzikálních a postřehových her; handicap: mířidlo, cíl, pálka; vektory s handicapem"}
+  - {id: M5-S7, milestone: M5, name: "karty pravidel pro rodiče", size: S, status: hotovo,
+     started: 2026-12-04T10:25, done: 2026-12-04T11:05, evidence: "i18n <id>_rule_1..3 u všech 50 her (cs, en); app/lib/src/rules.dart, přepínač Pravidla v Galerii; app/test/rules_test.dart"}
+  - {id: M5-S8, milestone: M5, name: "hlas cs a en: seznam vět a objednávka pro @L40S", size: S, status: hotovo,
+     started: 2026-12-04T10:25, done: 2026-12-04T11:05, evidence: "docs/voice/lines-{cs,en}.tsv z naproti gen (832 vět na jazyk, průvodce u každé); go test internal/art (TestVoiceLines); objednávka v docs/art-requests.md, kap. 5"}
   # ---------- M5 – Průvodci (acceptance)
-  - {id: M5-A1, milestone: M5, name: "tutoriál 3–6 kroků u všech 50 her", size: M, status: todo}
-  - {id: M5-A2, milestone: M5, name: "handicap u všech enginů (8.4)", size: S, status: todo}
+  - {id: M5-A1, milestone: M5, name: "tutoriál 3–6 kroků u všech 50 her", size: M, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "50× content/games/<id>/tutorial.yaml; checkTutorial v testech každé hry"}
+  - {id: M5-A2, milestone: M5, name: "handicap u všech enginů (8.4)", size: S, status: hotovo,
+     started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "handicap u všech enginů: nápovědy a zpět u deskovek přes TableShell, vlastní pomoc u 37 her (tuning.handicap)"}
   - {id: M5-A3, milestone: M5, name: "průvodce mluví v cs i en", size: S, status: todo}
 
 counters:

@@ -1,0 +1,833 @@
+key	guide	text
+clovece_comment_captured_1	sova	Hop, back home you go! Don't be cross.
+clovece_comment_captured_2	sova	Hey, don't get cross!
+clovece_comment_nearWin_1	sova	Just the last figure left!
+clovece_comment_rolled_special_1	sova	A six! Roll again.
+clovece_comment_rolled_special_2	sova	A six, how handy!
+clovece_comment_scored_1	sova	A figure is in the goal!
+clovece_comment_scored_2	sova	Another one is safe at home.
+clovece_comment_won_1	sova	All figures in the goal. Hooray!
+clovece_t1	sova	A six! A figure leaves home for the start.
+clovece_t2	sova	Your turn. Tap the figure, it walks as many fields as you threw.
+clovece_t3	sova	Land on the other player's figure and it goes back home! Try it.
+clovece_t4	sova	After the whole round a figure goes into the goal. All of them there and you win!
+ctyri_comment_blocked_1	sova	Stopped! Not this way.
+ctyri_comment_blocked_2	sova	Nicely blocked!
+ctyri_comment_blocked_3	sova	The door is shut!
+ctyri_comment_draw_1	sova	The grid is full and nobody won.
+ctyri_comment_threatened_1	sova	Watch out, three in a row!
+ctyri_comment_threatened_2	sova	Someone is planning something!
+ctyri_comment_won_1	sova	Four in a row! Done!
+ctyri_comment_won_2	sova	A lovely four!
+ctyri_t1	sova	Drop a disc into a lane. It slides all the way down.
+ctyri_t2	sova	Your turn. Pick a lane.
+ctyri_t3	sova	Four in a row wins: straight or slanted.
+ctyri_t4	sova	Finish your four!
+ctyri_t5	sova	The other has three in a row. Stop them!
+dama_comment_captured_1	sova	Hop, and it's gone!
+dama_comment_captured_2	sova	What a jump!
+dama_comment_draw_1	sova	Nobody won. One more?
+dama_comment_nearWin_1	sova	Only two pieces left!
+dama_comment_nearWin_2	sova	The end is near, watch out!
+dama_comment_promoted_1	sova	Ta-da, a new king!
+dama_comment_promoted_2	sova	The man got a crown!
+dama_comment_won_1	sova	Only one team is left on the board!
+dama_t1	sova	A man moves one square diagonally forward.
+dama_t2	sova	Your turn. Move your man.
+dama_t3	sova	Jump over the other piece to take it. Taking is a must!
+dama_t4	sova	Jump twice in a row and take two pieces!
+dama_t5	sova	Reach the far side. Your man becomes a king!
+dama_t6	sova	A king glides far along the diagonal.
+guide_sova_blocked_1	sova	The way is shut!
+guide_sova_blocked_2	sova	Stopped! Clever.
+guide_sova_blocked_3	sova	Not this way!
+guide_sova_blocked_4	sova	Nicely blocked.
+guide_sova_captured_1	sova	Hop over! Captured.
+guide_sova_captured_2	sova	Lovely jump!
+guide_sova_captured_3	sova	Hoo, that one is gone!
+guide_sova_captured_4	sova	Good catch!
+guide_sova_captured_5	sova	Oops, a piece is gone.
+guide_sova_comeback_1	sova	What a comeback!
+guide_sova_comeback_2	sova	Hoo, it is exciting again!
+guide_sova_comeback_3	sova	Never give up!
+guide_sova_comeback_4	sova	A turnaround! Great!
+guide_sova_draw_1	sova	A draw! You are both clever.
+guide_sova_draw_2	sova	A tie. Nicely even!
+guide_sova_lost_1	sova	Never mind, next time.
+guide_sova_lost_2	sova	Losing is okay. Once more?
+guide_sova_lost_3	sova	Good game anyway!
+guide_sova_lost_4	sova	Chin up, little owl!
+guide_sova_nearWin_1	sova	Almost there!
+guide_sova_nearWin_2	sova	Just a little more!
+guide_sova_nearWin_3	sova	Look out, the end is near!
+guide_sova_nearWin_4	sova	Hoo! This is exciting.
+guide_sova_promoted_1	sova	We have a queen!
+guide_sova_promoted_2	sova	A crown! It can do more now.
+guide_sova_promoted_3	sova	All the way across! Great.
+guide_sova_scored_1	sova	A point for you!
+guide_sova_scored_2	sova	Nice, another point.
+guide_sova_scored_3	sova	That counts!
+guide_sova_streak_1	sova	One good move after another!
+guide_sova_streak_2	sova	You are on fire today!
+guide_sova_streak_3	sova	Again! Clever you!
+guide_sova_streak_4	sova	You are doing great!
+guide_sova_threatened_1	sova	Careful, danger!
+guide_sova_threatened_2	sova	Hoo, look closely.
+guide_sova_threatened_3	sova	It is risky here.
+guide_sova_won_1	sova	Hoo hoo! A lovely win!
+guide_sova_won_2	sova	Well done, you won!
+guide_sova_won_3	sova	That was wisely played!
+guide_sova_won_4	sova	Bravo! Shall we clap?
+halma_comment_blocked_1	sova	The way is shut, wait a moment.
+halma_comment_nearWin_1	sova	The corner is nearly full!
+halma_comment_scored_1	sova	Another piece is home!
+halma_comment_scored_2	sova	Welcome to the new corner!
+halma_comment_streak_1	sova	Hop, hop, hop! What a jump!
+halma_comment_streak_2	sova	A whole chain of jumps!
+halma_comment_streak_3	sova	Jumping like a grasshopper!
+halma_comment_won_1	sova	The whole corner is full. Hooray!
+halma_t1	sova	A piece steps to a square next to it, in any direction.
+halma_t2	sova	A piece next to you and a free square behind it? Jump over it! Try it.
+halma_t3	sova	Jumps chain together: over your pieces and the other's, on and on!
+halma_t4	sova	Fill the far corner first and you win. One piece is missing!
+mankala_comment_captured_1	sova	Hop, the stones are home!
+mankala_comment_captured_2	sova	Nice grab across the board!
+mankala_comment_draw_1	sova	Same number of stones! A draw.
+mankala_comment_nearWin_1	sova	More than half are home already!
+mankala_comment_scored_extra_1	sova	Right into the store! Go again!
+mankala_comment_scored_extra_2	sova	An extra turn, how handy!
+mankala_comment_won_1	sova	A store full of stones!
+mankala_comment_won_2	sova	Stone by stone to victory!
+mankala_t1	sova	Take all the stones from a pit and drop them one by one to the right.
+mankala_t2	sova	If your last stone lands in your store, you play again. Try it!
+mankala_t3	sova	Your last stone in an empty pit takes the stones across. Try it!
+mankala_t4	sova	When one side is empty, the game ends. More stones at home wins.
+mlyn_comment_captured_1	sova	One stone leaves the board.
+mlyn_comment_captured_2	sova	And it's gone!
+mlyn_comment_draw_1	sova	The stones go round and round. A draw!
+mlyn_comment_nearWin_1	sova	Only three stones, now they jump!
+mlyn_comment_nearWin_2	sova	Careful, the stones are running out!
+mlyn_comment_scored_mill_1	sova	A mill! Clack, clack!
+mlyn_comment_scored_mill_2	sova	Three in a line, that's a mill!
+mlyn_comment_scored_mill_3	sova	The mill is turning!
+mlyn_t1	sova	First you put stones on empty points, one each turn.
+mlyn_t2	sova	Your turn. Put down a stone.
+mlyn_t3	sova	Three in a line is a mill. Then you may take a stone!
+mlyn_t4	sova	Make a mill yourself!
+mlyn_t5	sova	When all stones are down, they slide along the lines.
+mlyn_t6	sova	With three stones you may jump anywhere. Jump into a mill!
+ovecky_comment_blocked_1	sova	The sheep stick together!
+ovecky_comment_blocked_2	sova	The wolf can't move!
+ovecky_comment_blocked_3	sova	A fence of sheep! Baa!
+ovecky_comment_nearWin_a_1	sova	One more sheep and he's trapped!
+ovecky_comment_nearWin_b_1	sova	The wolf sniffs for a gap!
+ovecky_comment_won_a_1	sova	The wolf is caught! Baa baa!
+ovecky_comment_won_a_2	sova	The sheep win, the fence holds!
+ovecky_comment_won_b_1	sova	The wolf slipped out!
+ovecky_comment_won_b_2	sova	The wolf found a gap!
+ovecky_t1	sova	Sheep move one square diagonally forward.
+ovecky_t2	sova	Your turn. Move a sheep.
+ovecky_t3	sova	The wolf moves diagonally, forwards and backwards.
+ovecky_t4	sova	The wolf has one way out. Close it!
+piskvorky_comment_blocked_1	sova	Stopped just in time!
+piskvorky_comment_blocked_2	sova	No way through here!
+piskvorky_comment_blocked_3	sova	A clever roadblock!
+piskvorky_comment_draw_1	sova	The paper is full. A draw!
+piskvorky_comment_nearWin_1	sova	Watch out, just one stone missing!
+piskvorky_comment_nearWin_2	sova	Things are getting hot!
+piskvorky_comment_won_1	sova	Five in a row! Great!
+piskvorky_comment_won_2	sova	The row is complete!
+piskvorky_t1	sova	You take turns. Each puts down one stone.
+piskvorky_t2	sova	Your turn. Put a stone anywhere.
+piskvorky_t3	sova	Five in a row wins: across, up or slanted.
+piskvorky_t4	sova	Finish your five!
+piskvorky_t5	sova	The other has four in a row. Stop them!
+reversi_comment_captured_1	sova	Flip, flip!
+reversi_comment_captured_2	sova	The colours change!
+reversi_comment_captured_3	sova	So many discs at once!
+reversi_comment_draw_1	sova	The same number of discs! A draw.
+reversi_comment_turnPassed_pass_1	sova	No move? The other plays.
+reversi_comment_turnPassed_pass_2	sova	This time it's a skip.
+reversi_comment_won_1	sova	The board is full of your colour!
+reversi_comment_won_2	sova	Discs counted, we have a winner!
+reversi_t1	sova	Trap the other's discs between yours. They turn to your colour!
+reversi_t2	sova	Your turn. You can go on the glowing cells.
+reversi_t3	sova	A whole line can turn at once.
+reversi_t4	sova	One disc can turn two lines. Try it!
+reversi_t5	sova	Corners are the best, nobody can turn them. Take the corner!
+sachy_comment_captured_1	sova	A piece leaves the board.
+sachy_comment_captured_2	sova	Gulp, taken!
+sachy_comment_draw_1	sova	Nobody won, both played well.
+sachy_comment_promoted_1	sova	The pawn made it to the end. It's a queen now!
+sachy_comment_threatened_1	sova	Check! The king must run.
+sachy_comment_threatened_2	sova	Watch the king!
+sachy_comment_won_1	sova	Checkmate! Done.
+sachy_comment_won_2	sova	The king gives up!
+sachy_t1	sova	Each piece moves its own way. The rook goes straight.
+sachy_t2	sova	The bishop goes slanted. Try it!
+sachy_t3	sova	The knight jumps in an L and can jump over pieces.
+sachy_t4	sova	A pawn goes straight but takes slanted. Take!
+sachy_t5	sova	Checkmate: the king is attacked and can't escape. Give mate!
+sirky_comment_draw_1	sova	Same number of rounds! A draw.
+sirky_comment_missed_last_1	sova	The last match burns! The round is gone.
+sirky_comment_missed_last_2	sova	Oops, the last one. Better next time!
+sirky_comment_nearWin_1	sova	One more round and that's it!
+sirky_comment_threatened_1	sova	Just one match left. Uh-oh!
+sirky_comment_threatened_2	sova	The last match waits for the other player.
+sirky_comment_won_1	sova	All the rounds won, a victory!
+sirky_comment_won_2	sova	A clever head, clever matches!
+sirky_t1	sova	On your turn you take one, two or three matches.
+sirky_t2	sova	Your turn. Tap the matches, then the tick.
+sirky_t3	sova	Whoever takes the last match loses the round. Leave just one!
+sirky_t4	sova	A trick: leave five matches. Whatever they take, the last one is theirs.
+tecky_comment_draw_1	sova	Same number of boxes! A draw.
+tecky_comment_draw_2	sova	Half and half, that's fair.
+tecky_comment_nearWin_1	sova	More than half of the boxes already!
+tecky_comment_scored_1	sova	The box is closed!
+tecky_comment_scored_2	sova	The little house has a new tenant.
+tecky_comment_scored_3	sova	Four lines, one little house!
+tecky_comment_won_1	sova	The most boxes, a win!
+tecky_comment_won_2	sova	A whole village of little houses!
+tecky_t1	sova	Take turns drawing a line between two dots.
+tecky_t2	sova	Your turn. Tap between two dots.
+tecky_t3	sova	The fourth line closes the box. It is yours and you go again! Try it.
+tecky_t4	sova	Never draw a box's third line, or the other player closes it. Find a safe line!
+vrhcaby_comment_captured_1	sova	Bump, off to the bar!
+vrhcaby_comment_captured_2	sova	The lonely checker got caught.
+vrhcaby_comment_nearWin_1	sova	Just a little bit more!
+vrhcaby_comment_rolled_special_1	sova	Doubles! You play four times.
+vrhcaby_comment_rolled_special_2	sova	Two dice the same, what fun!
+vrhcaby_comment_scored_1	sova	A checker is off the board!
+vrhcaby_comment_scored_2	sova	Another checker safely home.
+vrhcaby_comment_won_1	sova	All checkers off. A win!
+vrhcaby_t1	sova	Your checkers travel by the dice towards your home, bottom right.
+vrhcaby_t2	sova	Your turn. Tap a checker, then where it goes.
+vrhcaby_t3	sova	A lonely checker of the other player can be knocked onto the bar! Try it.
+vrhcaby_t4	sova	All your checkers at home? Bear them off!
+zajic_comment_blocked_1	sova	The dogs close the way!
+zajic_comment_blocked_2	sova	The hare has nowhere to hide!
+zajic_comment_blocked_3	sova	Woof! Well-placed dogs.
+zajic_comment_nearWin_a_1	sova	One more dog and he's caught!
+zajic_comment_nearWin_b_1	sova	The hare can see the woods!
+zajic_comment_won_a_1	sova	The hare is caught!
+zajic_comment_won_a_2	sova	Woof woof, the dogs win!
+zajic_comment_won_b_1	sova	The hare ran into the woods!
+zajic_comment_won_b_2	sova	Hop, and he's gone!
+zajic_t1	sova	Hounds move forward or sideways, never back.
+zajic_t2	sova	Your turn. Move a hound.
+zajic_t3	sova	The hare runs along the lines in every direction. It must slip past the hounds.
+zajic_t4	sova	The hare has one way out. Close it!
+zebriky_comment_missed_snake_1	sova	Sssslide! Never mind.
+zebriky_comment_missed_snake_2	sova	The snake was quicker today.
+zebriky_comment_missed_snake_3	sova	Down is easy. Keep playing!
+zebriky_comment_nearWin_1	sova	The finish is close!
+zebriky_comment_promoted_ladder_1	sova	Hop, up the ladder!
+zebriky_comment_promoted_ladder_2	sova	What a view from up here!
+zebriky_comment_promoted_ladder_3	sova	Climb, climb, and we're higher!
+zebriky_comment_won_1	sova	Made it! Hooray, the finish!
+zebriky_t1	sova	Roll the die and your figure walks that many fields.
+zebriky_t2	sova	Your turn. Tap your die! A ladder takes you up.
+zebriky_t3	sova	A snake slides you down. Never mind, the game goes on!
+zebriky_t4	sova	Whoever reaches the finish first wins. Roll!
+domino_comment_blocked_1	lisak	The snake is closed, nobody can go on.
+domino_comment_matched_1	lisak	That fits nicely!
+domino_comment_matched_2	lisak	The snake grew a little more.
+domino_comment_missed_draw_1	lisak	Nothing fits? Draw one then.
+domino_comment_missed_draw_2	lisak	Digging in the pile…
+domino_comment_nearWin_1	lisak	Last tile in hand!
+domino_comment_nearWin_2	lisak	Just one tile left!
+domino_comment_won_1	lisak	Domino done! What a snake.
+domino_t1	lisak	Tiles go on the ends of the snake. The numbers must meet.
+domino_t2	lisak	Your turn. Hold your hand, peek and play a tile with the same number.
+domino_t3	lisak	Nothing fits? You draw a tile from the pile.
+domino_t4	lisak	Now it fits! Play it.
+domino_t5	lisak	The first one out of tiles wins the round.
+guide_lisak_bluffCalled_1	lisak	Caught you!
+guide_lisak_bluffCalled_2	lisak	Even a fox couldn't do better!
+guide_lisak_bluffCalled_3	lisak	Ha, that was a bluff!
+guide_lisak_captured_1	lisak	That card is yours!
+guide_lisak_captured_2	lisak	Beaten!
+guide_lisak_captured_3	lisak	Taken, done!
+guide_lisak_comeback_1	lisak	Ha, you are back!
+guide_lisak_comeback_2	lisak	A fairy-tale turnaround!
+guide_lisak_comeback_3	lisak	Never say never!
+guide_lisak_comeback_4	lisak	Now it is even again.
+guide_lisak_draw_1	lisak	A draw! Fair and square.
+guide_lisak_draw_2	lisak	Even! That is rare.
+guide_lisak_lost_1	lisak	Cards will turn. Once more?
+guide_lisak_lost_2	lisak	Next time you'll be lucky.
+guide_lisak_lost_3	lisak	Never mind, it was fun.
+guide_lisak_lost_4	lisak	Shuffle up and go again!
+guide_lisak_matched_1	lisak	A pair! Good memory!
+guide_lisak_matched_2	lisak	It matches!
+guide_lisak_matched_3	lisak	Slyly found!
+guide_lisak_matched_4	lisak	A pair! Hooray!
+guide_lisak_matched_5	lisak	How did you remember that?
+guide_lisak_mismatched_1	lisak	Almost! Remember them.
+guide_lisak_mismatched_2	lisak	These don't match.
+guide_lisak_mismatched_3	lisak	Never mind, try another.
+guide_lisak_mismatched_4	lisak	Hmm, where was it?
+guide_lisak_nearWin_1	lisak	Just a bit more!
+guide_lisak_nearWin_2	lisak	Careful, the end is close!
+guide_lisak_nearWin_3	lisak	One more card?
+guide_lisak_nearWin_4	lisak	This is exciting!
+guide_lisak_scored_1	lisak	A point for you!
+guide_lisak_scored_2	lisak	Nice trick!
+guide_lisak_scored_3	lisak	That counts!
+guide_lisak_streak_1	lisak	You are on a roll!
+guide_lisak_streak_2	lisak	You again! Clever.
+guide_lisak_streak_3	lisak	The cards listen to you!
+guide_lisak_streak_4	lisak	One joy after another!
+guide_lisak_won_1	lisak	A sly win!
+guide_lisak_won_2	lisak	Hooray, a win!
+guide_lisak_won_3	lisak	What a game!
+guide_lisak_won_4	lisak	Foxy good!
+kvarteto_comment_captured_1	lisak	Bingo! It was there.
+kvarteto_comment_captured_2	lisak	Good guess!
+kvarteto_comment_missed_1	lisak	Not there. Remember that!
+kvarteto_comment_missed_2	lisak	Missed, draw a card.
+kvarteto_comment_nearWin_1	lisak	One more quartet and that's it!
+kvarteto_comment_scored_1	lisak	The whole family together!
+kvarteto_comment_scored_2	lisak	A quartet goes down!
+kvarteto_comment_streak_1	lisak	You ask like a detective!
+kvarteto_t1	lisak	Hold your finger on your cards to look. Only you can see them.
+kvarteto_t2	lisak	You have three cards of one family. Tap the one that is missing!
+kvarteto_t3	lisak	All four together go down by themselves. Ask again!
+kvarteto_t4	lisak	If you don't have the card, the asker draws one and the other plays.
+petr_comment_matched_1	lisak	A pair is gone!
+petr_comment_matched_2	lisak	The hand gets lighter!
+petr_comment_missed_peter_1	lisak	Peter moved house!
+petr_comment_missed_peter_2	lisak	Ha, Black Peter!
+petr_comment_missed_peter_3	lisak	Peter keeps hiding.
+petr_comment_moved_shuffle_1	lisak	Shuffle, shuffle!
+petr_comment_moved_shuffle_2	lisak	Where is Peter now? Nobody knows!
+petr_comment_won_1	lisak	Peter stayed on the other side!
+petr_t1	lisak	Hold your finger on your cards to look. Only you can see them.
+petr_t2	lisak	Pull one card out of my hand. A pair goes down by itself.
+petr_t3	lisak	Oh no, I took Black Peter! Whoever has him at the end loses.
+petr_t4	lisak	Now you know where Peter is: at the very end. Pick another card!
+petr_t5	lisak	I saw where your Peter went. Shuffle your cards!
+pexeso_comment_matched_1	lisak	A pair! What a memory!
+pexeso_comment_matched_2	lisak	Hop, they're together!
+pexeso_comment_matched_3	lisak	These two found each other!
+pexeso_comment_mismatched_1	lisak	Almost! Remember them.
+pexeso_comment_mismatched_2	lisak	These two don't belong together.
+pexeso_comment_nearWin_1	lisak	One more pair and it's done!
+pexeso_comment_streak_1	lisak	Pair after pair!
+pexeso_comment_streak_2	lisak	What a run! The fox is amazed.
+pexeso_t1	lisak	Turn over two cards. If they match, it's a pair and it's yours.
+pexeso_t2	lisak	Different pictures turn back and your friend plays. Remember them!
+pexeso_t3	lisak	Where is the other one? You saw it a moment ago.
+pexeso_t4	lisak	A pair means you go again. Turn another card.
+placacka_comment_matched_1	lisak	Slap! The pile has a new owner!
+placacka_comment_matched_2	lisak	Quick little hand!
+placacka_comment_matched_3	lisak	Pair caught!
+placacka_comment_mismatched_1	lisak	Oops, they weren't the same.
+placacka_comment_mismatched_2	lisak	Too soon! Look carefully.
+placacka_comment_mismatched_3	lisak	A slap on nothing, a card gone.
+placacka_comment_won_1	lisak	All the cards in one hand!
+placacka_comment_won_2	lisak	Slap, slap, victory!
+placacka_t1	lisak	Tap your stack. A card flips into the middle.
+placacka_t2	lisak	Now the fox flips. The pictures are different, so don't slap.
+placacka_t3	lisak	Two the same on top! Quick, slap your half!
+placacka_t4	lisak	A slap on nothing costs a card. Slap only on a pair.
+placacka_t5	lisak	Whoever gets all the cards in the end wins!
+postreh_comment_matched_1	lisak	Sharp eyes!
+postreh_comment_matched_2	lisak	Tap, and it's yours!
+postreh_comment_matched_3	lisak	Faster than a fox!
+postreh_comment_mismatched_1	lisak	Oops, not that one.
+postreh_comment_mismatched_2	lisak	Breathe and keep looking.
+postreh_comment_nearWin_1	lisak	The last card! Who will be faster?
+postreh_comment_streak_1	lisak	Card after card!
+postreh_comment_streak_2	lisak	You see everything today!
+postreh_t1	lisak	Your card and the middle card always share one picture. Here it is!
+postreh_t2	lisak	Your turn! Find the same picture and tap it on your card.
+postreh_t3	lisak	Careful! A wrong picture and you wait a little.
+postreh_t4	lisak	Whoever finds it first takes the card. Once more, quickly!
+prebijena_comment_captured_1	lisak	The higher number takes it!
+prebijena_comment_captured_war_1	lisak	That war was worth it!
+prebijena_comment_captured_war_2	lisak	A big pile is moving!
+prebijena_comment_matched_1	lisak	The same numbers! War!
+prebijena_comment_matched_2	lisak	Knock knock, war begins!
+prebijena_comment_matched_3	lisak	Nobody gives in!
+prebijena_comment_streak_1	lisak	Again and again!
+prebijena_comment_streak_2	lisak	The cards are smiling today!
+prebijena_t1	lisak	I turn my top card. The higher number takes both cards.
+prebijena_t2	lisak	Your turn: tap your half of the table to turn your card.
+prebijena_t3	lisak	The same number? That means war!
+prebijena_t4	lisak	Turn yours too.
+prebijena_t5	lisak	War: one card face down, one face up. The higher one takes everything!
+prsi_comment_missed_sevens_1	lisak	Drawing for the sevens!
+prsi_comment_missed_sevens_2	lisak	A hand full of cards, never mind!
+prsi_comment_moved_ace_1	lisak	An ace! Someone has to wait.
+prsi_comment_moved_queen_1	lisak	The queen changes the colour!
+prsi_comment_moved_seven_1	lisak	A seven! Watch out, someone draws!
+prsi_comment_moved_seven_2	lisak	Another seven? The pile grows!
+prsi_comment_nearWin_1	lisak	One card left! Almost out!
+prsi_comment_scored_1	lisak	And it's out! The round is done.
+prsi_t1	lisak	Hold your finger on your cards to see them. Nobody else can.
+prsi_t2	lisak	Put down a card of the same colour or the same value.
+prsi_t3	lisak	Your turn: play a card that fits.
+prsi_t4	lisak	A seven! The next one draws two cards, or answers with a seven.
+prsi_t5	lisak	No seven? Tap the deck and draw.
+prsi_t6	lisak	The queen goes on anything, and you pick the colour. Play it!
+rychlik_comment_blocked_1	lisak	Stuck? Fresh cards!
+rychlik_comment_blocked_shuffle_1	lisak	A quick shuffle and on we go!
+rychlik_comment_nearWin_1	lisak	Just a few cards left!
+rychlik_comment_nearWin_2	lisak	Almost done, quick!
+rychlik_comment_streak_1	lisak	Card after card, so fast!
+rychlik_comment_streak_2	lisak	Hands like lightning!
+rychlik_comment_won_1	lisak	Last card! All done!
+rychlik_comment_won_2	lisak	What a quick hand!
+rychlik_t1	lisak	Put a card one higher or one lower on a pile. Watch!
+rychlik_t2	lisak	Your turn. Find a card that fits and play it.
+rychlik_t3	lisak	Ten and one are neighbours. Put the ten on the one.
+rychlik_t4	lisak	Nobody can play? The table turns new cards by itself.
+rychlik_t5	lisak	Now you can play again. The first one out of cards wins!
+desetitisic_comment_blocked_again_1	zajic	An extra roll! Try again.
+desetitisic_comment_blocked_again_2	zajic	Nothing lost, roll once more.
+desetitisic_comment_missed_1	zajic	Oh no, the points ran away.
+desetitisic_comment_missed_2	zajic	Never mind, next time!
+desetitisic_comment_rolled_special_1	zajic	What a roll! So many points at once!
+desetitisic_comment_rolled_special_2	zajic	Wow, the dice are smiling today!
+desetitisic_comment_scored_all_1	zajic	All the dice score! Roll all six again.
+desetitisic_comment_scored_bank_1	zajic	The points are safe!
+desetitisic_comment_scored_bank_2	zajic	Banked. Good choice!
+desetitisic_t1	zajic	Roll all six dice. Ones, fives and three of a kind score.
+desetitisic_t2	zajic	Tap the one and the five, then press a button.
+desetitisic_t3	zajic	You have 150 points. Bank them so you keep them!
+desetitisic_t4	zajic	If nothing scores, the points of the turn are lost.
+guide_zajic_comeback_1	zajic	You caught up!
+guide_zajic_comeback_2	zajic	Hop! It is even again.
+guide_zajic_comeback_3	zajic	Never give up!
+guide_zajic_comeback_4	zajic	What a turnaround!
+guide_zajic_draw_1	zajic	A draw! What luck!
+guide_zajic_draw_2	zajic	Same points! Hop!
+guide_zajic_lost_1	zajic	Dice are dice. Again?
+guide_zajic_lost_2	zajic	More next time!
+guide_zajic_lost_3	zajic	Never mind, it was fun.
+guide_zajic_lost_4	zajic	Chin up, long ears!
+guide_zajic_missed_1	zajic	Oh dear, nothing.
+guide_zajic_missed_2	zajic	Bad luck this time.
+guide_zajic_missed_3	zajic	Never mind, dice keep rolling.
+guide_zajic_nearWin_1	zajic	It is close now!
+guide_zajic_nearWin_2	zajic	One more roll!
+guide_zajic_nearWin_3	zajic	Look, the finish is near!
+guide_zajic_nearWin_4	zajic	Exciting! Hop hop!
+guide_zajic_rolled_high_1	zajic	A big roll!
+guide_zajic_rolled_high_2	zajic	Nice and high!
+guide_zajic_rolled_high_3	zajic	That is a lot!
+guide_zajic_rolled_low_1	zajic	A small number. Fine.
+guide_zajic_rolled_low_2	zajic	Slowly but surely.
+guide_zajic_rolled_low_3	zajic	More next time!
+guide_zajic_rolled_special_1	zajic	A six! Hop!
+guide_zajic_rolled_special_2	zajic	What a roll!
+guide_zajic_rolled_special_3	zajic	Wow, look at that!
+guide_zajic_rolled_special_4	zajic	A thunder roll! Hop hop!
+guide_zajic_rolled_special_5	zajic	That doesn't happen every day!
+guide_zajic_scored_1	zajic	The points are yours!
+guide_zajic_scored_2	zajic	Nicely scored!
+guide_zajic_scored_3	zajic	Hop, you've got points!
+guide_zajic_scored_4	zajic	That counts!
+guide_zajic_streak_1	zajic	What rolling!
+guide_zajic_streak_2	zajic	Again! So lucky!
+guide_zajic_streak_3	zajic	The dice like you!
+guide_zajic_streak_4	zajic	Hop, hop, hop!
+guide_zajic_won_1	zajic	Hop hop, you won!
+guide_zajic_won_2	zajic	A win! Let's hop!
+guide_zajic_won_3	zajic	Great rolling!
+guide_zajic_won_4	zajic	Hooray, well done!
+kostky_comment_rolled_special_1	zajic	Wow, what a roll!
+kostky_comment_rolled_special_2	zajic	That one goes straight in the table!
+kostky_comment_scored_1	zajic	Written down, the table grows.
+kostky_comment_scored_2	zajic	Nice points for the pile!
+kostky_comment_scored_zero_1	zajic	Crossed out. Never mind, next time!
+kostky_comment_scored_zero_2	zajic	Sometimes a box has to go.
+kostky_comment_won_1	zajic	The table is full and we have a winner!
+kostky_comment_won_2	zajic	All rolled out, hooray!
+kostky_t1	zajic	The hare rolls all five dice. You get up to three rolls a turn.
+kostky_t2	zajic	Your turn. Roll the dice!
+kostky_t3	zajic	Keep the sixes: tap them and roll again.
+kostky_t4	zajic	Write it down. Three sixes go to the sixes.
+kostky_t5	zajic	Five the same is poker. That's the most points!
+krabicka_comment_blocked_1	zajic	Nothing fits this time.
+krabicka_comment_blocked_2	zajic	Bad luck, these numbers don't fit.
+krabicka_comment_blocked_again_1	zajic	An extra roll! Try once more.
+krabicka_comment_nearWin_1	zajic	Only one tile left!
+krabicka_comment_nearWin_2	zajic	Just one more!
+krabicka_comment_rolled_high_1	zajic	The biggest roll there is!
+krabicka_comment_scored_shut_1	zajic	The box is shut! Super!
+krabicka_comment_scored_shut_2	zajic	All flipped down, zero points!
+krabicka_t1	zajic	Roll both dice and add them up.
+krabicka_t2	zajic	Flip down tiles that make the same sum.
+krabicka_t3	zajic	Flip them all and shut the box!
+krabicka_t4	zajic	Nothing fits? Your turn ends and the tiles left count. Fewer is better.
+machacek_comment_bluffCalled_lie_1	zajic	Caught fibbing! The cup never lies.
+machacek_comment_bluffCalled_lie_2	zajic	Ha, that wasn't under the cup!
+machacek_comment_bluffCalled_true_1	zajic	And it was true!
+machacek_comment_bluffCalled_true_2	zajic	Whoever doubted loses a heart.
+machacek_comment_missed_gave_1	zajic	Macháček! Nothing to be done.
+machacek_comment_rolled_again_1	zajic	One more shake!
+machacek_comment_won_1	zajic	The last heart is gone, we have a winner!
+machacek_comment_won_2	zajic	The cup is done, hooray!
+machacek_t1	zajic	Tap the cup to roll.
+machacek_t2	zajic	Hold the cup to peek, then call your roll. You may fib!
+machacek_t3	zajic	The hare called higher. Don't believe it? Tap the cross!
+machacek_t4	zajic	If you believe it, the cup is yours and you must call higher.
+machacek_t5	zajic	Two and one is Macháček. Nothing beats it!
+prase_comment_nearWin_1	zajic	The end of the track is near!
+prase_comment_rolled_low_1	zajic	Oh, a one. The piggy runs away!
+prase_comment_rolled_low_2	zajic	A one! The points are gone.
+prase_comment_rolled_saved_1	zajic	The one doesn't count, one more chance!
+prase_comment_scored_1	zajic	Written down, the piggy is in its pen.
+prase_comment_scored_2	zajic	Clever, the points are safe.
+prase_comment_won_1	zajic	Finish! The piggy made it.
+prase_comment_won_2	zajic	All the way to the end, hooray!
+prase_t1	zajic	Roll the die. What you roll adds to your turn.
+prase_t2	zajic	Write your points down so you keep them.
+prase_t3	zajic	Watch out for the one! The turn's points are lost and the other player goes.
+prase_t4	zajic	The first to the end of the track wins. Write it down and win!
+sneci_comment_moved_1	zajic	The snail crawls on.
+sneci_comment_moved_2	zajic	Hop, one more step!
+sneci_comment_moved_pick_1	zajic	Good pick, that one looks fast!
+sneci_comment_moved_pick_2	zajic	The snail can't wait for the race.
+sneci_comment_nearWin_1	zajic	Just a little way to the finish!
+sneci_comment_nearWin_2	zajic	The snail can see the finish!
+sneci_comment_rolled_again_1	zajic	The hare rolled for you once more!
+sneci_comment_won_1	zajic	The snail made it! Hooray!
+sneci_comment_won_2	zajic	Slowly but surely to the finish!
+sneci_t1	zajic	Pick a snail: tap its lane.
+sneci_t2	zajic	Now roll your colour die. The colour that comes up moves its snail.
+sneci_t3	zajic	Whoever's snail reaches the finish first wins!
+trefa_comment_matched_exact_1	zajic	Spot on!
+trefa_comment_matched_exact_2	zajic	Boom, right on the number!
+trefa_comment_missed_tie_1	zajic	Equally far, nobody scores.
+trefa_comment_nearWin_1	zajic	One more point!
+trefa_comment_rolled_high_1	zajic	Every die on its top face!
+trefa_comment_rolled_low_1	zajic	All ones!
+trefa_comment_scored_closer_1	zajic	A bit closer, a point!
+trefa_comment_scored_closer_2	zajic	Good guess!
+trefa_t1	zajic	The target is in the middle. Pick dice and roll to get as close as you can.
+trefa_t2	zajic	A big number? Take big dice!
+trefa_t3	zajic	A small number? One die is enough.
+trefa_t4	zajic	Closer takes a point. Hitting it exactly gives two!
+blechy_comment_draw_1	bobr	Same number of fleas in the bowl. A draw!
+blechy_comment_missed_1	bobr	Almost! Hop closer first.
+blechy_comment_missed_2	bobr	The flea jumped off to the side.
+blechy_comment_moved_nudge_1	bobr	Careful, pushing!
+blechy_comment_nearWin_1	bobr	Just one flea to go!
+blechy_comment_scored_1	bobr	Hop, and it's in the bowl!
+blechy_comment_scored_2	bobr	That flea is home!
+blechy_comment_scored_nudge_1	bobr	The pushed flea fell into the bowl!
+blechy_t1	bobr	Drag from the flea to where it should jump. Hop into the bowl!
+blechy_t2	bobr	Your turn! Flick a flea towards the bowl.
+blechy_t3	bobr	From far away a flea often misses. Hop closer first.
+blechy_t4	bobr	From close up it's easy. Into the bowl!
+blechy_t5	bobr	A flea can push another one. This one fell in for its owner!
+bowling_comment_comeback_1	bobr	And now you're in the lead!
+bowling_comment_missed_1	bobr	The ball rolled past.
+bowling_comment_missed_2	bobr	Never mind, the pins will wait.
+bowling_comment_scored_spare_1	bobr	You got the rest, great!
+bowling_comment_scored_spare_2	bobr	All clear, nothing standing!
+bowling_comment_scored_strike_1	bobr	All ten at once!
+bowling_comment_scored_strike_2	bobr	Boom! That's a strike!
+bowling_comment_streak_1	bobr	Another strike! That ball flies!
+bowling_t1	bobr	Watch: I swipe from my end up to the pins.
+bowling_t2	bobr	Your turn! Put your finger at your end and swipe to the pins.
+bowling_t3	bobr	One pin left? I aim right at it.
+bowling_t4	bobr	Now you: knock down the pins still standing.
+cara_comment_missed_1	bobr	Oops, over the line!
+cara_comment_missed_2	bobr	Too hard, the coin flew over.
+cara_comment_moved_line_1	bobr	Right on the line!
+cara_comment_moved_line_2	bobr	On the line! Well done.
+cara_comment_scored_1	bobr	The closer coin takes the round.
+cara_comment_scored_line_1	bobr	Three points for the line!
+cara_comment_scored_line_2	bobr	On the line is worth the most!
+cara_comment_won_1	bobr	Line champion!
+cara_t1	bobr	Watch: I throw my coin just short of the line.
+cara_t2	bobr	Your turn! Drag from your half towards the line and let go.
+cara_t3	bobr	A coin over the line does not count.
+cara_t4	bobr	A coin right on the line: three points!
+cara_t5	bobr	Once more: close to the line, but not over it.
+guide_bobr_blocked_1	bobr	Good stop!
+guide_bobr_blocked_2	bobr	Caught!
+guide_bobr_blocked_3	bobr	Not this way!
+guide_bobr_captured_1	bobr	Knocked out!
+guide_bobr_captured_2	bobr	Tap and gone!
+guide_bobr_captured_3	bobr	That one flew!
+guide_bobr_comeback_1	bobr	You are catching up!
+guide_bobr_comeback_2	bobr	A turnaround! Super!
+guide_bobr_comeback_3	bobr	Never give up!
+guide_bobr_comeback_4	bobr	It is even again!
+guide_bobr_draw_1	bobr	A draw! Both great!
+guide_bobr_draw_2	bobr	A tie. One more?
+guide_bobr_lost_1	bobr	Never mind, let's try again.
+guide_bobr_lost_2	bobr	Next time it goes in!
+guide_bobr_lost_3	bobr	Nicely played anyway!
+guide_bobr_lost_4	bobr	Practice makes perfect!
+guide_bobr_missed_1	bobr	Just missed!
+guide_bobr_missed_2	bobr	Almost!
+guide_bobr_missed_3	bobr	Try a bit softer.
+guide_bobr_missed_4	bobr	Next time it goes in.
+guide_bobr_missed_5	bobr	Phew, so close!
+guide_bobr_missed_6	bobr	Never mind, next try.
+guide_bobr_nearWin_1	bobr	Just a bit more!
+guide_bobr_nearWin_2	bobr	Careful, this decides!
+guide_bobr_nearWin_3	bobr	Aim well!
+guide_bobr_nearWin_4	bobr	So exciting!
+guide_bobr_scored_1	bobr	Goal! Super!
+guide_bobr_scored_2	bobr	A hit!
+guide_bobr_scored_3	bobr	Right in!
+guide_bobr_scored_4	bobr	That's aiming!
+guide_bobr_scored_5	bobr	A point for you!
+guide_bobr_scored_6	bobr	Boom, it's in!
+guide_bobr_streak_1	bobr	Spot on again!
+guide_bobr_streak_2	bobr	What a hand!
+guide_bobr_streak_3	bobr	Hit after hit!
+guide_bobr_streak_4	bobr	You are on form!
+guide_bobr_won_1	bobr	A fine win!
+guide_bobr_won_2	bobr	Great, you won!
+guide_bobr_won_3	bobr	That is a game!
+guide_bobr_won_4	bobr	Hooray! High five!
+hokej_comment_draw_1	bobr	A draw, you both played great.
+hokej_comment_nearWin_1	bobr	One more goal!
+hokej_comment_nearWin_2	bobr	This one decides it!
+hokej_comment_scored_1	bobr	Goal!
+hokej_comment_scored_2	bobr	The puck is in!
+hokej_comment_scored_3	bobr	What a shot!
+hokej_comment_won_1	bobr	Game over, well played!
+hokej_comment_won_2	bobr	A hockey star!
+hokej_t1	bobr	Lead your mallet with a finger and push the puck toward the other goal.
+hokej_t2	bobr	Your turn: tap the puck and your mallet hits it.
+hokej_t3	bobr	The puck is coming! Put your mallet in front of your goal.
+knofliky_comment_draw_1	bobr	A draw! Both teams played well.
+knofliky_comment_missed_1	bobr	The ball didn't even move.
+knofliky_comment_missed_2	bobr	Aim at the ball, not beside it!
+knofliky_comment_nearWin_1	bobr	One more goal and that's it!
+knofliky_comment_scored_1	bobr	Goal! That button is a cannon!
+knofliky_comment_scored_2	bobr	The ball is in the net!
+knofliky_comment_scored_own_1	bobr	Oops, an own goal. Never mind!
+knofliky_comment_won_1	bobr	Full time! Nice flicking.
+knofliky_t1	bobr	Put a finger on your button, pull back and let go.
+knofliky_t2	bobr	Your turn! Flick a button.
+knofliky_t3	bobr	When the ball rolls into the other goal, it's a goal!
+knofliky_t4	bobr	Try it! Hit the ball towards the goal.
+kulecnik_comment_missed_1	bobr	Nothing dropped this time.
+kulecnik_comment_missed_foul_1	bobr	Oops, a foul. The other player goes.
+kulecnik_comment_missed_foul_2	bobr	That white ball! Softer next time.
+kulecnik_comment_nearWin_1	bobr	Only the black eight is left!
+kulecnik_comment_nearWin_2	bobr	Careful now, it's the eight's turn!
+kulecnik_comment_scored_1	bobr	Tap, and it's in!
+kulecnik_comment_scored_2	bobr	Nice shot, the ball dropped!
+kulecnik_comment_scored_3	bobr	Another ball down, keep going!
+kulecnik_t1	bobr	Watch: I knock the white ball into a coloured one and it drops in the pocket.
+kulecnik_t2	bobr	Your turn! Drag on the table. The line shows the way, a longer drag hits harder.
+kulecnik_t3	bobr	The black eight comes last. When your balls are gone, pot it and you win!
+kulecnik_t4	bobr	Once more: hit a coloured ball with the white one!
+kulicky_comment_missed_1	bobr	The marble rolled past.
+kulicky_comment_missed_2	bobr	Almost! A bit softer next time.
+kulicky_comment_scored_closer_1	bobr	The closer marble gets the point.
+kulicky_comment_scored_closer_2	bobr	A little closer, and it's yours!
+kulicky_comment_scored_hole_1	bobr	Flick, and it's in!
+kulicky_comment_scored_hole_2	bobr	Right into the hole, great!
+kulicky_comment_scored_hole_3	bobr	That marble knows where it belongs!
+kulicky_comment_won_1	bobr	Marble champion!
+kulicky_t1	bobr	Watch: I flick my marble right into the hole.
+kulicky_t2	bobr	Your turn! Drag from your edge towards the hole and let go.
+kulicky_t3	bobr	Nobody in the hole? The closer marble gets a point.
+kulicky_t4	bobr	Once more, as close to the hole as you can!
+minigolf_comment_missed_cap_1	bobr	That hole was tricky. The next one will be better!
+minigolf_comment_missed_water_1	bobr	Splash! The ball went for a swim.
+minigolf_comment_missed_water_2	bobr	Water is wet, go around next time.
+minigolf_comment_scored_1	bobr	Clink, it's in the cup!
+minigolf_comment_scored_2	bobr	Nicely rolled in!
+minigolf_comment_scored_ace_1	bobr	In one! A beaver-class shot!
+minigolf_comment_scored_ace_2	bobr	Hole in one, what a putt!
+minigolf_comment_won_1	bobr	Golf champion!
+minigolf_t1	bobr	Pull back from the ball and it rolls the other way. Watch!
+minigolf_t2	bobr	Your turn! Pull back from your ball and let go.
+minigolf_t3	bobr	Mind the water! A splash costs a stroke and the ball comes back.
+minigolf_t4	bobr	The cup is close. Just a gentle pull!
+petanque_comment_missed_1	bobr	A bit off, closer next time.
+petanque_comment_missed_2	bobr	That ball had its own idea.
+petanque_comment_moved_point_1	bobr	Right by the jack!
+petanque_comment_moved_point_2	bobr	That ball holds the point!
+petanque_comment_nearWin_1	bobr	One more round and that's it!
+petanque_comment_scored_round_1	bobr	Round over, the points count!
+petanque_comment_scored_round_2	bobr	Closest to the jack makes points!
+petanque_comment_won_1	bobr	Game over, lovely throwing!
+petanque_t1	bobr	Throw a ball as close to the jack as you can.
+petanque_t2	bobr	Your turn! Drag towards the jack and let go.
+petanque_t3	bobr	Whoever's ball is closest to the jack holds the point.
+petanque_t4	bobr	Your opponent is closer. Get closer than them!
+pinkani_comment_nearWin_1	bobr	One more point!
+pinkani_comment_nearWin_2	bobr	This is getting exciting!
+pinkani_comment_scored_1	bobr	Point!
+pinkani_comment_scored_2	bobr	Nobody caught that one!
+pinkani_comment_streak_1	bobr	What a rally!
+pinkani_comment_streak_2	bobr	Ping, pong, ping, pong!
+pinkani_comment_won_1	bobr	Ping-pong champion!
+pinkani_comment_won_2	bobr	You won, what a game!
+pinkani_t1	bobr	The ball comes to you. Slide your paddle under it and bounce it back.
+pinkani_t2	bobr	Your turn: tap where the ball is going.
+pinkani_t3	bobr	The ball bounces off the walls. Catch it again!
+plechovky_comment_draw_1	bobr	A draw! The cans couldn't decide.
+plechovky_comment_missed_out_1	bobr	Just missed, aim for the middle.
+plechovky_comment_missed_rest_1	bobr	Swipe a little harder.
+plechovky_comment_scored_1	bobr	Clang! There goes a can!
+plechovky_comment_scored_2	bobr	Bang, crash, down!
+plechovky_comment_scored_clear_1	bobr	All six! What a throw!
+plechovky_comment_scored_clear_2	bobr	The shelf is empty!
+plechovky_comment_won_1	bobr	The cans bow to the winner!
+plechovky_t1	bobr	Put your finger by your edge and swipe towards the cans.
+plechovky_t2	bobr	Your turn! Swipe the ball at the cans.
+plechovky_t3	bobr	Aim at the bottom row. The cans on top fall too!
+plechovky_t4	bobr	Try it! Knock down at least one can.
+sipky_comment_missed_bust_1	bobr	Too many points! The number goes back.
+sipky_comment_missed_bust_2	bobr	Oops, too much. Softer next time.
+sipky_comment_missed_out_1	bobr	The dart flew past the board.
+sipky_comment_nearWin_1	bobr	One dart and you're done!
+sipky_comment_scored_bull_1	bobr	Right in the middle!
+sipky_comment_scored_bull_2	bobr	Fifty! Beaver claps.
+sipky_comment_scored_triple_1	bobr	A triple, what a throw!
+sipky_comment_scored_triple_2	bobr	A thin ring, and a hit!
+sipky_t1	bobr	Watch: I flick my finger up and the dart flies to the middle. That's 50!
+sipky_t2	bobr	Your turn! Put your finger at your edge and flick up towards the board.
+sipky_t3	bobr	Points come off your number. Who gets exactly zero wins.
+sipky_t4	bobr	Too many points? Your number goes back and it's the other's turn.
+sipky_t5	bobr	You again: throw a dart!
+soupana_comment_captured_1	bobr	Bang! That stone is out!
+soupana_comment_captured_2	bobr	Knocked out, just like curling!
+soupana_comment_draw_1	bobr	A draw! The ice plays fair.
+soupana_comment_missed_1	bobr	That one slid too far.
+soupana_comment_missed_2	bobr	The ice is slippery, try softer.
+soupana_comment_scored_end_1	bobr	Points this end! Nice and close.
+soupana_comment_scored_end_2	bobr	Right in the target!
+soupana_comment_won_1	bobr	The last stone decided it. Well done!
+soupana_t1	bobr	Slide a stone from your edge into the middle of the target.
+soupana_t2	bobr	Your turn! Drag towards the middle and let go.
+soupana_t3	bobr	Stones can push each other. The stone closest to the middle scores.
+soupana_t4	bobr	Your opponent's stone is in the target. Knock it out or get in there too!
+guide_veverka_captured_1	veverka	Caught!
+guide_veverka_captured_2	veverka	Got you!
+guide_veverka_comeback_1	veverka	You are catching up!
+guide_veverka_comeback_2	veverka	Wow, a turnaround!
+guide_veverka_comeback_3	veverka	Don't give up!
+guide_veverka_comeback_4	veverka	It is even again!
+guide_veverka_draw_1	veverka	A draw! Equally fast!
+guide_veverka_draw_2	veverka	A tie! Wow!
+guide_veverka_lost_1	veverka	Never mind, faster next time!
+guide_veverka_lost_2	veverka	Once more?
+guide_veverka_lost_3	veverka	That was fun!
+guide_veverka_lost_4	veverka	Chin up!
+guide_veverka_matched_1	veverka	The same! You see it!
+guide_veverka_matched_2	veverka	Sharp eye!
+guide_veverka_matched_3	veverka	You found it!
+guide_veverka_matched_4	veverka	Exactly!
+guide_veverka_mismatched_1	veverka	Not this, look.
+guide_veverka_mismatched_2	veverka	Almost, try again.
+guide_veverka_missed_1	veverka	So close!
+guide_veverka_missed_2	veverka	It got away!
+guide_veverka_missed_3	veverka	Faster!
+guide_veverka_missed_4	veverka	Never mind, next!
+guide_veverka_missed_5	veverka	Almost!
+guide_veverka_nearWin_1	veverka	Almost!
+guide_veverka_nearWin_2	veverka	Quick, a bit more!
+guide_veverka_nearWin_3	veverka	Look out, the end!
+guide_veverka_nearWin_4	veverka	Exciting!
+guide_veverka_scored_1	veverka	Got it! A point!
+guide_veverka_scored_2	veverka	Quick hand!
+guide_veverka_scored_3	veverka	Hop, a point!
+guide_veverka_scored_4	veverka	Clever!
+guide_veverka_scored_5	veverka	Like lightning!
+guide_veverka_streak_1	veverka	Quick, and again!
+guide_veverka_streak_2	veverka	You are so sharp!
+guide_veverka_streak_3	veverka	One after another!
+guide_veverka_streak_4	veverka	Lightning fast!
+guide_veverka_won_1	veverka	Hooray, you won!
+guide_veverka_won_2	veverka	Speedy! A win!
+guide_veverka_won_3	veverka	That was lightning fast!
+guide_veverka_won_4	veverka	Great, a nut for you!
+had_comment_draw_1	veverka	Both snakes the same! A draw.
+had_comment_missed_crash_1	veverka	Bonk! The snake bumped into something.
+had_comment_missed_crash_2	veverka	Ouch! Turn a bit sooner next time.
+had_comment_missed_crash_3	veverka	Snakes must not bump!
+had_comment_nearWin_1	veverka	One more bite and you've got it!
+had_comment_nearWin_2	veverka	The snake is nearly full!
+had_comment_won_1	veverka	What a clever snake!
+had_comment_won_2	veverka	A full tummy and a win!
+had_t1	veverka	Your snake moves by itself. Swipe and it turns.
+had_t2	veverka	Your turn: turn towards the food!
+had_t3	veverka	Eat the food and the snake grows.
+had_t4	veverka	Watch out, a wall! Turn up or down.
+kdodriv_comment_draw_1	veverka	Same points! You're just as quick.
+kdodriv_comment_mismatched_early_1	veverka	Shh! It had not started yet.
+kdodriv_comment_mismatched_early_2	veverka	Patience! Wait until it wakes up.
+kdodriv_comment_mismatched_wrong_1	veverka	Not that one! Have another look.
+kdodriv_comment_missed_1	veverka	Nobody made it. Next round!
+kdodriv_comment_missed_2	veverka	That one was well hidden.
+kdodriv_comment_scored_count_1	veverka	Counted right!
+kdodriv_comment_scored_find_1	veverka	You found it! Sharp eyes.
+kdodriv_t1	veverka	The figure woke up! Whoever taps it first gets a point.
+kdodriv_t2	veverka	Your turn: it's awake, tap it!
+kdodriv_t3	veverka	Find the same animal as in the frame!
+kdodriv_t4	veverka	How many marbles? Tap the right number.
+kdodriv_t5	veverka	While it sleeps, don't tap! Too early gives the point away.
+krtek_comment_comeback_1	veverka	There you go! You're ahead again.
+krtek_comment_draw_1	veverka	Same points! You're both great.
+krtek_comment_mismatched_bomb_1	veverka	Boom! That was a bomb. Never mind.
+krtek_comment_mismatched_bomb_2	veverka	Watch out for the bombs with a fuse!
+krtek_comment_missed_1	veverka	The mole hid. Next time you'll get it!
+krtek_comment_missed_2	veverka	That one was quick!
+krtek_comment_scored_gold_1	veverka	A golden mole! What a catch.
+krtek_comment_scored_gold_2	veverka	Bonk! The golden one is yours.
+krtek_t1	veverka	Moles pop out of the holes. Whack one and you score!
+krtek_t2	veverka	Your turn: whack the mole!
+krtek_t3	veverka	A golden mole gives more points. Whack it!
+krtek_t4	veverka	Leave the bomb alone! Whack only the mole.
+posuvne_comment_draw_1	veverka	Time's up. Shall we try again?
+posuvne_comment_draw_2	veverka	That picture was a tricky one!
+posuvne_comment_nearWin_1	veverka	Almost there! Just a few tiles.
+posuvne_comment_nearWin_2	veverka	The picture is nearly whole.
+posuvne_comment_nearWin_3	veverka	Just a little more!
+posuvne_comment_won_1	veverka	Done! What a lovely picture.
+posuvne_comment_won_2	veverka	Solved! That was quick.
+posuvne_comment_won_3	veverka	Every tile in its place!
+posuvne_t1	veverka	A tile next to the empty spot can slide into it.
+posuvne_t2	veverka	Your turn: tap a tile next to the empty spot.
+posuvne_t3	veverka	Slide the last tile and the picture is done!
+posuvne_t4	veverka	Whoever finishes the picture first wins!
+pretahovana_comment_comeback_1	veverka	Heave-ho! The rope is back on your side.
+pretahovana_comment_comeback_2	veverka	What a turn! Keep pulling.
+pretahovana_comment_draw_1	veverka	The rope stayed in the middle. A draw!
+pretahovana_comment_nearWin_1	veverka	Just a bit more, pull!
+pretahovana_comment_nearWin_2	veverka	The ribbon is nearly over the line!
+pretahovana_comment_nearWin_3	veverka	Hold on, nearly there!
+pretahovana_comment_won_1	veverka	Pulled over! A strong team.
+pretahovana_comment_won_2	veverka	Heave-ho and done!
+pretahovana_t1	veverka	Tap fast in your half and pull the rope to you!
+pretahovana_t2	veverka	Your turn: tap and pull!
+pretahovana_t3	veverka	The other side pulls the other way. Whoever taps faster wins.
+pretahovana_t4	veverka	One more tap and the ribbon is over your line!
+rybky_comment_comeback_1	veverka	There you go! You're in the lead.
+rybky_comment_comeback_2	veverka	A full bucket, you're ahead!
+rybky_comment_draw_1	veverka	Same points! A draw.
+rybky_comment_missed_1	veverka	Splash! The fish swam away.
+rybky_comment_missed_2	veverka	Easy, the fish will come back.
+rybky_comment_scored_l_1	veverka	What a big one!
+rybky_comment_scored_l_2	veverka	A whale! Well, almost.
+rybky_comment_won_1	veverka	A lovely catch!
+rybky_t1	veverka	Fish swim in the pond. Tap a fish on your side to catch it.
+rybky_t2	veverka	Your turn: catch the fish!
+rybky_t3	veverka	A big fish gives more points. Catch the big one!
+rybky_t4	veverka	Tap empty water and your line is out for a moment. Aim at the fish!
+guide_capture	shared	What a jump!
+hintBlock	shared	Block your opponent.
+hintCapture	shared	Capture! You take a piece.
+hintDevelop	shared	Move ahead to crown a piece.
+hintGeneric	shared	Try this move.
+hintRisk	shared	Careful, you can be taken here.
+hintSafe	shared	This move is safe.
+hintScore	shared	This scores.
+hintThreat	shared	This threatens your opponent.
+tutorialDone	shared	Well done! Let's play.

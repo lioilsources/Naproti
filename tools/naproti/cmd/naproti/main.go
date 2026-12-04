@@ -280,6 +280,7 @@ func runGen(root string, check bool) error {
 		func() error { return gen.Reactions(o, repo.Reactions) },
 		func() error { return gen.Tutorials(o, "content/games", repo.I18n) },
 		func() error { return gen.Guides(o, repo.Guides, repo.Catalog, "content/games", repo.I18n) },
+		func() error { return voiceLines(o, root) },
 	}
 	for _, s := range steps {
 		if err := s(); err != nil {
@@ -335,5 +336,17 @@ func runSoak(root string, seeds int) error {
 		return fmt.Errorf("soak: %w", err)
 	}
 	slog.Info("soak ok", "seeds", seeds)
+	return nil
+}
+
+// voiceLines writes docs/voice/lines-<lang>.tsv, the voice order for @L40S (plans/M5_PRUVODCI.md, M5-S8).
+func voiceLines(o *gen.Output, root string) error {
+	for _, lang := range []string{"cs", "en"} {
+		lines, err := art.VoiceLines(root, lang)
+		if err != nil {
+			return fmt.Errorf("voice lines %s: %w", lang, err)
+		}
+		o.Add("docs/voice/lines-"+lang+".tsv", art.VoiceLinesTSV(lines))
+	}
 	return nil
 }

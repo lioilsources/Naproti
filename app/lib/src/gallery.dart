@@ -60,6 +60,7 @@ import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 import 'audio.dart';
 import 'bench.dart';
 import 'credits.dart';
+import 'rules.dart';
 import 'fair_chip.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
@@ -145,6 +146,7 @@ class _GalleryState extends State<Gallery> {
   bool _noSwing = false;
   bool _tutorial = false;
   bool _comments = true;
+  bool _rules = false;
   Handicap _handicap = Handicap.none;
   final Map<WorldId, Skin> _skins = {};
   Skin? _guides;
@@ -235,6 +237,7 @@ class _GalleryState extends State<Gallery> {
                   on: _tutorial,
                   onTap: () => setState(() => _tutorial = !_tutorial),
                 ),
+                _Chip(label: t(MessageKey.galleryRules), on: _rules, onTap: () => setState(() => _rules = !_rules)),
                 _Chip(
                   label: t(MessageKey.galleryComments),
                   glyph: Glyph.talk,
@@ -279,7 +282,12 @@ class _GalleryState extends State<Gallery> {
                     _GameTile(
                       name: t(MessageKey.values.byName('game${_cap(g.id.id)}')),
                       meta: g,
-                      onTap: playableGames.containsKey(g.id)
+                      onTap: _rules
+                          ? () => _open(
+                              (ctx) =>
+                                  RulesScreen(game: g.id, locale: widget.locale, onBack: () => Navigator.of(ctx).pop()),
+                            )
+                          : playableGames.containsKey(g.id)
                           ? () async {
                               if (_guides == null) {
                                 _guides = await Skin.open(

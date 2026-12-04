@@ -1,0 +1,833 @@
+key	guide	text
+clovece_comment_captured_1	sova	Hop a hezky domů! Nezlob se.
+clovece_comment_captured_2	sova	Člověče, nezlob se!
+clovece_comment_nearWin_1	sova	Už jen poslední figurka!
+clovece_comment_rolled_special_1	sova	Šestka! Hážeš znovu.
+clovece_comment_rolled_special_2	sova	Šestka, ta se hodí!
+clovece_comment_scored_1	sova	Figurka je v cíli!
+clovece_comment_scored_2	sova	Další je v bezpečí doma.
+clovece_comment_won_1	sova	Všechny figurky v cíli. Hurá!
+clovece_t1	sova	Šestka! Figurka vyjde z domečku na start.
+clovece_t2	sova	Teď ty. Ťukni na figurku, půjde o tolik polí, kolik padlo.
+clovece_t3	sova	Doskoč na figurku soupeře a pošleš ji domů! Zkus to.
+clovece_t4	sova	Po celém kole jde figurka do cíle. Kdo má v cíli všechny, vyhrává!
+ctyri_comment_blocked_1	sova	Zastaveno! Tudy ne.
+ctyri_comment_blocked_2	sova	Šikovně zablokováno!
+ctyri_comment_blocked_3	sova	Dveře zavřené!
+ctyri_comment_draw_1	sova	Mříž je plná a nikdo nevyhrál.
+ctyri_comment_threatened_1	sova	Pozor, tři v řadě!
+ctyri_comment_threatened_2	sova	Tady něco chystá!
+ctyri_comment_won_1	sova	Čtyři v řadě! Hotovo!
+ctyri_comment_won_2	sova	Krásná čtyřka!
+ctyri_t1	sova	Pusť žeton do pruhu. Dojede až na konec.
+ctyri_t2	sova	Teď ty. Vyber si pruh.
+ctyri_t3	sova	Čtyři v řadě vyhrávají: rovně i šikmo.
+ctyri_t4	sova	Dokonči svou čtyřku!
+ctyri_t5	sova	Soupeř má tři za sebou. Zastav ho!
+dama_comment_captured_1	sova	Hop a je venku!
+dama_comment_captured_2	sova	Pěkný skok!
+dama_comment_draw_1	sova	Nikdo nevyhrál. Ještě jednu?
+dama_comment_nearWin_1	sova	Už zbývají jen dva kameny!
+dama_comment_nearWin_2	sova	Konec je blízko, pozor!
+dama_comment_promoted_1	sova	Ta-dá, nová dáma!
+dama_comment_promoted_2	sova	Kámen dostal korunku!
+dama_comment_won_1	sova	Na desce zůstal jen jeden tým!
+dama_t1	sova	Kámen jde šikmo dopředu, vždycky o jedno pole.
+dama_t2	sova	Teď ty. Posuň svůj kámen.
+dama_t3	sova	Přeskoč soupeřův kámen a seber ho. Brát se musí!
+dama_t4	sova	Skoč dvakrát za sebou a seber dva kameny!
+dama_t5	sova	Dojdi až na druhý konec. Z kamene bude dáma!
+dama_t6	sova	Dáma jezdí šikmo daleko, přes kolik polí chce.
+guide_sova_blocked_1	sova	Cesta je zavřená!
+guide_sova_blocked_2	sova	Zastaveno! Chytré.
+guide_sova_blocked_3	sova	Tudy už ne!
+guide_sova_blocked_4	sova	Hezky jsi ho zablokoval.
+guide_sova_captured_1	sova	Hop přes něj! Sebráno.
+guide_sova_captured_2	sova	Krásný skok!
+guide_sova_captured_3	sova	Hú, ten zmizel!
+guide_sova_captured_4	sova	Dobrý úlovek!
+guide_sova_captured_5	sova	Ups, kámen je pryč.
+guide_sova_comeback_1	sova	Ty ses ale vrátil do hry!
+guide_sova_comeback_2	sova	Hú, a je to zase napínavé!
+guide_sova_comeback_3	sova	Nikdy to nevzdávej!
+guide_sova_comeback_4	sova	Otočka! Výborně!
+guide_sova_draw_1	sova	Remíza! Oba jste šikovní.
+guide_sova_draw_2	sova	Nerozhodně. Hezky vyrovnané!
+guide_sova_lost_1	sova	Nevadí, příště to vyjde.
+guide_sova_lost_2	sova	Prohrát taky umíme. Ještě jednou?
+guide_sova_lost_3	sova	Dobrá hra i tak!
+guide_sova_lost_4	sova	Hlavu vzhůru, sovičko!
+guide_sova_nearWin_1	sova	Už je to skoro!
+guide_sova_nearWin_2	sova	Ještě kousek!
+guide_sova_nearWin_3	sova	Pozor, blíží se konec!
+guide_sova_nearWin_4	sova	Hú! Tohle bude napínavé.
+guide_sova_promoted_1	sova	Máme tu dámu!
+guide_sova_promoted_2	sova	Korunka! Teď může víc.
+guide_sova_promoted_3	sova	Až na kraj! Výborně.
+guide_sova_scored_1	sova	Bod pro tebe!
+guide_sova_scored_2	sova	Pěkně, další bod.
+guide_sova_scored_3	sova	To se počítá!
+guide_sova_streak_1	sova	Jeden dobrý tah za druhým!
+guide_sova_streak_2	sova	Ty jsi dnes ve formě!
+guide_sova_streak_3	sova	Zase! Šikula!
+guide_sova_streak_4	sova	To se ti daří!
+guide_sova_threatened_1	sova	Pozor, hrozí ti něco!
+guide_sova_threatened_2	sova	Hú, dívej se pozorně.
+guide_sova_threatened_3	sova	Tady je to nebezpečné.
+guide_sova_won_1	sova	Hú hú! Krásná výhra!
+guide_sova_won_2	sova	Výborně, vyhráno!
+guide_sova_won_3	sova	To bylo moudře zahrané!
+guide_sova_won_4	sova	Bravo! Zatleskáme?
+halma_comment_blocked_1	sova	Cesta je zavřená, chvilku počkej.
+halma_comment_nearWin_1	sova	Roh je skoro plný!
+halma_comment_scored_1	sova	Další figurka je v cíli!
+halma_comment_scored_2	sova	Vítej v novém rohu!
+halma_comment_streak_1	sova	Hop, hop, hop! To byl skok!
+halma_comment_streak_2	sova	Celý řetěz skoků!
+halma_comment_streak_3	sova	Skáče jako kobylka!
+halma_comment_won_1	sova	Celý roh je plný. Hurá!
+halma_t1	sova	Figurka jde o jedno pole, kterýmkoli směrem.
+halma_t2	sova	Vedle je figurka a za ní volno? Přeskoč ji! Zkus to.
+halma_t3	sova	Skoky jdou za sebou: přes svoje i cizí, dál a dál!
+halma_t4	sova	Kdo první zaplní roh naproti, vyhrává. Jedna figurka chybí!
+mankala_comment_captured_1	sova	Hop a kamínky jsou doma!
+mankala_comment_captured_2	sova	Pěkně sebráno naproti!
+mankala_comment_draw_1	sova	Stejně kamínků! Remíza.
+mankala_comment_nearWin_1	sova	Už je doma víc než půlka!
+mankala_comment_scored_extra_1	sova	Přesně do domečku! Ještě jednou!
+mankala_comment_scored_extra_2	sova	Tah navíc, to se hodí!
+mankala_comment_won_1	sova	Plný domeček kamínků!
+mankala_comment_won_2	sova	Kamínek po kamínku k výhře!
+mankala_t1	sova	Vezmi všechny kamínky z důlku a rozsej je po jednom doprava.
+mankala_t2	sova	Padne-li poslední kamínek do tvého domečku, hraješ znovu. Zkus to!
+mankala_t3	sova	Poslední kamínek v prázdném důlku sebere kamínky naproti. Zkus to!
+mankala_t4	sova	Když jedna strana nemá nic, hra končí. Vyhraje, kdo má doma víc.
+mlyn_comment_captured_1	sova	Jeden kámen jde z desky.
+mlyn_comment_captured_2	sova	A je pryč!
+mlyn_comment_draw_1	sova	Kameny se točí dokola. Remíza!
+mlyn_comment_nearWin_1	sova	Už jen tři kameny, teď se skáče!
+mlyn_comment_nearWin_2	sova	Pozor, kamenů ubývá!
+mlyn_comment_scored_mill_1	sova	Mlýn! Klap, klap!
+mlyn_comment_scored_mill_2	sova	Tři v řadě, to je mlýn!
+mlyn_comment_scored_mill_3	sova	Mlýnek se točí!
+mlyn_t1	sova	Nejdřív se kameny pokládají na prázdné body, každý jeden.
+mlyn_t2	sova	Teď ty. Polož kámen.
+mlyn_t3	sova	Tři v řadě je mlýn. Pak smíš soupeři vzít kámen!
+mlyn_t4	sova	Udělej mlýn ty!
+mlyn_t5	sova	Když jsou všechny kameny venku, posouvají se po čarách.
+mlyn_t6	sova	Se třemi kameny smíš skákat kamkoli. Skoč do mlýna!
+ovecky_comment_blocked_1	sova	Ovečky drží spolu!
+ovecky_comment_blocked_2	sova	Vlk se nemůže hnout!
+ovecky_comment_blocked_3	sova	Plot z oveček! Bé!
+ovecky_comment_nearWin_a_1	sova	Ještě jedna ovečka a je zavřený!
+ovecky_comment_nearWin_b_1	sova	Vlk čmuchá díru v plotě!
+ovecky_comment_won_a_1	sova	Vlk je chycený! Bé bé!
+ovecky_comment_won_a_2	sova	Ovečky vyhrály, plot drží!
+ovecky_comment_won_b_1	sova	Vlk proklouzl ven!
+ovecky_comment_won_b_2	sova	Vlk našel díru v plotě!
+ovecky_t1	sova	Ovečky chodí šikmo dopředu, vždycky o jedno pole.
+ovecky_t2	sova	Teď ty. Posuň ovečku.
+ovecky_t3	sova	Vlk chodí šikmo, dopředu i dozadu.
+ovecky_t4	sova	Vlk má jen jednu cestu ven. Zavři mu ji!
+piskvorky_comment_blocked_1	sova	Zastaveno na poslední chvíli!
+piskvorky_comment_blocked_2	sova	Tudy cesta nevede!
+piskvorky_comment_blocked_3	sova	Šikovná zátarasa!
+piskvorky_comment_draw_1	sova	Papír je plný. Remíza!
+piskvorky_comment_nearWin_1	sova	Pozor, chybí už jen jeden kámen!
+piskvorky_comment_nearWin_2	sova	Tady to hoří!
+piskvorky_comment_won_1	sova	Pět v řadě! Paráda!
+piskvorky_comment_won_2	sova	Řada je hotová!
+piskvorky_t1	sova	Střídáte se. Každý položí jeden kámen.
+piskvorky_t2	sova	Teď ty. Polož kámen, kam chceš.
+piskvorky_t3	sova	Pět v řadě vyhrává: rovně, nahoru i šikmo.
+piskvorky_t4	sova	Dokonči svou pětku!
+piskvorky_t5	sova	Soupeř má čtyři za sebou. Zastav ho!
+reversi_comment_captured_1	sova	Otočit, otočit!
+reversi_comment_captured_2	sova	Barvy se mění!
+reversi_comment_captured_3	sova	To bylo kamenů najednou!
+reversi_comment_draw_1	sova	Stejně kamenů! Remíza.
+reversi_comment_turnPassed_pass_1	sova	Nedá se táhnout? Hraje druhý.
+reversi_comment_turnPassed_pass_2	sova	Tentokrát se vynechává.
+reversi_comment_won_1	sova	Deska je plná tvých barev!
+reversi_comment_won_2	sova	Kameny spočítány, máme vítěze!
+reversi_t1	sova	Sevři soupeřovy kameny mezi své. Otočí se na tvou barvu!
+reversi_t2	sova	Teď ty. Táhnout můžeš na svítící pole.
+reversi_t3	sova	Otočit se může celá řada naráz.
+reversi_t4	sova	Jeden kámen otočí i dvě řady. Zkus to!
+reversi_t5	sova	Rohy jsou nejlepší, ty už nikdo neotočí. Vezmi roh!
+sachy_comment_captured_1	sova	Figurka jde z desky.
+sachy_comment_captured_2	sova	Ham, sebráno!
+sachy_comment_draw_1	sova	Nikdo nevyhrál, oba hráli dobře.
+sachy_comment_promoted_1	sova	Pěšec došel až na konec. Je z něj dáma!
+sachy_comment_threatened_1	sova	Šach! Král musí utéct.
+sachy_comment_threatened_2	sova	Pozor na krále!
+sachy_comment_won_1	sova	Šach mat! Hotovo.
+sachy_comment_won_2	sova	Král se vzdává!
+sachy_t1	sova	Každá figurka chodí jinak. Věž jezdí rovně.
+sachy_t2	sova	Střelec jezdí šikmo. Zkus to!
+sachy_t3	sova	Jezdec skáče do písmene L a umí přeskočit figurky.
+sachy_t4	sova	Pěšec jde rovně, ale bere šikmo. Seber!
+sachy_t5	sova	Šach mat: král je napadený a nemá kam utéct. Dej mat!
+sirky_comment_draw_1	sova	Stejně kol! Remíza.
+sirky_comment_missed_last_1	sova	Poslední sirka pálí! Kolo je pryč.
+sirky_comment_missed_last_2	sova	Ups, ta poslední. Příště líp!
+sirky_comment_nearWin_1	sova	Ještě jedno kolo a je to!
+sirky_comment_threatened_1	sova	Zbyla jediná sirka. Ouha!
+sirky_comment_threatened_2	sova	Poslední sirka čeká na soupeře.
+sirky_comment_won_1	sova	Všechna kola doma, výhra!
+sirky_comment_won_2	sova	Chytrá hlava, chytré sirky!
+sirky_t1	sova	Na tahu vezmeš jednu, dvě nebo tři sirky.
+sirky_t2	sova	Teď ty. Ťukni na sirky a potvrď fajfkou.
+sirky_t3	sova	Kdo vezme poslední sirku, prohraje kolo. Nech soupeři jen jednu!
+sirky_t4	sova	Trik: nech soupeři pět sirek. Ať vezme cokoli, poslední mu zbyde.
+tecky_comment_draw_1	sova	Stejně čtverečků! Remíza.
+tecky_comment_draw_2	sova	Půl na půl, to je férové.
+tecky_comment_nearWin_1	sova	Už víc než půlka čtverečků!
+tecky_comment_scored_1	sova	Čtvereček je zavřený!
+tecky_comment_scored_2	sova	A domeček má nového nájemníka.
+tecky_comment_scored_3	sova	Čtyři čáry, jeden domeček!
+tecky_comment_won_1	sova	Nejvíc čtverečků, výhra!
+tecky_comment_won_2	sova	Celá vesnička domečků!
+tecky_t1	sova	Hráči se střídají a kreslí čáru mezi dvěma tečkami.
+tecky_t2	sova	Teď ty. Ťukni mezi dvě tečky.
+tecky_t3	sova	Čtvrtá čára zavře čtvereček. Je tvůj a hraješ znovu! Zkus to.
+tecky_t4	sova	Nekresli čtverečku třetí čáru, soupeř by ho zavřel. Najdi bezpečnou čáru!
+vrhcaby_comment_captured_1	sova	Bum a kámen letí na bar!
+vrhcaby_comment_captured_2	sova	Osamělý kámen to schytal.
+vrhcaby_comment_nearWin_1	sova	Už jen kousek a je to!
+vrhcaby_comment_rolled_special_1	sova	Dublet! Hraje se čtyřikrát.
+vrhcaby_comment_rolled_special_2	sova	Dvě stejné kostky, to je radost!
+vrhcaby_comment_scored_1	sova	Kámen je venku!
+vrhcaby_comment_scored_2	sova	Další kámen šťastně doma.
+vrhcaby_comment_won_1	sova	Všechny kameny venku. Výhra!
+vrhcaby_t1	sova	Kameny jdou podle kostek k tvému domovu, vpravo dolů.
+vrhcaby_t2	sova	Teď ty. Ťukni na kámen a pak tam, kam půjde.
+vrhcaby_t3	sova	Osamělý kámen soupeře můžeš vyhodit na bar! Zkus to.
+vrhcaby_t4	sova	Všechny kameny jsou doma? Vyveď je ven!
+zajic_comment_blocked_1	sova	Psi zavírají cestu!
+zajic_comment_blocked_2	sova	Zajíc se nemá kam schovat!
+zajic_comment_blocked_3	sova	Haf! Dobře postavení psi.
+zajic_comment_nearWin_a_1	sova	Ještě jeden pes a je chycený!
+zajic_comment_nearWin_b_1	sova	Zajíc už vidí les!
+zajic_comment_won_a_1	sova	Zajíc je chycený!
+zajic_comment_won_a_2	sova	Haf haf, psi vyhráli!
+zajic_comment_won_b_1	sova	Zajíc utekl do lesa!
+zajic_comment_won_b_2	sova	Hop, a je pryč!
+zajic_t1	sova	Psi chodí dopředu nebo do strany, nikdy zpátky.
+zajic_t2	sova	Teď ty. Posuň psa.
+zajic_t3	sova	Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.
+zajic_t4	sova	Zajíc má jen jednu cestu ven. Zavři mu ji!
+zebriky_comment_missed_snake_1	sova	Sssklouzavka! Nevadí.
+zebriky_comment_missed_snake_2	sova	Had byl dneska rychlejší.
+zebriky_comment_missed_snake_3	sova	Dolů to jde samo. Hraj dál!
+zebriky_comment_nearWin_1	sova	Cíl je kousek!
+zebriky_comment_promoted_ladder_1	sova	Hop po žebříku nahoru!
+zebriky_comment_promoted_ladder_2	sova	To je ale výhled!
+zebriky_comment_promoted_ladder_3	sova	Šplh, šplh, a jsme výš!
+zebriky_comment_won_1	sova	Doběhnuto! Hurá do cíle!
+zebriky_t1	sova	Hoď kostkou a figurka půjde o tolik polí.
+zebriky_t2	sova	Teď ty. Ťukni na svou kostku! Žebřík tě vyveze nahoru.
+zebriky_t3	sova	Had tě sveze dolů. Nevadí, hraje se dál!
+zebriky_t4	sova	Kdo první doběhne do cíle, vyhrává. Hoď!
+domino_comment_blocked_1	lisak	Had je zavřený, nikdo nemůže dál.
+domino_comment_matched_1	lisak	Pěkně to zapadlo!
+domino_comment_matched_2	lisak	Had zase o kousek vyrostl.
+domino_comment_missed_draw_1	lisak	Nic nesedí? Tak si lízni.
+domino_comment_missed_draw_2	lisak	Hledáme v zásobě…
+domino_comment_nearWin_1	lisak	Poslední kámen v ruce!
+domino_comment_nearWin_2	lisak	Už jen jeden kámen!
+domino_comment_won_1	lisak	Domino dohráno! Krásný had.
+domino_t1	lisak	Kameny se přikládají ke koncům hada. Čísla se musí potkat.
+domino_t2	lisak	Teď ty. Přidrž ruku, kukni a přilož kámen se stejným číslem.
+domino_t3	lisak	Nic ti nesedí? Lízneš si kámen ze zásoby.
+domino_t4	lisak	Teď to sedí! Přilož ho.
+domino_t5	lisak	Kdo se první zbaví všech kamenů, vyhrává kolo.
+guide_lisak_bluffCalled_1	lisak	Prokouknuto!
+guide_lisak_bluffCalled_2	lisak	Ani liška by to nevymyslela líp!
+guide_lisak_bluffCalled_3	lisak	Ha, to byl blaf!
+guide_lisak_captured_1	lisak	Tahle karta je tvoje!
+guide_lisak_captured_2	lisak	Přebito!
+guide_lisak_captured_3	lisak	Sebráno a hotovo!
+guide_lisak_comeback_1	lisak	Ha, ty ses vrátil!
+guide_lisak_comeback_2	lisak	Otočka jako v pohádce!
+guide_lisak_comeback_3	lisak	Nikdy neříkej nikdy!
+guide_lisak_comeback_4	lisak	Teď je to zase napůl.
+guide_lisak_draw_1	lisak	Remíza! Fér a čestně.
+guide_lisak_draw_2	lisak	Stejně! To se nestává často.
+guide_lisak_lost_1	lisak	Karty se otočí. Ještě jednou?
+guide_lisak_lost_2	lisak	Příště budeš mít štěstí.
+guide_lisak_lost_3	lisak	Nevadí, hrálo se pěkně.
+guide_lisak_lost_4	lisak	Zamícháme a jedeme znovu!
+guide_lisak_matched_1	lisak	Dvojice! Dobrá paměť!
+guide_lisak_matched_2	lisak	Sedí to!
+guide_lisak_matched_3	lisak	Mazaně nalezeno!
+guide_lisak_matched_4	lisak	Pár! Hurá!
+guide_lisak_matched_5	lisak	Jak sis to pamatoval?
+guide_lisak_mismatched_1	lisak	Skoro! Zapamatuj si je.
+guide_lisak_mismatched_2	lisak	Tyhle nepasují.
+guide_lisak_mismatched_3	lisak	Nevadí, zkus jinou.
+guide_lisak_mismatched_4	lisak	Hmm, kde jen byla?
+guide_lisak_nearWin_1	lisak	Už jen kousek!
+guide_lisak_nearWin_2	lisak	Pozor, konec se blíží!
+guide_lisak_nearWin_3	lisak	Ještě jedna karta?
+guide_lisak_nearWin_4	lisak	Tohle je napínavé!
+guide_lisak_scored_1	lisak	Bod pro tebe!
+guide_lisak_scored_2	lisak	Pěkný štych!
+guide_lisak_scored_3	lisak	Tohle se počítá!
+guide_lisak_streak_1	lisak	Ty máš ale kliku!
+guide_lisak_streak_2	lisak	Zase ty! Šikovné.
+guide_lisak_streak_3	lisak	Karty tě poslouchají!
+guide_lisak_streak_4	lisak	Jedna radost za druhou!
+guide_lisak_won_1	lisak	Mazaně vyhráno!
+guide_lisak_won_2	lisak	Hurá, výhra!
+guide_lisak_won_3	lisak	To byla ale hra!
+guide_lisak_won_4	lisak	Lišácky dobré!
+kvarteto_comment_captured_1	lisak	Trefa! Ta tam byla.
+kvarteto_comment_captured_2	lisak	Dobrý odhad!
+kvarteto_comment_missed_1	lisak	Tu nemá. Zapamatuj si to!
+kvarteto_comment_missed_2	lisak	Vedle, lízni si.
+kvarteto_comment_nearWin_1	lisak	Ještě jedna čtveřice a je to!
+kvarteto_comment_scored_1	lisak	Celá rodinka pohromadě!
+kvarteto_comment_scored_2	lisak	Čtveřice je venku!
+kvarteto_comment_streak_1	lisak	Ptáš se jako detektiv!
+kvarteto_t1	lisak	Přidrž prst na svých kartách a podívej se. Vidíš je jen ty.
+kvarteto_t2	lisak	Máš tři karty z jedné rodinky. Ťukni na tu, která chybí!
+kvarteto_t3	lisak	Všechny čtyři spolu se vyloží samy. Ptej se dál!
+kvarteto_t4	lisak	Když kartu nemáš, lízne si ten, kdo se ptal, a hraje druhý.
+petr_comment_matched_1	lisak	Pár je pryč!
+petr_comment_matched_2	lisak	Ruka je lehčí!
+petr_comment_missed_peter_1	lisak	Petr se přestěhoval!
+petr_comment_missed_peter_2	lisak	Ha, Černý Petr!
+petr_comment_missed_peter_3	lisak	Petr se schovává dál.
+petr_comment_moved_shuffle_1	lisak	Míchat, míchat!
+petr_comment_moved_shuffle_2	lisak	Kde je teď Petr? Nikdo neví!
+petr_comment_won_1	lisak	Petr zůstal na druhé straně!
+petr_t1	lisak	Přidrž prst na svých kartách a podívej se. Vidíš je jen ty.
+petr_t2	lisak	Vytáhni si jednu kartu z mé ruky. Pár se odloží sám.
+petr_t3	lisak	Ajaj, vytáhl jsem Černého Petra! Kdo ho má na konci, prohrál.
+petr_t4	lisak	Teď víš, kde Petr je: úplně na kraji. Vyber si jinou kartu!
+petr_t5	lisak	Viděl jsem, kam šel tvůj Petr. Zamíchej si karty!
+pexeso_comment_matched_1	lisak	Pár! To je ale paměť!
+pexeso_comment_matched_2	lisak	Hop, a jsou spolu!
+pexeso_comment_matched_3	lisak	Tyhle dvě se našly!
+pexeso_comment_mismatched_1	lisak	Skoro! Zapamatuj si je.
+pexeso_comment_mismatched_2	lisak	Tihle dva k sobě nepatří.
+pexeso_comment_nearWin_1	lisak	Ještě jeden pár a je hotovo!
+pexeso_comment_streak_1	lisak	Pár za párem!
+pexeso_comment_streak_2	lisak	To je řada! Lišák jen kouká.
+pexeso_t1	lisak	Otoč dvě kartičky. Když jsou stejné, je to pár a patří tobě.
+pexeso_t2	lisak	Různé obrázky se otočí zpátky a hraje kamarád. Zapamatuj si je!
+pexeso_t3	lisak	Kde je druhá stejná? Viděl jsi ji před chvilkou.
+pexeso_t4	lisak	Za pár hraješ znovu. Otoč další kartičku.
+placacka_comment_matched_1	lisak	Plác! Hromádka má nového majitele!
+placacka_comment_matched_2	lisak	Rychlá ručička!
+placacka_comment_matched_3	lisak	Dvojička chycená!
+placacka_comment_mismatched_1	lisak	Jejda, to nebyly stejné.
+placacka_comment_mismatched_2	lisak	Moc brzo! Dívej se pozorně.
+placacka_comment_mismatched_3	lisak	Plác naprázdno, karta pryč.
+placacka_comment_won_1	lisak	Všechny karty v jedné ruce!
+placacka_comment_won_2	lisak	Plác, plác, vítězství!
+placacka_t1	lisak	Ťukni na svou hromádku. Karta se otočí doprostřed.
+placacka_t2	lisak	Teď otočí Lišák. Obrázky jsou různé, tak neplácej.
+placacka_t3	lisak	Dvě stejné navrchu! Rychle plácni do své půlky!
+placacka_t4	lisak	Plácnout naprázdno stojí kartu. Plácej jen na dvě stejné.
+placacka_t5	lisak	Kdo nakonec získá všechny karty, vyhrává!
+postreh_comment_matched_1	lisak	Bystré oči!
+postreh_comment_matched_2	lisak	Ťuk a máš ji!
+postreh_comment_matched_3	lisak	Rychlejší než liška!
+postreh_comment_mismatched_1	lisak	Jejda, tenhle to nebyl.
+postreh_comment_mismatched_2	lisak	Dýchej a hledej dál.
+postreh_comment_nearWin_1	lisak	Poslední karta! Kdo bude rychlejší?
+postreh_comment_streak_1	lisak	Karta za kartou!
+postreh_comment_streak_2	lisak	Ty dneska vidíš všechno!
+postreh_t1	lisak	Tvoje karta a karta uprostřed mají vždycky jeden stejný obrázek. Tady je!
+postreh_t2	lisak	Teď ty! Najdi stejný obrázek a ťukni na něj na své kartě.
+postreh_t3	lisak	Pozor! Špatný obrázek a chvilku počkáš.
+postreh_t4	lisak	Kdo ho najde dřív, bere kartu. Ještě jednou, rychle!
+prebijena_comment_captured_1	lisak	Vyšší číslo bere!
+prebijena_comment_captured_war_1	lisak	Ta válka stála za to!
+prebijena_comment_captured_war_2	lisak	Velká hromádka se stěhuje!
+prebijena_comment_matched_1	lisak	Stejná čísla! Válka!
+prebijena_comment_matched_2	lisak	Ťuk, ťuk, válka začíná!
+prebijena_comment_matched_3	lisak	Ani jeden nepovolí!
+prebijena_comment_streak_1	lisak	Zase a zase!
+prebijena_comment_streak_2	lisak	Karty se dneska smějí!
+prebijena_t1	lisak	Já otočím svou kartu. Vyšší číslo bere obě karty.
+prebijena_t2	lisak	Teď ty: ťukni na svou polovinu stolu a otoč kartu.
+prebijena_t3	lisak	Stejné číslo? To je válka!
+prebijena_t4	lisak	Otoč i ty.
+prebijena_t5	lisak	Válka: jedna karta rubem, jedna lícem. Vyšší bere všechno!
+prsi_comment_missed_sevens_1	lisak	Lízání za sedmy!
+prsi_comment_missed_sevens_2	lisak	Plná ruka karet, nevadí!
+prsi_comment_moved_ace_1	lisak	Eso! Někdo stojí.
+prsi_comment_moved_queen_1	lisak	Svršek mění barvu!
+prsi_comment_moved_seven_1	lisak	Sedma! Pozor, lízá se!
+prsi_comment_moved_seven_2	lisak	Další sedma? Hromádka roste!
+prsi_comment_nearWin_1	lisak	Poslední karta! Prší?
+prsi_comment_scored_1	lisak	A je venku! Kolo je hotové.
+prsi_t1	lisak	Přidrž prst na svých kartách a uvidíš je. Ostatní je nevidí.
+prsi_t2	lisak	Dáváme kartu stejné barvy nebo stejné hodnoty.
+prsi_t3	lisak	Teď ty: zahraj kartu, která pasuje.
+prsi_t4	lisak	Sedma! Další si lízne dvě karty, nebo přebije sedmou.
+prsi_t5	lisak	Nemáš sedmu? Ťukni na balíček a lízni si.
+prsi_t6	lisak	Svršek jde na všechno a vybereš si barvu. Zahraj ho!
+rychlik_comment_blocked_1	lisak	Zasekli jste se? Nové karty!
+rychlik_comment_blocked_shuffle_1	lisak	Zamíchám a jedeme dál!
+rychlik_comment_nearWin_1	lisak	Už jen pár karet!
+rychlik_comment_nearWin_2	lisak	Skoro hotovo, rychle!
+rychlik_comment_streak_1	lisak	Karta za kartou, to je rychlost!
+rychlik_comment_streak_2	lisak	Ruce jako blesk!
+rychlik_comment_won_1	lisak	Poslední karta! Hotovo!
+rychlik_comment_won_2	lisak	To byla rychlá ruka!
+rychlik_t1	lisak	Na hromádku dáváš kartu o jedna vyšší, nebo nižší. Koukej!
+rychlik_t2	lisak	Teď ty. Najdi kartu, která sedí, a přilož ji.
+rychlik_t3	lisak	Desítka a jednička jsou sousedky. Dej desítku na jedničku.
+rychlik_t4	lisak	Nikdo nemůže? Stůl sám otočí nové karty.
+rychlik_t5	lisak	Teď zase můžeš. Kdo se první zbaví karet, vyhrává!
+desetitisic_comment_blocked_again_1	zajic	Hod navíc! Zkus to znovu.
+desetitisic_comment_blocked_again_2	zajic	Nic nepropadlo, házíš ještě jednou.
+desetitisic_comment_missed_1	zajic	Ach jo, body utekly.
+desetitisic_comment_missed_2	zajic	Nevadí, příště to vyjde!
+desetitisic_comment_rolled_special_1	zajic	To je hod! Tolik bodů najednou!
+desetitisic_comment_rolled_special_2	zajic	Páni, kostky se dnes smějí!
+desetitisic_comment_scored_all_1	zajic	Všechny kostky bodují! Házíš znovu šesti.
+desetitisic_comment_scored_bank_1	zajic	Body jsou v bezpečí!
+desetitisic_comment_scored_bank_2	zajic	Uloženo. Dobrá volba!
+desetitisic_t1	zajic	Hoď všemi šesti kostkami. Body dávají jedničky, pětky a tři stejné.
+desetitisic_t2	zajic	Ťukni na jedničku a pětku a pak na tlačítko.
+desetitisic_t3	zajic	Máš 150 bodů. Ulož je, ať o ně nepřijdeš!
+desetitisic_t4	zajic	Když nepadne nic, co boduje, body z tahu propadnou.
+guide_zajic_comeback_1	zajic	Tys to dohnal!
+guide_zajic_comeback_2	zajic	Hop! Zase je to vyrovnané.
+guide_zajic_comeback_3	zajic	Nikdy to nevzdávej!
+guide_zajic_comeback_4	zajic	Jaká otočka!
+guide_zajic_draw_1	zajic	Remíza! To je náhoda!
+guide_zajic_draw_2	zajic	Stejně bodů! Hop!
+guide_zajic_lost_1	zajic	Kostky jsou kostky. Ještě jednou?
+guide_zajic_lost_2	zajic	Příště padne víc!
+guide_zajic_lost_3	zajic	Nevadí, hrálo se hezky.
+guide_zajic_lost_4	zajic	Hlavu vzhůru, ušáku!
+guide_zajic_missed_1	zajic	Ojoj, nic.
+guide_zajic_missed_2	zajic	Tentokrát smůla.
+guide_zajic_missed_3	zajic	Nevadí, kostky se točí dál.
+guide_zajic_nearWin_1	zajic	Už je to blízko!
+guide_zajic_nearWin_2	zajic	Ještě jeden hod!
+guide_zajic_nearWin_3	zajic	Pozor, cíl na dohled!
+guide_zajic_nearWin_4	zajic	Napínavé! Hop hop!
+guide_zajic_rolled_high_1	zajic	Velký hod!
+guide_zajic_rolled_high_2	zajic	Hezky vysoko!
+guide_zajic_rolled_high_3	zajic	To je hodně!
+guide_zajic_rolled_low_1	zajic	Malé číslo. Nevadí.
+guide_zajic_rolled_low_2	zajic	Pomalu, ale jistě.
+guide_zajic_rolled_low_3	zajic	Příště víc!
+guide_zajic_rolled_special_1	zajic	Šestka! Hop!
+guide_zajic_rolled_special_2	zajic	To je ale hod!
+guide_zajic_rolled_special_3	zajic	Páni, to padlo!
+guide_zajic_rolled_special_4	zajic	Hod jako hrom! Hop hop!
+guide_zajic_rolled_special_5	zajic	To se nepovede každý den!
+guide_zajic_scored_1	zajic	Body jsou tvoje!
+guide_zajic_scored_2	zajic	Pěkně připsáno!
+guide_zajic_scored_3	zajic	Hop, a máš body!
+guide_zajic_scored_4	zajic	To se počítá!
+guide_zajic_streak_1	zajic	Ty ale házíš!
+guide_zajic_streak_2	zajic	Zase! To je štěstí!
+guide_zajic_streak_3	zajic	Kostky tě mají rády!
+guide_zajic_streak_4	zajic	Hop, hop, hop!
+guide_zajic_won_1	zajic	Hop hop, vyhráno!
+guide_zajic_won_2	zajic	Výhra! Zaskáčeme si!
+guide_zajic_won_3	zajic	To bylo skvělé házení!
+guide_zajic_won_4	zajic	Hurá, gratuluju!
+kostky_comment_rolled_special_1	zajic	Páni, to je hod!
+kostky_comment_rolled_special_2	zajic	Tohle se hned zapíše!
+kostky_comment_scored_1	zajic	Zapsáno, tabulka roste.
+kostky_comment_scored_2	zajic	Pěkné body do sbírky!
+kostky_comment_scored_zero_1	zajic	Škrtnuto. Nevadí, příště!
+kostky_comment_scored_zero_2	zajic	Někdy se kolonka musí obětovat.
+kostky_comment_won_1	zajic	Tabulka je plná a máme vítěze!
+kostky_comment_won_2	zajic	Hody dohrány, hurá!
+kostky_t1	zajic	Zajíc hází všemi pěti kostkami. Na tahu máš až tři hody.
+kostky_t2	zajic	Teď ty. Hoď kostkami!
+kostky_t3	zajic	Šestky si nech: ťukni na ně a hoď znovu.
+kostky_t4	zajic	Zapiš hod do tabulky. Tři šestky patří k šestkám.
+kostky_t5	zajic	Pět stejných je poker. To je nejvíc bodů!
+krabicka_comment_blocked_1	zajic	Tentokrát nic nejde.
+krabicka_comment_blocked_2	zajic	Smůla, tahle čísla nepasují.
+krabicka_comment_blocked_again_1	zajic	Hod navíc! Zkus to ještě jednou.
+krabicka_comment_nearWin_1	zajic	Zbývá jediná destička!
+krabicka_comment_nearWin_2	zajic	Už jen jedna!
+krabicka_comment_rolled_high_1	zajic	Největší možný hod!
+krabicka_comment_scored_shut_1	zajic	Krabička zavřená! Super!
+krabicka_comment_scored_shut_2	zajic	Všechno sklopené, nula bodů!
+krabicka_t1	zajic	Hoď oběma kostkami a sečti je.
+krabicka_t2	zajic	Sklop destičky, které dají dohromady stejně.
+krabicka_t3	zajic	Sklop všechny a zavři krabičku!
+krabicka_t4	zajic	Když nejde nic sklopit, tah končí. Zbylá čísla se počítají, méně je lépe.
+machacek_comment_bluffCalled_lie_1	zajic	Lež prasklá! Kelímek nelže.
+machacek_comment_bluffCalled_lie_2	zajic	Ha, tohle pod kelímkem nebylo!
+machacek_comment_bluffCalled_true_1	zajic	A byla to pravda!
+machacek_comment_bluffCalled_true_2	zajic	Kdo nevěřil, přichází o srdíčko.
+machacek_comment_missed_gave_1	zajic	Macháček! Tomu se nedá nic dělat.
+machacek_comment_rolled_again_1	zajic	Ještě jednou zatřást!
+machacek_comment_won_1	zajic	Poslední srdíčko pryč, máme vítěze!
+machacek_comment_won_2	zajic	Kelímek dohrál, hurá!
+machacek_t1	zajic	Ťukni na kelímek a hoď.
+machacek_t2	zajic	Přidrž kelímek a kukni. Pak ohlas hod. Klidně i zalži!
+machacek_t3	zajic	Zajíc ohlásil víc. Nevěříš mu? Ťukni na křížek!
+machacek_t4	zajic	Když uvěříš, kelímek je tvůj a musíš ohlásit víc.
+machacek_t5	zajic	Dvojka s jedničkou je Macháček. Ten se nedá přebít!
+prase_comment_nearWin_1	zajic	Konec dráhy už je blízko!
+prase_comment_rolled_low_1	zajic	Ou, jednička. Prasátko utíká!
+prase_comment_rolled_low_2	zajic	Jednička! Body jsou pryč.
+prase_comment_rolled_saved_1	zajic	Jednička neplatí, ještě jedna šance!
+prase_comment_scored_1	zajic	Zapsáno, prasátko je v chlívku.
+prase_comment_scored_2	zajic	Chytré, body jsou v bezpečí.
+prase_comment_won_1	zajic	Cíl! Prasátko doběhlo.
+prase_comment_won_2	zajic	Až na konec dráhy, hurá!
+prase_t1	zajic	Hoď kostkou. Co padne, přičte se k tvému tahu.
+prase_t2	zajic	Zapiš si body, ať o ně nepřijdeš.
+prase_t3	zajic	Pozor na jedničku! Body z tahu propadnou a hraje soupeř.
+prase_t4	zajic	Kdo první dojede na konec dráhy, vyhrává. Zapiš a vyhraj!
+sneci_comment_moved_1	zajic	Šnek leze dál.
+sneci_comment_moved_2	zajic	Hop, o políčko dál!
+sneci_comment_moved_pick_1	zajic	Dobrá volba, ten vypadá rychle!
+sneci_comment_moved_pick_2	zajic	Šnek se těší na závod.
+sneci_comment_nearWin_1	zajic	Ještě kousek do cíle!
+sneci_comment_nearWin_2	zajic	Šnek už vidí cíl!
+sneci_comment_rolled_again_1	zajic	Zajíc ti hodil ještě jednou!
+sneci_comment_won_1	zajic	Šnek je v cíli! Hurá!
+sneci_comment_won_2	zajic	Pomalu, ale jistě až do cíle!
+sneci_t1	zajic	Vyber si šneka: ťukni na jeho dráhu.
+sneci_t2	zajic	Teď hoď svou barevnou kostkou. Padlá barva posune svého šneka.
+sneci_t3	zajic	Čí šnek dojde první do cíle, ten vyhrává!
+trefa_comment_matched_exact_1	zajic	Přesně trefeno!
+trefa_comment_matched_exact_2	zajic	Bum, přímo do čísla!
+trefa_comment_missed_tie_1	zajic	Stejně daleko, nikdo nebere.
+trefa_comment_nearWin_1	zajic	Ještě jeden bod!
+trefa_comment_rolled_high_1	zajic	Všechny kostky na maximum!
+trefa_comment_rolled_low_1	zajic	Samé jedničky!
+trefa_comment_scored_closer_1	zajic	O kousek blíž, bod!
+trefa_comment_scored_closer_2	zajic	Dobrý odhad!
+trefa_t1	zajic	Uprostřed je cílové číslo. Vyber kostky a hoď, ať je součet co nejblíž.
+trefa_t2	zajic	Velké číslo? Vezmi velké kostky!
+trefa_t3	zajic	Malé číslo? Stačí jedna kostka.
+trefa_t4	zajic	Kdo je blíž, bere bod. Přesný zásah dá dva!
+blechy_comment_draw_1	bobr	Stejně blech v misce. Remíza!
+blechy_comment_missed_1	bobr	Skoro! Skoč nejdřív blíž.
+blechy_comment_missed_2	bobr	Blecha si odskočila vedle.
+blechy_comment_moved_nudge_1	bobr	Pozor, strkanice!
+blechy_comment_nearWin_1	bobr	Už chybí jen jedna blecha!
+blechy_comment_scored_1	bobr	Hop a je v misce!
+blechy_comment_scored_2	bobr	Blecha je doma!
+blechy_comment_scored_nudge_1	bobr	Strčená blecha spadla do misky!
+blechy_t1	bobr	Táhni prstem od blechy tam, kam má skočit. Hop do misky!
+blechy_t2	bobr	Teď ty! Cvrnkni blechu k misce.
+blechy_t3	bobr	Z dálky blecha často mine. Skoč nejdřív blíž.
+blechy_t4	bobr	Zblízka je to snadné. Do misky!
+blechy_t5	bobr	Blecha umí strčit jinou. Tahle spadla do misky svému pánovi!
+bowling_comment_comeback_1	bobr	A teď vedeš ty!
+bowling_comment_missed_1	bobr	Koule jela kolem.
+bowling_comment_missed_2	bobr	Nevadí, kuželky počkají.
+bowling_comment_scored_spare_1	bobr	Dorazil jsi zbytek, paráda!
+bowling_comment_scored_spare_2	bobr	Uklizeno, nic nestojí!
+bowling_comment_scored_strike_1	bobr	Všech deset najednou!
+bowling_comment_scored_strike_2	bobr	Bum! To byl strike!
+bowling_comment_streak_1	bobr	Další strike! Ta koule letí!
+bowling_t1	bobr	Koukej: táhnu prstem od své hrany nahoru ke kuželkám.
+bowling_t2	bobr	Teď ty! Polož prst u své hrany a táhni ke kuželkám.
+bowling_t3	bobr	Zbyla jedna kuželka? Mířím přímo na ni.
+bowling_t4	bobr	Teď ty: shoď kuželky, které ještě stojí.
+cara_comment_missed_1	bobr	Ups, přes čáru!
+cara_comment_missed_2	bobr	Moc silou, mince přeletěla.
+cara_comment_moved_line_1	bobr	Přesně na čáře!
+cara_comment_moved_line_2	bobr	Čára! To se povedlo.
+cara_comment_scored_1	bobr	Bližší mince bere kolo.
+cara_comment_scored_line_1	bobr	Tři body za čáru!
+cara_comment_scored_line_2	bobr	Na čáře je to nejcennější!
+cara_comment_won_1	bobr	Mistr čáry!
+cara_t1	bobr	Koukej: hodím minci kousek před čáru.
+cara_t2	bobr	Teď ty! Táhni prstem ze své půlky k čáře a pusť.
+cara_t3	bobr	Mince za čárou se nepočítá.
+cara_t4	bobr	Mince přímo na čáře: tři body!
+cara_t5	bobr	Ještě jednou: blízko k čáře, ale ne přes ni.
+guide_bobr_blocked_1	bobr	Dobře zastaveno!
+guide_bobr_blocked_2	bobr	Chycené!
+guide_bobr_blocked_3	bobr	Tudy ne!
+guide_bobr_captured_1	bobr	Vyraženo!
+guide_bobr_captured_2	bobr	Ťuk a pryč!
+guide_bobr_captured_3	bobr	Ten letěl!
+guide_bobr_comeback_1	bobr	Ty to doháníš!
+guide_bobr_comeback_2	bobr	Otočka! Super!
+guide_bobr_comeback_3	bobr	Nikdy to nevzdávej!
+guide_bobr_comeback_4	bobr	Zase je to vyrovnané!
+guide_bobr_draw_1	bobr	Remíza! Oba skvělí!
+guide_bobr_draw_2	bobr	Nerozhodně. Ještě jednou?
+guide_bobr_lost_1	bobr	Nevadí, zkusíme to znovu.
+guide_bobr_lost_2	bobr	Příště to tam spadne!
+guide_bobr_lost_3	bobr	Hezky hráno i tak!
+guide_bobr_lost_4	bobr	Trénink dělá mistra!
+guide_bobr_missed_1	bobr	Těsně vedle!
+guide_bobr_missed_2	bobr	Skoro!
+guide_bobr_missed_3	bobr	Zkus to trochu jemněji.
+guide_bobr_missed_4	bobr	Příště to tam padne.
+guide_bobr_missed_5	bobr	Uf, to bylo blízko!
+guide_bobr_missed_6	bobr	Nevadí, další pokus.
+guide_bobr_nearWin_1	bobr	Už jen kousek!
+guide_bobr_nearWin_2	bobr	Pozor, teď to rozhodne!
+guide_bobr_nearWin_3	bobr	Zamiř dobře!
+guide_bobr_nearWin_4	bobr	To je ale napětí!
+guide_bobr_scored_1	bobr	Gól! Paráda!
+guide_bobr_scored_2	bobr	Trefa!
+guide_bobr_scored_3	bobr	Přímo tam!
+guide_bobr_scored_4	bobr	Tomu říkám mířit!
+guide_bobr_scored_5	bobr	Bod pro tebe!
+guide_bobr_scored_6	bobr	Bum, a je to tam!
+guide_bobr_streak_1	bobr	Zase přesně!
+guide_bobr_streak_2	bobr	Ty máš ale ruku!
+guide_bobr_streak_3	bobr	Jedna trefa za druhou!
+guide_bobr_streak_4	bobr	Jsi ve formě!
+guide_bobr_won_1	bobr	Prima výhra!
+guide_bobr_won_2	bobr	Výborně, vyhráno!
+guide_bobr_won_3	bobr	Tomu říkám hra!
+guide_bobr_won_4	bobr	Hurá! Plácneme si!
+hokej_comment_draw_1	bobr	Remíza, oba jste hráli skvěle.
+hokej_comment_nearWin_1	bobr	Ještě jeden gól!
+hokej_comment_nearWin_2	bobr	Teď se to rozhodne!
+hokej_comment_scored_1	bobr	Gól!
+hokej_comment_scored_2	bobr	Puk je v brance!
+hokej_comment_scored_3	bobr	To byla rána!
+hokej_comment_won_1	bobr	Konec zápasu, výborně!
+hokej_comment_won_2	bobr	Hokejová hvězda!
+hokej_t1	bobr	Veď pálku prstem a strč do puku. Míří do branky soupeře.
+hokej_t2	bobr	Teď ty: ťukni na puk a pálka do něj strčí.
+hokej_t3	bobr	Puk letí k tobě! Postav pálku před svou branku.
+knofliky_comment_draw_1	bobr	Remíza! Oba týmy hrály skvěle.
+knofliky_comment_missed_1	bobr	Míček se ani nehnul.
+knofliky_comment_missed_2	bobr	Mířit na míček, ne vedle!
+knofliky_comment_nearWin_1	bobr	Ještě jeden gól a je to!
+knofliky_comment_scored_1	bobr	Gól! Knoflík jako kanón!
+knofliky_comment_scored_2	bobr	Míček je v síti!
+knofliky_comment_scored_own_1	bobr	Jejda, vlastní branka. Nevadí!
+knofliky_comment_won_1	bobr	Konec zápasu! Pěkně cvrnkáno.
+knofliky_t1	bobr	Polož prst na svůj knoflík, táhni dozadu a pusť.
+knofliky_t2	bobr	Teď ty! Cvrnkni knoflíkem.
+knofliky_t3	bobr	Když míček zajede do soupeřovy branky, je gól!
+knofliky_t4	bobr	Zkus to! Trefni míček k brance.
+kulecnik_comment_missed_1	bobr	Tentokrát nic nespadlo.
+kulecnik_comment_missed_foul_1	bobr	Ajaj, faul. Hraje ten druhý.
+kulecnik_comment_missed_foul_2	bobr	Bílá koule zlobí. Příště jemněji!
+kulecnik_comment_nearWin_1	bobr	Zbývá už jen černá osmička!
+kulecnik_comment_nearWin_2	bobr	Teď pozor, na řadě je osmička!
+kulecnik_comment_scored_1	bobr	Ťuk a je v díře!
+kulecnik_comment_scored_2	bobr	Pěkná rána, koule spadla!
+kulecnik_comment_scored_3	bobr	Další koule dole, jen tak dál!
+kulecnik_t1	bobr	Koukej: bílou koulí trknu do barevné a ta spadne do díry.
+kulecnik_t2	bobr	Teď ty! Táhni prstem po stole. Čára ukáže směr, delší tah je silnější rána.
+kulecnik_t3	bobr	Černá osmička jde až nakonec. Když už nemáš svoje koule, shoď ji a vyhraješ!
+kulecnik_t4	bobr	Ještě jednou: trefni bílou koulí barevnou!
+kulicky_comment_missed_1	bobr	Kulička se zakutálela vedle.
+kulicky_comment_missed_2	bobr	Skoro! Příště míň silou.
+kulicky_comment_scored_closer_1	bobr	Bližší kulička bere bod.
+kulicky_comment_scored_closer_2	bobr	Kousek blíž, a je to tvoje!
+kulicky_comment_scored_hole_1	bobr	Cvrnk a je v důlku!
+kulicky_comment_scored_hole_2	bobr	Přímo do důlku, paráda!
+kulicky_comment_scored_hole_3	bobr	Ta kulička ví, kam patří!
+kulicky_comment_won_1	bobr	Kuličkový mistr!
+kulicky_t1	bobr	Koukej: cvrnknu kuličku rovnou do důlku.
+kulicky_t2	bobr	Teď ty! Táhni prstem od své hrany k důlku a pusť.
+kulicky_t3	bobr	Nikdo není v důlku? Bod bere ta bližší kulička.
+kulicky_t4	bobr	Ještě jednou, co nejblíž k důlku!
+minigolf_comment_missed_cap_1	bobr	Tahle jamka byla zlobivá. Další bude lepší!
+minigolf_comment_missed_water_1	bobr	Šplouch! Míček se šel vykoupat.
+minigolf_comment_missed_water_2	bobr	Voda je mokrá, příště kolem.
+minigolf_comment_scored_1	bobr	Cink, je v jamce!
+minigolf_comment_scored_2	bobr	Pěkně dokutálený!
+minigolf_comment_scored_ace_1	bobr	Na jednu ránu! Bobří kousek!
+minigolf_comment_scored_ace_2	bobr	Hole in one, to se jen tak nevidí!
+minigolf_comment_won_1	bobr	Golfový šampion!
+minigolf_t1	bobr	Táhni prstem od míčku dozadu, míček poletí na druhou stranu. Koukej!
+minigolf_t2	bobr	Teď ty! Táhni od svého míčku dozadu a pusť.
+minigolf_t3	bobr	Pozor na vodu! Šplouchnutí je rána navíc a míček se vrátí.
+minigolf_t4	bobr	Jamka je blízko. Jen jemně!
+petanque_comment_missed_1	bobr	Kousek vedle, příště blíž.
+petanque_comment_missed_2	bobr	Koule se kutálela po svém.
+petanque_comment_moved_point_1	bobr	Přímo u prasátka!
+petanque_comment_moved_point_2	bobr	Ta koule drží bod!
+petanque_comment_nearWin_1	bobr	Ještě jedno kolo a je to!
+petanque_comment_scored_round_1	bobr	Kolo je dohrané, body se počítají!
+petanque_comment_scored_round_2	bobr	Nejblíž prasátku, to dělá body!
+petanque_comment_won_1	bobr	Pétanque je dohraná, pěkné házení!
+petanque_t1	bobr	Hoď kouli co nejblíž k prasátku.
+petanque_t2	bobr	Teď ty! Táhni prstem k prasátku a pusť.
+petanque_t3	bobr	Bod má ten, čí koule je nejblíž prasátku.
+petanque_t4	bobr	Soupeř je blíž. Dostaň se blíž než on!
+pinkani_comment_nearWin_1	bobr	Ještě jeden bod!
+pinkani_comment_nearWin_2	bobr	Teď to bude napínavé!
+pinkani_comment_scored_1	bobr	Bod!
+pinkani_comment_scored_2	bobr	Ten míček nikdo nechytil!
+pinkani_comment_streak_1	bobr	Krásná výměna!
+pinkani_comment_streak_2	bobr	Pinká se a pinká!
+pinkani_comment_won_1	bobr	Pinkací mistr!
+pinkani_comment_won_2	bobr	Vyhráno, to byla hra!
+pinkani_t1	bobr	Míček letí k tobě. Posuň pálku pod něj a odpinkni ho.
+pinkani_t2	bobr	Teď ty: ťukni tam, kam míček letí.
+pinkani_t3	bobr	Míček se odráží od stěn. Chyť ho znovu!
+plechovky_comment_draw_1	bobr	Remíza! Plechovky to nerozhodly.
+plechovky_comment_missed_out_1	bobr	Těsně vedle, míř doprostřed.
+plechovky_comment_missed_rest_1	bobr	Švihni trochu silněji.
+plechovky_comment_scored_1	bobr	Cink! Plechovka letí!
+plechovky_comment_scored_2	bobr	Bum, bác, dole!
+plechovky_comment_scored_clear_1	bobr	Všech šest! To je rána!
+plechovky_comment_scored_clear_2	bobr	Polička je prázdná!
+plechovky_comment_won_1	bobr	Plechovky se poklonily vítězi!
+plechovky_t1	bobr	Polož prst u své hrany a švihni k plechovkám.
+plechovky_t2	bobr	Teď ty! Švihni míček na plechovky.
+plechovky_t3	bobr	Miř do spodní řady. Spadnou i plechovky nahoře!
+plechovky_t4	bobr	Zkus to! Shoď aspoň jednu plechovku.
+sipky_comment_missed_bust_1	bobr	Moc bodů! Číslo se vrací.
+sipky_comment_missed_bust_2	bobr	Ups, přehoz. Příště míň.
+sipky_comment_missed_out_1	bobr	Šipka letěla kolem terče.
+sipky_comment_nearWin_1	bobr	Jedna šipka a je hotovo!
+sipky_comment_scored_bull_1	bobr	Přímo do středu!
+sipky_comment_scored_bull_2	bobr	Padesát! Bobr tleská.
+sipky_comment_scored_triple_1	bobr	Trojnásobek, to je ale ruka!
+sipky_comment_scored_triple_2	bobr	Úzký proužek a trefa!
+sipky_t1	bobr	Koukej: švihnu prstem nahoru a šipka letí doprostřed. To je 50!
+sipky_t2	bobr	Teď ty! Polož prst u své hrany a švihni nahoru k terči.
+sipky_t3	bobr	Body se odečítají od tvého čísla. Kdo má přesně nulu, vyhrál.
+sipky_t4	bobr	Moc bodů? Číslo se vrátí a hraje ten druhý.
+sipky_t5	bobr	Zase ty: hoď šipku!
+soupana_comment_captured_1	bobr	Bum! Kámen je venku!
+soupana_comment_captured_2	bobr	Vyraženo jako v curlingu!
+soupana_comment_draw_1	bobr	Remíza! Led nikomu nenadržuje.
+soupana_comment_missed_1	bobr	Ujel moc daleko.
+soupana_comment_missed_2	bobr	Led klouže, zkus to slaběji.
+soupana_comment_scored_end_1	bobr	Body za kolo! Pěkně u středu.
+soupana_comment_scored_end_2	bobr	Kámen sedí v terči!
+soupana_comment_won_1	bobr	Poslední kámen rozhodl. Bravo!
+soupana_t1	bobr	Šoupni kámen od své hrany doprostřed terče.
+soupana_t2	bobr	Teď ty! Táhni prstem ke středu a pusť.
+soupana_t3	bobr	Kameny se umí postrčit. Bod má kámen nejblíž středu.
+soupana_t4	bobr	Soupeřův kámen je v terči. Vyraz ho, nebo dojeď do terče taky!
+guide_veverka_captured_1	veverka	Chyceno!
+guide_veverka_captured_2	veverka	Mám tě!
+guide_veverka_comeback_1	veverka	Ty to doháníš!
+guide_veverka_comeback_2	veverka	Fíha, otočka!
+guide_veverka_comeback_3	veverka	Nevzdávej to!
+guide_veverka_comeback_4	veverka	Zase je to stejně!
+guide_veverka_draw_1	veverka	Remíza! Stejně rychlí!
+guide_veverka_draw_2	veverka	Nerozhodně! Fíha!
+guide_veverka_lost_1	veverka	Nevadí, příště rychleji!
+guide_veverka_lost_2	veverka	Ještě jednou?
+guide_veverka_lost_3	veverka	Hrálo se pěkně!
+guide_veverka_lost_4	veverka	Hlavu vzhůru!
+guide_veverka_matched_1	veverka	Stejné! Vidíš to!
+guide_veverka_matched_2	veverka	Bystré oko!
+guide_veverka_matched_3	veverka	Našel jsi to!
+guide_veverka_matched_4	veverka	Přesně tak!
+guide_veverka_mismatched_1	veverka	Tohle ne, dívej se.
+guide_veverka_mismatched_2	veverka	Skoro, zkus znovu.
+guide_veverka_missed_1	veverka	Těsně!
+guide_veverka_missed_2	veverka	Uteklo to!
+guide_veverka_missed_3	veverka	Rychleji!
+guide_veverka_missed_4	veverka	Nevadí, další!
+guide_veverka_missed_5	veverka	Skoro!
+guide_veverka_nearWin_1	veverka	Už skoro!
+guide_veverka_nearWin_2	veverka	Rychle, ještě kousek!
+guide_veverka_nearWin_3	veverka	Pozor, konec!
+guide_veverka_nearWin_4	veverka	Napínavé!
+guide_veverka_scored_1	veverka	Mám to! Bod!
+guide_veverka_scored_2	veverka	Rychlá ruka!
+guide_veverka_scored_3	veverka	Hop, bod!
+guide_veverka_scored_4	veverka	Šikovné!
+guide_veverka_scored_5	veverka	Jako blesk!
+guide_veverka_streak_1	veverka	Rychle a zase!
+guide_veverka_streak_2	veverka	Ty jsi ale bystrý!
+guide_veverka_streak_3	veverka	Jedno za druhým!
+guide_veverka_streak_4	veverka	Bleskové!
+guide_veverka_won_1	veverka	Hurá, vyhráno!
+guide_veverka_won_2	veverka	Rychlík! Výhra!
+guide_veverka_won_3	veverka	To bylo bleskové!
+guide_veverka_won_4	veverka	Výborně, oříšek pro tebe!
+had_comment_draw_1	veverka	Oba hadi stejně! Remíza.
+had_comment_missed_crash_1	veverka	Bum! Had narazil.
+had_comment_missed_crash_2	veverka	Au! Příště zatoč dřív.
+had_comment_missed_crash_3	veverka	Hadi se nesmí srazit!
+had_comment_nearWin_1	veverka	Ještě jedno jídlo a máš to!
+had_comment_nearWin_2	veverka	Had je skoro sytý!
+had_comment_won_1	veverka	To byl šikovný had!
+had_comment_won_2	veverka	Plné bříško, vyhráno!
+had_t1	veverka	Tvůj had jede sám. Táhni prstem a zatočí.
+had_t2	veverka	Teď ty: zatoč k jídlu!
+had_t3	veverka	Sněz jídlo a had vyroste.
+had_t4	veverka	Pozor, zeď! Zatoč nahoru nebo dolů.
+kdodriv_comment_draw_1	veverka	Stejně bodů! Jste stejně rychlí.
+kdodriv_comment_mismatched_early_1	veverka	Pst! Ještě to nezačalo.
+kdodriv_comment_mismatched_early_2	veverka	Trpělivost! Počkej, až se probudí.
+kdodriv_comment_mismatched_wrong_1	veverka	Vedle! Podívej se ještě jednou.
+kdodriv_comment_missed_1	veverka	Nikdo to nestihl. Další kolo!
+kdodriv_comment_missed_2	veverka	To bylo schované dobře.
+kdodriv_comment_scored_count_1	veverka	Správně spočítáno!
+kdodriv_comment_scored_find_1	veverka	Máš ho! Bystré oči.
+kdodriv_t1	veverka	Figurka se probudila! Kdo na ni ťukne první, má bod.
+kdodriv_t2	veverka	Teď ty: je vzhůru, ťukni na ni!
+kdodriv_t3	veverka	Najdi stejné zvíře jako v rámečku!
+kdodriv_t4	veverka	Kolik je kuliček? Ťukni na správné číslo.
+kdodriv_t5	veverka	Dokud spí, neťukej! Moc brzy dá bod soupeři.
+krtek_comment_comeback_1	veverka	A je to! Zase vedeš.
+krtek_comment_draw_1	veverka	Stejně bodů! Oba jste šikovní.
+krtek_comment_mismatched_bomb_1	veverka	Bum! To byla bomba. Nevadí.
+krtek_comment_mismatched_bomb_2	veverka	Pozor na bomby s doutnákem!
+krtek_comment_missed_1	veverka	Krtek se schoval. Příště ho chytíš!
+krtek_comment_missed_2	veverka	Ten byl rychlý!
+krtek_comment_scored_gold_1	veverka	Zlatý krtek! To je úlovek.
+krtek_comment_scored_gold_2	veverka	Bum! Zlaťák je tvůj.
+krtek_t1	veverka	Z děr vylézají krtci. Bouchni krtka a máš body!
+krtek_t2	veverka	Teď ty: bouchni krtka!
+krtek_t3	veverka	Zlatý krtek dá víc bodů. Bouchni ho!
+krtek_t4	veverka	Bombu nech být! Bouchni jen krtka.
+posuvne_comment_draw_1	veverka	Čas vypršel. Zkusíme to znovu?
+posuvne_comment_draw_2	veverka	Tenhle obrázek byl těžký!
+posuvne_comment_nearWin_1	veverka	Už to skoro je! Pár dílků.
+posuvne_comment_nearWin_2	veverka	Obrázek už je skoro celý.
+posuvne_comment_nearWin_3	veverka	Ještě kousek a je to!
+posuvne_comment_won_1	veverka	Hotovo! Krásný obrázek.
+posuvne_comment_won_2	veverka	Složeno! To bylo rychlé.
+posuvne_comment_won_3	veverka	Všechny dílky na svém místě!
+posuvne_t1	veverka	Dílek vedle prázdného místa se dá posunout.
+posuvne_t2	veverka	Teď ty: ťukni na dílek vedle prázdného místa.
+posuvne_t3	veverka	Posuň poslední dílek a obrázek je hotový!
+posuvne_t4	veverka	Kdo složí obrázek první, vyhrává!
+pretahovana_comment_comeback_1	veverka	Hej rup! Lano je zase u vás.
+pretahovana_comment_comeback_2	veverka	To je obrat! Táhněte dál.
+pretahovana_comment_draw_1	veverka	Lano zůstalo uprostřed. Remíza!
+pretahovana_comment_nearWin_1	veverka	Ještě kousek, táhni!
+pretahovana_comment_nearWin_2	veverka	Stužka je skoro za čarou!
+pretahovana_comment_nearWin_3	veverka	Vydrž, už to skoro je!
+pretahovana_comment_won_1	veverka	Přetaženo! Silný tým.
+pretahovana_comment_won_2	veverka	Hej rup a hotovo!
+pretahovana_t1	veverka	Ťukej rychle ve své půlce a táhni lano k sobě!
+pretahovana_t2	veverka	Teď ty: ťukni a zatáhni!
+pretahovana_t3	veverka	Soupeř táhne na druhou stranu. Kdo ťuká rychleji, vyhraje.
+pretahovana_t4	veverka	Ještě jeden ťuk a stužka je za tvou čarou!
+rybky_comment_comeback_1	veverka	A je to! Teď vedeš.
+rybky_comment_comeback_2	veverka	Plný kbelík, jsi první!
+rybky_comment_draw_1	veverka	Stejně bodů! Remíza.
+rybky_comment_missed_1	veverka	Šplouch! Rybka uplavala.
+rybky_comment_missed_2	veverka	Klid, rybky se vrátí.
+rybky_comment_scored_l_1	veverka	Ta je ale velká!
+rybky_comment_scored_l_2	veverka	Velryba! No skoro.
+rybky_comment_won_1	veverka	Krásný úlovek!
+rybky_t1	veverka	Rybky plavou rybníkem. Ťukni na rybku u svého břehu a chytíš ji.
+rybky_t2	veverka	Teď ty: chyť rybku!
+rybky_t3	veverka	Velká ryba dá víc bodů. Chyť tu velkou!
+rybky_t4	veverka	Ťukneš do prázdné vody a udice je chvíli venku. Miř na rybky!
+guide_capture	shared	Ten skok se povedl!
+hintBlock	shared	Zastav soupeře.
+hintCapture	shared	Ber! Sebereš soupeři kámen.
+hintDevelop	shared	Jdi dopředu, ať máš dámu.
+hintGeneric	shared	Zkus tenhle tah.
+hintRisk	shared	Pozor, tady tě můžou sebrat.
+hintSafe	shared	Tady jsi v bezpečí.
+hintScore	shared	Tohle ti dá body.
+hintThreat	shared	Tímhle soupeři hrozíš.
+tutorialDone	shared	Výborně! Jdeme hrát.
