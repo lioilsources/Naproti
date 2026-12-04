@@ -97,10 +97,10 @@ void main() {
   testWidgets('solo: seat A peeks and plays, then the guide answers', (tester) async {
     final st = await start(tester, SeatMode.solo);
     expect(st().turn, Seat.a);
-    final before = st().hand(Seat.a).length + st().pile.length;
+    final before = st().hand(Seat.a).length; // a play takes one card away, a draw adds one or more
     await playA(tester, st());
     expect(st().turn, Seat.b);
-    expect(st().hand(Seat.a).length + st().pile.length, isNot(before));
+    expect(st().hand(Seat.a).length, isNot(before));
     await settle(tester, 40);
     expect(st().turn == Seat.a || st().over, isTrue);
   });
