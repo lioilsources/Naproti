@@ -239,6 +239,10 @@ enum MessageKey {
   dominoNoFit('dominoNoFit'),
   kulickyAim('kulickyAim'),
   kulickyHole('kulickyHole'),
+  caraAim('caraAim'),
+  caraLine('caraLine'),
+  caraBurnt('caraBurnt'),
+  caraRound('caraRound'),
   ;
 
   const MessageKey(this.key);
@@ -483,6 +487,10 @@ const Map<String, Map<String, String>> _messages = {
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
     'kulickyAim': 'Táhni prstem od své hrany k důlku a pusť.',
     'kulickyHole': 'Kulička je v důlku!',
+    'caraAim': 'Táhni prstem od své hrany k čáře a pusť.',
+    'caraLine': 'Čára! Mince leží přesně na čáře.',
+    'caraBurnt': 'Přes čáru, ta se nepočítá.',
+    'caraRound': 'Kolo {n} z {m}',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -719,6 +727,10 @@ const Map<String, Map<String, String>> _messages = {
     'dominoNoFit': 'This tile fits nowhere.',
     'kulickyAim': 'Drag from your edge towards the hole and let go.',
     'kulickyHole': 'The marble is in the hole!',
+    'caraAim': 'Drag from your edge towards the line and let go.',
+    'caraLine': 'Line! The coin lies right on the line.',
+    'caraBurnt': 'Over the line, that one does not count.',
+    'caraRound': 'Round {n} of {m}',
   },
 };
 
