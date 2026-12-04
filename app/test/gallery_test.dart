@@ -40,6 +40,7 @@ void main() {
       GameId.zajic,
       GameId.prebijena,
       GameId.desetitisic,
+      GameId.prase,
     });
   });
 

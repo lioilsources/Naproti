@@ -175,6 +175,14 @@ enum MessageKey {
   zajicT2('zajic_t2'),
   zajicT3('zajic_t3'),
   zajicT4('zajic_t4'),
+  praseRoll('praseRoll'),
+  praseHold('praseHold'),
+  praseTurn('praseTurn'),
+  praseBust('praseBust'),
+  praseScore('praseScore'),
+  praseHintRoll('praseHintRoll'),
+  praseHintHold('praseHintHold'),
+  praseHintWin('praseHintWin'),
   ;
 
   const MessageKey(this.key);
@@ -355,6 +363,14 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Teď ty. Posuň psa.',
     'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
     'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
+    'praseRoll': 'Hodit',
+    'praseHold': 'Zapsat',
+    'praseTurn': 'V tahu: +{n}',
+    'praseBust': 'Jednička! Zisk tahu propadl.',
+    'praseScore': '{n} z {target}',
+    'praseHintRoll': 'Máš málo, ještě jednou hoď.',
+    'praseHintHold': 'Zapiš si body, ať o ně nepřijdeš.',
+    'praseHintWin': 'Zapiš to, vyhraješ!',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -527,6 +543,14 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Your turn. Move a hound.',
     'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
     'zajic_t4': 'The hare has one way out. Close it!',
+    'praseRoll': 'Roll',
+    'praseHold': 'Bank',
+    'praseTurn': 'This turn: +{n}',
+    'praseBust': 'A one! The turn\'s points are lost.',
+    'praseScore': '{n} of {target}',
+    'praseHintRoll': 'That\'s not much yet, roll again.',
+    'praseHintHold': 'Bank your points so you don\'t lose them.',
+    'praseHintWin': 'Bank it and you win!',
   },
 };
 

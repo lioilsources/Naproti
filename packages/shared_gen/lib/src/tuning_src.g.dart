@@ -267,6 +267,7 @@ games:
     star_margins: [40, 15]
     time_cap_s: 300
     ai_think_s: 0.6
+    near_win: 80 # a write reaching this total fires nearWin (specs/games/prase.md v2)
   desetitisic:
     target: 5000
     max_rounds: 10

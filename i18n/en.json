@@ -168,5 +168,13 @@
   "zajic_t1": "Hounds move forward or sideways, never back.",
   "zajic_t2": "Your turn. Move a hound.",
   "zajic_t3": "The hare runs along the lines in every direction. It must slip past the hounds.",
-  "zajic_t4": "The hare has one way out. Close it!"
+  "zajic_t4": "The hare has one way out. Close it!",
+  "praseRoll": "Roll",
+  "praseHold": "Bank",
+  "praseTurn": "This turn: +{n}",
+  "praseBust": "A one! The turn's points are lost.",
+  "praseScore": "{n} of {target}",
+  "praseHintRoll": "That's not much yet, roll again.",
+  "praseHintHold": "Bank your points so you don't lose them.",
+  "praseHintWin": "Bank it and you win!"
 }
