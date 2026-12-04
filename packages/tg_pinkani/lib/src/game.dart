@@ -1,34 +1,39 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'model.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
-/// Rules config from tuning `games.pinkani` with the seats' paddle speeds.
-PinkaniConfig pinkaniConfig(TuningGamesPinkani g, {required int speedA, required int speedB}) => PinkaniConfig(
-  w: g.w,
-  h: g.h,
-  ballR: g.ballR,
-  paddleHalf: g.paddleHalf,
-  paddleY: g.paddleY,
-  speedStart: g.speedStart,
-  speedStep: g.speedStep,
-  speedMax: g.speedMax,
-  bend: g.bend,
-  serveBend: g.serveBend,
-  aiError: g.aiError,
-  aiAttack: g.aiAttack,
-  points: g.points,
-  pointPause: g.pointPause,
-  rallyStreak: g.rallyStreak,
-  starMargins: g.starMargins,
-  speedA: speedA,
-  speedB: speedB,
-);
+/// Rules config from tuning `games.pinkani` with the seats' paddle speeds and (fair play) paddle half widths.
+PinkaniConfig pinkaniConfig(TuningGamesPinkani g, {required int speedA, required int speedB, int? halfA, int? halfB}) =>
+    PinkaniConfig(
+      w: g.w,
+      h: g.h,
+      ballR: g.ballR,
+      paddleHalf: g.paddleHalf,
+      paddleY: g.paddleY,
+      speedStart: g.speedStart,
+      speedStep: g.speedStep,
+      speedMax: g.speedMax,
+      bend: g.bend,
+      serveBend: g.serveBend,
+      aiError: g.aiError,
+      aiAttack: g.aiAttack,
+      points: g.points,
+      pointPause: g.pointPause,
+      rallyStreak: g.rallyStreak,
+      starMargins: g.starMargins,
+      speedA: speedA,
+      speedB: speedB,
+      halfA: halfA,
+      halfB: halfB,
+    );
 
 /// Pinkání at the table (specs/games/pinkani.md v1): each seat leads its paddle along its own edge with any finger
 /// in its half, both at once; in solo the guide sends the same move actions every `aiReact` ticks.
@@ -84,17 +89,88 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
     // The guide sits at physical B; its rules seat depends on the draw.
     final guideSeat = rulesOf(Seat.b);
     final guideSpeed = _g.aiSpeed[_s.aiLevel - 1];
+    // Fair play (8.4, realtime): the stronger seat (the helped seat's opponent) gets a smaller, slower paddle.
+    final rt = _s.tuning.handicap.realtime;
+    int edgeAgainst(Seat r) => handicapEdge(phys(r.other));
+    int speed(Seat r) =>
+        ((guide && guideSeat == r ? guideSpeed : _g.paddleSpeed) * rt.speedScale[edgeAgainst(r)]).round();
+    int half(Seat r) => (_g.paddleHalf * rt.paddleScale[edgeAgainst(r)]).round();
     _st = _rules.start(
-      pinkaniConfig(
-        _g,
-        speedA: guide && guideSeat == Seat.a ? guideSpeed : _g.paddleSpeed,
-        speedB: guide && guideSeat == Seat.b ? guideSpeed : _g.paddleSpeed,
-      ),
+      pinkaniConfig(_g, speedA: speed(Seat.a), speedB: speed(Seat.b), halfA: half(Seat.a), halfB: half(Seat.b)),
       roundSeed,
     );
     _ai = seatAiPrng(roundSeed, guideSeat);
     _aiClock = 0;
+    _tutTicks = 0;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): show, try, praise; the clock stands between steps.
+      _tut = TutorialRun(
+        tutorials['pinkani']!,
+        PinkaniTutorial(_rules, pinkaniConfig(_g, speedA: _g.paddleSpeed, speedB: _g.paddleSpeed)),
+        _st,
+      );
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<PinkaniState, PinkaniAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Clock ticks of a tutorial move still to play on screen; then the step is done.
+  int _tutTicks = 0;
+  VoidCallback? _afterTutTicks;
+
+  /// Shows a tutorial move: the move now, then its ticks one by one (the same state the run already has).
+  void _playTut(PinkaniAction a, VoidCallback then) {
+    final adapter = _tut!.adapter as PinkaniTutorial;
+    _st = _rules.apply(_st, a);
+    _tutTicks = adapter.ticks;
+    _afterTutTicks = then;
+    setState(() {});
+  }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step || _tutTicks > 0) return;
+      final before = _st;
+      final a = tut.playDemo();
+      _st = before;
+      _playTut(a, () => setState(() {}));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null || !mounted) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _tutTicks = 0;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -107,13 +183,17 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     seesaw.swingTo(null);
   }
 
   void _apply(PinkaniAction a) {
     final prev = _st;
     _st = _rules.apply(prev, a);
+    if (_tut == null) {
+      final events = _rules.events(prev, a, _st);
+      if (events.isNotEmpty) shellEvents(events);
+    }
     if (_st.hits > prev.hits) _s.sound.play('flip');
     if (_st.scoreA != prev.scoreA || _st.scoreB != prev.scoreB || _st.over) {
       if (!_st.over) _s.sound.play('goal');
@@ -124,6 +204,20 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
   }
 
   void _ticks(int n) {
+    if (_tut != null) {
+      // Tutorial: the clock only runs out a move's ticks, then stands again.
+      for (var k = 0; k < n && _tutTicks > 0 && !_st.over; k++) {
+        _tutTicks--;
+        _apply(const PinkaniAction.tick(1));
+        if (_tutTicks == 0) {
+          final then = _afterTutTicks;
+          _afterTutTicks = null;
+          then?.call();
+        }
+      }
+      widget.onState?.call(_st);
+      return;
+    }
     final react = _g.aiReact[_s.aiLevel - 1];
     for (var k = 0; k < n && !_st.over; k++) {
       if (clock.elapsed.inSeconds >= _g.timeCapS) {
@@ -146,6 +240,18 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
     if (isGuide(p.seat)) return;
     final local = flip ? Offset(size.width - p.local.dx, size.height - p.local.dy) : p.local;
     final x = _world(size).toWorld(local).x.round();
+    final tut = _tut;
+    if (tut != null) {
+      // Tutorial: the tap picks the nearest of the few targets; only the expected one plays (8.1).
+      if (!tut.waitsForPlayer || _tutTicks > 0 || p.phase != PointerPhase.down) return;
+      final options = tut.adapter.legal(_st).where((a) => a.by == Seat.a).toList()
+        ..sort((u, v) => (u.x - x).abs().compareTo((v.x - x).abs()));
+      final before = _st;
+      if (options.isEmpty || !tut.tryMove(options.first)) return;
+      _st = before;
+      _playTut(options.first, () => Future.delayed(const Duration(milliseconds: 600), _tutorialNext));
+      return;
+    }
     _apply(PinkaniAction.move(rulesOf(p.seat), x));
   }
 
@@ -176,8 +282,11 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () =>
-                  playing ? HalfTouch((local) => local.dy >= size.height / 2 ? Seat.a : Seat.b) : const TurnTouch(null),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _tutTicks == 0 ? Seat.a : null)
+                  : playing
+                  ? HalfTouch((local) => local.dy >= size.height / 2 ? Seat.a : Seat.b)
+                  : const TurnTouch(null),
               onTable: (p) => _onTable(p, size),
             ),
           );
@@ -187,6 +296,20 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: _tutTicks == 0 && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     return Apron(
       turned: _s.mode == SeatMode.naproti && p == Seat.b,
@@ -234,7 +357,8 @@ class _CourtPainter extends CustomPainter {
       final p = s.paddle(seat);
       final front = seat == Seat.a ? c.paddleY : c.h - c.paddleY;
       final back = seat == Seat.a ? front - 2 * c.ballR : front + 2 * c.ballR;
-      final rect = Rect.fromPoints(view.p(p.x - c.paddleHalf, front), view.p(p.x + c.paddleHalf, back));
+      final half = c.halfOf(seat);
+      final rect = Rect.fromPoints(view.p(p.x - half, front), view.p(p.x + half, back));
       canvas.drawRRect(RRect.fromRectAndRadius(rect, Radius.circular(r)), Paint()..color = Color(dark));
       canvas.drawRRect(RRect.fromRectAndRadius(rect.deflate(r / 3), Radius.circular(r)), Paint()..color = Color(color));
     }

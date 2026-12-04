@@ -1,6 +1,6 @@
 # Závod šneků
 
-**version: 1** · engine `dice` · tahy `turns` · vektory `vectors/sneci.json`
+**version: 2** · engine `dice` · tahy `turns` · vektory `vectors/sneci.json`
 
 ## Účel
 
@@ -17,7 +17,9 @@ o 0 až `head` polí (losuje `rng`); `head: 0` = všichni na startu.
 
 ## Config
 
-`content/tuning.yaml` → `games.sneci`; ve vektoru `{length, head}`.
+`content/tuning.yaml` → `games.sneci`; ve vektoru `{length, head, extraRolls}`.
+
+- `extraRolls` `[a, b]` (v2, default `[0, 0]`): přehozy cizí barvy pro Fér hru, viz „Hod“ a „Průvodce“.
 
 - `length`: počet kroků od startu do cíle, 4–20 (default 8). Pole `0` je start, `length` cíl.
 - `head`: největší náskok na startu, `0 ≤ head ≤ length − 2` (default 1).
@@ -54,7 +56,8 @@ hází `a`. `plies += 1`.
 
 Hod sedadla na tahu:
 
-1. `r = Prng(rng)`, `face = 1 + r.nextInt(6)`, `rng = r.state`, `last = face`, šnek `i = face − 1`.
+1. `r = Prng(rng)`, `face = 1 + r.nextInt(6)`; dokud šnek `face − 1` nepatří sedadlu na tahu, nejvýš
+   `extraRolls[sedadlo]`krát znovu `face = 1 + r.nextInt(6)` (v2). `rng = r.state`, `last = face`, šnek `i = face − 1`.
 2. Je-li `pos[i] < length`, šnek popoleze o jedno pole. Šnek v cíli stojí (hod propadne).
 3. `plies += 1`. Došel-li do cíle šnek s majitelem, jeho majitel vyhrává. Jinak tah přejde na soupeře.
 
@@ -83,7 +86,7 @@ Nápověda: ve výběru ukáže šneka úrovně 5 (důvod `generic`, věta `snec
 
 - Výběr: `moved` – sedadlo, `pieces: [i]`, `detail: "pick"`; pak `turnPassed` (další, kdo vybírá nebo hází).
 - Hod, v tomto pořadí:
-  1. `rolled` – sedadlo, `pieces: [i]`
+  1. `rolled` – sedadlo, `pieces: [i]`; `detail: again`, když přehoz Fér hry změnil první padlou stěnu (v2)
   2. `moved` – `seat` = majitel šneka (u volného chybí), `pieces: [i]`, `cells: [odkud, kam]`; jen když šnek popolezl
   3. `nearWin` – majitel, `pieces: [i]`, když šnek s majitelem stojí teď na `length − 1` a předtím ne
   4. `won` (majitel) po konci; jinak `turnPassed` (soupeř)
@@ -106,5 +109,13 @@ role `racer` ze světa (9.2, 6 barev ulity) přijde, až ji dodá @L40S. Dráha,
 
 ## Průvodce
 
-Sova. V sólu hraje sedadlo B: po `ai.think_ms` vybere (úroveň z Galerie) nebo hodí. Tutoriál není (výběr a hod
-jsou jediné akce). Handicap (8.4, dice: hod navíc) přijde s M5.
+Zajíc (engine `dice`, `Guide.forGame`). V sólu hraje sedadlo B: po `ai.think_ms` vybere (úroveň z Galerie) nebo hodí.
+
+**Tutoriál** (`content/games/sneci/tutorial.yaml`, adaptér `SneciTutorial`): 1. vyber si šneka (ťuk na dráhu),
+2. hoď svou kostkou, 3. ukázka: šnek A stojí na `length − 1`, pevný `rng` 2 dá stěnu 1 a šnek dojde do cíle.
+
+**Komentáře** (`comments.yaml`): `moved.pick`, `moved`, `rolled.again`, `nearWin`, `won`.
+
+**Fér hra** (8.4, `dice`): hod padne-li na šneka, který zvýhodněnému nepatří (soupeřův nebo volný), hází se znovu,
+nejvýš `handicap.dice.extra_rolls[e]`krát za tah (config `extraRolls`, „Průběh“ bod 1). Tah má jediný hod, takže je to
+„hod navíc za kolo“. Výběr šneků handicap nemění.

@@ -1,0 +1,16 @@
+# Vzdušný hokej tutorial (NAPROTI_PLAN 8.1, specs/games/hokej.md "Průvodce"): show, try, praise; the clock stands
+# between steps. Rules units, A at the bottom. setup: puck [x, y, vx, vy], a [x, y], b [x, y], ticks (played after
+# a move); demo/expect: by, at (puck | goal | left | right). `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: hokej_t1                 # Lead your mallet with a finger and push the puck toward the other goal.
+    setup: {puck: [3000, 3000, 0, 0], a: [1500, 1200], ticks: 30} # a goal for A
+    demo: {by: a, at: puck}
+  - say: hokej_t2                 # Your turn: tap the puck and your mallet hits it.
+    setup: {puck: [1800, 3500, 0, 0], a: [3000, 1200], ticks: 60}
+    expect: {by: a, at: puck}
+    highlight: legal
+  - say: hokej_t3                 # The puck is coming! Put your mallet in front of your goal.
+    setup: {puck: [3000, 4500, 0, -120], a: [800, 3000], ticks: 60}
+    expect: {by: a, at: goal}
+    highlight: legal

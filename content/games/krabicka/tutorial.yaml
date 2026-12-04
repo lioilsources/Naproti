@@ -1,0 +1,18 @@
+# Zavři krabičku tutorial (NAPROTI_PLAN 8.1, specs/games/krabicka.md "Průvodce"). Seat A's box, A to move.
+# setup: open (A's standing tiles), need, dice, rng (the dice's stream: fixed, so the roll is known);
+# demo: by, op (roll + n | shut + tiles); expect: by, op, all (the shut closes the box). `say` is an i18n key.
+guide: zajic
+steps:
+  - say: krabicka_t1              # Roll the two dice and add them up.
+    setup: {rng: 1}
+    demo: {by: a, op: roll}
+  - say: krabicka_t2              # Flip down tiles that make the same sum.
+    expect: {by: a, op: shut}
+    highlight: legal
+  - say: krabicka_t3              # Flip them all and shut the box!
+    setup: {open: [1, 2, 3], need: 6, dice: [3, 3]}
+    expect: {by: a, op: shut, all: true}
+    highlight: legal
+  - say: krabicka_t4              # Nothing fits? Your turn ends and the tiles left count. Fewer is better.
+    setup: {open: [9], rng: 2}
+    demo: {by: a, op: roll}

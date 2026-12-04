@@ -1,5 +1,5 @@
 name: tg_pinkani
-description: Pinkání (specs/games/pinkani.md v1). Pure rules in lib/src/model.dart and lib/src/rules.dart, UI in lib/src/game.dart.
+description: Pinkání (specs/games/pinkani.md v2). Pure rules in lib/src/model.dart and lib/src/rules.dart, UI in lib/src/game.dart.
 version: 0.1.0
 publish_to: none
 resolution: workspace
@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  guide_kit:
+    path: ../guide_kit
   shared_gen:
     path: ../shared_gen
   table_api:

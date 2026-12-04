@@ -11,6 +11,7 @@ class TrefaConfig {
     this.maxRounds = 20,
     this.aiErrorPct = const [100, 45, 20, 8, 0],
     this.aiAwareLevel = 3,
+    this.extraRolls = const [0, 0],
   }) {
     if (goal < 1) throw ArgumentError.value(goal, 'goal');
     if (maxDice < 1 || maxDice > pool.length) throw ArgumentError.value(maxDice, 'maxDice');
@@ -20,6 +21,9 @@ class TrefaConfig {
     }
     if (maxRounds < 1) throw ArgumentError.value(maxRounds, 'maxRounds');
     if (aiErrorPct.length != 5) throw ArgumentError.value(aiErrorPct, 'aiErrorPct', 'five levels');
+    if (extraRolls.length != 2 || extraRolls.any((n) => n < 0)) {
+      throw ArgumentError.value(extraRolls, 'extraRolls', 'two counts ≥ 0');
+    }
   }
 
   factory TrefaConfig.fromJson(Map<String, Object?> j) {
@@ -33,11 +37,15 @@ class TrefaConfig {
       maxRounds: j['maxRounds'] as int? ?? d.maxRounds,
       aiErrorPct: (j['aiErrorPct'] as List?)?.cast<int>() ?? d.aiErrorPct,
       aiAwareLevel: j['aiAwareLevel'] as int? ?? d.aiAwareLevel,
+      extraRolls: (j['extraRolls'] as List?)?.cast<int>() ?? d.extraRolls,
     );
   }
 
   final int goal, maxDice, targetMin, targetMax, maxRounds, aiAwareLevel;
   final List<int> pool, aiErrorPct;
+
+  /// Fair play (8.4, version 2): extra throws of seat A and B per roll; the throw nearest the target counts.
+  final List<int> extraRolls;
 
   int get targetSpan => targetMax - targetMin + 1;
 
@@ -50,5 +58,6 @@ class TrefaConfig {
     'maxRounds': maxRounds,
     'aiErrorPct': aiErrorPct,
     'aiAwareLevel': aiAwareLevel,
+    'extraRolls': extraRolls,
   };
 }

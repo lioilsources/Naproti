@@ -27,11 +27,44 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'desetitisic': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.desetitisicT1, setup: {'dice': 6, 'phase': 'roll', 'rng': 24, 'turnScore': 0}, demo: {'by': 'a', 'op': 'roll'}),
+    TutorialStep(say: MessageKey.desetitisicT2, expect: {'by': 'a', 'op': 'keep', 'values': [1, 5]}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.desetitisicT3, expect: {'by': 'a', 'op': 'bank'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.desetitisicT4, setup: {'dice': 2, 'phase': 'decide', 'rng': 1, 'turnScore': 350}, demo: {'by': 'a', 'op': 'roll'}),
+  ]),
+  'hokej': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.hokejT1, setup: {'a': [1500, 1200], 'puck': [3000, 3000, 0, 0], 'ticks': 30}, demo: {'at': 'puck', 'by': 'a'}),
+    TutorialStep(say: MessageKey.hokejT2, setup: {'a': [3000, 1200], 'puck': [1800, 3500, 0, 0], 'ticks': 60}, expect: {'at': 'puck', 'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.hokejT3, setup: {'a': [800, 3000], 'puck': [3000, 4500, 0, -120], 'ticks': 60}, expect: {'at': 'goal', 'by': 'a'}, highlight: 'legal'),
+  ]),
+  'krabicka': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.krabickaT1, setup: {'rng': 1}, demo: {'by': 'a', 'op': 'roll'}),
+    TutorialStep(say: MessageKey.krabickaT2, expect: {'by': 'a', 'op': 'shut'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.krabickaT3, setup: {'dice': [3, 3], 'need': 6, 'open': [1, 2, 3]}, expect: {'all': true, 'by': 'a', 'op': 'shut'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.krabickaT4, setup: {'open': [9], 'rng': 2}, demo: {'by': 'a', 'op': 'roll'}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
+  ]),
+  'pinkani': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.pinkaniT1, setup: {'a': 1000, 'ball': [3000, 4000, 0, -90], 'ticks': 60}, demo: {'at': 'ball', 'by': 'a'}),
+    TutorialStep(say: MessageKey.pinkaniT2, setup: {'a': 4500, 'ball': [1500, 4500, 40, -90], 'ticks': 70}, expect: {'at': 'ball', 'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.pinkaniT3, setup: {'a': 1500, 'ball': [4500, 6000, 90, -90], 'ticks': 90}, expect: {'at': 'ball', 'by': 'a'}, highlight: 'legal'),
+  ]),
+  'sneci': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.sneciT1, setup: {'owner': '......', 'pos': [0, 1, 0, 1, 0, 0], 'turn': 'a'}, expect: {'by': 'a', 'op': 'pick'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sneciT2, setup: {'owner': 'a.bb.a', 'pos': [2, 1, 3, 1, 2, 0], 'rng': 3, 'turn': 'a'}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sneciT3, setup: {'owner': 'a.bb.a', 'pos': [7, 4, 6, 5, 3, 2], 'rng': 2, 'turn': 'a'}, demo: {'by': 'a', 'op': 'roll'}),
+  ]),
+  'trefa': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.trefaT1, setup: {'rng': 5, 'target': 7, 'turn': 'a'}, demo: {'by': 'a', 'dice': [4, 6]}),
+    TutorialStep(say: MessageKey.trefaT2, setup: {'rng': 7, 'target': 25, 'turn': 'a'}, expect: {'by': 'a', 'reach': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.trefaT3, setup: {'rng': 9, 'target': 3, 'turn': 'a'}, expect: {'by': 'a', 'count': 1, 'reach': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.trefaT4, setup: {'rng': 11, 'rolledA': {'dice': [4, 6], 'faces': [3, 4]}, 'target': 10, 'turn': 'b'}, demo: {'by': 'b', 'dice': [4, 6]}),
   ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),

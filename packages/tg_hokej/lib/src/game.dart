@@ -1,12 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 /// Vzdušný hokej at the table (specs/games/hokej.md v3): both seats lead a mallet in their half with any finger;
 /// in solo the guide sends the same move actions every `aiReact` ticks.
@@ -63,15 +65,89 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
     // The guide sits at physical B; its rules seat depends on the draw.
     final guideSeat = rulesOf(Seat.b);
     final guideSpeed = _g.aiSpeed[_s.aiLevel - 1];
+    // Fair play (8.4, realtime): the stronger seat (the helped seat's opponent) gets a smaller, slower mallet.
+    final rt = _s.tuning.handicap.realtime;
+    int edgeAgainst(Seat r) => handicapEdge(phys(r.other));
+    int speed(Seat r) =>
+        ((guide && guideSeat == r ? guideSpeed : _g.malletSpeed) * rt.speedScale[edgeAgainst(r)]).round();
+    int mallet(Seat r) => (_g.malletR * rt.paddleScale[edgeAgainst(r)]).round();
     _st = _rules.start(
       HokejV2Config(
         base,
-        speedA: guide && guideSeat == Seat.a ? guideSpeed : _g.malletSpeed,
-        speedB: guide && guideSeat == Seat.b ? guideSpeed : _g.malletSpeed,
+        speedA: speed(Seat.a),
+        speedB: speed(Seat.b),
+        malletA: mallet(Seat.a),
+        malletB: mallet(Seat.b),
       ),
     );
     _aiClock = 0;
+    _tutTicks = 0;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): show, try, praise; the clock stands between steps.
+      final plain = HokejV2Config(base, speedA: _g.malletSpeed, speedB: _g.malletSpeed);
+      _tut = TutorialRun(tutorials['hokej']!, HokejTutorial(_rules, plain), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<HokejV2State, HokejV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Clock ticks of a tutorial move still to play on screen; then [_afterTutTicks].
+  int _tutTicks = 0;
+  VoidCallback? _afterTutTicks;
+
+  /// Shows a tutorial move: the move now, then its ticks one by one (the same state the run already has).
+  void _playTut(HokejV2Action a, VoidCallback then) {
+    final adapter = _tut!.adapter as HokejTutorial;
+    _st = _rules.apply(_st, a);
+    _tutTicks = adapter.ticks;
+    _afterTutTicks = then;
+    setState(() {});
+  }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step || _tutTicks > 0) return;
+      final before = _st;
+      final a = tut.playDemo();
+      _st = before;
+      _playTut(a, () => setState(() {}));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null || !mounted) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _tutTicks = 0;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -84,13 +160,17 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     seesaw.swingTo(null);
   }
 
   void _apply(HokejV2Action a) {
     final prev = _st;
     _st = _rules.apply(prev, a);
+    if (_tut == null) {
+      final events = _rules.events(prev, a, _st);
+      if (events.isNotEmpty) shellEvents(events);
+    }
     if (_st.goalsA != prev.goalsA || _st.goalsB != prev.goalsB || _st.over) {
       if (!_st.over) _s.sound.play('goal');
       _aiClock = 0;
@@ -100,6 +180,20 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
   }
 
   void _ticks(int n) {
+    if (_tut != null) {
+      // Tutorial: the clock only runs out a move's ticks, then stands again.
+      for (var k = 0; k < n && _tutTicks > 0 && !_st.over; k++) {
+        _tutTicks--;
+        _apply(const HokejV2Action.tick(1));
+        if (_tutTicks == 0) {
+          final then = _afterTutTicks;
+          _afterTutTicks = null;
+          then?.call();
+        }
+      }
+      widget.onState?.call(_st);
+      return;
+    }
     final react = _g.aiReact[_s.aiLevel - 1];
     for (var k = 0; k < n && !_st.over; k++) {
       if (clock.elapsed.inSeconds >= _g.timeCapS) {
@@ -127,6 +221,19 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
     if (p.phase == PointerPhase.up || p.phase == PointerPhase.cancel || !playing || _st.over) return;
     if (isGuide(p.seat)) return;
     final t = _toRules(p.local, size);
+    final tut = _tut;
+    if (tut != null) {
+      // Tutorial: the tap picks the nearest of the few targets; only the expected one plays (8.1).
+      if (!tut.waitsForPlayer || _tutTicks > 0 || p.phase != PointerPhase.down) return;
+      int d2(HokejV2Action a) => (a.x - t.x) * (a.x - t.x) + (a.y - t.y) * (a.y - t.y);
+      final options = tut.adapter.legal(_st).where((a) => a.by == Seat.a).toList()
+        ..sort((u, v) => d2(u).compareTo(d2(v)));
+      final before = _st;
+      if (options.isEmpty || !tut.tryMove(options.first)) return;
+      _st = before;
+      _playTut(options.first, () => Future.delayed(const Duration(milliseconds: 600), _tutorialNext));
+      return;
+    }
     _apply(HokejV2Action.move(rulesOf(p.seat), t.x, t.y));
   }
 
@@ -157,8 +264,11 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () =>
-                  playing ? HalfTouch((local) => local.dy >= size.height / 2 ? Seat.a : Seat.b) : const TurnTouch(null),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _tutTicks == 0 ? Seat.a : null)
+                  : playing
+                  ? HalfTouch((local) => local.dy >= size.height / 2 ? Seat.a : Seat.b)
+                  : const TurnTouch(null),
               onTable: (p) => _onTable(p, size),
             ),
           );
@@ -168,6 +278,20 @@ class _HokejGameState extends State<HokejGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: _tutTicks == 0 && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     return Apron(
       turned: _s.mode == SeatMode.naproti && p == Seat.b,
@@ -224,15 +348,15 @@ class _RinkPainter extends CustomPainter {
           ..strokeWidth = math.max(4, view.k * 160),
       );
     }
-    void mallet(int x, int y, int color, int dark) {
+    void mallet(int x, int y, int r, int color, int dark) {
       final o = view.p(x, y);
-      canvas.drawCircle(o, view.k * c.malletR, Paint()..color = Color(dark));
-      canvas.drawCircle(o, view.k * c.malletR * 0.72, Paint()..color = Color(color));
-      canvas.drawCircle(o, view.k * c.malletR * 0.3, Paint()..color = Color(dark));
+      canvas.drawCircle(o, view.k * r, Paint()..color = Color(dark));
+      canvas.drawCircle(o, view.k * r * 0.72, Paint()..color = Color(color));
+      canvas.drawCircle(o, view.k * r * 0.3, Paint()..color = Color(dark));
     }
 
-    mallet(s.a.x, s.a.y, Tokens.colorTeamA, Tokens.colorTeamADark);
-    mallet(s.b.x, s.b.y, Tokens.colorTeamB, Tokens.colorTeamBDark);
+    mallet(s.a.x, s.a.y, s.config.malletA, Tokens.colorTeamA, Tokens.colorTeamADark);
+    mallet(s.b.x, s.b.y, s.config.malletB, Tokens.colorTeamB, Tokens.colorTeamBDark);
     canvas.drawCircle(view.p(s.puck.x, s.puck.y), view.k * c.puckR, Paint()..color = const Color(Tokens.colorCardPuck));
   }
 

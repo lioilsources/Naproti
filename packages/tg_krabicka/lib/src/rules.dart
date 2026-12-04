@@ -2,7 +2,7 @@ import 'package:table_api/table_api.dart';
 
 import 'ai.dart';
 
-/// Zavři krabičku, specs/games/krabicka.md version 1. Pure Dart: no Flutter here (a test checks it).
+/// Zavři krabičku, specs/games/krabicka.md version 2. Pure Dart: no Flutter here (a test checks it).
 
 class KrabickaConfig {
   KrabickaConfig({
@@ -11,7 +11,11 @@ class KrabickaConfig {
     this.oneDie = true,
     this.rounds = 3,
     this.aiErrorPct = const [100, 20, 10, 4, 0],
+    this.extraRolls = const [0, 0],
   }) {
+    if (extraRolls.length != 2 || extraRolls.any((n) => n < 0)) {
+      throw ArgumentError.value(extraRolls, 'extraRolls', 'two counts ≥ 0');
+    }
     if (tiles < 6 || tiles > 12) throw ArgumentError.value(tiles, 'tiles', '6..12');
     if (dice.isEmpty || dice.length > 2 || dice.any((f) => f < 4 || f > 12)) {
       throw ArgumentError.value(dice, 'dice', 'one or two dice d4..d12');
@@ -27,6 +31,7 @@ class KrabickaConfig {
     oneDie: j['oneDie'] as bool? ?? true,
     rounds: j['rounds'] as int? ?? 3,
     aiErrorPct: (j['aiErrorPct'] as List?)?.cast<int>() ?? const [100, 20, 10, 4, 0],
+    extraRolls: (j['extraRolls'] as List?)?.cast<int>() ?? const [0, 0],
   );
 
   final int tiles;
@@ -34,6 +39,9 @@ class KrabickaConfig {
   final bool oneDie;
   final int rounds;
   final List<int> aiErrorPct;
+
+  /// Fair play (8.4, version 2): rolls of seat A and B per turn that may be thrown again when nothing can be shut.
+  final List<int> extraRolls;
 
   List<int> get full => [for (var t = 1; t <= tiles; t++) t];
 
@@ -43,6 +51,7 @@ class KrabickaConfig {
     'oneDie': oneDie,
     'rounds': rounds,
     'aiErrorPct': aiErrorPct,
+    'extraRolls': extraRolls,
   };
 }
 
@@ -61,9 +70,13 @@ class KrabickaState {
     required this.over,
     required this.winner,
     required this.rng,
+    this.spare = const [0, 0],
   });
 
   final KrabickaConfig config;
+
+  /// Fair play: rolls seat A and B may still throw again in their current turn (config `extraRolls`).
+  final List<int> spare;
 
   /// Standing tiles of seat A's and seat B's box, ascending.
   final List<List<int>> open;
@@ -96,7 +109,9 @@ class KrabickaState {
     bool? over,
     Seat? winner,
     int? rng,
+    List<int>? spare,
   }) => KrabickaState(
+    spare: spare ?? this.spare,
     config: config,
     open: open ?? this.open,
     score: score ?? this.score,
@@ -196,7 +211,7 @@ class KrabickaRules extends TableRules<KrabickaState, KrabickaAction, KrabickaRe
   @override
   String get id => 'krabicka';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -217,6 +232,7 @@ class KrabickaRules extends TableRules<KrabickaState, KrabickaAction, KrabickaRe
       over: false,
       winner: null,
       rng: Prng(seed).state,
+      spare: c.extraRolls,
     );
   }
 
@@ -268,6 +284,8 @@ class KrabickaRules extends TableRules<KrabickaState, KrabickaAction, KrabickaRe
       final total = _sum(faces);
       final rolled = s.copyWith(dice: faces, rng: r.state, plies: s.plies + 1);
       if (combos(s.openOf(seat), total).isNotEmpty) return rolled.copyWith(need: total);
+      // Fair play (spec "Průvodce"): with a spare roll left the turn goes on and the seat rolls again.
+      if (s.spare[seat.index] > 0) return rolled.copyWith(spare: [...s.spare]..[seat.index] -= 1);
       return _endTurn(rolled);
     }
     final left = [
@@ -295,7 +313,8 @@ class KrabickaRules extends TableRules<KrabickaState, KrabickaAction, KrabickaRe
       );
     }
     final open = [...s.open]..[seat.other.index] = s.config.full;
-    final next = s.copyWith(score: score, open: open, turn: seat.other, need: 0);
+    final spare = [...s.spare]..[seat.other.index] = s.config.extraRolls[seat.other.index];
+    final next = s.copyWith(score: score, open: open, turn: seat.other, need: 0, spare: spare);
     return seat == Seat.b ? next.copyWith(banked: score, round: s.round + 1) : next;
   }
 
@@ -338,7 +357,12 @@ class KrabickaRules extends TableRules<KrabickaState, KrabickaAction, KrabickaRe
       out.add(
         GameEvent(GameEventType.rolled, seat: seat, detail: high ? 'high' : (f.every((x) => x == 1) ? 'low' : '')),
       );
-      if (ended) out.add(GameEvent(GameEventType.blocked, seat: seat, pieces: prev.openOf(seat)));
+      if (ended) {
+        out.add(GameEvent(GameEventType.blocked, seat: seat, pieces: prev.openOf(seat)));
+      } else if (next.need == 0) {
+        // A spare roll (fair play): nothing fits, but the same seat rolls again.
+        out.add(GameEvent(GameEventType.blocked, seat: seat, pieces: prev.openOf(seat), detail: 'again'));
+      }
     } else {
       out.add(GameEvent(GameEventType.moved, seat: seat, pieces: a.tiles));
       final left = prev.openOf(seat).length - a.tiles.length;
@@ -389,5 +413,6 @@ class KrabickaRules extends TableRules<KrabickaState, KrabickaAction, KrabickaRe
     'over': s.over,
     'winner': s.over ? (s.winner?.id ?? 'draw') : '',
     'rng': s.rng,
+    'spare': s.spare,
   };
 }

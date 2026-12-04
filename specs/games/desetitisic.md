@@ -1,9 +1,10 @@
 # Desetitisíc
 
-**version: 2** · engine `dice` · tahy `turns` · vektory `vectors/desetitisic.json` (v2), `vectors/gtt/desetitisic.json` (v1 z GTT)
+**version: 3** · engine `dice` · tahy `turns` · vektory `vectors/desetitisic.json` (v3), `vectors/gtt/desetitisic.json` (v1 z GTT)
 
 Pravidla jsou převzatá z GTT beze změny (`specs/games/desetitisic.gtt.md`, `packages/tg_desetitisic/lib/src/rules.dart`).
 Verze 2 je kontrakt v2 (`specs/README.md`): sedadla, události, pohled, důvod nápovědy, AI pro obě sedadla.
+Verze 3 přidává v adaptéru (`table_rules.dart`) Fér hru: náhradní hody (`extraRolls`, viz „Průvodce“).
 
 ## Účel
 
@@ -13,7 +14,7 @@ hod bez bodující kostky smaže celý zisk tahu. Kdo první uloží 5000, vyhr�
 ## Config
 
 `content/tuning.yaml` → `games.desetitisic` (převzato z GTT); ve vektoru `{target, maxRounds, aiBankAt, aiErrorPct,
-starMargins}`.
+starMargins}` a od v3 volitelně `extraRolls: [a, b]` (default `[0, 0]`, čte jen adaptér; UI ho plní z Fér hry).
 
 - **Junior** (5.2): hraje se do `target_junior` (2000) s prahy hvězd `star_margins_junior` ([600, 200]). Pravidla v1
   cíl berou z configu, takže junior je jen jiný config, verze ani pravidla se nemění. Widget `DesetitisicGame(junior: true)`.
@@ -23,11 +24,12 @@ starMargins}`.
 ## Stav
 
 ```
-{ a, b, turn, phase, roll, dice, turnScore, round, lastBust, over, rng }
+{ a, b, turn, phase, roll, dice, turnScore, round, lastBust, over, rng, spare }
 ```
 
 Jako v1, jen se jmény sedadel: `a` = body `player`, `b` = body `ai`, `turn` `"a"`|`"b"`. Začíná `a`; kolo končí tahem
-`b`. Nic není skryté; `view` vrací stav bez `rng` pro obě sedadla.
+`b`. `spare: [a, b]` (v3) = náhradní hody, které sedadlu v jeho tahu zbývají; na začátku a při každém předání tahu
+dostane sedadlo na tahu zpět `extraRolls[sedadlo]`. Nic není skryté; `view` vrací stav bez `rng` pro obě sedadla.
 
 ## Akce
 
@@ -63,6 +65,8 @@ Nápověda (jen ve fázi `keep`): úroveň `ai.hint_level` (5) s čerstvým prou
 4. Uložení: `scored` – sedadlo, `pieces: [uložený zisk, nový součet]`, `detail: bank`; pak `won` / `draw` při konci,
    jinak `turnPassed`.
 5. `timeout` dává jen `won` / `draw`.
+6. Zachráněná ztráta (v3): `rolled` s hozenými hodnotami a `detail: low`, pak `blocked` – sedadlo,
+   `pieces: [turnScore]`, `detail: again`. Tah nepřechází.
 
 `explain`: `keep` → `score`, `bank` → `safe`, `roll` → `generic`.
 
@@ -86,5 +90,17 @@ Nápověda (jen ve fázi `keep`): úroveň `ai.hint_level` (5) s čerstvým prou
 
 ## Průvodce
 
-Zajíc (kostky). Tutoriál (M4): 1. hoď, 2. ťukni na jedničku a pětku, 3. ulož, 4. ztráta na ukázku.
-Důvody nápovědy: `score` (které kostky odložit), `safe` (uložit), `generic`. Handicap (M5): soupeři vyšší cíl.
+Zajíc (kostky). Důvody nápovědy: `score` (které kostky odložit), `safe` (uložit), `generic`.
+
+**Tutoriál** (`content/games/desetitisic/tutorial.yaml`, adaptér `DesetitisicTutorial` nad `DesetitisicTable`):
+1. Zajíc hodí šesti kostkami (pevný `rng` 24 dá 4 6 6 5 2 1), 2. hráč ťukne na jedničku a pětku a na tlačítko
+(`keep` právě `[1, 5]`), 3. hráč uloží 150 bodů (`bank`), 4. ukázka ztráty (dvě kostky, `rng` 1 dá 4 2). Tlačítka
+v tutoriálu dělají jen jeden krok pravidel (odložení bez hodu).
+
+**Komentáře** (`comments.yaml`): `rolled.special`, `scored.all`, `scored.bank`, `missed`, `blocked.again`.
+
+**Fér hra** (8.4, `dice`): zvýhodněné sedadlo má za tah `handicap.dice.extra_rolls[e]` náhradních hodů. Hod, který
+by propadl, se zahodí: `rng` postoupí jako po hodu, `roll = []`, `lastBust = true`, `turnScore` i fáze zůstanou,
+`spare` sedadla klesne o 1 a hraje dál totéž sedadlo (událost 6). Adaptér to rozhodne před voláním převzatých
+pravidel (`rescues`), ta se nemění. UI plní `extraRolls` podle pravidlových sedadel (`handicapEdge(phys(sedadlo))`),
+zástěra napíše „Nic nepropadlo, hoď znovu“ (`desetitisicAgain`) a odložené kostky zůstanou.

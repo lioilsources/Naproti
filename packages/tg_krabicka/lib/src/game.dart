@@ -5,6 +5,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart' show SpriteSheet;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -13,6 +14,7 @@ import 'package:table_kit/table_kit.dart';
 import 'board.dart';
 import 'painter.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'stage.dart';
 
@@ -105,6 +107,8 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
     'oneDie': _g.oneDie,
     'rounds': _g.rounds,
     'aiErrorPct': _g.aiErrorPct,
+    // Fair play (8.4): the helped seat may roll again when nothing fits, extra_rolls[edge] times per turn.
+    'extraRolls': [for (final r in Seat.values) _s.tuning.handicap.dice.extraRolls[handicapEdge(phys(r))]],
   };
 
   @override
@@ -112,13 +116,80 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
 
   void _start({required bool first}) {
     _cancelTimers();
-    _st = _rules.init(_config, roundSeed);
     resetShell(first: first);
+    _st = _rules.init(_config, roundSeed);
     _swungTo = null;
     _clearTurn();
     _flips.clear();
     _flash = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules (classic box), seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['krabicka']!, KrabickaTutorial(_rules, KrabickaConfig()), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _swungTo = Seat.a;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<KrabickaState, KrabickaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step || _busy) return;
+      final a = tut.playDemo();
+      _apply(a, to: tut.state);
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null || !mounted) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    _cancelTimers();
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _clearTurn();
+      _flips.clear();
+      _flash = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's move: in the tutorial only the expected one plays (8.1), otherwise any legal one.
+  void _move(KrabickaAction a) {
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a);
+    } else if (tut.tryMove(a)) {
+      _apply(a, to: tut.state);
+      final ms = (a.op == KrabickaOp.roll ? _s.tuning.dice.rollMs : _g.flipMs) + _g.passMs + 300;
+      Future.delayed(Duration(milliseconds: ms), _tutorialNext);
+    } else {
+      setState(_picked.clear);
+    }
   }
 
   void _clearTurn() {
@@ -130,7 +201,7 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
 
   /// Before the first roll the box can change: classic → d12 → junior (spec "Config").
   void _chooseVariant() {
-    if (_st.plies != 0 || _busy) return;
+    if (_st.plies != 0 || _busy || _tut != null) return;
     setState(() {
       _variant = (_variant + 1) % 3;
       _st = _rules.init(_config, roundSeed);
@@ -172,7 +243,7 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const KrabickaAction.timeout());
       return;
@@ -198,12 +269,13 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
 
   void _later(int ms, VoidCallback f) => _timers.add(Timer(Duration(milliseconds: ms), () => mounted ? f() : null));
 
-  void _apply(KrabickaAction a) {
+  /// Applies [a]; [to] is the state the tutorial already computed (8.1), shown the same way.
+  void _apply(KrabickaAction a, {KrabickaState? to}) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    _st = to ?? _rules.apply(prev, a);
     widget.onState?.call(_st);
     final events = _rules.events(prev, a, _st);
-    shellEvents(events);
+    if (to == null) shellEvents(events);
     setState(_clearTurn);
     if (a.op == KrabickaOp.timeout) {
       afterMove();
@@ -226,9 +298,15 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
     if (a.op == KrabickaOp.roll) {
       _s.sound.play('roll');
       setState(() => _roll = (seat: owner, faces: _st.dice, t0: _frame.value));
+      // Nothing fits, but a spare roll (fair play) keeps the turn: the same seat rolls again.
+      final again = !ended && _st.need == 0;
       _later(_s.tuning.dice.rollMs, () {
         setState(() => _roll = null);
-        ended ? pass(MessageKey.krabickaNoMove) : afterMove();
+        ended
+            ? pass(MessageKey.krabickaNoMove)
+            : again
+            ? pass(MessageKey.krabickaAgain)
+            : afterMove();
       });
       return;
     }
@@ -256,7 +334,7 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
     final seat = _st.turn;
     if (_st.need == 0) {
       final one = _oneDie && KrabickaRules.oneDieAllowed(_st);
-      _apply(KrabickaAction.roll(seat, one ? 1 : _st.config.dice.length));
+      _move(KrabickaAction.roll(seat, one ? 1 : _st.config.dice.length));
       return;
     }
     final t = board.tileAt(pr.toBoard(p.local), p.seat);
@@ -269,7 +347,7 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
     final combos = KrabickaRules.combos(_st.openOf(seat), _st.need).where((m) => m & want == want).toList();
     if (combos.isEmpty) return;
     if (combos.contains(want)) {
-      _apply(KrabickaAction.shut(seat, tilesOf(want)));
+      _move(KrabickaAction.shut(seat, tilesOf(want)));
       return;
     }
     setState(() => _picked.add(t));
@@ -321,7 +399,9 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, board, _projection(side)),
             ),
           );

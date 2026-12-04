@@ -3,19 +3,31 @@ import 'package:table_api/table_api.dart';
 
 import 'rules.dart';
 
-/// specs/games/hokej.md, version 3: two equal seats. Both mallets follow seat actions; GTT's automaton is
-/// `aiAction`, not part of the tick. The tick physics is GTT v2 (rules.dart) otherwise. Pure Dart: no Flutter.
+/// specs/games/hokej.md, version 4: two equal seats. Both mallets follow seat actions; GTT's automaton is
+/// `aiAction`, not part of the tick. The tick physics is GTT v2 (rules.dart) otherwise; version 4 gives each seat
+/// its own mallet radius (fair play). Pure Dart: no Flutter.
 
 class HokejV2Config {
-  const HokejV2Config(this.base, {required this.speedA, required this.speedB});
+  HokejV2Config(this.base, {required this.speedA, required this.speedB, int? malletA, int? malletB})
+    : malletA = malletA ?? base.malletR,
+      malletB = malletB ?? base.malletR;
 
-  factory HokejV2Config.fromJson(Map<String, Object?> j) =>
-      HokejV2Config(HokejConfig.fromJson({'level': 1, ...j}), speedA: j['speedA'] as int, speedB: j['speedB'] as int);
+  factory HokejV2Config.fromJson(Map<String, Object?> j) => HokejV2Config(
+    HokejConfig.fromJson({'level': 1, ...j}),
+    speedA: j['speedA'] as int,
+    speedB: j['speedB'] as int,
+    malletA: j['malletA'] as int?,
+    malletB: j['malletB'] as int?,
+  );
 
   final HokejConfig base;
   final int speedA, speedB;
 
+  /// Mallet radius of each seat: `malletR` unless the config shrinks one (fair play, spec "Config").
+  final int malletA, malletB;
+
   int speedOf(Seat s) => s == Seat.a ? speedA : speedB;
+  int malletOf(Seat s) => s == Seat.a ? malletA : malletB;
 }
 
 class HokejV2State {
@@ -138,7 +150,7 @@ class HokejTable extends TableRules<HokejV2State, HokejV2Action, HokejV2Result> 
   @override
   String get id => 'hokej';
   @override
-  int get specVersion => 3;
+  int get specVersion => 4;
   @override
   TurnModel get turnModel => TurnModel.realtime;
 
@@ -225,8 +237,8 @@ class HokejTable extends TableRules<HokejV2State, HokejV2Action, HokejV2Result> 
       if (((p.y - r < 0 && p.vy < 0) || (p.y + r > c.h && p.vy > 0)) && (p.x - mid).abs() > c.goalHalf) {
         p.vy = 0 - trunc(p.vy * e, 1000);
       }
-      _mallet(c, p, ma, va);
-      _mallet(c, p, mb, vb);
+      _mallet(c, p, ma, va, s0.config.malletA);
+      _mallet(c, p, mb, vb, s0.config.malletB);
       final sp = isqrt(p.vx * p.vx + p.vy * p.vy);
       if (sp > c.maxPuck) {
         p.vx = trunc(p.vx * c.maxPuck, sp);
@@ -247,9 +259,10 @@ class HokejTable extends TableRules<HokejV2State, HokejV2Action, HokejV2Result> 
     );
   }
 
-  /// GTT v2 step 7 for one mallet: bounce off it (relative velocity), then push the puck out to touching.
-  void _mallet(HokejConfig c, Body p, _M m, ({int dx, int dy}) mv) {
-    final rr = c.puckR + c.malletR;
+  /// GTT v2 step 7 for one mallet of radius [malletR]: bounce off it (relative velocity), then push the puck out
+  /// to touching.
+  void _mallet(HokejConfig c, Body p, _M m, ({int dx, int dy}) mv, int malletR) {
+    final rr = c.puckR + malletR;
     final dx = p.x - m.x, dy = p.y - m.y;
     final d2 = dx * dx + dy * dy;
     if (d2 <= 0 || d2 >= rr * rr) return;

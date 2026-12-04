@@ -5,6 +5,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -12,6 +13,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'court.dart';
 
@@ -74,6 +76,9 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
 
   /// The roll in flight: the values it lands on; [bust] keeps them on the table for `bust_ms`.
   ({List<int> values, double t0, bool bust, Seat seat})? _roll;
+
+  /// The bust in flight was rescued by a spare roll (fair play): nothing is lost.
+  bool _again = false;
   late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
 
   @override
@@ -81,8 +86,10 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
     super.initState();
     initShell();
     // The aprons read _busy: rebuild them once the court has turned, or the roll button stays dimmed.
-    _court = AnimationController(vsync: this, duration: Duration(milliseconds: _t.rotateCourtMs))
-      ..addStatusListener((s) => s.isAnimating || !mounted ? null : setState(() {}));
+    _court = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: _t.rotateCourtMs),
+    )..addStatusListener((s) => s.isAnimating || !mounted ? null : setState(() {}));
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
     widget.skin?.die('d6').then((s) => mounted ? setState(() => _d6 = s) : null);
@@ -92,16 +99,86 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.start(desetitisicConfig(_g, junior: widget.junior), roundSeed);
     resetShell(first: first);
+    // Fair play (8.4): the helped seat may roll a bust again, extra_rolls[edge] times per turn (rules seat order).
+    final extra = _s.tuning.handicap.dice.extraRolls;
+    _st = _rules.start(
+      desetitisicConfig(_g, junior: widget.junior),
+      roundSeed,
+      extraRolls: [for (final r in Seat.values) extra[handicapEdge(phys(r))]],
+    );
     _rollTimer?.cancel();
     _hint = null;
     _roll = null;
     _sel = {};
     _out = {};
     _kept.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['desetitisic']!, DesetitisicTutorial(_rules), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     _court.value = _courtFor(phys(Seat.a));
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<DesetitisicV2State, DesetitisicV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    final step = tut.index;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || tut.index != step || _busy) return;
+      final a = tut.playDemo();
+      _apply(a, to: tut.state);
+    });
+  }
+
+  /// The player's try in the tutorial: the expected move plays, anything else changes nothing (8.1).
+  void _tutorialTry(DesetitisicV2Action a) {
+    final tut = _tut!;
+    if (!tut.tryMove(a)) {
+      setState(() => _sel = {});
+      return;
+    }
+    _apply(a, to: tut.state);
+    final ms = _s.tuning.dice.rollMs + (a.isRoll ? _g.bustMs : 0) + 600;
+    Future.delayed(Duration(milliseconds: ms), _tutorialNext);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null || !mounted) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _sel = {};
+      _out = {};
+      _kept.clear();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _rollTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -132,7 +209,7 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
 
   @override
   void afterMove() {
-    if (!mounted || _roll != null || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || _roll != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const DesetitisicV2Action.timeout());
       return;
@@ -144,10 +221,12 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
   }
 
   /// Applies [a]; [then] continues the game (false when a keep is followed at once by the human's roll or bank).
-  void _apply(DesetitisicV2Action a, {bool then = true}) {
+  /// [to] is the state the tutorial already computed (8.1); the table shows it the same way.
+  void _apply(DesetitisicV2Action a, {bool then = true, DesetitisicV2State? to}) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    _st = to ?? _rules.apply(prev, a);
     widget.onState?.call(_st);
+    if (to == null) shellEvents(_rules.events(prev, a, _st));
     _hint = null;
     _sel = {};
     if (a.isKeep) {
@@ -156,6 +235,8 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
       _s.sound.play('place');
     } else if (a.isRoll) {
       final bust = _st.lastBust;
+      // A rescued bust (fair play) keeps the turn: the kept row stays and the seat rolls again.
+      _again = bust && rescued(prev, _st);
       if (prev.dice == 6) _kept.clear();
       _out = {};
       final seat = phys(a.by!);
@@ -166,7 +247,8 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
         if (!mounted) return;
         setState(() {
           _roll = null;
-          if (bust) _kept.clear();
+          if (bust && !_again) _kept.clear();
+          _again = false;
         });
         afterMove();
       });
@@ -185,6 +267,18 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
   void _commit(Seat p, {required bool bank}) {
     if (_physToMove != p || _busy || !playing || isGuide(p)) return;
     final seat = _st.turn;
+    if (_tut != null) {
+      // Tutorial: one rules step per try (a pick is only kept, the guide then moves on).
+      if (!_tut!.waitsForPlayer) return;
+      if (_st.phase == 'keep') {
+        if (_selValue != null) _tutorialTry(DesetitisicV2Action.keep(seat, _sel.toList()..sort()));
+      } else if (bank) {
+        if (_st.phase == 'decide') _tutorialTry(DesetitisicV2Action.bank(seat));
+      } else {
+        _tutorialTry(DesetitisicV2Action.roll(seat));
+      }
+      return;
+    }
     switch (_st.phase) {
       case 'roll':
         if (!bank) _apply(DesetitisicV2Action.roll(seat));
@@ -258,7 +352,9 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, _courtOf(size)),
             ),
           );
@@ -280,13 +376,27 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final bust = _roll != null && _roll!.bust && _roll!.seat == p;
     final notice = _hint != null && _hint!.seat == p
         ? _hint!.text
         : bust
-        ? tr(_loc, MessageKey.desetitisicBust)
+        ? tr(_loc, _again ? MessageKey.desetitisicAgain : MessageKey.desetitisicBust)
         : toMove
         ? tr(_loc, _st.phase == 'keep' && _roll == null ? MessageKey.desetitisicPick : MessageKey.yourTurn)
         : null;

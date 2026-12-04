@@ -1,7 +1,7 @@
 {
  "module": "trefa",
- "specVersion": 1,
- "$comment": "specs/games/trefa.md v1. Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module trefa`.",
+ "specVersion": 2,
+ "$comment": "specs/games/trefa.md v2 (fair-play extraRolls). Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module trefa`.",
  "cases": [
   {
    "name": "ai-l2-vs-l5-exact-tie-win",
@@ -3547,6 +3547,110 @@
        "seat": "b"
       }
      ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "fair-play-extra-throws-a",
+   "config": {
+    "goal": 5,
+    "maxDice": 3,
+    "targetMin": 2,
+    "targetMax": 30,
+    "pool": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     20
+    ],
+    "maxRounds": 20,
+    "aiErrorPct": [
+     100,
+     45,
+     20,
+     8,
+     0
+    ],
+    "aiAwareLevel": 3,
+    "extraRolls": [
+     2,
+     0
+    ]
+   },
+   "seed": 21,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
     }
    ],
    "result": null
