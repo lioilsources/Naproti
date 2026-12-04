@@ -53,6 +53,8 @@ dependencies:
     path: ../packages/tg_halma
   tg_clovece:
     path: ../packages/tg_clovece
+  tg_zebriky:
+    path: ../packages/tg_zebriky
 
 dev_dependencies:
   flutter_test:

@@ -16,6 +16,7 @@ import 'package:tg_pexeso/tg_pexeso.dart';
 import 'package:tg_piskvorky/tg_piskvorky.dart';
 import 'package:tg_reversi/tg_reversi.dart';
 import 'package:tg_sirky/tg_sirky.dart';
+import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 
 import 'audio.dart';
 import 'bench.dart';
@@ -36,6 +37,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.mankala: (setup, onExit, skin) => MankalaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.halma: (setup, onExit, skin) => HalmaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.clovece: (setup, onExit, skin) => CloveceGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.zebriky: (setup, onExit, skin) => ZebrikyGame(setup: setup, onExit: onExit, skin: skin),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.

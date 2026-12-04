@@ -24,6 +24,7 @@ void main() {
       GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky,
       GameId.halma,
       GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.clovece,
+      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.zebriky,
     });
   });
 

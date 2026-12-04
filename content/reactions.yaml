@@ -38,3 +38,6 @@ draw:
   team_of_actor:  {clip: wave}
   team_of_victim: {clip: wave}
   priority: 9
+missed:             # Hadi a žebříky: a snake slid the figure down
+  actor:          {clip: sad, bubble: sweat}
+  priority: 6
