@@ -77,4 +77,12 @@ Avatar v zástěře: zástupný kruh týmu.
 
 Sova (deskovky a logika, 5.1). Důvody nápovědy: `threat` (zbude soupeři jediná sirka), `safe` (soupeři zbude prohraná
 hromádka `4n + 1`), `generic` (prohraná pozice, bere 1). Nápověda rovnou vybere doporučené sirky; potvrdit musí hráč.
-Tutoriál zatím není (M5). Handicap (M5): slabší sedadlo bere až o 1 sirku víc.
+
+- **Tutoriál** (`content/games/sirky/tutorial.yaml`, adaptér `SirkyTutorial` nad `SirkyTable`, převzatá pravidla
+  beze změny): setup `{left, turn, a, b}` (`a`/`b` vyhraná kola), demo a expect `{by, take}`. Kroky: braní 1–3 sirek
+  (ukázka), tvůj tah (zkus), nech soupeři poslední sirku (zkus), trik s pěti sirkami (zkus).
+- **Komentáře** (`comments.yaml`): `threatened`, `missed.last`, `nearWin`, `won`, `draw`; hra volá
+  `shellEvents(rules.events(…))` po každém tahu.
+- **Fér hra** (table.md 4.9, druh `board` podle katalogu): sirky jsou společná hromádka, soupeři nejde žádnou
+  „ubrat" a jiný počet do tahu by měnil převzatá pravidla GTT. Proto nic navíc; platí obecné nápovědy bez omezení
+  z `TableShell`. Dřívější záměr „slabší bere až o 1 sirku víc" se nedělá. Pravidla beze změny (verze 2).

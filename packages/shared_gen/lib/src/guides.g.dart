@@ -95,11 +95,25 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
   },
+  GameId.sirky: {
+    'draw': [MessageKey.sirkyCommentDraw1],
+    'missed.last': [MessageKey.sirkyCommentMissedLast1, MessageKey.sirkyCommentMissedLast2],
+    'nearWin': [MessageKey.sirkyCommentNearWin1],
+    'threatened': [MessageKey.sirkyCommentThreatened1, MessageKey.sirkyCommentThreatened2],
+    'won': [MessageKey.sirkyCommentWon1, MessageKey.sirkyCommentWon2],
+  },
   GameId.tecky: {
     'draw': [MessageKey.teckyCommentDraw1, MessageKey.teckyCommentDraw2],
     'nearWin': [MessageKey.teckyCommentNearWin1],
     'scored': [MessageKey.teckyCommentScored1, MessageKey.teckyCommentScored2, MessageKey.teckyCommentScored3],
     'won': [MessageKey.teckyCommentWon1, MessageKey.teckyCommentWon2],
+  },
+  GameId.vrhcaby: {
+    'captured': [MessageKey.vrhcabyCommentCaptured1, MessageKey.vrhcabyCommentCaptured2],
+    'nearWin': [MessageKey.vrhcabyCommentNearWin1],
+    'rolled.special': [MessageKey.vrhcabyCommentRolledSpecial1, MessageKey.vrhcabyCommentRolledSpecial2],
+    'scored': [MessageKey.vrhcabyCommentScored1, MessageKey.vrhcabyCommentScored2],
+    'won': [MessageKey.vrhcabyCommentWon1],
   },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],
@@ -107,5 +121,11 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'nearWin.b': [MessageKey.zajicCommentNearWinB1],
     'won.a': [MessageKey.zajicCommentWonA1, MessageKey.zajicCommentWonA2],
     'won.b': [MessageKey.zajicCommentWonB1, MessageKey.zajicCommentWonB2],
+  },
+  GameId.zebriky: {
+    'missed.snake': [MessageKey.zebrikyCommentMissedSnake1, MessageKey.zebrikyCommentMissedSnake2, MessageKey.zebrikyCommentMissedSnake3],
+    'nearWin': [MessageKey.zebrikyCommentNearWin1],
+    'promoted.ladder': [MessageKey.zebrikyCommentPromotedLadder1, MessageKey.zebrikyCommentPromotedLadder2, MessageKey.zebrikyCommentPromotedLadder3],
+    'won': [MessageKey.zebrikyCommentWon1],
   },
 };

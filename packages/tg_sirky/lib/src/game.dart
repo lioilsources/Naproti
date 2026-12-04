@@ -3,12 +3,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'pile.dart';
 
@@ -72,8 +74,59 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
     _anim = null;
     _roundPause = false;
     _hint = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['sirky']!, SirkyTutorial(_rules), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     _layOut();
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<SirkyV2State, SirkyV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    _moveTimer?.cancel();
+    _moveTimer = Timer(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, _slots.sublist(_slots.length - a.take), then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _roundPause = false;
+      _layOut();
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   void _layOut() {
@@ -97,7 +150,7 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _sirky.timeCapS) {
       _apply(const SirkyV2Action.timeout(), const []);
       return;
@@ -112,14 +165,25 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
   /// Applies [a]; [taken] are the slots that leave the table.
   void _apply(SirkyV2Action a, List<int> taken) {
     final prev = _st;
-    final mover = a.by == null ? null : phys(a.by!);
-    _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
-    _hintTimer?.cancel();
-    if (mover == null) {
+    final next = _rules.apply(prev, a);
+    if (a.by == null) {
+      _st = next;
+      widget.onState?.call(_st);
+      _hintTimer?.cancel();
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    _show(prev, a, next, taken, then: afterMove);
+  }
+
+  /// Shows [a] from [prev] to [next]: the [taken] matches slide to the taker, a finished round pauses, then [then]
+  /// (the game flow, or the tutorial).
+  void _show(SirkyV2State prev, SirkyV2Action a, SirkyV2State next, List<int> taken, {required VoidCallback then}) {
+    final mover = phys(a.by!);
+    _st = next;
+    widget.onState?.call(_st);
+    _hintTimer?.cancel();
     _s.sound.play('place');
     setState(() {
       _hint = null;
@@ -138,7 +202,7 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
         _roundPause = ended && !_st.over;
       });
       if (!_roundPause) {
-        afterMove();
+        then();
         return;
       }
       _s.sound.play('flip');
@@ -148,7 +212,7 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
           _roundPause = false;
           _layOut();
         });
-        afterMove();
+        then();
       });
     });
   }
@@ -166,7 +230,25 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
   void _confirm(Seat p) {
     if (_physToMove != p || _busy || !playing || _selected.isEmpty) return;
     final taken = _selected.toList()..sort();
-    _apply(SirkyV2Action(_st.turn, taken.length), taken);
+    final a = SirkyV2Action(_st.turn, taken.length);
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a, taken);
+      return;
+    }
+    final before = _st;
+    if (tut.tryMove(a)) {
+      _show(
+        before,
+        a,
+        tut.state,
+        taken,
+        then: () => _moveTimer = Timer(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null),
+      );
+    } else {
+      // A wrong try changes nothing (8.1): the picked matches drop back.
+      setState(_selected.clear);
+    }
   }
 
   void _askHint(Seat p) {
@@ -224,7 +306,9 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && !_busy ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _busy || seesaw.swinging),
               onTable: (p) => _onTable(p, _pileOf(size)),
             ),
           );
@@ -248,6 +332,20 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     final max = _rules.maxTake(_st);

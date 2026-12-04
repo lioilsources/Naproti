@@ -45,16 +45,34 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
   ]),
+  'sirky': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.sirkyT1, setup: {'left': 10, 'turn': 'a'}, demo: {'by': 'a', 'take': 2}),
+    TutorialStep(say: MessageKey.sirkyT2, setup: {'left': 9, 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sirkyT3, setup: {'left': 3, 'turn': 'a'}, expect: {'by': 'a', 'take': 2}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sirkyT4, setup: {'left': 6, 'turn': 'a'}, expect: {'by': 'a', 'take': 1}, highlight: 'legal'),
+  ]),
   'tecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.teckyT1, setup: {'size': 3, 'turn': 'a'}, demo: {'by': 'a', 'edge': 0}),
     TutorialStep(say: MessageKey.teckyT2, setup: {'a': [0], 'b': [22], 'size': 3, 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.teckyT3, setup: {'a': [0, 12], 'b': [3], 'size': 3, 'turn': 'a'}, expect: {'by': 'a', 'edge': 13}, highlight: 'legal'),
     TutorialStep(say: MessageKey.teckyT4, setup: {'a': [0, 12], 'b': [5, 23], 'size': 3, 'turn': 'a'}, expect: {'by': 'a', 'safe': true}, highlight: 'legal'),
   ]),
+  'vrhcaby': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.vrhcabyT1, setup: {'dice': [3, 1], 'turn': 'a'}, demo: {'by': 'a', 'die': 3, 'from': 12, 'to': 9}),
+    TutorialStep(say: MessageKey.vrhcabyT2, setup: {'dice': [6, 5], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.vrhcabyT3, setup: {'a': [10, 5, 5], 'b': [7, 18, 18], 'dice': [3, 2], 'turn': 'a'}, expect: {'by': 'a', 'to': 7}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.vrhcabyT4, setup: {'a': [4, 2, 1], 'b': [20, 21], 'dice': [5, 2], 'off': [12, 13], 'turn': 'a'}, expect: {'by': 'a', 'to': 25}, highlight: 'legal'),
+  ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),
     TutorialStep(say: MessageKey.zajicT2, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, expect: {'by': 'a', 'piece': 'hound'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.zajicT3, setup: {'hare': 2, 'hounds': [4, 6, 8], 'turn': 'b'}, demo: {'by': 'b', 'from': 2, 'to': 1}),
     TutorialStep(say: MessageKey.zajicT4, setup: {'hare': 0, 'hounds': [1, 3, 5], 'turn': 'a'}, expect: {'by': 'a', 'from': 5, 'to': 2}, highlight: 'legal'),
+  ]),
+  'zebriky': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.zebrikyT1, setup: {'face': 3, 'layout': 0, 'pos': [0, 0], 'turn': 'a'}, demo: {'by': 'a'}),
+    TutorialStep(say: MessageKey.zebrikyT2, setup: {'face': 3, 'layout': 0, 'pos': [1, 3], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.zebrikyT3, setup: {'face': 2, 'layout': 0, 'pos': [14, 16], 'turn': 'b'}, demo: {'by': 'b'}),
+    TutorialStep(say: MessageKey.zebrikyT4, setup: {'face': 2, 'layout': 0, 'pos': [48, 30], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
   ]),
 };
