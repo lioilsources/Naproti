@@ -267,6 +267,10 @@ games:
     ai_error_pct: [40, 25, 12, 5, 0]
     time_cap_s: 360
     ai_think_s: 0.7
+    aspect: 0.72 # table width / height
+    hand_share: 0.26 # each hand strip at the table edge, share of the table height (4.4)
+    pile_share: 0.62 # card height on the piles, share of the middle band
+    hint_ms: 3000 # how long a hint stays marked
   prase:
     target: 100
     max_rounds: 15
@@ -358,6 +362,36 @@ games:
     stall_ms: 1500 # nobody can play this long before the table flips the side cards
     bounce_ms: 350 # a refused card shakes this long
     time_cap_s: 300
+  kvarteto:
+    quartets: 8 # quartets of 4 cards in the deck (specs/games/kvarteto.md)
+    quartets_junior: 6 # junior variant: 24 cards
+    hand: 7 # cards dealt to each seat, the rest is the stock
+    hand_junior: 5
+    ai_error_pct: [50, 30, 15, 5, 0] # random ask per AI level 1..5
+    ai_memory: [0, 0, 6, 10, 12] # last public asks the AI remembers, per level 1..5 (older ones mislead)
+    star3_margin: 2 # win by this many quartets = 3 stars
+    time_cap_s: 480 # then more quartets wins
+    ask_ms: 1000 # the asked card stays in the middle this long (UI only)
+    hand_share: 0.15 # each hand strip at the table edge, share of the table height (UI only)
+  machacek:
+    lives: 5 # lives per seat (specs/games/machacek.md)
+    machacek_loss: 2 # doubting a true 21 costs this many lives
+    star_lives: 3 # seat A wins with at least this many lives left = 3 stars
+    ai_error_pct: [40, 25, 12, 5, 0] # random claim or answer per AI level 1..5
+    ai_bluff_pct: [0, 10, 15, 20, 25] # could tell the truth, lies one step higher anyway
+    ai_doubt_permille: [300, 380, 440, 500, 540] # doubt when a roll beats the claim less often (per mille of 36)
+    time_cap_s: 480 # then more lives win
+    reveal_ms: 2200 # the lifted cup stays shown this long (UI only)
+  domino:
+    hand: 7 # tiles dealt to each player (specs/games/domino.md)
+    target_rounds: 3 # rounds won to win the game
+    target_rounds_junior: 2 # junior variant with open tiles
+    ai_error_pct: [40, 20, 10, 5, 0]
+    time_cap_s: 600
+    move_ms: 320 # a played tile pops onto the line
+    auto_ms: 900 # a player with no fitting tile draws or passes by itself after this long
+    round_pause_ms: 1800 # the finished round stays on the table this long
+    line_cols: 12 # the line snakes in this many half-tile cells across the table
 ''';
 
 /// Tuning parsed from [tuningYaml].
