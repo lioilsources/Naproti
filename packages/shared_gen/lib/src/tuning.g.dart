@@ -559,7 +559,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        kvarteto = TuningGamesKvarteto._(r.sub('kvarteto'));
 
   final TuningGamesDama dama;
 
@@ -603,6 +604,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesKvarteto kvarteto;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -625,6 +628,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'kvarteto': kvarteto.toJson(),
       };
 }
 
@@ -1507,5 +1511,61 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesKvarteto {
+  TuningGamesKvarteto._(_R r)
+      : quartets = r.i('quartets'),
+        quartetsJunior = r.i('quartets_junior'),
+        hand = r.i('hand'),
+        handJunior = r.i('hand_junior'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiMemory = r.il('ai_memory'),
+        star3Margin = r.i('star3_margin'),
+        timeCapS = r.i('time_cap_s'),
+        askMs = r.i('ask_ms'),
+        handShare = r.d('hand_share');
+
+  /// quartets of 4 cards in the deck (specs/games/kvarteto.md)
+  int quartets;
+
+  /// junior variant: 24 cards
+  int quartetsJunior;
+
+  /// cards dealt to each seat, the rest is the stock
+  int hand;
+
+  int handJunior;
+
+  /// random ask per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// last public asks the AI remembers, per level 1..5 (older ones mislead)
+  List<int> aiMemory;
+
+  /// win by this many quartets = 3 stars
+  int star3Margin;
+
+  /// then more quartets wins
+  int timeCapS;
+
+  /// the asked card stays in the middle this long (UI only)
+  int askMs;
+
+  /// each hand strip at the table edge, share of the table height (UI only)
+  double handShare;
+
+  Map<String, Object> toJson() => {
+        'quartets': quartets,
+        'quartets_junior': quartetsJunior,
+        'hand': hand,
+        'hand_junior': handJunior,
+        'ai_error_pct': aiErrorPct,
+        'ai_memory': aiMemory,
+        'star3_margin': star3Margin,
+        'time_cap_s': timeCapS,
+        'ask_ms': askMs,
+        'hand_share': handShare,
       };
 }

@@ -161,6 +161,9 @@ enum MessageKey {
   zajicT2('zajic_t2'),
   zajicT3('zajic_t3'),
   zajicT4('zajic_t4'),
+  kvartetoAsk('kvartetoAsk'),
+  kvartetoGot('kvartetoGot'),
+  kvartetoMiss('kvartetoMiss'),
   ;
 
   const MessageKey(this.key);
@@ -327,6 +330,9 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Teď ty. Posuň psa.',
     'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
     'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
+    'kvartetoAsk': 'Ťukni na kartu, o kterou si řekneš.',
+    'kvartetoGot': 'Má ji! Ptáš se znovu.',
+    'kvartetoMiss': 'Nemá. Lízneš si.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -485,6 +491,9 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Your turn. Move a hound.',
     'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
     'zajic_t4': 'The hare has one way out. Close it!',
+    'kvartetoAsk': 'Tap the card you ask for.',
+    'kvartetoGot': 'Got it! Ask again.',
+    'kvartetoMiss': 'Not here. Draw a card.',
   },
 };
 

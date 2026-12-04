@@ -88,6 +88,16 @@ abstract final class Tokens {
   static const int colorVrhcabyPointLight = 0xFFE8D2A6;
   static const int colorVrhcabyPointDark = 0xFFA0522D;
   static const int colorVrhcabyGutter = 0xFF1F3D2E;
+  static const int colorKvartetoQ1 = 0xFFE0533D;
+  static const int colorKvartetoQ2 = 0xFFF2A541;
+  static const int colorKvartetoQ3 = 0xFFE8C547;
+  static const int colorKvartetoQ4 = 0xFF7CC47C;
+  static const int colorKvartetoQ5 = 0xFF3D8B4A;
+  static const int colorKvartetoQ6 = 0xFF5AA9E6;
+  static const int colorKvartetoQ7 = 0xFF3E5BA9;
+  static const int colorKvartetoQ8 = 0xFFC77DD9;
+  static const int colorKvartetoInk = 0xFF2B2420;
+  static const int colorKvartetoPaper = 0xFFFFF8EC;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

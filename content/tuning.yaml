@@ -252,3 +252,14 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+  kvarteto:
+    quartets: 8 # quartets of 4 cards in the deck (specs/games/kvarteto.md)
+    quartets_junior: 6 # junior variant: 24 cards
+    hand: 7 # cards dealt to each seat, the rest is the stock
+    hand_junior: 5
+    ai_error_pct: [50, 30, 15, 5, 0] # random ask per AI level 1..5
+    ai_memory: [0, 0, 6, 10, 12] # last public asks the AI remembers, per level 1..5 (older ones mislead)
+    star3_margin: 2 # win by this many quartets = 3 stars
+    time_cap_s: 480 # then more quartets wins
+    ask_ms: 1000 # the asked card stays in the middle this long (UI only)
+    hand_share: 0.15 # each hand strip at the table edge, share of the table height (UI only)
