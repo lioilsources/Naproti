@@ -32,8 +32,8 @@ Future<PostrehState Function()> start(WidgetTester tester, SeatMode mode) async 
       ),
     ),
   );
-  // Past the starting-seat draw.
-  for (var i = 0; i < 22; i++) {
+  // Past the starting-seat draw (arrow_ms, then 500 ms).
+  for (var i = 0; i < 26; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
   return () => state;
