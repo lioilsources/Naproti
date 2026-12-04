@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        soupana = TuningGamesSoupana._(r.sub('soupana'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesSoupana soupana;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'soupana': soupana.toJson(),
       };
 }
 
@@ -3183,5 +3187,141 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesSoupana {
+  TuningGamesSoupana._(_R r)
+      : rounds = r.i('rounds'),
+        stones = r.i('stones'),
+        extraEnds = r.i('extra_ends'),
+        fieldW = r.i('field_w'),
+        fieldH = r.i('field_h'),
+        zoneY = r.i('zone_y'),
+        startY = r.i('start_y'),
+        stoneR = r.i('stone_r'),
+        houseR = r.i('house_r'),
+        rings = r.il('rings'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        eStone = r.i('e_stone'),
+        maxSteps = r.i('max_steps'),
+        angleMax = r.i('angle_max'),
+        starMargin = r.i('star_margin'),
+        aiCandidates = r.il('ai_candidates'),
+        aiScatterAngle = r.il('ai_scatter_angle'),
+        aiScatterPower = r.il('ai_scatter_power'),
+        aiHitPower = r.i('ai_hit_power'),
+        sampleAngles = r.il('sample_angles'),
+        samplePowers = r.il('sample_powers'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        dragFullShare = r.d('drag_full_share'),
+        dragMinDp = r.d('drag_min_dp'),
+        endShowMs = r.i('end_show_ms');
+
+  /// ends
+  int rounds;
+
+  /// per seat and end
+  int stones;
+
+  /// tied after the ends: this many extra ends, then a draw
+  int extraEnds;
+
+  /// u = 0.01 mm, field symmetric about the target at (0, 0)
+  int fieldW;
+
+  int fieldH;
+
+  /// u, stones resting farther from the centre line leave the field
+  int zoneY;
+
+  /// u, a seat's stone starts at (0, ∓start_y)
+  int startY;
+
+  int stoneR;
+
+  /// u, the target; a stone touching it counts
+  int houseR;
+
+  /// u, rings drawn in the target (UI only)
+  List<int> rings;
+
+  /// u per step at power 100
+  int maxSpeed;
+
+  /// u per step², friction
+  int dec;
+
+  /// per mille
+  int eStone;
+
+  int maxSteps;
+
+  /// slope dx/dy in per mille, either side
+  int angleMax;
+
+  /// seat A's points ahead for 3 stars
+  int starMargin;
+
+  /// random throws simulated on top of the aimed ones, per level
+  List<int> aiCandidates;
+
+  /// per mille of slope
+  List<int> aiScatterAngle;
+
+  List<int> aiScatterPower;
+
+  /// power over a draw to a stone, to knock it out
+  int aiHitPower;
+
+  /// legalActions sample ...
+  List<int> sampleAngles;
+
+  /// ... with these powers
+  List<int> samplePowers;
+
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  /// a drag of this share of the table height = power 100 (UI only)
+  double dragFullShare;
+
+  /// shorter drags do not throw
+  double dragMinDp;
+
+  /// the scored end stays on the field this long (UI only)
+  int endShowMs;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'stones': stones,
+        'extra_ends': extraEnds,
+        'field_w': fieldW,
+        'field_h': fieldH,
+        'zone_y': zoneY,
+        'start_y': startY,
+        'stone_r': stoneR,
+        'house_r': houseR,
+        'rings': rings,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'e_stone': eStone,
+        'max_steps': maxSteps,
+        'angle_max': angleMax,
+        'star_margin': starMargin,
+        'ai_candidates': aiCandidates,
+        'ai_scatter_angle': aiScatterAngle,
+        'ai_scatter_power': aiScatterPower,
+        'ai_hit_power': aiHitPower,
+        'sample_angles': sampleAngles,
+        'sample_powers': samplePowers,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'drag_full_share': dragFullShare,
+        'drag_min_dp': dragMinDp,
+        'end_show_ms': endShowMs,
       };
 }

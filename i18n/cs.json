@@ -252,5 +252,11 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "soupanaAim": "Táhni prstem od své hrany ke středu a pusť. Delší tah = silnější šoupnutí.",
+  "soupanaStones": "Kameny: {n}",
+  "soupanaEnd": "Kolo {n} z {of}",
+  "soupanaExtra": "Rozhodující kolo!",
+  "soupanaPoint": "Body za kolo: {n}",
+  "soupanaBlank": "Kolo bez bodu."
 }

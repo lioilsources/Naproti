@@ -593,6 +593,34 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  soupana:
+    rounds: 3 # ends
+    stones: 4 # per seat and end
+    extra_ends: 1 # tied after the ends: this many extra ends, then a draw
+    field_w: 36000 # u = 0.01 mm, field symmetric about the target at (0, 0)
+    field_h: 64000
+    zone_y: 20000 # u, stones resting farther from the centre line leave the field
+    start_y: 27000 # u, a seat's stone starts at (0, ∓start_y)
+    stone_r: 1500
+    house_r: 9000 # u, the target; a stone touching it counts
+    rings: [9000, 6000, 3000] # u, rings drawn in the target (UI only)
+    max_speed: 700 # u per step at power 100
+    dec: 3 # u per step², friction
+    e_stone: 900 # per mille
+    max_steps: 4000
+    angle_max: 400 # slope dx/dy in per mille, either side
+    star_margin: 3 # seat A's points ahead for 3 stars
+    ai_candidates: [4, 8, 14, 20, 28] # random throws simulated on top of the aimed ones, per level
+    ai_scatter_angle: [120, 70, 35, 15, 4] # per mille of slope
+    ai_scatter_power: [14, 9, 5, 3, 1]
+    ai_hit_power: 18 # power over a draw to a stone, to knock it out
+    sample_angles: [-200, 0, 200] # legalActions sample ...
+    sample_powers: [45, 57, 70] # ... with these powers
+    steps_per_frame: 4
+    time_cap_s: 600
+    drag_full_share: 0.45 # a drag of this share of the table height = power 100 (UI only)
+    drag_min_dp: 12.0 # shorter drags do not throw
+    end_show_ms: 1600 # the scored end stays on the field this long (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

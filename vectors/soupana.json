@@ -1,0 +1,691 @@
+{
+ "module": "soupana",
+ "specVersion": 1,
+ "$comment": "specs/games/soupana.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module soupana`.",
+ "cases": [
+  {
+   "name": "draw-hit-and-timeout",
+   "config": {
+    "rounds": 3,
+    "stones": 4,
+    "extraEnds": 1,
+    "fieldW": 36000,
+    "fieldH": 64000,
+    "zoneY": 20000,
+    "startY": 27000,
+    "stoneR": 1500,
+    "houseR": 9000,
+    "maxSpeed": 700,
+    "dec": 3,
+    "eStone": 900,
+    "maxSteps": 4000,
+    "angleMax": 400,
+    "starMargin": 3,
+    "aiCandidates": [
+     4,
+     8,
+     14,
+     20,
+     28
+    ],
+    "aiScatterAngle": [
+     120,
+     70,
+     35,
+     15,
+     4
+    ],
+    "aiScatterPower": [
+     14,
+     9,
+     5,
+     3,
+     1
+    ],
+    "aiHitPower": 18,
+    "sampleAngles": [
+     -200,
+     0,
+     200
+    ],
+    "samplePowers": [
+     45,
+     57,
+     70
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "angle": 0,
+      "power": 58
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "angle": 0,
+      "power": 60
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "angle": 0,
+      "power": 95
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "angle": -150,
+      "power": 62
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "angle": 400,
+      "power": 70
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "angle": 0,
+      "power": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai-game-l5-vs-l2",
+   "config": {
+    "rounds": 3,
+    "stones": 4,
+    "extraEnds": 1,
+    "fieldW": 36000,
+    "fieldH": 64000,
+    "zoneY": 20000,
+    "startY": 27000,
+    "stoneR": 1500,
+    "houseR": 9000,
+    "maxSpeed": 700,
+    "dec": 3,
+    "eStone": 900,
+    "maxSteps": 4000,
+    "angleMax": 400,
+    "starMargin": 3,
+    "aiCandidates": [
+     4,
+     8,
+     14,
+     20,
+     28
+    ],
+    "aiScatterAngle": [
+     120,
+     70,
+     35,
+     15,
+     4
+    ],
+    "aiScatterPower": [
+     14,
+     9,
+     5,
+     3,
+     1
+    ],
+    "aiHitPower": 18,
+    "sampleAngles": [
+     -200,
+     0,
+     200
+    ],
+    "samplePowers": [
+     45,
+     57,
+     70
+    ]
+   },
+   "seed": 2024,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai-game-l1-vs-l4",
+   "config": {
+    "rounds": 3,
+    "stones": 4,
+    "extraEnds": 1,
+    "fieldW": 36000,
+    "fieldH": 64000,
+    "zoneY": 20000,
+    "startY": 27000,
+    "stoneR": 1500,
+    "houseR": 9000,
+    "maxSpeed": 700,
+    "dec": 3,
+    "eStone": 900,
+    "maxSteps": 4000,
+    "angleMax": 400,
+    "starMargin": 3,
+    "aiCandidates": [
+     4,
+     8,
+     14,
+     20,
+     28
+    ],
+    "aiScatterAngle": [
+     120,
+     70,
+     35,
+     15,
+     4
+    ],
+    "aiScatterPower": [
+     14,
+     9,
+     5,
+     3,
+     1
+    ],
+    "aiHitPower": 18,
+    "sampleAngles": [
+     -200,
+     0,
+     200
+    ],
+    "samplePowers": [
+     45,
+     57,
+     70
+    ]
+   },
+   "seed": 77,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "small-extra-end",
+   "config": {
+    "rounds": 1,
+    "stones": 2,
+    "extraEnds": 1,
+    "fieldW": 36000,
+    "fieldH": 64000,
+    "zoneY": 20000,
+    "startY": 27000,
+    "stoneR": 1500,
+    "houseR": 9000,
+    "maxSpeed": 700,
+    "dec": 3,
+    "eStone": 900,
+    "maxSteps": 4000,
+    "angleMax": 400,
+    "starMargin": 3,
+    "aiCandidates": [
+     4,
+     8,
+     14,
+     20,
+     28
+    ],
+    "aiScatterAngle": [
+     120,
+     70,
+     35,
+     15,
+     4
+    ],
+    "aiScatterPower": [
+     14,
+     9,
+     5,
+     3,
+     1
+    ],
+    "aiHitPower": 18,
+    "sampleAngles": [
+     -200,
+     0,
+     200
+    ],
+    "samplePowers": [
+     45,
+     57,
+     70
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}
