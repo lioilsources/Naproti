@@ -252,5 +252,10 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "bowlingStrike": "Všech deset naráz!",
+  "bowlingSpare": "Dorazil jsi je!",
+  "bowlingRound": "Kolo {n} z {of}",
+  "bowlingSwipe": "Táhni prstem ke kuželkám.",
+  "bowlingGutter": "Ve žlábku."
 }

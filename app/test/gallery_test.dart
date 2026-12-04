@@ -59,6 +59,7 @@ void main() {
       GameId.sipky,
       GameId.minigolf,
       GameId.had,
+      GameId.bowling,
     });
   });
 

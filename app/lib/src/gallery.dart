@@ -4,6 +4,7 @@ import 'package:skin_kit/skin_kit.dart';
 import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_cara/tg_cara.dart' show CaraGame;
+import 'package:tg_bowling/tg_bowling.dart' show BowlingGame;
 import 'package:tg_clovece/tg_clovece.dart' show CloveceGame;
 import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
@@ -90,6 +91,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.sipky: (setup, onExit, skin) => SipkyGame(setup: setup, onExit: onExit),
   GameId.minigolf: (setup, onExit, skin) => MinigolfGame(setup: setup, onExit: onExit),
   GameId.had: (setup, onExit, skin) => HadGame(setup: setup, onExit: onExit),
+  GameId.bowling: (setup, onExit, skin) => BowlingGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.
