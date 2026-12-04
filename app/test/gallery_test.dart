@@ -36,6 +36,7 @@ void main() {
       GameId.halma,
       GameId.tecky,
       GameId.zebriky,
+      GameId.sneci,
       GameId.zajic,
       GameId.prebijena,
     });

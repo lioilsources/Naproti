@@ -1,0 +1,415 @@
+{
+ "module": "sneci",
+ "specVersion": 1,
+ "$comment": "specs/games/sneci.md v1. Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module sneci`.",
+ "cases": [
+  {
+   "name": "draft-rolls-timeout",
+   "config": {
+    "length": 8,
+    "head": 1
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "pick",
+      "snail": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "pick",
+      "snail": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "pick",
+      "snail": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "pick",
+      "snail": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-full-game-free-snail-finishes",
+   "config": {
+    "length": 8,
+    "head": 1
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "short-track-ai",
+   "config": {
+    "length": 4,
+    "head": 2
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-head-start-draft-timeout",
+   "config": {
+    "length": 8,
+    "head": 0
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -30,6 +30,7 @@ workspace:
   - packages/tg_halma
   - packages/tg_clovece
   - packages/tg_zebriky
+  - packages/tg_sneci
   - packages/tg_tecky
   - packages/tg_vrhcaby
   - packages/tg_zajic
