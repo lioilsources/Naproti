@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        rybky = TuningGamesRybky._(r.sub('rybky'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesRybky rybky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'rybky': rybky.toJson(),
       };
 }
 
@@ -3183,5 +3187,133 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesRybky {
+  TuningGamesRybky._(_R r)
+      : tickHz = r.i('tick_hz'),
+        gameTicks = r.i('game_ticks'),
+        width = r.i('width'),
+        height = r.i('height'),
+        bank = r.i('bank'),
+        out = r.i('out'),
+        maxFish = r.i('max_fish'),
+        startPairs = r.i('start_pairs'),
+        spawnEvery = r.i('spawn_every'),
+        sizePct = r.il('size_pct'),
+        points = r.il('points'),
+        fishR = r.il('fish_r'),
+        speed = r.il('speed'),
+        maxVy = r.i('max_vy'),
+        reach = r.i('reach'),
+        reelTicks = r.i('reel_ticks'),
+        missTicks = r.i('miss_ticks'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiMissPct = r.il('ai_miss_pct'),
+        aiBigPct = r.il('ai_big_pct'),
+        starLead = r.il('star_lead'),
+        timeCapS = r.i('time_cap_s'),
+        catchMs = r.i('catch_ms'),
+        splashMs = r.i('splash_ms');
+
+  int tickHz;
+
+  /// 60 s at tick_hz (specs/games/rybky.md)
+  int gameTicks;
+
+  /// pond in rules units, seat A's frame; A owns y >= height / 2
+  int width;
+
+  int height;
+
+  /// fish swim between bank and height - bank, bouncing off the banks
+  int bank;
+
+  /// fish enter and leave this far beyond the side edges
+  int out;
+
+  int maxFish;
+
+  /// fish pairs already in the pond at the start
+  int startPairs;
+
+  /// ticks between new pairs
+  int spawnEvery;
+
+  /// small and medium chance in %, large is the rest
+  List<int> sizePct;
+
+  /// small, medium, large
+  List<int> points;
+
+  /// fish radius per size
+  List<int> fishR;
+
+  /// units per tick per size
+  List<int> speed;
+
+  /// drift towards the banks per tick, plus or minus
+  int maxVy;
+
+  /// a cast catches a fish within its radius plus this
+  int reach;
+
+  /// after a catch the line is back this many ticks later
+  int reelTicks;
+
+  /// after a cast into empty water
+  int missTicks;
+
+  /// guide reaction time per level 1..5 after a fish shows in its half
+  List<int> aiReactMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  /// chance the guide casts at a random point of its half
+  List<int> aiMissPct;
+
+  /// chance the guide goes for the biggest fish instead of a random one
+  List<int> aiBigPct;
+
+  /// point lead for 3 and 2 stars
+  List<int> starLead;
+
+  int timeCapS;
+
+  /// a caught fish flies to its bank (UI only)
+  int catchMs;
+
+  /// a cast into empty water ripples (UI only)
+  int splashMs;
+
+  Map<String, Object> toJson() => {
+        'tick_hz': tickHz,
+        'game_ticks': gameTicks,
+        'width': width,
+        'height': height,
+        'bank': bank,
+        'out': out,
+        'max_fish': maxFish,
+        'start_pairs': startPairs,
+        'spawn_every': spawnEvery,
+        'size_pct': sizePct,
+        'points': points,
+        'fish_r': fishR,
+        'speed': speed,
+        'max_vy': maxVy,
+        'reach': reach,
+        'reel_ticks': reelTicks,
+        'miss_ticks': missTicks,
+        'ai_react_ms': aiReactMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_miss_pct': aiMissPct,
+        'ai_big_pct': aiBigPct,
+        'star_lead': starLead,
+        'time_cap_s': timeCapS,
+        'catch_ms': catchMs,
+        'splash_ms': splashMs,
       };
 }

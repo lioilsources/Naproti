@@ -587,3 +587,29 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  rybky:
+    tick_hz: 30
+    game_ticks: 1800 # 60 s at tick_hz (specs/games/rybky.md)
+    width: 1000 # pond in rules units, seat A's frame; A owns y >= height / 2
+    height: 1400
+    bank: 100 # fish swim between bank and height - bank, bouncing off the banks
+    out: 120 # fish enter and leave this far beyond the side edges
+    max_fish: 10
+    start_pairs: 2 # fish pairs already in the pond at the start
+    spawn_every: 30 # ticks between new pairs
+    size_pct: [55, 30] # small and medium chance in %, large is the rest
+    points: [1, 2, 3] # small, medium, large
+    fish_r: [50, 65, 85] # fish radius per size
+    speed: [8, 10, 12] # units per tick per size
+    max_vy: 4 # drift towards the banks per tick, plus or minus
+    reach: 40 # a cast catches a fish within its radius plus this
+    reel_ticks: 6 # after a catch the line is back this many ticks later
+    miss_ticks: 15 # after a cast into empty water
+    ai_react_ms: [1500, 1150, 850, 650, 480] # guide reaction time per level 1..5 after a fish shows in its half
+    ai_jitter_ms: 200 # plus or minus around the reaction time
+    ai_miss_pct: [35, 25, 15, 8, 3] # chance the guide casts at a random point of its half
+    ai_big_pct: [0, 30, 55, 80, 100] # chance the guide goes for the biggest fish instead of a random one
+    star_lead: [8, 3] # point lead for 3 and 2 stars
+    time_cap_s: 90
+    catch_ms: 600 # a caught fish flies to its bank (UI only)
+    splash_ms: 450 # a cast into empty water ripples (UI only)

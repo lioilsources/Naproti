@@ -252,5 +252,7 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "rybkyCatch": "Chytej rybky na své straně rybníka!",
+  "rybkyTime": "Zbývá {s} s"
 }

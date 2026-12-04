@@ -252,5 +252,7 @@
   "minigolfAim": "Put a finger on your ball, pull back and let go.",
   "minigolfWater": "Splash! One extra stroke.",
   "minigolfHoled": "In the hole!",
-  "minigolfPicked": "Too many strokes, the ball is picked up."
+  "minigolfPicked": "Too many strokes, the ball is picked up.",
+  "rybkyCatch": "Catch the fish on your side of the pond!",
+  "rybkyTime": "{s} s left"
 }
