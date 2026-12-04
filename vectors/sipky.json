@@ -22,37 +22,273 @@
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 41,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 6,
+       "y": 990,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": 6,
+        "y": 990,
+        "points": 60,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 2836018348
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -49,
+       "y": 1046,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3648046016
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 81,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -28,
+       "y": 1073,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -28,
+        "y": 1073,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1441438134
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 12,
+       "y": 990,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": -28,
+        "y": 1073,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": 12,
+        "y": 990,
+        "points": 60,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 2431644334
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": -605,
       "y": -833
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 0,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 3
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -643,
+       "y": -807,
+       "points": 21,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": -28,
+        "y": 1073,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": 12,
+        "y": 990,
+        "points": 60,
+        "mult": 3
+       },
+       {
+        "x": -643,
+        "y": -807,
+        "points": 21,
+        "mult": 3
+       }
+      ],
+      "over": true,
+      "rng": 1067267639
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        21
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 101
+    },
+    "stars": 0,
+    "left": {
+     "a": 101,
+     "b": 0
+    },
+    "darts": {
+     "a": 2,
+     "b": 3
+    }
+   }
   },
   {
    "name": "a-bull-vs-b-t20",
@@ -73,513 +309,3606 @@
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -38,
+       "y": 1,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -38,
+        "y": 1,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -56,
+       "y": 12,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -38,
+        "y": 1,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": -56,
+        "y": 12,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 9,
+       "y": -29,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2098155156
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -13,
+       "y": 1044,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": -13,
+        "y": 1044,
+        "points": 60,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 794540887
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 18,
+       "y": 981,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -13,
+        "y": 1044,
+        "points": 60,
+        "mult": 3
+       },
+       {
+        "x": 18,
+        "y": 981,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 344924426
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 16,
+       "y": 1060,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 627367908
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 49,
+       "y": -33,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 49,
+        "y": -33,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 5,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -25,
+       "y": -39,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 49,
+        "y": -33,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": -25,
+        "y": -39,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3518474805
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 6,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -43,
+       "y": -35,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3843456730
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 6,
+       "b": 4
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 5,
+       "y": 1035,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": 5,
+        "y": 1035,
+        "points": 60,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 1695803691
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 6,
+       "b": 5
+      },
+      "round": 3,
+      "lastHit": {
+       "x": -19,
+       "y": 991,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2324267120
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 7,
+       "b": 5
+      },
+      "round": 3,
+      "lastHit": {
+       "x": -17,
+       "y": 2,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -17,
+        "y": 2,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3352498904
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 8,
+       "b": 5
+      },
+      "round": 3,
+      "lastHit": {
+       "x": 53,
+       "y": -26,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -17,
+        "y": 2,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": 53,
+        "y": -26,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2190111045
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 9,
+       "b": 5
+      },
+      "round": 3,
+      "lastHit": {
+       "x": 53,
+       "y": 39,
+       "points": 25,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2593204823
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 81,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 9,
+       "b": 6
+      },
+      "round": 3,
+      "lastHit": {
+       "x": 41,
+       "y": 987,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 41,
+        "y": 987,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2117862049
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 61,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 9,
+       "b": 7
+      },
+      "round": 3,
+      "lastHit": {
+       "x": -58,
+       "y": 1081,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 41,
+        "y": 987,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -58,
+        "y": 1081,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2653447831
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 9,
+       "b": 8
+      },
+      "round": 4,
+      "lastHit": {
+       "x": -42,
+       "y": 1090,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3576876401
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 76,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 10,
+       "b": 8
+      },
+      "round": 4,
+      "lastHit": {
+       "x": -56,
+       "y": 38,
+       "points": 25,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -56,
+        "y": 38,
+        "points": 25,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 4107652438
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 26,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 11,
+       "b": 8
+      },
+      "round": 4,
+      "lastHit": {
+       "x": -33,
+       "y": -34,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -56,
+        "y": 38,
+        "points": 25,
+        "mult": 1
+       },
+       {
+        "x": -33,
+        "y": -34,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2686943208
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        26
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 12,
+       "b": 8
+      },
+      "round": 4,
+      "lastHit": {
+       "x": -11,
+       "y": -2,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1865636743
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 12,
+       "b": 9
+      },
+      "round": 5,
+      "lastHit": {
+       "x": -28,
+       "y": 1013,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2928686826
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 13,
+       "b": 9
+      },
+      "round": 5,
+      "lastHit": {
+       "x": -13,
+       "y": 2,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -13,
+        "y": 2,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 1586969996
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 14,
+       "b": 9
+      },
+      "round": 5,
+      "lastHit": {
+       "x": 50,
+       "y": 35,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -13,
+        "y": 2,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": 50,
+        "y": 35,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 1896695181
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 15,
+       "b": 9
+      },
+      "round": 5,
+      "lastHit": {
+       "x": -4,
+       "y": -35,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 322317526
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 41,
+      "darts": {
+       "a": 15,
+       "b": 10
+      },
+      "round": 5,
+      "lastHit": {
+       "x": -54,
+       "y": 1071,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -54,
+        "y": 1071,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 877272486
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 1,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 41,
+      "darts": {
+       "a": 15,
+       "b": 11
+      },
+      "round": 5,
+      "lastHit": {
+       "x": -6,
+       "y": 1078,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -54,
+        "y": 1071,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -6,
+        "y": 1078,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2082479199
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 15,
+       "b": 12
+      },
+      "round": 6,
+      "lastHit": {
+       "x": 9,
+       "y": 1077,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1843076463
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 76,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 16,
+       "b": 12
+      },
+      "round": 6,
+      "lastHit": {
+       "x": 59,
+       "y": 48,
+       "points": 25,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 59,
+        "y": 48,
+        "points": 25,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 551172653
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 26,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 17,
+       "b": 12
+      },
+      "round": 6,
+      "lastHit": {
+       "x": 10,
+       "y": -17,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 59,
+        "y": 48,
+        "points": 25,
+        "mult": 1
+       },
+       {
+        "x": 10,
+        "y": -17,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 487092077
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        26
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 18,
+       "b": 12
+      },
+      "round": 6,
+      "lastHit": {
+       "x": -54,
+       "y": -4,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2962260830
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 41,
+      "darts": {
+       "a": 18,
+       "b": 13
+      },
+      "round": 6,
+      "lastHit": {
+       "x": 12,
+       "y": 972,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 12,
+        "y": 972,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3210387611
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 1,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 41,
+      "darts": {
+       "a": 18,
+       "b": 14
+      },
+      "round": 6,
+      "lastHit": {
+       "x": 30,
+       "y": 986,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 12,
+        "y": 972,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": 30,
+        "y": 986,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1690082157
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 18,
+       "b": 15
+      },
+      "round": 7,
+      "lastHit": {
+       "x": 26,
+       "y": 1067,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3628177595
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 19,
+       "b": 15
+      },
+      "round": 7,
+      "lastHit": {
+       "x": 21,
+       "y": -40,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 21,
+        "y": -40,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3905337698
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 20,
+       "b": 15
+      },
+      "round": 7,
+      "lastHit": {
+       "x": -26,
+       "y": -52,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 21,
+        "y": -40,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": -26,
+        "y": -52,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2200050443
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 21,
+       "b": 15
+      },
+      "round": 7,
+      "lastHit": {
+       "x": 40,
+       "y": -4,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 977727004
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 41,
+      "darts": {
+       "a": 21,
+       "b": 16
+      },
+      "round": 7,
+      "lastHit": {
+       "x": 12,
+       "y": 973,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 12,
+        "y": 973,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3209034348
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 21,
+       "b": 17
+      },
+      "round": 8,
+      "lastHit": {
+       "x": -31,
+       "y": 1020,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 446879549
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 22,
+       "b": 17
+      },
+      "round": 8,
+      "lastHit": {
+       "x": 45,
+       "y": 9,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 45,
+        "y": 9,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 1886483239
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 23,
+       "b": 17
+      },
+      "round": 8,
+      "lastHit": {
+       "x": 48,
+       "y": -12,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 45,
+        "y": 9,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": 48,
+        "y": -12,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2850913476
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 24,
+       "b": 17
+      },
+      "round": 8,
+      "lastHit": {
+       "x": -29,
+       "y": -35,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2440892248
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 41,
+      "darts": {
+       "a": 24,
+       "b": 18
+      },
+      "round": 8,
+      "lastHit": {
+       "x": -11,
+       "y": 985,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -11,
+        "y": 985,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 597928654
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 24,
+       "b": 19
+      },
+      "round": 9,
+      "lastHit": {
+       "x": 23,
+       "y": 1059,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 776403607
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 25,
+       "b": 19
+      },
+      "round": 9,
+      "lastHit": {
+       "x": 11,
+       "y": 5,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 11,
+        "y": 5,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 575842090
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 26,
+       "b": 19
+      },
+      "round": 9,
+      "lastHit": {
+       "x": 24,
+       "y": 1,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 11,
+        "y": 5,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": 24,
+        "y": 1,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 1791659282
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 27,
+       "b": 19
+      },
+      "round": 9,
+      "lastHit": {
+       "x": -4,
+       "y": 18,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3510526009
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 27,
+       "b": 20
+      },
+      "round": 10,
+      "lastHit": {
+       "x": 40,
+       "y": 990,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2203958029
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 28,
+       "b": 20
+      },
+      "round": 10,
+      "lastHit": {
+       "x": 41,
+       "y": -31,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 41,
+        "y": -31,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3449375706
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 29,
+       "b": 20
+      },
+      "round": 10,
+      "lastHit": {
+       "x": -57,
+       "y": 23,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 41,
+        "y": -31,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": -57,
+        "y": 23,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 4156345969
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 30,
+       "b": 20
+      },
+      "round": 10,
+      "lastHit": {
+       "x": -35,
+       "y": 4,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1513575512
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 30,
+       "b": 21
+      },
+      "round": 11,
+      "lastHit": {
+       "x": 39,
+       "y": 1047,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3255678228
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 31,
+       "b": 21
+      },
+      "round": 11,
+      "lastHit": {
+       "x": 42,
+       "y": -27,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 42,
+        "y": -27,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2298062646
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 32,
+       "b": 21
+      },
+      "round": 11,
+      "lastHit": {
+       "x": -49,
+       "y": -11,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 42,
+        "y": -27,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": -49,
+        "y": -11,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3143573636
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 33,
+       "b": 21
+      },
+      "round": 11,
+      "lastHit": {
+       "x": -55,
+       "y": -30,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 17884072
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 33,
+       "b": 22
+      },
+      "round": 12,
+      "lastHit": {
+       "x": 13,
+       "y": 1000,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3128498227
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 34,
+       "b": 22
+      },
+      "round": 12,
+      "lastHit": {
+       "x": -16,
+       "y": -2,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -16,
+        "y": -2,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3308578320
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 35,
+       "b": 22
+      },
+      "round": 12,
+      "lastHit": {
+       "x": 7,
+       "y": 13,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -16,
+        "y": -2,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": 7,
+        "y": 13,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 772346340
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 36,
+       "b": 22
+      },
+      "round": 12,
+      "lastHit": {
+       "x": 30,
+       "y": -19,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2543051838
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 36,
+       "b": 23
+      },
+      "round": 13,
+      "lastHit": {
+       "x": -45,
+       "y": 1046,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3932189832
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 76,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 37,
+       "b": 23
+      },
+      "round": 13,
+      "lastHit": {
+       "x": -36,
+       "y": -55,
+       "points": 25,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -36,
+        "y": -55,
+        "points": 25,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2016475895
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 26,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 38,
+       "b": 23
+      },
+      "round": 13,
+      "lastHit": {
+       "x": -41,
+       "y": -5,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -36,
+        "y": -55,
+        "points": 25,
+        "mult": 1
+       },
+       {
+        "x": -41,
+        "y": -5,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3136156705
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        26
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 39,
+       "b": 23
+      },
+      "round": 13,
+      "lastHit": {
+       "x": -48,
+       "y": 37,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2474503095
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 39,
+       "b": 24
+      },
+      "round": 14,
+      "lastHit": {
+       "x": -12,
+       "y": 1016,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 954206409
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 40,
+       "b": 24
+      },
+      "round": 14,
+      "lastHit": {
+       "x": -46,
+       "y": -18,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -46,
+        "y": -18,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 3776983219
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 41,
+       "b": 24
+      },
+      "round": 14,
+      "lastHit": {
+       "x": -47,
+       "y": 28,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -46,
+        "y": -18,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": -47,
+        "y": 28,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 1876636883
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 42,
+       "b": 24
+      },
+      "round": 14,
+      "lastHit": {
+       "x": 27,
+       "y": -32,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [],
+      "over": false,
+      "rng": 529167271
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 21,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 41,
+      "darts": {
+       "a": 42,
+       "b": 25
+      },
+      "round": 14,
+      "lastHit": {
+       "x": 31,
+       "y": 972,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 31,
+        "y": 972,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3497898857
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 1,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 41,
+      "darts": {
+       "a": 42,
+       "b": 26
+      },
+      "round": 14,
+      "lastHit": {
+       "x": -53,
+       "y": 1080,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 31,
+        "y": 972,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -53,
+        "y": 1080,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1967207
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 42,
+       "b": 27
+      },
+      "round": 15,
+      "lastHit": {
+       "x": 18,
+       "y": 1077,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3440286385
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 51,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 43,
+       "b": 27
+      },
+      "round": 15,
+      "lastHit": {
+       "x": 48,
+       "y": -16,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 48,
+        "y": -16,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2763797465
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        51
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 44,
+       "b": 27
+      },
+      "round": 15,
+      "lastHit": {
+       "x": 31,
+       "y": -53,
+       "points": 50,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 48,
+        "y": -16,
+        "points": 50,
+        "mult": 2
+       },
+       {
+        "x": 31,
+        "y": -53,
+        "points": 50,
+        "mult": 2
+       }
+      ],
+      "over": false,
+      "rng": 2207509366
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "detail": "bull"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 41,
+      "darts": {
+       "a": 45,
+       "b": 27
+      },
+      "round": 15,
+      "lastHit": {
+       "x": -60,
+       "y": 24,
+       "points": 25,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2770445971
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 45,
+       "b": 28
+      },
+      "round": 16,
+      "lastHit": {
+       "x": -27,
+       "y": 1008,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": true,
+      "rng": 453602297
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "bust"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 60
+    },
+    "stars": 0,
+    "left": {
+     "a": 101,
+     "b": 41
+    },
+    "darts": {
+     "a": 45,
+     "b": 28
+    }
+   }
   },
   {
    "name": "a-t20-vs-guide-level-1",
@@ -600,105 +3929,779 @@
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 41,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 57,
+       "y": 1035,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": 57,
+        "y": 1035,
+        "points": 60,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 1855942593
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 21,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 19,
+       "y": 1084,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 57,
+        "y": 1035,
+        "points": 60,
+        "mult": 3
+       },
+       {
+        "x": 19,
+        "y": 1084,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3348358578
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -60,
+       "y": 1051,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 2211002831
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 100,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 344,
+       "y": 1145,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 344,
+        "y": 1145,
+        "points": 1,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2888360370
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 95,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -179,
+       "y": 1088,
+       "points": 5,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 344,
+        "y": 1145,
+        "points": 1,
+        "mult": 1
+       },
+       {
+        "x": -179,
+        "y": 1088,
+        "points": 5,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3393669276
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 101,
+      "b": 94,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 372,
+       "y": 1419,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1881012526
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 81,
+      "b": 94,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -5,
+       "y": 1070,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -5,
+        "y": 1070,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2089904356
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 61,
+      "b": 94,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 5,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -12,
+       "y": 1073,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -5,
+        "y": 1070,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -12,
+        "y": 1073,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3481595902
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 94,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 94,
+      "darts": {
+       "a": 6,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -9,
+       "y": 1038,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3208525124
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 74,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 94,
+      "darts": {
+       "a": 6,
+       "b": 4
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -42,
+       "y": 634,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -42,
+        "y": 634,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 889900810
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 69,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 94,
+      "darts": {
+       "a": 6,
+       "b": 5
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -411,
+       "y": 1225,
+       "points": 5,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -42,
+        "y": 634,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -411,
+        "y": 1225,
+        "points": 5,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 178757688
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 68,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 1,
+      "darts": {
+       "a": 6,
+       "b": 6
+      },
+      "round": 3,
+      "lastHit": {
+       "x": 338,
+       "y": 1183,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3526661747
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 68,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 68,
+      "darts": {
+       "a": 7,
+       "b": 6
+      },
+      "round": 3,
+      "lastHit": {
+       "x": 51,
+       "y": 1074,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 4133934370
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "bust"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 48,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 68,
+      "darts": {
+       "a": 7,
+       "b": 7
+      },
+      "round": 3,
+      "lastHit": {
+       "x": 180,
+       "y": 1288,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 180,
+        "y": 1288,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3609789656
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        48
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 32,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 68,
+      "darts": {
+       "a": 7,
+       "b": 8
+      },
+      "round": 3,
+      "lastHit": {
+       "x": -484,
+       "y": -389,
+       "points": 16,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 180,
+        "y": 1288,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -484,
+        "y": -389,
+        "points": 16,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 4045742989
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        16
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 0,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 68,
+      "darts": {
+       "a": 7,
+       "b": 9
+      },
+      "round": 3,
+      "lastHit": {
+       "x": -1450,
+       "y": -809,
+       "points": 32,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": 180,
+        "y": 1288,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -484,
+        "y": -389,
+        "points": 16,
+        "mult": 1
+       },
+       {
+        "x": -1450,
+        "y": -809,
+        "points": 32,
+        "mult": 2
+       }
+      ],
+      "over": true,
+      "rng": 22566299
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        32
+       ],
+       "detail": "double"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 100,
+     "b": 101
+    },
+    "stars": 0,
+    "left": {
+     "a": 1,
+     "b": 0
+    },
+    "darts": {
+     "a": 7,
+     "b": 9
+    }
+   }
   },
   {
    "name": "a-vs-guide-level-5",
@@ -719,48 +4722,349 @@
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 81,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 37,
+       "y": 1071,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 37,
+        "y": 1071,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2535152655
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 61,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -5,
+       "y": 1082,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 37,
+        "y": 1071,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": -5,
+        "y": 1082,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 4007165219
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -39,
+       "y": 998,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1408667750
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 41,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -75,
+       "y": 998,
+       "points": 60,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": -75,
+        "y": 998,
+        "points": 60,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 1713418136
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        60
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 21,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -76,
+       "y": 951,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -75,
+        "y": 998,
+        "points": 60,
+        "mult": 3
+       },
+       {
+        "x": -76,
+        "y": 951,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2009483652
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b",
+       "pieces": [
+        21
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
-     }
+     },
+     "state": {
+      "a": 1,
+      "b": 14,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 1,
+      "darts": {
+       "a": 3,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -583,
+       "y": -777,
+       "points": 7,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3388763676
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 177,
       "y": 546
-     }
+     },
+     "state": {
+      "a": 0,
+      "b": 14,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 1,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 176,
+       "y": 598,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 176,
+        "y": 598,
+        "points": 1,
+        "mult": 1
+       }
+      ],
+      "over": true,
+      "rng": 1125056902
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 101,
+     "b": 87
+    },
+    "stars": 3,
+    "left": {
+     "a": 0,
+     "b": 14
+    },
+    "darts": {
+     "a": 4,
+     "b": 3
+    }
+   }
   },
   {
    "name": "guide-level-3-both-seats",
@@ -780,51 +5084,387 @@
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 96,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -196,
+       "y": 1093,
+       "points": 5,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -196,
+        "y": 1093,
+        "points": 5,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 76,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 49,
+       "y": 1231,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -196,
+        "y": 1093,
+        "points": 5,
+        "mult": 1
+       },
+       {
+        "x": 49,
+        "y": 1231,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3580160835
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 56,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -83,
+       "y": 951,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1306475959
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 56,
+      "b": 81,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 11,
+       "y": 987,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 11,
+        "y": 987,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2094324449
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 56,
+      "b": 61,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 110,
+       "y": 1124,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 11,
+        "y": 987,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": 110,
+        "y": 1124,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1175100977
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 56,
+      "b": 41,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 56,
+      "darts": {
+       "a": 3,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 86,
+       "y": 1084,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 3658212825
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 36,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 56,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -23,
+       "y": 1188,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -23,
+        "y": 1188,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 918104538
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        36
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "a": 0,
+      "b": 41,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 56,
+      "darts": {
+       "a": 5,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 789,
+       "y": 1440,
+       "points": 36,
+       "mult": 2
+      },
+      "hits": [
+       {
+        "x": -23,
+        "y": 1188,
+        "points": 20,
+        "mult": 1
+       },
+       {
+        "x": 789,
+        "y": 1440,
+        "points": 36,
+        "mult": 2
+       }
+      ],
+      "over": true,
+      "rng": 1535885771
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        36
+       ],
+       "detail": "double"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 101,
+     "b": 60
+    },
+    "stars": 3,
+    "left": {
+     "a": 0,
+     "b": 41
+    },
+    "darts": {
+     "a": 5,
+     "b": 3
+    }
+   }
   },
   {
    "name": "max-rounds-wild-throws",
@@ -845,86 +5485,566 @@
       "by": "a",
       "x": 1200,
       "y": -600
-     }
+     },
+     "state": {
+      "a": 91,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 1217,
+       "y": -580,
+       "points": 10,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 1217,
+        "y": -580,
+        "points": 10,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3761132862
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        10
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 1050,
       "y": -300
-     }
+     },
+     "state": {
+      "a": 61,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 996,
+       "y": -262,
+       "points": 30,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": 1217,
+        "y": -580,
+        "points": 10,
+        "mult": 1
+       },
+       {
+        "x": 996,
+        "y": -262,
+        "points": 30,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 25405621
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        30
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 900,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 55,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 882,
+       "y": -10,
+       "points": 6,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 4186559031
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 750,
       "y": 300
-     }
+     },
+     "state": {
+      "a": 55,
+      "b": 88,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 744,
+       "y": 283,
+       "points": 13,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 744,
+        "y": 283,
+        "points": 13,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 4244368831
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        13
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 600,
       "y": 600
-     }
+     },
+     "state": {
+      "a": 55,
+      "b": 84,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 657,
+       "y": 609,
+       "points": 4,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 744,
+        "y": 283,
+        "points": 13,
+        "mult": 1
+       },
+       {
+        "x": 657,
+        "y": 609,
+        "points": 4,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3042595768
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 450,
       "y": -600
-     }
+     },
+     "state": {
+      "a": 55,
+      "b": 82,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 55,
+      "darts": {
+       "a": 3,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 443,
+       "y": -594,
+       "points": 2,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 4179142836
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 300,
       "y": -300
-     }
+     },
+     "state": {
+      "a": 53,
+      "b": 82,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 55,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 295,
+       "y": -346,
+       "points": 2,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 295,
+        "y": -346,
+        "points": 2,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1194283324
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 150,
       "y": 0
-     }
+     },
+     "state": {
+      "a": 28,
+      "b": 82,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 55,
+      "darts": {
+       "a": 5,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 149,
+       "y": 31,
+       "points": 25,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 295,
+        "y": -346,
+        "points": 2,
+        "mult": 1
+       },
+       {
+        "x": 149,
+        "y": 31,
+        "points": 25,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1138837087
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        25
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a",
+       "pieces": [
+        28
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 300
-     }
+     },
+     "state": {
+      "a": 8,
+      "b": 82,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 82,
+      "darts": {
+       "a": 6,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -50,
+       "y": 360,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1981661406
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": -150,
       "y": 600
-     }
+     },
+     "state": {
+      "a": 8,
+      "b": 77,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 82,
+      "darts": {
+       "a": 6,
+       "b": 4
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -116,
+       "y": 562,
+       "points": 5,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -116,
+        "y": 562,
+        "points": 5,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 4125575487
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": -300,
       "y": -600
-     }
+     },
+     "state": {
+      "a": 8,
+      "b": 70,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 82,
+      "darts": {
+       "a": 6,
+       "b": 5
+      },
+      "round": 2,
+      "lastHit": {
+       "x": -332,
+       "y": -650,
+       "points": 7,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": -116,
+        "y": 562,
+        "points": 5,
+        "mult": 1
+       },
+       {
+        "x": -332,
+        "y": -650,
+        "points": 7,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2771839454
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": -450,
       "y": -300
-     }
+     },
+     "state": {
+      "a": 8,
+      "b": 54,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 8,
+      "darts": {
+       "a": 6,
+       "b": 6
+      },
+      "round": 3,
+      "lastHit": {
+       "x": -463,
+       "y": -318,
+       "points": 16,
+       "mult": 1
+      },
+      "hits": [],
+      "over": true,
+      "rng": 48886946
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        16
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 93,
+     "b": 47
+    },
+    "stars": 3,
+    "left": {
+     "a": 8,
+     "b": 54
+    },
+    "darts": {
+     "a": 6,
+     "b": 6
+    }
+   }
   },
   {
    "name": "timeout-mid-game",
@@ -945,56 +6065,372 @@
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 100,
+      "b": 101,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 1,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 253,
+       "y": 731,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 253,
+        "y": 731,
+        "points": 1,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2399245289
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 80,
+      "b": 101,
+      "turn": "a",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 2,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 28,
+       "y": 1424,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 253,
+        "y": 731,
+        "points": 1,
+        "mult": 1
+       },
+       {
+        "x": 28,
+        "y": 1424,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 2028006716
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 79,
+      "b": 101,
+      "turn": "b",
+      "dart": 0,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 0
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 345,
+       "y": 835,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 1548709294
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 79,
+      "b": 98,
+      "turn": "b",
+      "dart": 1,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 1
+      },
+      "round": 1,
+      "lastHit": {
+       "x": 383,
+       "y": 964,
+       "points": 3,
+       "mult": 3
+      },
+      "hits": [
+       {
+        "x": 383,
+        "y": 964,
+        "points": 3,
+        "mult": 3
+       }
+      ],
+      "over": false,
+      "rng": 2902822866
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "triple"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 79,
+      "b": 78,
+      "turn": "b",
+      "dart": 2,
+      "turnStart": 101,
+      "darts": {
+       "a": 3,
+       "b": 2
+      },
+      "round": 1,
+      "lastHit": {
+       "x": -50,
+       "y": 689,
+       "points": 20,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 383,
+        "y": 964,
+        "points": 3,
+        "mult": 3
+       },
+       {
+        "x": -50,
+        "y": 689,
+        "points": 20,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 3444257550
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 79,
+      "b": 77,
+      "turn": "a",
+      "dart": 0,
+      "turnStart": 79,
+      "darts": {
+       "a": 3,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 281,
+       "y": 734,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [],
+      "over": false,
+      "rng": 417572603
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "x": 0,
       "y": 1030
-     }
+     },
+     "state": {
+      "a": 78,
+      "b": 77,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 79,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 317,
+       "y": 671,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 317,
+        "y": 671,
+        "points": 1,
+        "mult": 1
+       }
+      ],
+      "over": false,
+      "rng": 1936260432
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "a": 78,
+      "b": 77,
+      "turn": "a",
+      "dart": 1,
+      "turnStart": 79,
+      "darts": {
+       "a": 4,
+       "b": 3
+      },
+      "round": 2,
+      "lastHit": {
+       "x": 317,
+       "y": 671,
+       "points": 1,
+       "mult": 1
+      },
+      "hits": [
+       {
+        "x": 317,
+        "y": 671,
+        "points": 1,
+        "mult": 1
+       }
+      ],
+      "over": true,
+      "rng": 1936260432
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 23,
+     "b": 24
+    },
+    "stars": 0,
+    "left": {
+     "a": 78,
+     "b": 77
+    },
+    "darts": {
+     "a": 4,
+     "b": 3
+    }
+   }
   }
  ]
 }

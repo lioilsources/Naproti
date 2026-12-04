@@ -25,83 +25,563 @@
       "by": "a",
       "tile": 2
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        0,
+        3,
+        5,
+        2,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 1,
+       "b": 0
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        1,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        0,
+        3,
+        5,
+        2,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 1,
+       "b": 1
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        5,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "tile": 2
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 1
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        4,
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        8,
+        0
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 2
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        8,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        0,
+        8
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 3
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        6,
+        4,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 4
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        4,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 5
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 6
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        6,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        8
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 7
+      },
+      "par": 8,
+      "winner": "",
+      "over": false,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        7,
+        6
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 8
+      },
+      "par": 8,
+      "winner": "b",
+      "over": true,
+      "rng": 2567315667
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        7
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 1000
+    },
+    "stars": 0,
+    "moves": {
+     "a": 2,
+     "b": 8
+    },
+    "par": 8
+   }
   },
   {
    "name": "a-solves-under-par-b-level-3",
@@ -125,219 +605,1485 @@
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        7,
+        5,
+        0,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        7,
+        5,
+        6,
+        0
+       ]
+      },
+      "moves": {
+       "a": 1,
+       "b": 0
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        7,
+        5,
+        0,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        7,
+        5,
+        0,
+        6
+       ]
+      },
+      "moves": {
+       "a": 1,
+       "b": 1
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        8,
+        0,
+        7,
+        5,
+        4,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        7,
+        5,
+        0,
+        6
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 1
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        8,
+        0,
+        7,
+        5,
+        4,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        8,
+        0,
+        7,
+        5,
+        4,
+        6
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 2
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        0,
+        8,
+        7,
+        5,
+        4,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        8,
+        0,
+        7,
+        5,
+        4,
+        6
+       ]
+      },
+      "moves": {
+       "a": 3,
+       "b": 2
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        0,
+        8,
+        7,
+        5,
+        4,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        0,
+        8,
+        7,
+        5,
+        4,
+        6
+       ]
+      },
+      "moves": {
+       "a": 3,
+       "b": 3
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        0,
+        4,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        0,
+        8,
+        7,
+        5,
+        4,
+        6
+       ]
+      },
+      "moves": {
+       "a": 4,
+       "b": 3
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        6,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        0,
+        4,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        0,
+        4,
+        6
+       ]
+      },
+      "moves": {
+       "a": 4,
+       "b": 4
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        6,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        4,
+        0,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        0,
+        4,
+        6
+       ]
+      },
+      "moves": {
+       "a": 5,
+       "b": 4
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        7,
+        6
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        4,
+        0,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        4,
+        0,
+        6
+       ]
+      },
+      "moves": {
+       "a": 5,
+       "b": 5
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        7,
+        6
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        7,
+        4,
+        0,
+        6
+       ]
+      },
+      "moves": {
+       "a": 6,
+       "b": 5
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 6,
+       "b": 6
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        7,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 7,
+       "b": 6
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        5,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 7,
+       "b": 7
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        5,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        8,
+        0
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 8,
+       "b": 7
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        8,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        8,
+        0
+       ],
+       "b": [
+        1,
+        2,
+        0,
+        5,
+        7,
+        3,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 8,
+       "b": 8
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        2,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        0,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        0,
+        5,
+        7,
+        3,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 9,
+       "b": 8
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        0,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 9,
+       "b": 9
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        5,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        6,
+        4,
+        7,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        0,
+        4,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 10,
+       "b": 9
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        6,
+        4,
+        7,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        8,
+        0
+       ]
+      },
+      "moves": {
+       "a": 10,
+       "b": 10
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        8,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        4,
+        7,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        8,
+        0
+       ]
+      },
+      "moves": {
+       "a": 11,
+       "b": 10
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        4,
+        7,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        0,
+        8
+       ]
+      },
+      "moves": {
+       "a": 11,
+       "b": 11
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        7,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        6,
+        4,
+        0,
+        8
+       ]
+      },
+      "moves": {
+       "a": 12,
+       "b": 11
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        6,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        7,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        6,
+        4,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 12,
+       "b": 12
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        4,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        5,
+        0,
+        6,
+        4,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 13,
+       "b": 12
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        7,
+        6
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        8
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        4,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 13,
+       "b": 13
+      },
+      "par": 18,
+      "winner": "",
+      "over": false,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0
+       ],
+       "b": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        4,
+        7,
+        8
+       ]
+      },
+      "moves": {
+       "a": 14,
+       "b": 13
+      },
+      "par": 18,
+      "winner": "a",
+      "over": true,
+      "rng": 2465341883
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        7
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1000,
+     "b": 0
+    },
+    "stars": 3,
+    "moves": {
+     "a": 14,
+     "b": 13
+    },
+    "par": 18
+   }
   },
   {
    "name": "level-1-both-then-timeout-draw",
@@ -361,106 +2107,708 @@
       "by": "a",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        0,
+        7,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        0,
+        5,
+        2,
+        1,
+        7,
+        4,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 1,
+       "b": 0
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        3,
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        0,
+        7,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        0,
+        7,
+        4,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 1,
+       "b": 1
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        3,
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        0,
+        5,
+        2,
+        1,
+        7,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        0,
+        7,
+        4,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 1
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        0,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        0,
+        5,
+        2,
+        1,
+        7,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 2,
+       "b": 2
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        4,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        0,
+        7,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 3,
+       "b": 2
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        3,
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        0,
+        7,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        0,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 3,
+       "b": 3
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ],
+       "cells": [
+        5,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        0,
+        8,
+        6,
+        3
+       ]
+      },
+      "moves": {
+       "a": 4,
+       "b": 3
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        4,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        3,
+        8,
+        6,
+        0
+       ]
+      },
+      "moves": {
+       "a": 4,
+       "b": 4
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        8,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        0,
+        2,
+        7,
+        5,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        3,
+        8,
+        6,
+        0
+       ]
+      },
+      "moves": {
+       "a": 5,
+       "b": 4
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        1,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        0,
+        2,
+        7,
+        5,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        3,
+        8,
+        0,
+        6
+       ]
+      },
+      "moves": {
+       "a": 5,
+       "b": 5
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        6
+       ],
+       "cells": [
+        7,
+        8
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        3,
+        8,
+        0,
+        6
+       ]
+      },
+      "moves": {
+       "a": 6,
+       "b": 5
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        5
+       ],
+       "cells": [
+        4,
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        3,
+        0,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 6,
+       "b": 6
+      },
+      "par": 12,
+      "winner": "",
+      "over": false,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        6,
+        7
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
      },
-     "state": {},
-     "events": []
+     "state": {
+      "size": 3,
+      "tiles": {
+       "a": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        4,
+        8,
+        6,
+        3
+       ],
+       "b": [
+        1,
+        5,
+        2,
+        7,
+        4,
+        3,
+        0,
+        8,
+        6
+       ]
+      },
+      "moves": {
+       "a": 6,
+       "b": 6
+      },
+      "par": 12,
+      "winner": "",
+      "over": true,
+      "rng": 2199352046
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 0,
+    "moves": {
+     "a": 6,
+     "b": 6
+    },
+    "par": 12
+   }
   }
  ]
 }

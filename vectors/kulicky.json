@@ -38,13 +38,86 @@
       "x": 0,
       "y": 0,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -13,
+        "y": -6,
+        "inHole": true
+       },
+       "b": {
+        "x": 0,
+        "y": 0,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 67634689
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        -13,
+        -6
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "pts": {
+       "a": 3,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -13,
+        "y": -6,
+        "inHole": true
+       },
+       "b": {
+        "x": 106,
+        "y": 72,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 307599695
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        106,
+        72
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -52,13 +125,86 @@
       "x": 0,
       "y": 0,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 3,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -11,
+        "y": 17,
+        "inHole": true
+       },
+       "b": {
+        "x": 106,
+        "y": 72,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 745495504
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        -11,
+        17
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "pts": {
+       "a": 6,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -11,
+        "y": 17,
+        "inHole": true
+       },
+       "b": {
+        "x": -107,
+        "y": 13,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 435756210
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -107,
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -66,13 +212,86 @@
       "x": 0,
       "y": 0,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "b",
+      "pts": {
+       "a": 6,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 3,
+        "y": 2,
+        "inHole": true
+       },
+       "b": {
+        "x": -107,
+        "y": 13,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2916098932
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        3,
+        2
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "a",
+      "pts": {
+       "a": 9,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 3,
+        "y": 2,
+        "inHole": true
+       },
+       "b": {
+        "x": -93,
+        "y": 60,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1495045943
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -93,
+        60
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -80,13 +299,86 @@
       "x": 0,
       "y": 0,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "b",
+      "pts": {
+       "a": 9,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -6,
+        "y": 20,
+        "inHole": true
+       },
+       "b": {
+        "x": -93,
+        "y": 60,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 82049198
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        -6,
+        20
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "a",
+      "pts": {
+       "a": 12,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -6,
+        "y": 20,
+        "inHole": true
+       },
+       "b": {
+        "x": -73,
+        "y": 52,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 3385103793
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -73,
+        52
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -94,15 +386,103 @@
       "x": 0,
       "y": 0,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "b",
+      "pts": {
+       "a": 12,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 1,
+        "y": 30,
+        "inHole": false
+       },
+       "b": {
+        "x": -73,
+        "y": 52,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 3323190024
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        1,
+        30
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 1
-     }
+     },
+     "state": {
+      "round": 6,
+      "turn": "a",
+      "pts": {
+       "a": 13,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 1,
+        "y": 30,
+        "inHole": false
+       },
+       "b": {
+        "x": -48,
+        "y": -53,
+        "inHole": false
+       }
+      },
+      "over": true,
+      "rng": 4283899417
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -48,
+        -53
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 13,
+     "b": 0
+    },
+    "stars": 3
+   }
   },
   {
    "name": "naproti-same-row-level-2",
@@ -139,7 +519,43 @@
       "x": 0,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -22,
+        "y": 21,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 0,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 470389255
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -22,
+        21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -147,7 +563,51 @@
       "x": 0,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -22,
+        "y": 21,
+        "inHole": false
+       },
+       "b": {
+        "x": -36,
+        "y": -19,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 3069989445
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -36,
+        -19
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -155,7 +615,43 @@
       "x": 20,
       "y": -10,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 20,
+        "y": -44,
+        "inHole": false
+       },
+       "b": {
+        "x": -36,
+        "y": -19,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2098155156
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        20,
+        -44
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -163,7 +659,51 @@
       "x": -15,
       "y": 30,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "pts": {
+       "a": 2,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 20,
+        "y": -44,
+        "inHole": false
+       },
+       "b": {
+        "x": 18,
+        "y": 51,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 794540887
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        18,
+        51
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -171,7 +711,43 @@
       "x": 0,
       "y": -40,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "b",
+      "pts": {
+       "a": 2,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 25,
+        "y": -60,
+        "inHole": false
+       },
+       "b": {
+        "x": 18,
+        "y": 51,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 344924426
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        25,
+        -60
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -179,7 +755,51 @@
       "x": 60,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "a",
+      "pts": {
+       "a": 3,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 25,
+        "y": -60,
+        "inHole": false
+       },
+       "b": {
+        "x": 88,
+        "y": 26,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 627367908
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        88,
+        26
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -187,7 +807,43 @@
       "x": 5,
       "y": 5,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "b",
+      "pts": {
+       "a": 3,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -32,
+        "y": -17,
+        "inHole": false
+       },
+       "b": {
+        "x": 88,
+        "y": 26,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2324260350
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -32,
+        -17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -195,7 +851,44 @@
       "x": 0,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "a",
+      "pts": {
+       "a": 3,
+       "b": 3
+      },
+      "shots": {
+       "a": {
+        "x": -32,
+        "y": -17,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 5,
+        "inHole": true
+       }
+      },
+      "over": false,
+      "rng": 3518474805
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "cells": [
+        0,
+        5
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -203,7 +896,43 @@
       "x": -30,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "b",
+      "pts": {
+       "a": 3,
+       "b": 3
+      },
+      "shots": {
+       "a": {
+        "x": -8,
+        "y": -33,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 5,
+        "inHole": true
+       }
+      },
+      "over": false,
+      "rng": 3843456730
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -8,
+        -33
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -211,9 +940,54 @@
       "x": 0,
       "y": 25,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 6,
+      "turn": "a",
+      "pts": {
+       "a": 3,
+       "b": 6
+      },
+      "shots": {
+       "a": {
+        "x": -8,
+        "y": -33,
+        "inHole": false
+       },
+       "b": {
+        "x": 16,
+        "y": -12,
+        "inHole": true
+       }
+      },
+      "over": true,
+      "rng": 1695803691
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "cells": [
+        16,
+        -12
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 3,
+     "b": 6
+    },
+    "stars": 0
+   }
   },
   {
    "name": "ai-both-seats-level-4",
@@ -248,63 +1022,450 @@
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 26,
+        "y": 20,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 0,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2669400077
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        26,
+        20
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 26,
+        "y": 20,
+        "inHole": false
+       },
+       "b": {
+        "x": 33,
+        "y": -35,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2369831973
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        33,
+        -35
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 9,
+        "y": -2,
+        "inHole": true
+       },
+       "b": {
+        "x": 33,
+        "y": -35,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1663492933
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        9,
+        -2
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "pts": {
+       "a": 4,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 9,
+        "y": -2,
+        "inHole": true
+       },
+       "b": {
+        "x": 40,
+        "y": 13,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 900714030
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        40,
+        13
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "b",
+      "pts": {
+       "a": 4,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 15,
+        "y": 18,
+        "inHole": true
+       },
+       "b": {
+        "x": 40,
+        "y": 13,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 625211071
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        15,
+        18
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "a",
+      "pts": {
+       "a": 7,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 15,
+        "y": 18,
+        "inHole": true
+       },
+       "b": {
+        "x": -41,
+        "y": 25,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 915624993
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -41,
+        25
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "b",
+      "pts": {
+       "a": 7,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -47,
+        "y": -47,
+        "inHole": false
+       },
+       "b": {
+        "x": -41,
+        "y": 25,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 4282338722
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -47,
+        -47
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "a",
+      "pts": {
+       "a": 7,
+       "b": 1
+      },
+      "shots": {
+       "a": {
+        "x": -47,
+        "y": -47,
+        "inHole": false
+       },
+       "b": {
+        "x": 37,
+        "y": 39,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 700968466
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        37,
+        39
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "b",
+      "pts": {
+       "a": 7,
+       "b": 1
+      },
+      "shots": {
+       "a": {
+        "x": -23,
+        "y": 51,
+        "inHole": false
+       },
+       "b": {
+        "x": 37,
+        "y": 39,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1939357135
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -23,
+        51
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 4
-     }
+     },
+     "state": {
+      "round": 6,
+      "turn": "a",
+      "pts": {
+       "a": 7,
+       "b": 4
+      },
+      "shots": {
+       "a": {
+        "x": -23,
+        "y": 51,
+        "inHole": false
+       },
+       "b": {
+        "x": -14,
+        "y": 6,
+        "inHole": true
+       }
+      },
+      "over": true,
+      "rng": 549481394
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "cells": [
+        -14,
+        6
+       ],
+       "detail": "hole"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 7,
+     "b": 4
+    },
+    "stars": 2
+   }
   },
   {
    "name": "wide-aims-closer-points",
@@ -341,7 +1502,43 @@
       "x": 180,
       "y": -120,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 156,
+        "y": -90,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 0,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2089805404
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        156,
+        -90
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -349,7 +1546,51 @@
       "x": -150,
       "y": 200,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 156,
+        "y": -90,
+        "inHole": false
+       },
+       "b": {
+        "x": -132,
+        "y": 216,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 723192805
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -132,
+        216
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -357,7 +1598,43 @@
       "x": 180,
       "y": -120,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 208,
+        "y": -106,
+        "inHole": false
+       },
+       "b": {
+        "x": -132,
+        "y": 216,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1317712284
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        208,
+        -106
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -365,7 +1642,51 @@
       "x": -150,
       "y": 200,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "pts": {
+       "a": 2,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 208,
+        "y": -106,
+        "inHole": false
+       },
+       "b": {
+        "x": -167,
+        "y": 181,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1006346291
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -167,
+        181
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -373,7 +1694,43 @@
       "x": 180,
       "y": -120,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "b",
+      "pts": {
+       "a": 2,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 201,
+        "y": -131,
+        "inHole": false
+       },
+       "b": {
+        "x": -167,
+        "y": 181,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 3792831179
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        201,
+        -131
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -381,7 +1738,51 @@
       "x": -150,
       "y": 200,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "a",
+      "pts": {
+       "a": 3,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 201,
+        "y": -131,
+        "inHole": false
+       },
+       "b": {
+        "x": -157,
+        "y": 183,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 536691738
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -157,
+        183
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -389,7 +1790,43 @@
       "x": 180,
       "y": -120,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "b",
+      "pts": {
+       "a": 3,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 202,
+        "y": -117,
+        "inHole": false
+       },
+       "b": {
+        "x": -157,
+        "y": 183,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1467662351
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        202,
+        -117
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -397,7 +1834,51 @@
       "x": -150,
       "y": 200,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "a",
+      "pts": {
+       "a": 4,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 202,
+        "y": -117,
+        "inHole": false
+       },
+       "b": {
+        "x": -137,
+        "y": 229,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1578238114
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -137,
+        229
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -405,7 +1886,43 @@
       "x": 180,
       "y": -120,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "b",
+      "pts": {
+       "a": 4,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 171,
+        "y": -136,
+        "inHole": false
+       },
+       "b": {
+        "x": -137,
+        "y": 229,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 508454046
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        171,
+        -136
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -413,9 +1930,61 @@
       "x": -150,
       "y": 200,
       "level": 1
-     }
+     },
+     "state": {
+      "round": 6,
+      "turn": "a",
+      "pts": {
+       "a": 5,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 171,
+        "y": -136,
+        "inHole": false
+       },
+       "b": {
+        "x": -147,
+        "y": 210,
+        "inHole": false
+       }
+      },
+      "over": true,
+      "rng": 3830743005
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -147,
+        210
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 0
+    },
+    "stars": 2
+   }
   },
   {
    "name": "solo-guide-a-swapped",
@@ -450,7 +2019,43 @@
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -52,
+        "y": 39,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 0,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 805513228
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -52,
+        39
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -458,13 +2063,93 @@
       "x": 0,
       "y": 0,
       "level": 3
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "pts": {
+       "a": 0,
+       "b": 1
+      },
+      "shots": {
+       "a": {
+        "x": -52,
+        "y": 39,
+        "inHole": false
+       },
+       "b": {
+        "x": 34,
+        "y": 30,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1238610550
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        34,
+        30
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 1
+      },
+      "shots": {
+       "a": {
+        "x": -52,
+        "y": 55,
+        "inHole": false
+       },
+       "b": {
+        "x": 34,
+        "y": 30,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 999395435
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -52,
+        55
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -472,13 +2157,93 @@
       "x": 0,
       "y": 0,
       "level": 3
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "pts": {
+       "a": 0,
+       "b": 2
+      },
+      "shots": {
+       "a": {
+        "x": -52,
+        "y": 55,
+        "inHole": false
+       },
+       "b": {
+        "x": 50,
+        "y": -28,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 3059587972
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        50,
+        -28
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "round": 3,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 2
+      },
+      "shots": {
+       "a": {
+        "x": -56,
+        "y": 17,
+        "inHole": false
+       },
+       "b": {
+        "x": 50,
+        "y": -28,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2607635616
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -56,
+        17
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -486,13 +2251,93 @@
       "x": 0,
       "y": 0,
       "level": 3
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "a",
+      "pts": {
+       "a": 0,
+       "b": 3
+      },
+      "shots": {
+       "a": {
+        "x": -56,
+        "y": 17,
+        "inHole": false
+       },
+       "b": {
+        "x": 7,
+        "y": -41,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2473655649
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        7,
+        -41
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "round": 4,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 3
+      },
+      "shots": {
+       "a": {
+        "x": -22,
+        "y": -38,
+        "inHole": false
+       },
+       "b": {
+        "x": 7,
+        "y": -41,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 3932140070
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -22,
+        -38
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -500,13 +2345,93 @@
       "x": 0,
       "y": 0,
       "level": 3
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "a",
+      "pts": {
+       "a": 0,
+       "b": 4
+      },
+      "shots": {
+       "a": {
+        "x": -22,
+        "y": -38,
+        "inHole": false
+       },
+       "b": {
+        "x": 32,
+        "y": 14,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 200193477
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        32,
+        14
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "round": 5,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 4
+      },
+      "shots": {
+       "a": {
+        "x": -61,
+        "y": -44,
+        "inHole": false
+       },
+       "b": {
+        "x": 32,
+        "y": 14,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 4241718536
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -61,
+        -44
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -514,9 +2439,61 @@
       "x": 0,
       "y": 0,
       "level": 3
-     }
+     },
+     "state": {
+      "round": 6,
+      "turn": "a",
+      "pts": {
+       "a": 0,
+       "b": 5
+      },
+      "shots": {
+       "a": {
+        "x": -61,
+        "y": -44,
+        "inHole": false
+       },
+       "b": {
+        "x": 39,
+        "y": 19,
+        "inHole": false
+       }
+      },
+      "over": true,
+      "rng": 1169191522
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        39,
+        19
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 5
+    },
+    "stars": 0
+   }
   },
   {
    "name": "timeout-mid-round",
@@ -553,13 +2530,93 @@
       "x": 0,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 37,
+        "y": -23,
+        "inHole": false
+       },
+       "b": {
+        "x": 0,
+        "y": 0,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2399245289
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        37,
+        -23
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 2
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": 37,
+        "y": -23,
+        "inHole": false
+       },
+       "b": {
+        "x": -44,
+        "y": 90,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 2028006716
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "cells": [
+        -44,
+        90
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ],
+       "detail": "closer"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
@@ -567,14 +2624,86 @@
       "x": 0,
       "y": 0,
       "level": 2
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -12,
+        "y": 27,
+        "inHole": false
+       },
+       "b": {
+        "x": -44,
+        "y": 90,
+        "inHole": false
+       }
+      },
+      "over": false,
+      "rng": 1548709294
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "cells": [
+        -12,
+        27
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "pts": {
+       "a": 1,
+       "b": 0
+      },
+      "shots": {
+       "a": {
+        "x": -12,
+        "y": 27,
+        "inHole": false
+       },
+       "b": {
+        "x": -44,
+        "y": 90,
+        "inHole": false
+       }
+      },
+      "over": true,
+      "rng": 1548709294
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 1,
+     "b": 0
+    },
+    "stars": 1
+   }
   }
  ]
 }
