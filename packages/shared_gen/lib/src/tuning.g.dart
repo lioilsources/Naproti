@@ -2746,7 +2746,14 @@ class TuningGamesKrtek {
         bombPenalty = r.i('bomb_penalty'),
         starScores = r.il('star_scores'),
         tickHz = r.i('tick_hz'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        level = r.i('level'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiMissPct = r.il('ai_miss_pct'),
+        tableAspect = r.d('table_aspect'),
+        hitMs = r.i('hit_ms'),
+        riseTicks = r.i('rise_ticks');
 
   int holes;
 
@@ -2774,6 +2781,27 @@ class TuningGamesKrtek {
 
   int timeCapS;
 
+  /// pace (spawn_every, up_ticks, bomb_pct) in naproti and loutky; solo uses the AI level (specs/games/krtek.md)
+  int level;
+
+  /// guide reaction time per level 1..5 after a mole shows in its half
+  List<int> aiReactMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  /// chance the guide whacks a random hole instead
+  List<int> aiMissPct;
+
+  /// table width / height: each half holds the 3 x 3 holes of its owner
+  double tableAspect;
+
+  /// a whacked hole shows the hit this long (UI only)
+  int hitMs;
+
+  /// a mole rises and sinks over this many ticks (UI only)
+  int riseTicks;
+
   Map<String, Object> toJson() => {
         'holes': holes,
         'game_ticks': gameTicks,
@@ -2788,6 +2816,13 @@ class TuningGamesKrtek {
         'star_scores': starScores,
         'tick_hz': tickHz,
         'time_cap_s': timeCapS,
+        'level': level,
+        'ai_react_ms': aiReactMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_miss_pct': aiMissPct,
+        'table_aspect': tableAspect,
+        'hit_ms': hitMs,
+        'rise_ticks': riseTicks,
       };
 }
 

@@ -207,6 +207,17 @@ abstract final class Tokens {
   static const int colorDominoSym4 = 0xFF5AA9E6;
   static const int colorDominoSym5 = 0xFF7A5BD0;
   static const int colorDominoSym6 = 0xFFC77D2A;
+  static const int colorKrtekGrass = 0xFF7FAE5A;
+  static const int colorKrtekGrassAlt = 0xFF6E9E4C;
+  static const int colorKrtekDivider = 0xFF4E7A36;
+  static const int colorKrtekHole = 0xFF3E2716;
+  static const int colorKrtekHoleRim = 0xFF8A5A34;
+  static const int colorKrtekGold = 0xFFF4C430;
+  static const int colorKrtekBomb = 0xFF26262C;
+  static const int colorKrtekBombShine = 0x55FFFFFF;
+  static const int colorKrtekFuse = 0xFFC9BFAE;
+  static const int colorKrtekSpark = 0xFFF2894A;
+  static const int colorKrtekHit = 0xCCFFF8EC;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

@@ -235,6 +235,8 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  krtekWhack('krtekWhack'),
+  krtekTime('krtekTime'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +477,8 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'krtekWhack': 'Bouchni krtka, bombu nech být!',
+    'krtekTime': 'Zbývá {s} s',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +711,8 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'krtekWhack': 'Whack the moles, leave the bombs!',
+    'krtekTime': '{s} s left',
   },
 };
 

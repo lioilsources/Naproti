@@ -505,6 +505,13 @@ games:
     star_scores: [700, 450, 250]
     tick_hz: 60
     time_cap_s: 120
+    level: 2 # pace (spawn_every, up_ticks, bomb_pct) in naproti and loutky; solo uses the AI level (specs/games/krtek.md)
+    ai_react_ms: [950, 800, 650, 520, 420] # guide reaction time per level 1..5 after a mole shows in its half
+    ai_jitter_ms: 150 # plus or minus around the reaction time
+    ai_miss_pct: [30, 20, 14, 9, 5] # chance the guide whacks a random hole instead
+    table_aspect: 0.6 # table width / height: each half holds the 3 x 3 holes of its owner
+    hit_ms: 260 # a whacked hole shows the hit this long (UI only)
+    rise_ticks: 8 # a mole rises and sinks over this many ticks (UI only)
   posuvne:
     shuffle_moves: [10, 20, 35, 60, 100]
     time_cap_s: 300
