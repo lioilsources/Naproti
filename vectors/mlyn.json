@@ -1,6 +1,6 @@
 {
  "module": "mlyn",
- "specVersion": 2,
+ "specVersion": 3,
  "$comment": "Contract v2 (specs/games/mlyn.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Converted from vectors/gtt/mlyn.json plus two AI-vs-AI cases; states recorded by `naproti vectors record --module mlyn`.",
  "cases": [
   {
@@ -30240,149 +30240,840 @@
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "a.......................",
+      "hand": {
+       "a": 6,
+       "b": 9
+      },
+      "turn": "b",
+      "plies": 1,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        0
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "ab......................",
+      "hand": {
+       "a": 6,
+       "b": 8
+      },
+      "turn": "a",
+      "plies": 2,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        1
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "aba.....................",
+      "hand": {
+       "a": 5,
+       "b": 8
+      },
+      "turn": "b",
+      "plies": 3,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        2
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "abab....................",
+      "hand": {
+       "a": 5,
+       "b": 7
+      },
+      "turn": "a",
+      "plies": 4,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        3
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "ababa...................",
+      "hand": {
+       "a": 4,
+       "b": 7
+      },
+      "turn": "b",
+      "plies": 5,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        4
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "ababab..................",
+      "hand": {
+       "a": 4,
+       "b": 6
+      },
+      "turn": "a",
+      "plies": 6,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        5
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "abababa.................",
+      "hand": {
+       "a": 3,
+       "b": 6
+      },
+      "turn": "b",
+      "plies": 7,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        6
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "abababab................",
+      "hand": {
+       "a": 3,
+       "b": 5
+      },
+      "turn": "a",
+      "plies": 8,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        7
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "ababababa...............",
+      "hand": {
+       "a": 2,
+       "b": 5
+      },
+      "turn": "b",
+      "plies": 9,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        8
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "ababababab..............",
+      "hand": {
+       "a": 2,
+       "b": 4
+      },
+      "turn": "a",
+      "plies": 10,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        9
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "abababababa.............",
+      "hand": {
+       "a": 1,
+       "b": 4
+      },
+      "turn": "b",
+      "plies": 11,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        10
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "abababababab............",
+      "hand": {
+       "a": 1,
+       "b": 3
+      },
+      "turn": "a",
+      "plies": 12,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        11
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "ababababababa...........",
+      "hand": {
+       "a": 0,
+       "b": 3
+      },
+      "turn": "b",
+      "plies": 13,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "cells": [
+        12
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": "ababababababab..........",
+      "hand": {
+       "a": 0,
+       "b": 2
+      },
+      "turn": "a",
+      "plies": 14,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        13
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": "ab.babababababa.........",
+      "hand": {
+       "a": 0,
+       "b": 2
+      },
+      "turn": "b",
+      "plies": 15,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ],
+       "cells": [
+        2,
+        14
+       ],
+       "detail": "slide"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": ".b.babababababa.....b...",
+      "hand": {
+       "a": 0,
+       "b": 1
+      },
+      "turn": "a",
+      "plies": 16,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        20
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        20
+       ],
+       "cells": [
+        5,
+        13,
+        20
+       ],
+       "detail": "mill"
+      },
+      {
+       "type": "captured",
+       "seat": "b",
+       "pieces": [
+        20
+       ],
+       "cells": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": ".b.babababab.ba..a..b...",
+      "hand": {
+       "a": 0,
+       "b": 1
+      },
+      "turn": "b",
+      "plies": 17,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        12
+       ],
+       "cells": [
+        12,
+        17
+       ],
+       "detail": "slide"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": ".b.babababab.ba.ba..b...",
+      "hand": {
+       "a": 0,
+       "b": 0
+      },
+      "turn": "a",
+      "plies": 18,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "cells": [
+        16
+       ],
+       "detail": "place"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": null
+     "state": {
+      "board": ".b.babab.bababa.ba..b...",
+      "hand": {
+       "a": 0,
+       "b": 0
+      },
+      "turn": "b",
+      "plies": 19,
+      "quiet": 2,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        8
+       ],
+       "cells": [
+        8,
+        12
+       ],
+       "detail": "slide"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": null
+     "state": {
+      "board": ".b.baba.bbababa.ba..b...",
+      "hand": {
+       "a": 0,
+       "b": 0
+      },
+      "turn": "a",
+      "plies": 20,
+      "quiet": 3,
+      "over": false,
+      "winner": "",
+      "byPieces": false,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ],
+       "cells": [
+        7,
+        8
+       ],
+       "detail": "slide"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
      },
-     "state": null
+     "state": {
+      "board": ".b.baba.bbababa.ba..b...",
+      "hand": {
+       "a": 0,
+       "b": 0
+      },
+      "turn": "a",
+      "plies": 20,
+      "quiet": 3,
+      "over": true,
+      "winner": "b",
+      "byPieces": true,
+      "rng": 11,
+      "fewer": {
+       "a": 2,
+       "b": 0
+      }
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 100
+    },
+    "stars": 0,
+    "byPieces": true,
+    "plies": 20
+   }
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "module": "soupana",
- "specVersion": 1,
+ "specVersion": 2,
  "$comment": "specs/games/soupana.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module soupana`.",
  "cases": [
   {
@@ -4302,30 +4302,233 @@
       "by": "a",
       "angle": 0,
       "power": 30
-     }
+     },
+     "state": {
+      "round": 1,
+      "thrown": 1,
+      "starter": "a",
+      "turn": "b",
+      "stones": [
+       {
+        "id": 0,
+        "seat": "a",
+        "x": 0,
+        "y": -19545
+       }
+      ],
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "ends": [],
+      "over": false,
+      "winner": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "cells": [
+        0,
+        -19545
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "angle": 0,
       "power": 42
-     }
+     },
+     "state": {
+      "round": 1,
+      "thrown": 2,
+      "starter": "a",
+      "turn": "a",
+      "stones": [
+       {
+        "id": 0,
+        "seat": "a",
+        "x": 0,
+        "y": -19545
+       },
+       {
+        "id": 1,
+        "seat": "b",
+        "x": 0,
+        "y": 12447
+       }
+      ],
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "ends": [],
+      "over": false,
+      "winner": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "cells": [
+        0,
+        12447
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "angle": 0,
       "power": 30
-     }
+     },
+     "state": {
+      "round": 1,
+      "thrown": 3,
+      "starter": "a",
+      "turn": "b",
+      "stones": [
+       {
+        "id": 0,
+        "seat": "a",
+        "x": 0,
+        "y": -16878
+       },
+       {
+        "id": 1,
+        "seat": "b",
+        "x": 0,
+        "y": 12447
+       }
+      ],
+      "pts": {
+       "a": 0,
+       "b": 0
+      },
+      "ends": [],
+      "over": false,
+      "winner": "",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "angle": 0,
       "power": 42
-     }
+     },
+     "state": {
+      "round": 1,
+      "thrown": 4,
+      "starter": "a",
+      "turn": "a",
+      "stones": [
+       {
+        "id": 0,
+        "seat": "a",
+        "x": 0,
+        "y": -16878
+       },
+       {
+        "id": 1,
+        "seat": "b",
+        "x": 0,
+        "y": 9780
+       },
+       {
+        "id": 3,
+        "seat": "b",
+        "x": 0,
+        "y": 15412
+       }
+      ],
+      "pts": {
+       "a": 0,
+       "b": 1
+      },
+      "ends": [
+       [
+        0,
+        1
+       ]
+      ],
+      "over": true,
+      "winner": "b",
+      "rng": 7
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "cells": [
+        0,
+        15412
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1
+       ],
+       "detail": "end"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 1
+    },
+    "stars": 0,
+    "ends": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
   }
  ]
 }

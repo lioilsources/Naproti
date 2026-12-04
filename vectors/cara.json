@@ -3108,45 +3108,250 @@
       "by": "a",
       "y": -5
      },
-     "state": {}
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "a": 0,
+      "b": 0,
+      "coinA": {
+       "y": -19,
+       "burnt": false
+      },
+      "coinB": {
+       "y": 0,
+       "burnt": false
+      },
+      "over": false,
+      "rng": 8381406
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        -19
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "y": -5
      },
-     "state": {}
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "a": 1,
+      "b": 0,
+      "coinA": {
+       "y": -19,
+       "burnt": false
+      },
+      "coinB": {
+       "y": 7,
+       "burnt": true
+      },
+      "over": false,
+      "rng": 2089805404
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "y": -10
      },
-     "state": {}
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "a": 1,
+      "b": 0,
+      "coinA": {
+       "y": 0,
+       "burnt": false
+      },
+      "coinB": {
+       "y": 7,
+       "burnt": true
+      },
+      "over": false,
+      "rng": 2294344126
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ],
+       "detail": "line"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "y": -10
      },
-     "state": {}
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "a": 4,
+      "b": 0,
+      "coinA": {
+       "y": 0,
+       "burnt": false
+      },
+      "coinB": {
+       "y": -34,
+       "burnt": false
+      },
+      "over": false,
+      "rng": 723192805
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        -34
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        3
+       ],
+       "detail": "line"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "round": 3,
+      "turn": "b",
+      "a": 4,
+      "b": 0,
+      "coinA": {
+       "y": -21,
+       "burnt": false
+      },
+      "coinB": {
+       "y": -34,
+       "burnt": false
+      },
+      "over": false,
+      "rng": 110515222
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        -21
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "round": 4,
+      "turn": "a",
+      "a": 5,
+      "b": 0,
+      "coinA": {
+       "y": -21,
+       "burnt": false
+      },
+      "coinB": {
+       "y": -35,
+       "burnt": false
+      },
+      "over": true,
+      "rng": 1317712284
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        -35
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 5,
+     "b": 0
+    },
+    "stars": 3
+   }
   },
   {
    "name": "handicap-line-tolerance-b-exact",
@@ -3179,31 +3384,173 @@
       "by": "a",
       "y": -5
      },
-     "state": {}
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "a": 0,
+      "b": 0,
+      "coinA": {
+       "y": -5,
+       "burnt": false
+      },
+      "coinB": {
+       "y": 0,
+       "burnt": false
+      },
+      "over": false,
+      "rng": 1081476
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        -5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "y": -5
      },
-     "state": {}
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "a": 0,
+      "b": 3,
+      "coinA": {
+       "y": -5,
+       "burnt": false
+      },
+      "coinB": {
+       "y": 0,
+       "burnt": false
+      },
+      "over": false,
+      "rng": 268507140
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        0
+       ],
+       "detail": "line"
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        3
+       ],
+       "detail": "line"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "y": 4
      },
-     "state": {}
+     "state": {
+      "round": 2,
+      "turn": "b",
+      "a": 0,
+      "b": 3,
+      "coinA": {
+       "y": 4,
+       "burnt": true
+      },
+      "coinB": {
+       "y": 0,
+       "burnt": false
+      },
+      "over": false,
+      "rng": 1395765508
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "y": 7
      },
-     "state": {}
+     "state": {
+      "round": 3,
+      "turn": "a",
+      "a": 0,
+      "b": 3,
+      "coinA": {
+       "y": 4,
+       "burnt": true
+      },
+      "coinB": {
+       "y": 7,
+       "burnt": true
+      },
+      "over": true,
+      "rng": 3341906444
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        7
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 0,
+     "b": 3
+    },
+    "stars": 0
+   }
   }
  ]
 }

@@ -93,5 +93,7 @@ void main() {
     await tester.pump();
     expect(find.text(tr('cs', MessageKey.rybkyT2)), findsNothing);
     expect(state.caughtA, 0);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5)); // let delayed tutorial steps run out
   });
 }

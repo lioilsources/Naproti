@@ -1769,7 +1769,63 @@
       "op": "tick",
       "n": 3
      },
-     "state": {}
+     "state": {
+      "tick": 3,
+      "holes": {
+       "a": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 24
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ]
+      },
+      "nextSpawn": 5,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "hits": {
+       "a": 0,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 604648969
+     },
+     "events": []
     },
     {
      "action": {
@@ -1777,7 +1833,63 @@
       "op": "hit",
       "hole": 0
      },
-     "state": {}
+     "state": {
+      "tick": 3,
+      "holes": {
+       "a": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 24
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ]
+      },
+      "nextSpawn": 5,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "hits": {
+       "a": 0,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 604648969
+     },
+     "events": []
     },
     {
      "action": {
@@ -1785,7 +1897,63 @@
       "op": "hit",
       "hole": 1
      },
-     "state": {}
+     "state": {
+      "tick": 3,
+      "holes": {
+       "a": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 24
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ]
+      },
+      "nextSpawn": 5,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "hits": {
+       "a": 0,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 604648969
+     },
+     "events": []
     },
     {
      "action": {
@@ -1793,7 +1961,63 @@
       "op": "hit",
       "hole": 2
      },
-     "state": {}
+     "state": {
+      "tick": 3,
+      "holes": {
+       "a": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 24
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ]
+      },
+      "nextSpawn": 5,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "hits": {
+       "a": 0,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 604648969
+     },
+     "events": []
     },
     {
      "action": {
@@ -1801,14 +2025,134 @@
       "op": "hit",
       "hole": 3
      },
-     "state": {}
+     "state": {
+      "tick": 3,
+      "holes": {
+       "a": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 24
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ]
+      },
+      "nextSpawn": 5,
+      "score": {
+       "a": 0,
+       "b": 0
+      },
+      "hits": {
+       "a": 0,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 604648969
+     },
+     "events": []
     },
     {
      "action": {
       "by": "a",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "tick": 3,
+      "holes": {
+       "a": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "mole",
+         "left": 24
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ]
+      },
+      "nextSpawn": 5,
+      "score": {
+       "a": 10,
+       "b": 0
+      },
+      "hits": {
+       "a": 1,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 604648969
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
@@ -1816,14 +2160,134 @@
       "op": "tick",
       "n": 12
      },
-     "state": {}
+     "state": {
+      "tick": 15,
+      "holes": {
+       "a": [
+        {
+         "kind": "gold",
+         "left": 5
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "bomb",
+         "left": 10
+        }
+       ],
+       "b": [
+        {
+         "kind": "gold",
+         "left": 17
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "bomb",
+         "left": 22
+        }
+       ]
+      },
+      "nextSpawn": 3,
+      "score": {
+       "a": 10,
+       "b": 0
+      },
+      "hits": {
+       "a": 1,
+       "b": 0
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 1984867804
+     },
+     "events": []
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "tick": 15,
+      "holes": {
+       "a": [
+        {
+         "kind": "gold",
+         "left": 5
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "bomb",
+         "left": 10
+        }
+       ],
+       "b": [
+        {
+         "kind": "gold",
+         "left": 17
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "bomb",
+         "left": 22
+        }
+       ]
+      },
+      "nextSpawn": 3,
+      "score": {
+       "a": 10,
+       "b": 10
+      },
+      "hits": {
+       "a": 1,
+       "b": 1
+      },
+      "misses": {
+       "a": 0,
+       "b": 0
+      },
+      "over": false,
+      "rng": 1984867804
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
@@ -1831,10 +2295,95 @@
       "op": "tick",
       "n": 60
      },
-     "state": {}
+     "state": {
+      "tick": 60,
+      "holes": {
+       "a": [
+        {
+         "kind": "mole",
+         "left": 10
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        },
+        {
+         "kind": "",
+         "left": 0
+        }
+       ],
+       "b": [
+        {
+         "kind": "mole",
+         "left": 22
+        },
+        {
+         "kind": "gold",
+         "left": 7
+        },
+        {
+         "kind": "mole",
+         "left": 12
+        },
+        {
+         "kind": "mole",
+         "left": 2
+        }
+       ]
+      },
+      "nextSpawn": 3,
+      "score": {
+       "a": 10,
+       "b": 10
+      },
+      "hits": {
+       "a": 1,
+       "b": 1
+      },
+      "misses": {
+       "a": 6,
+       "b": 3
+      },
+      "over": true,
+      "rng": 280365778
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "6"
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "3"
+      },
+      {
+       "type": "draw"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 10,
+     "b": 10
+    },
+    "stars": 0,
+    "hits": {
+     "a": 1,
+     "b": 1
+    },
+    "misses": {
+     "a": 6,
+     "b": 3
+    }
+   }
   }
  ]
 }

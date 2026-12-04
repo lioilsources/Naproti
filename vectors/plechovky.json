@@ -1,6 +1,6 @@
 {
  "module": "plechovky",
- "specVersion": 1,
+ "specVersion": 2,
  "$comment": "specs/games/plechovky.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module plechovky`.",
  "cases": [
   {
@@ -2870,7 +2870,63 @@
       "x": 20000,
       "angle": 0,
       "power": 85
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "a",
+      "balls": 1,
+      "cans": [
+       {
+        "x": 25263,
+        "y": 82223,
+        "up": true
+       },
+       {
+        "x": 30310,
+        "y": 81977,
+        "up": true
+       },
+       {
+        "x": 35606,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 27460,
+        "y": 86640,
+        "up": true
+       },
+       {
+        "x": 32603,
+        "y": 86505,
+        "up": true
+       },
+       {
+        "x": 30026,
+        "y": 91051,
+        "up": true
+       }
+      ],
+      "scores": {
+       "a": [],
+       "b": []
+      },
+      "last": {
+       "by": "a",
+       "down": [],
+       "ball": "out",
+       "points": -1,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "a",
+       "detail": "out"
+      }
+     ]
     },
     {
      "action": {
@@ -2878,7 +2934,71 @@
       "x": 24000,
       "angle": 0,
       "power": 85
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "a",
+      "balls": 2,
+      "cans": [
+       {
+        "x": 22475,
+        "y": 92132,
+        "up": false
+       },
+       {
+        "x": 30447,
+        "y": 81917,
+        "up": true
+       },
+       {
+        "x": 35663,
+        "y": 82002,
+        "up": true
+       },
+       {
+        "x": 27720,
+        "y": 90575,
+        "up": false
+       },
+       {
+        "x": 33353,
+        "y": 86654,
+        "up": true
+       },
+       {
+        "x": 31720,
+        "y": 93911,
+        "up": false
+       }
+      ],
+      "scores": {
+       "a": [],
+       "b": []
+      },
+      "last": {
+       "by": "a",
+       "down": [
+        0,
+        3,
+        5
+       ],
+       "ball": "out",
+       "points": -1,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        0,
+        3,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
@@ -2886,7 +3006,73 @@
       "x": 40000,
       "angle": 0,
       "power": 85
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "balls": 0,
+      "cans": [
+       {
+        "x": 24800,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 30000,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 35200,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 27400,
+        "y": 86504,
+        "up": true
+       },
+       {
+        "x": 32600,
+        "y": 86504,
+        "up": true
+       },
+       {
+        "x": 30000,
+        "y": 91008,
+        "up": true
+       }
+      ],
+      "scores": {
+       "a": [
+        4
+       ],
+       "b": []
+      },
+      "last": {
+       "by": "a",
+       "down": [
+        4
+       ],
+       "ball": "out",
+       "points": 4,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
@@ -2894,7 +3080,65 @@
       "x": 20000,
       "angle": 0,
       "power": 85
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "balls": 1,
+      "cans": [
+       {
+        "x": 24800,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 30000,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 35200,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 27400,
+        "y": 86504,
+        "up": true
+       },
+       {
+        "x": 32600,
+        "y": 86504,
+        "up": true
+       },
+       {
+        "x": 30000,
+        "y": 91008,
+        "up": true
+       }
+      ],
+      "scores": {
+       "a": [
+        4
+       ],
+       "b": []
+      },
+      "last": {
+       "by": "b",
+       "down": [],
+       "ball": "out",
+       "points": -1,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "out"
+      }
+     ]
     },
     {
      "action": {
@@ -2902,7 +3146,73 @@
       "x": 24000,
       "angle": 0,
       "power": 85
-     }
+     },
+     "state": {
+      "round": 1,
+      "turn": "b",
+      "balls": 2,
+      "cans": [
+       {
+        "x": 20470,
+        "y": 94253,
+        "up": false
+       },
+       {
+        "x": 30000,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 35233,
+        "y": 81938,
+        "up": true
+       },
+       {
+        "x": 28282,
+        "y": 88653,
+        "up": false
+       },
+       {
+        "x": 33161,
+        "y": 86578,
+        "up": true
+       },
+       {
+        "x": 31319,
+        "y": 93373,
+        "up": false
+       }
+      ],
+      "scores": {
+       "a": [
+        4
+       ],
+       "b": []
+      },
+      "last": {
+       "by": "b",
+       "down": [
+        0,
+        3,
+        5
+       ],
+       "ball": "out",
+       "points": -1,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        0,
+        3,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
@@ -2910,20 +3220,231 @@
       "x": 40000,
       "angle": 0,
       "power": 85
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "balls": 0,
+      "cans": [
+       {
+        "x": 24800,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 30000,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 35200,
+        "y": 82000,
+        "up": true
+       },
+       {
+        "x": 27400,
+        "y": 86504,
+        "up": true
+       },
+       {
+        "x": 32600,
+        "y": 86504,
+        "up": true
+       },
+       {
+        "x": 30000,
+        "y": 91008,
+        "up": true
+       }
+      ],
+      "scores": {
+       "a": [
+        4
+       ],
+       "b": [
+        3
+       ]
+      },
+      "last": {
+       "by": "b",
+       "down": [],
+       "ball": "out",
+       "points": 3,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "missed",
+       "seat": "b",
+       "detail": "out"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 3
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "balls": 1,
+      "cans": [
+       {
+        "x": 24276,
+        "y": 81939,
+        "up": true
+       },
+       {
+        "x": 29075,
+        "y": 83176,
+        "up": false
+       },
+       {
+        "x": 41990,
+        "y": 89826,
+        "up": false
+       },
+       {
+        "x": 26558,
+        "y": 87647,
+        "up": false
+       },
+       {
+        "x": 32239,
+        "y": 87600,
+        "up": false
+       },
+       {
+        "x": 29517,
+        "y": 92064,
+        "up": false
+       }
+      ],
+      "scores": {
+       "a": [
+        4
+       ],
+       "b": [
+        3
+       ]
+      },
+      "last": {
+       "by": "a",
+       "down": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "ball": "rest",
+       "points": -1,
+       "cleared": false
+      },
+      "over": false
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "timeout"
-     }
+     },
+     "state": {
+      "round": 2,
+      "turn": "a",
+      "balls": 1,
+      "cans": [
+       {
+        "x": 24276,
+        "y": 81939,
+        "up": true
+       },
+       {
+        "x": 29075,
+        "y": 83176,
+        "up": false
+       },
+       {
+        "x": 41990,
+        "y": 89826,
+        "up": false
+       },
+       {
+        "x": 26558,
+        "y": 87647,
+        "up": false
+       },
+       {
+        "x": 32239,
+        "y": 87600,
+        "up": false
+       },
+       {
+        "x": 29517,
+        "y": 92064,
+        "up": false
+       }
+      ],
+      "scores": {
+       "a": [
+        4
+       ],
+       "b": [
+        3
+       ]
+      },
+      "last": {
+       "by": "",
+       "down": [],
+       "ball": "",
+       "points": -1,
+       "cleared": false
+      },
+      "over": true
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
     }
-   ]
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 4,
+     "b": 3
+    },
+    "stars": 1,
+    "scores": {
+     "a": [
+      4
+     ],
+     "b": [
+      3
+     ]
+    }
+   }
   }
  ]
 }

@@ -98,5 +98,7 @@ void main() {
     await tester.pump();
     expect(find.text(tr('cs', MessageKey.kdodrivT2)), findsNothing);
     expect(state.scoreA + state.scoreB, 0);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5)); // let delayed tutorial steps run out
   });
 }

@@ -11455,14 +11455,122 @@
       "op": "tick",
       "n": 6
      },
-     "state": {}
+     "state": {
+      "a": {
+       "body": [
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "dir": 0,
+       "next": 0,
+       "t": 0,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "b": {
+       "body": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ],
+        [
+         5,
+         7
+        ]
+       ],
+       "dir": 2,
+       "next": 2,
+       "t": 0,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "food": [
+       1,
+       5
+      ],
+      "over": false,
+      "rng": 1351845
+     },
+     "events": []
     },
     {
      "action": {
       "by": "a",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "a": {
+       "body": [
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "dir": 0,
+       "next": 0,
+       "t": 0,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "b": {
+       "body": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ],
+        [
+         5,
+         7
+        ]
+       ],
+       "dir": 2,
+       "next": 2,
+       "t": 0,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "food": [
+       1,
+       5
+      ],
+      "over": false,
+      "rng": 1351845
+     },
+     "events": []
     },
     {
      "action": {
@@ -11470,14 +11578,139 @@
       "op": "tick",
       "n": 6
      },
-     "state": {}
+     "state": {
+      "a": {
+       "body": [
+        [
+         1,
+         6
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "dir": 0,
+       "next": 0,
+       "t": 0,
+       "interval": 3,
+       "score": 10,
+       "eaten": 1,
+       "crash": false
+      },
+      "b": {
+       "body": [
+        [
+         5,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ]
+       ],
+       "dir": 2,
+       "next": 2,
+       "t": 0,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "food": [
+       0,
+       6
+      ],
+      "over": false,
+      "rng": 336141829
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "cells": [
+        43
+       ],
+       "detail": "1"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 3
      },
-     "state": {}
+     "state": {
+      "a": {
+       "body": [
+        [
+         1,
+         6
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "dir": 0,
+       "next": 0,
+       "t": 0,
+       "interval": 3,
+       "score": 10,
+       "eaten": 1,
+       "crash": false
+      },
+      "b": {
+       "body": [
+        [
+         5,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ]
+       ],
+       "dir": 2,
+       "next": 3,
+       "t": 0,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "food": [
+       0,
+       6
+      ],
+      "over": false,
+      "rng": 336141829
+     },
+     "events": []
     },
     {
      "action": {
@@ -11485,7 +11718,65 @@
       "op": "tick",
       "n": 3
      },
-     "state": {}
+     "state": {
+      "a": {
+       "body": [
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         6
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         1,
+         4
+        ]
+       ],
+       "dir": 0,
+       "next": 0,
+       "t": 0,
+       "interval": 3,
+       "score": 10,
+       "eaten": 1,
+       "crash": false
+      },
+      "b": {
+       "body": [
+        [
+         5,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ]
+       ],
+       "dir": 2,
+       "next": 3,
+       "t": 3,
+       "interval": 3,
+       "score": 0,
+       "eaten": 0,
+       "crash": false
+      },
+      "food": [
+       0,
+       6
+      ],
+      "over": false,
+      "rng": 336141829
+     },
+     "events": []
     }
    ],
    "result": null
