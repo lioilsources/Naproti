@@ -872,7 +872,10 @@ class TuningGamesSirky {
         roundsToWin = r.i('rounds_to_win'),
         aiErrorPct = r.il('ai_error_pct'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        aspect = r.d('aspect'),
+        takeMs = r.i('take_ms'),
+        roundPauseMs = r.i('round_pause_ms');
 
   int start;
 
@@ -892,6 +895,15 @@ class TuningGamesSirky {
   /// pause before the opponent's move (UI only)
   double aiThinkS;
 
+  /// table width / height (UI only)
+  double aspect;
+
+  /// taken matches slide to the taker's edge (UI only)
+  int takeMs;
+
+  /// empty table before the next round is laid out (UI only)
+  int roundPauseMs;
+
   Map<String, Object> toJson() => {
         'start': start,
         'min_start': minStart,
@@ -901,5 +913,8 @@ class TuningGamesSirky {
         'ai_error_pct': aiErrorPct,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'aspect': aspect,
+        'take_ms': takeMs,
+        'round_pause_ms': roundPauseMs,
       };
 }

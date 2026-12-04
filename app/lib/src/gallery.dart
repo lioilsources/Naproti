@@ -8,6 +8,7 @@ import 'package:tg_hokej/tg_hokej.dart';
 import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
+import 'package:tg_sirky/tg_sirky.dart';
 
 import 'audio.dart';
 import 'bench.dart';
@@ -20,6 +21,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.kostky: (setup, onExit, skin) => KostkyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.ovecky: (setup, onExit, skin) => OveckyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.hokej: (setup, onExit, skin) => HokejGame(setup: setup, onExit: onExit),
+  GameId.sirky: (setup, onExit, skin) => SirkyGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.
