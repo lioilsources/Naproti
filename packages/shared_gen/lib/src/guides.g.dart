@@ -81,6 +81,18 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
   },
+  GameId.placacka: {
+    'matched': [MessageKey.placackaCommentMatched1, MessageKey.placackaCommentMatched2, MessageKey.placackaCommentMatched3],
+    'mismatched': [MessageKey.placackaCommentMismatched1, MessageKey.placackaCommentMismatched2, MessageKey.placackaCommentMismatched3],
+    'won': [MessageKey.placackaCommentWon1, MessageKey.placackaCommentWon2],
+  },
+  GameId.rychlik: {
+    'blocked': [MessageKey.rychlikCommentBlocked1],
+    'blocked.shuffle': [MessageKey.rychlikCommentBlockedShuffle1],
+    'nearWin': [MessageKey.rychlikCommentNearWin1, MessageKey.rychlikCommentNearWin2],
+    'streak': [MessageKey.rychlikCommentStreak1, MessageKey.rychlikCommentStreak2],
+    'won': [MessageKey.rychlikCommentWon1, MessageKey.rychlikCommentWon2],
+  },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],
     'nearWin.a': [MessageKey.zajicCommentNearWinA1],

@@ -114,6 +114,16 @@ pozadí (`design/tokens.json` → `color.placacka.pic0…pic9`), aby se dvojice 
 
 ## Průvodce
 
-Lišák (karty). Tutoriál (M5): otoč kartu, dvě stejné → plácni do své půlky, planý plác stojí kartu. Komentář na
-`matched` a `won`. Handicap (M5, 8.4 cards): slabšímu se shoda jemně rozsvítí; silnějšímu se plácnutí započte až po
-krátké prodlevě.
+Lišák (karty, `specs/guides.md`).
+
+- **Tutoriál** (`content/games/placacka/tutorial.yaml`, `PlacackaTutorial`): 5 kroků nad skutečnými pravidly; hráč
+  je sedadlo A, Lišák mluví v zástěře B. 1) ťukni na hromádku a otoč, 2) Lišák otočí jiný obrázek (neplácej),
+  3) Lišák otočí do páru a hráč plácne (očekávané plácnutí platí jen na pár), 4) ukázka planého plácnutí: karta
+  jde soupeři, 5) kdo získá všechny karty, vyhrává. Během tutoriálu neotáčí ani neplácá AI.
+- **Komentáře** (`comments.yaml`): `matched`, `mismatched`, `won`; UI po každém kroku pravidel volá `shellEvents`.
+- Nápověda žádná.
+- **Fér hra** (8.4): simultánní karetní hra je druh `postreh` (`handicapKindOf`). **Silnějšímu** se plácnutí
+  započte až `handicap.postreh.delay_ms[e]` po posledním otočení: UI ho podrží a pošle po prodlevě, jen když se
+  stav mezitím nezměnil (slabší mezitím hromádku vzal → zahodí se). Průvodce jako silnější plácá o tutéž dobu
+  později. Pravidla zůstávají deterministická a beze změny (pořadí akcí určuje UI, viz Akce); vektory se nemění.
+  Zvýraznění shody pro slabšího se nedělá (8.4 pro `postreh` ho nemá).

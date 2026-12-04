@@ -1,0 +1,20 @@
+# Plácačka tutorial (NAPROTI_PLAN 8.1, specs/games/placacka.md "Průvodce"). Pictures 0–7; the player is seat A.
+# setup: a, b (face-down stacks, top first), pile (bottom first), turn (a|b); demo/expect: by, op (flip|slap).
+# `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: placacka_t1              # Tap your stack: a card flips onto the pile.
+    setup: {a: [2, 5, 1, 3], b: [4, 6, 0, 7], pile: [], turn: a}
+    expect: {by: a, op: flip}
+    highlight: legal
+  - say: placacka_t2              # Now the fox flips. Different pictures: no slap.
+    demo: {by: b, op: flip}
+  - say: placacka_t3              # Two the same on top! Slap your half, quick!
+    setup: {a: [1, 3, 5], b: [6, 0, 2], pile: [2, 6], turn: b}
+    demo: {by: b, op: flip}
+    expect: {by: a, op: slap}
+    highlight: legal
+  - say: placacka_t4              # A slap on nothing costs a card.
+    setup: {a: [1, 3], b: [0, 5, 2], pile: [3, 5], turn: a}
+    demo: {by: b, op: slap}
+  - say: placacka_t5              # Whoever ends up with all the cards wins.

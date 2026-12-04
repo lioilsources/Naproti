@@ -33,6 +33,20 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
   ]),
+  'placacka': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.placackaT1, setup: {'a': [2, 5, 1, 3], 'b': [4, 6, 0, 7], 'pile': [], 'turn': 'a'}, expect: {'by': 'a', 'op': 'flip'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.placackaT2, demo: {'by': 'b', 'op': 'flip'}),
+    TutorialStep(say: MessageKey.placackaT3, setup: {'a': [1, 3, 5], 'b': [6, 0, 2], 'pile': [2, 6], 'turn': 'b'}, demo: {'by': 'b', 'op': 'flip'}, expect: {'by': 'a', 'op': 'slap'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.placackaT4, setup: {'a': [1, 3], 'b': [0, 5, 2], 'pile': [3, 5], 'turn': 'a'}, demo: {'by': 'b', 'op': 'slap'}),
+    TutorialStep(say: MessageKey.placackaT5),
+  ]),
+  'rychlik': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.rychlikT1, setup: {'a': [4, 8, 2, 9], 'b': [1, 6, 3, 10], 'piles': [5, 1], 'stock': [7, 3]}, demo: {'by': 'a', 'pile': 0, 'slot': 0}),
+    TutorialStep(say: MessageKey.rychlikT2, setup: {'a': [3, 7, 9, 2], 'b': [5, 1, 4, 6], 'piles': [8, 5], 'stock': [6, 2]}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.rychlikT3, setup: {'a': [10, 4, 6, 8], 'b': [3, 5, 7, 4], 'piles': [1, 2], 'stock': [5]}, expect: {'by': 'a', 'pile': 0, 'slot': 0}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.rychlikT4, setup: {'a': [5, 3, 3, 3], 'b': [1, 1, 3, 3], 'piles': [8, 9], 'side': [[6], [7]], 'stock': [2]}, demo: {'by': 'clock'}),
+    TutorialStep(say: MessageKey.rychlikT5, expect: {'by': 'a'}, highlight: 'legal'),
+  ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),
     TutorialStep(say: MessageKey.zajicT2, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, expect: {'by': 'a', 'piece': 'hound'}, highlight: 'legal'),

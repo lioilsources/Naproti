@@ -1,0 +1,22 @@
+# Rychlík tutorial (NAPROTI_PLAN 8.1, specs/games/rychlik.md "Průvodce"). Cards by value 1–10; the player is seat A.
+# setup: a, b (open rows), piles (two tops), side (side piles), stock (refills both rows); demo: by (a|b|clock),
+# slot, pile; expect: by, slot, pile. `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: rychlik_t1               # One higher or one lower on a pile. Watch!
+    setup: {a: [4, 8, 2, 9], b: [1, 6, 3, 10], piles: [5, 1], stock: [7, 3]}
+    demo: {by: a, slot: 0, pile: 0}
+  - say: rychlik_t2               # Your turn: find a card that fits.
+    setup: {a: [3, 7, 9, 2], b: [5, 1, 4, 6], piles: [8, 5], stock: [6, 2]}
+    expect: {by: a}
+    highlight: legal
+  - say: rychlik_t3               # Ten and one are neighbours.
+    setup: {a: [10, 4, 6, 8], b: [3, 5, 7, 4], piles: [1, 2], stock: [5]}
+    expect: {by: a, slot: 0, pile: 0}
+    highlight: legal
+  - say: rychlik_t4               # Nobody can play: the table turns new cards.
+    setup: {a: [5, 3, 3, 3], b: [1, 1, 3, 3], piles: [8, 9], side: [[6], [7]], stock: [2]}
+    demo: {by: clock}
+  - say: rychlik_t5               # Play on; the first with no cards wins.
+    expect: {by: a}
+    highlight: legal
