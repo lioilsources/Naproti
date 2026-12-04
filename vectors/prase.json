@@ -1,0 +1,2514 @@
+{
+ "module": "prase",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/prase.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream (seat A plays the mirrored GTT AI). States, events and results recorded by `naproti vectors record --module prase`.",
+ "cases": [
+  {
+   "name": "human-a-banks-at-8-vs-level-2-then-timeout",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "human-a-banks-at-20-vs-level-4",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-a-level-5-vs-ai-b-level-3",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-a-level-1-vs-ai-b-level-5",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 23,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "round-limit-3-rounds-level-3-both",
+   "config": {
+    "target": 100,
+    "maxRounds": 3,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "human-a-banks-at-15-wins-vs-level-1",
+   "config": {
+    "target": 100,
+    "maxRounds": 15,
+    "aiHoldAt": [
+     10,
+     15,
+     18,
+     20,
+     20
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "starMargins": [
+     40,
+     15
+    ],
+    "nearWin": 80
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "hold"
+     }
+    }
+   ]
+  }
+ ]
+}

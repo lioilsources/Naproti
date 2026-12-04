@@ -1374,7 +1374,8 @@ class TuningGamesPrase {
         aiErrorPct = r.il('ai_error_pct'),
         starMargins = r.il('star_margins'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        nearWin = r.i('near_win');
 
   int target;
 
@@ -1390,6 +1391,9 @@ class TuningGamesPrase {
 
   double aiThinkS;
 
+  /// a write reaching this total fires nearWin (specs/games/prase.md v2)
+  int nearWin;
+
   Map<String, Object> toJson() => {
         'target': target,
         'max_rounds': maxRounds,
@@ -1398,6 +1402,7 @@ class TuningGamesPrase {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'near_win': nearWin,
       };
 }
 
