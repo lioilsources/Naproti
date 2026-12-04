@@ -1,0 +1,17 @@
+# Kuličky tutorial (NAPROTI_PLAN 8.1, specs/games/kulicky.md "Průvodce"). Field mm, the hole at (0, 0), y from A
+# towards B. The tutorial config has no scatter, so a demo lands exactly on its aim.
+# setup: turn (a|b), shotA [x, y] (A's marble already on the field); demo: by, x, y; expect: by (any shot).
+guide: bobr
+steps:
+  - say: kulicky_t1                # Look: I flick my marble right into the hole.
+    setup: {turn: a}
+    demo: {by: a, x: 0, y: 0}
+  - say: kulicky_t2                # Your turn: drag from your edge towards the hole and let go.
+    setup: {turn: a}
+    expect: {by: a}
+  - say: kulicky_t3                # Nobody in the hole? The closer marble gets a point.
+    setup: {turn: b, shotA: [70, 20]}
+    demo: {by: b, x: 35, y: 0}
+  - say: kulicky_t4                # Try once more, as close to the hole as you can.
+    setup: {turn: a}
+    expect: {by: a}

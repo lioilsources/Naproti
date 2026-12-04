@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'field.dart';
 
@@ -72,12 +74,89 @@ class _KulickyGameState extends State<KulickyGame> with TickerProviderStateMixin
     final guide = _s.mode == SeatMode.solo ? rulesOf(Seat.b) : null;
     final rowA = guide == Seat.a ? _g.aiScatter : _g.scatter;
     final rowB = guide == Seat.b ? _g.aiScatter : _g.scatter;
-    _st = _rules.start(kulickyConfigOf(_g, scatterA: rowA, scatterB: rowB), roundSeed);
+    // Fér hra (8.4): the helped seat's shots count with a bigger hole.
+    _st = _rules.start(
+      kulickyConfigOf(_g, scatterA: rowA, scatterB: rowB),
+      roundSeed,
+      holeRA: (_g.holeR * _targetScale(phys(Seat.a))).round(),
+      holeRB: (_g.holeR * _targetScale(phys(Seat.b))).round(),
+    );
     _roll.value = 0;
     _rolling = null;
     _drag = null;
     _hint = null;
+    _tutTry = false;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules without scatter, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['kulicky']!, KulickyTutorial(_tutTable, kulickyTutorialConfig(_g)), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, `handicap.flick`): aim line length and hole size of a physical seat.
+  double _aimScale(Seat p) => _s.tuning.handicap.flick.aimScale[handicapEdge(p)];
+  double _targetScale(Seat p) => _s.tuning.handicap.flick.targetScale[handicapEdge(p)];
+
+  /// The hole radius (mm) for the shots of rules [seat].
+  int _holeR(Seat seat) => (_tut != null ? _tutTable : _rules).holeROf(seat);
+
+  final _tutTable = KulickyTable();
+  TutorialRun<KulickyV2State, KulickyV2Action>? _tut;
+  bool _tutorialSeen = false;
+
+  /// True while the player's tutorial shot rolls (the next step follows when it stops).
+  bool _tutTry = false;
+
+  /// Plays the guide's demo shot of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final a = tut.playDemo();
+      _rollTutorial(a, tut);
+    });
+  }
+
+  void _rollTutorial(KulickyV2Action a, TutorialRun<KulickyV2State, KulickyV2Action> tut) {
+    _st = tut.state;
+    widget.onState?.call(_st);
+    _s.sound.play('roll');
+    setState(() {
+      _drag = null;
+      _rolling = (seat: a.by!, shot: _st.shot(a.by!));
+    });
+    _roll.forward(from: 0);
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -111,6 +190,7 @@ class _KulickyGameState extends State<KulickyGame> with TickerProviderStateMixin
   void _apply(KulickyV2Action a) {
     final prev = _st;
     _st = _rules.apply(prev, a);
+    shellEvents(_rules.events(prev, a, _st));
     widget.onState?.call(_st);
     _hintTimer?.cancel();
     _hint = null;
@@ -138,11 +218,21 @@ class _KulickyGameState extends State<KulickyGame> with TickerProviderStateMixin
       _hintTimer = Timer(const Duration(seconds: 2), () => mounted ? setState(() => _hint = null) : null);
     }
     setState(() => _rolling = null);
+    if (_tut != null) {
+      // The tutorial: praise follows the player's shot; the guide's demo waits for "next".
+      if (_tutTry) {
+        _tutTry = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
     afterMove();
   }
 
   void _onTable(SeatPointer p, _Field f) {
-    if (!playing || _busy || isGuide(p.seat) || _physToMove != p.seat) return;
+    final tut = _tut;
+    if (tut != null && (!tut.waitsForPlayer || p.seat != Seat.a)) return;
+    if (!playing || _busy || (tut == null && isGuide(p.seat)) || _physToMove != p.seat) return;
     final d = _drag;
     switch (p.phase) {
       case PointerPhase.down:
@@ -159,6 +249,16 @@ class _KulickyGameState extends State<KulickyGame> with TickerProviderStateMixin
           return;
         }
         final aim = f.aim(d.from, d.down, p.local);
+        if (tut != null) {
+          final a = KulickyV2Action(Seat.a, aim.dx.round(), aim.dy.round(), 1);
+          if (tut.tryMove(a)) {
+            _tutTry = true;
+            _rollTutorial(a, tut);
+          } else {
+            setState(() => _drag = null);
+          }
+          return;
+        }
         _apply(KulickyV2Action(rulesOf(p.seat), aim.dx.round(), aim.dy.round(), _level));
       case PointerPhase.cancel:
         if (d != null && d.pointer == p.pointer) setState(() => _drag = null);
@@ -229,6 +329,20 @@ class _KulickyGameState extends State<KulickyGame> with TickerProviderStateMixin
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !_busy && !_tutTry && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     final notice = _hint != null && _hint!.seat == p

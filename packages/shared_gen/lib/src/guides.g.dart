@@ -74,6 +74,12 @@ const guidePools = <GuideId, Map<String, List<MessageKey>>>{
 
 /// A game's own comment lines on top of its guide's pool (content/games/<id>/comments.yaml).
 const gameComments = <GameId, Map<String, List<MessageKey>>>{
+  GameId.kulicky: {
+    'missed': [MessageKey.kulickyCommentMissed1, MessageKey.kulickyCommentMissed2],
+    'scored.closer': [MessageKey.kulickyCommentScoredCloser1, MessageKey.kulickyCommentScoredCloser2],
+    'scored.hole': [MessageKey.kulickyCommentScoredHole1, MessageKey.kulickyCommentScoredHole2, MessageKey.kulickyCommentScoredHole3],
+    'won': [MessageKey.kulickyCommentWon1],
+  },
   GameId.ovecky: {
     'blocked': [MessageKey.oveckyCommentBlocked1, MessageKey.oveckyCommentBlocked2, MessageKey.oveckyCommentBlocked3],
     'nearWin.a': [MessageKey.oveckyCommentNearWinA1],

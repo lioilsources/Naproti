@@ -74,16 +74,20 @@ class _FieldPainter extends CustomPainter {
           ..strokeWidth = math.max(2, k * 4),
       );
     }
-    // The hole.
+    // The hole, as big as it counts for the shooter (a helped seat has a bigger one, 8.4).
     final hole = f.p(Offset.zero);
-    canvas.drawCircle(hole, k * g.holeR, Paint()..color = const Color(Tokens.colorKulickyHoleRim));
-    canvas.drawCircle(hole, k * g.holeR * 0.8, Paint()..color = const Color(Tokens.colorKulickyHole));
+    final holeR = s._holeR(s._rolling?.seat ?? s._st.turn);
+    canvas.drawCircle(hole, k * holeR, Paint()..color = const Color(Tokens.colorKulickyHoleRim));
+    canvas.drawCircle(hole, k * holeR * 0.8, Paint()..color = const Color(Tokens.colorKulickyHole));
     _pips(canvas, k);
     if (s._hintLine) {
       _line(canvas, f.start(s._st.turn), Offset.zero, Tokens.colorKulickyHint, k);
     }
     final drag = s._drag;
     if (drag != null) {
+      // A helped seat's line runs on past the aim (× aim_scale), so the way to the hole is easier to read (8.4).
+      final scale = s._aimScale(s.phys(s._st.turn));
+      if (scale > 1) _line(canvas, drag.from, drag.from + (drag.to - drag.from) * scale, Tokens.colorKulickyHint, k);
       _line(canvas, drag.from, drag.to, Tokens.colorKulickyAim, k);
       canvas.drawCircle(
         f.p(drag.to),

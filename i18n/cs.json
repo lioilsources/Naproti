@@ -523,5 +523,17 @@
   "guideZajic": "Zajíc",
   "guideBobr": "Bobr",
   "guideVeverka": "Veverka",
-  "galleryComments": "Komentáře"
+  "galleryComments": "Komentáře",
+  "kulicky_t1": "Koukej: cvrnknu kuličku rovnou do důlku.",
+  "kulicky_t2": "Teď ty! Táhni prstem od své hrany k důlku a pusť.",
+  "kulicky_t3": "Nikdo není v důlku? Bod bere ta bližší kulička.",
+  "kulicky_t4": "Ještě jednou, co nejblíž k důlku!",
+  "kulicky_comment_scored_hole_1": "Cvrnk a je v důlku!",
+  "kulicky_comment_scored_hole_2": "Přímo do důlku, paráda!",
+  "kulicky_comment_scored_hole_3": "Ta kulička ví, kam patří!",
+  "kulicky_comment_scored_closer_1": "Bližší kulička bere bod.",
+  "kulicky_comment_scored_closer_2": "Kousek blíž, a je to tvoje!",
+  "kulicky_comment_missed_1": "Kulička se zakutálela vedle.",
+  "kulicky_comment_missed_2": "Skoro! Příště míň silou.",
+  "kulicky_comment_won_1": "Kuličkový mistr!"
 }

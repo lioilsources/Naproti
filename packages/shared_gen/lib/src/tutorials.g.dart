@@ -27,6 +27,12 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'kulicky': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.kulickyT1, setup: {'turn': 'a'}, demo: {'by': 'a', 'x': 0, 'y': 0}),
+    TutorialStep(say: MessageKey.kulickyT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.kulickyT3, setup: {'shotA': [70, 20], 'turn': 'b'}, demo: {'by': 'b', 'x': 35, 'y': 0}),
+    TutorialStep(say: MessageKey.kulickyT4, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),

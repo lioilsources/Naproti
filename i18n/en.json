@@ -523,5 +523,17 @@
   "guideZajic": "Hare",
   "guideBobr": "Beaver",
   "guideVeverka": "Squirrel",
-  "galleryComments": "Comments"
+  "galleryComments": "Comments",
+  "kulicky_t1": "Watch: I flick my marble right into the hole.",
+  "kulicky_t2": "Your turn! Drag from your edge towards the hole and let go.",
+  "kulicky_t3": "Nobody in the hole? The closer marble gets a point.",
+  "kulicky_t4": "Once more, as close to the hole as you can!",
+  "kulicky_comment_scored_hole_1": "Flick, and it's in!",
+  "kulicky_comment_scored_hole_2": "Right into the hole, great!",
+  "kulicky_comment_scored_hole_3": "That marble knows where it belongs!",
+  "kulicky_comment_scored_closer_1": "The closer marble gets the point.",
+  "kulicky_comment_scored_closer_2": "A little closer, and it's yours!",
+  "kulicky_comment_missed_1": "The marble rolled past.",
+  "kulicky_comment_missed_2": "Almost! A bit softer next time.",
+  "kulicky_comment_won_1": "Marble champion!"
 }
