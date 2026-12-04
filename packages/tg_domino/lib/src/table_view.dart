@@ -24,7 +24,7 @@ class _TablePainter extends CustomPainter {
     final felt = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
     final feltArt = g._felt;
     if (feltArt != null) {
-      paintTexture(canvas, feltArt, felt);
+      paintTexture(canvas, feltArt, felt.outerRect, rrect: felt);
     } else {
       canvas.drawRRect(felt, Paint()..color = const Color(Tokens.colorVrhcabyFelt));
     }
@@ -89,7 +89,7 @@ class _TablePainter extends CustomPainter {
       canvas.save();
       canvas.translate(at.dx, at.dy);
       canvas.rotate(turn);
-      paintPortrait(canvas, img, Offset.zero, r);
+      paintRound(canvas, img, Offset.zero, r);
       canvas.restore();
     }
   }

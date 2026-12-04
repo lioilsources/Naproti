@@ -9,7 +9,6 @@ import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
-import 'art.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';

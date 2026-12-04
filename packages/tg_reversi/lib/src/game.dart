@@ -12,7 +12,6 @@ import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'disc_painter.dart';
-import 'pack_paint.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';

@@ -3,9 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_kit/table_kit.dart';
-
-import 'pack_paint.dart';
 
 /// A move being shown: the board before it, the placed cell, the flipped cells and when it started (seconds).
 typedef DiscFlip = ({String before, int cell, List<int> flips, double t0});

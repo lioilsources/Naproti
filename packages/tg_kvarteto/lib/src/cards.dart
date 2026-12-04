@@ -4,8 +4,7 @@ import 'dart:ui' as ui;
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/painting.dart';
 import 'package:shared_gen/shared_gen.dart';
-
-import 'pack_paint.dart';
+import 'package:skin_kit/skin_kit.dart';
 
 /// Quartet colours `color.kvarteto.q1…q8` (specs/games/kvarteto.md, Sloty).
 const kvartetoColors = [
@@ -52,7 +51,7 @@ class KvartetoCardPainter {
       );
       canvas.save();
       canvas.clipRRect(pic);
-      paintCover(canvas, art, pic.outerRect);
+      paintCover(canvas, art, pic.outerRect, keepTop: true);
       canvas.restore();
       canvas.drawRRect(
         pic,

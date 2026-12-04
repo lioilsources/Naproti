@@ -4,8 +4,7 @@ import 'dart:ui' as ui;
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
-
-import 'art.dart';
+import 'package:skin_kit/skin_kit.dart';
 
 /// Draws domino tiles from code (L0): dots 0–6 or seven picture symbols (spec "Config"), backs from card_kit.
 class DominoPainter {
@@ -87,7 +86,7 @@ class DominoPainter {
     canvas.rotate(angle);
     final art = pictureArt[n];
     if (art != null) {
-      paintPortrait(canvas, art, Offset.zero, s * 0.42);
+      paintRound(canvas, art, Offset.zero, s * 0.42);
     } else {
       _symbol(canvas, n, s * 0.36);
     }

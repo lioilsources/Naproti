@@ -2,6 +2,7 @@
 library;
 
 export 'src/pack.dart';
+export 'src/paint.dart';
 export 'src/skin.dart';
 export 'src/source.dart';
 export 'src/voice.dart';

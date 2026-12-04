@@ -10,7 +10,6 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
-import 'art.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';
@@ -366,12 +365,12 @@ class _RinkPainter extends CustomPainter {
     final ice = RRect.fromRectAndRadius(rink, Radius.circular(view.k * 350));
     final edge = g._edge, table = g._table;
     if (edge != null) {
-      paintTexture(canvas, edge, rim, tile: rink.shortestSide / 3);
+      paintTexture(canvas, edge, rim.outerRect, rrect: rim, tile: rink.shortestSide / 3);
     } else {
       canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorBoardEdge));
     }
     if (table != null) {
-      paintTexture(canvas, table, ice);
+      paintTexture(canvas, table, ice.outerRect, rrect: ice);
     } else {
       canvas.drawRRect(ice, Paint()..color = const Color(Tokens.colorBoardLight));
     }
@@ -403,7 +402,7 @@ class _RinkPainter extends CustomPainter {
     // The team's player rides its mallet, facing its own seat (rules A = team 0 at the bottom).
     for (final (team, m, r, facing) in [(0, s.a, s.config.malletA, 0.0), (1, s.b, s.config.malletB, math.pi)]) {
       final sheet = g._players[team];
-      if (sheet != null) paintFigure(canvas, sheet, view.p(m.x, m.y), view.k * r * 1.8, facing: facing);
+      if (sheet != null) paintFigure(canvas, sheet, view.p(m.x, m.y), view.k * r * 1.8, angle: facing, shadow: true);
     }
     // The puck stays on top, so it never hides behind a player.
     final puck = g._puck;

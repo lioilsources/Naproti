@@ -57,7 +57,7 @@ class _FieldPainter extends CustomPainter {
     final rr = RRect.fromRectAndRadius(field, Radius.circular(k * 30));
     final ground = s._ground;
     if (ground != null) {
-      paintTexture(canvas, ground, rr);
+      paintTexture(canvas, ground, rr.outerRect, rrect: rr);
     } else {
       canvas.drawRRect(rr, Paint()..color = const Color(Tokens.colorKulickyGround));
     }
@@ -126,7 +126,7 @@ class _FieldPainter extends CustomPainter {
       (1, Offset(-f.halfW * 0.6, f.halfH - 16), math.pi),
     ]) {
       final sheet = s._shooters[team];
-      if (sheet != null) paintFigure(canvas, sheet, f.p(at), k * 70, facing: facing);
+      if (sheet != null) paintFigure(canvas, sheet, f.p(at), k * 70, angle: facing, shadow: true);
     }
   }
 

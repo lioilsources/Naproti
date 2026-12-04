@@ -46,7 +46,7 @@ class _BoardPainter extends CustomPainter {
     final wall = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
     final wallArt = g._wall;
     if (wallArt != null) {
-      paintTexture(canvas, wallArt, wall);
+      paintTexture(canvas, wallArt, wall.outerRect, rrect: wall);
     } else {
       canvas.drawRRect(wall, Paint()..color = const Color(Tokens.colorSipkyWall));
     }
@@ -110,7 +110,7 @@ class _BoardPainter extends CustomPainter {
   void _thrower(Canvas canvas, Size size) {
     final sheet = g._throwers[g._st.turn == Seat.a ? 0 : 1];
     if (sheet == null) return;
-    paintFigure(canvas, sheet, Offset(size.width * 0.15, size.height * 0.97), size.height * g._g.throwZone * 0.7);
+    paintFigure(canvas, sheet, Offset(size.width * 0.15, size.height * 0.97), size.height * g._g.throwZone * 0.7, shadow: true);
   }
 
   /// Wedge of sector k (k = 0 at the top, clockwise) out to radius [r] board units.

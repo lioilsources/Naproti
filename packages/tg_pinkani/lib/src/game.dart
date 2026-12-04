@@ -12,7 +12,6 @@ import 'package:table_kit/table_kit.dart';
 import 'model.dart';
 import 'rules.dart';
 import 'tutorial.dart';
-import 'world_art.dart';
 
 /// Rules config from tuning `games.pinkani` with the seats' paddle speeds and (fair play) paddle half widths.
 PinkaniConfig pinkaniConfig(TuningGamesPinkani g, {required int speedA, required int speedB, int? halfA, int? halfB}) =>
@@ -387,12 +386,12 @@ class _CourtPainter extends CustomPainter {
     final r = view.k * c.ballR;
     final edge = g._edgeImg, light = g._lightImg, lineImg = g._lineImg;
     if (edge != null) {
-      paintTexture(canvas, edge, court.inflate(r / 2), tileDp: court.width / 2);
+      paintTexture(canvas, edge, court.inflate(r / 2), tile: court.width / 2);
     } else {
       canvas.drawRect(court.inflate(r / 2), Paint()..color = const Color(Tokens.colorBoardEdge));
     }
     if (light != null) {
-      paintTexture(canvas, light, court, tileDp: court.width / 3);
+      paintTexture(canvas, light, court, tile: court.width / 3);
     } else {
       canvas.drawRect(court, Paint()..color = const Color(Tokens.colorBoardLight));
     }
@@ -400,7 +399,7 @@ class _CourtPainter extends CustomPainter {
       // The line tile carries its line across the middle: one row of tiles centred on the middle line.
       final tile = court.width / 6;
       final mid = view.p(0, c.h / 2).dy;
-      paintTexture(canvas, lineImg, Rect.fromLTWH(court.left, mid - tile / 2, court.width, tile), tileDp: tile);
+      paintTexture(canvas, lineImg, Rect.fromLTWH(court.left, mid - tile / 2, court.width, tile), tile: tile);
     } else {
       final line = Paint()
         ..color = const Color(Tokens.colorBoardDark)

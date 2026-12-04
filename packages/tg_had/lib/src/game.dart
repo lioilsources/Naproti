@@ -14,7 +14,6 @@ import 'swipe.dart';
 import 'table_rules.dart';
 import 'table_state.dart';
 import 'tutorial.dart';
-import 'world_art.dart';
 
 /// Hadi at the table (specs/games/had.md v2): each player steers a snake by swiping in the own apron pad or the
 /// own half of the field, relative to where they sit. In solo the guide turns its snake just before each step.
@@ -330,12 +329,12 @@ class _FieldPainter extends CustomPainter {
     final field = Rect.fromPoints(view.p(0, c.h), view.p(c.w, 0));
     final edge = g._edgeImg, light = g._lightImg, dark = g._darkImg;
     if (edge != null) {
-      paintTexture(canvas, edge, field.inflate(4), tileDp: view.k * 4);
+      paintTexture(canvas, edge, field.inflate(4), tile: view.k * 4);
     } else {
       canvas.drawRect(field.inflate(4), Paint()..color = const Color(Tokens.colorBoardEdge));
     }
     if (light != null) {
-      paintTexture(canvas, light, field, tileDp: view.k * 2);
+      paintTexture(canvas, light, field, tile: view.k * 2);
     } else {
       canvas.drawRect(field, Paint()..color = const Color(Tokens.colorBoardLight));
     }
@@ -350,7 +349,7 @@ class _FieldPainter extends CustomPainter {
         }
       }
     }
-    if (dark != null) paintTexture(canvas, dark, field, tileDp: view.k * 2, path: cells, opacity: 0.3);
+    if (dark != null) paintTexture(canvas, dark, field, tile: view.k * 2, path: cells, opacity: 0.3);
     final food = cell(s.food.$1, s.food.$2).center;
     final foodImg = g._foodImg;
     if (foodImg != null) {

@@ -37,12 +37,12 @@ class _TablePainter extends CustomPainter {
     );
     final railArt = g._railArt, feltArt = g._felt;
     if (railArt != null) {
-      paintTexture(canvas, railArt, RRect.fromRectAndRadius(outer, round), tile: felt.shortestSide / 3);
+      paintTexture(canvas, railArt, outer, rrect: RRect.fromRectAndRadius(outer, round), tile: felt.shortestSide / 3);
     } else {
       canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorKulecnikRail));
     }
     if (feltArt != null) {
-      paintTexture(canvas, feltArt, RRect.fromRectAndRadius(felt, Radius.zero));
+      paintTexture(canvas, feltArt, felt);
     } else {
       canvas.drawRect(felt, Paint()..color = const Color(Tokens.colorKulecnikFelt));
     }
