@@ -39,6 +39,8 @@ dependencies:
     path: ../packages/tg_hokej
   tg_ctyri:
     path: ../packages/tg_ctyri
+  tg_reversi:
+    path: ../packages/tg_reversi
 
 dev_dependencies:
   flutter_test:

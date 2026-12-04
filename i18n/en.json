@@ -32,6 +32,7 @@
   "hint": "Hint",
   "hintsLeft": "Hints: {n}",
   "damaMustCapture": "You must capture",
+  "reversiPass": "No move for you, your opponent plays",
   "benchFps": "{fps} fps · {n} figures",
   "game_dama": "Checkers",
   "game_mlyn": "Mill",

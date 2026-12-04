@@ -1,0 +1,2567 @@
+{
+ "module": "reversi",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/reversi.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Converted from vectors/gtt/reversi.json plus an AI-vs-AI case ending in a timeout; states, events and results recorded by `naproti vectors record --module reversi`.",
+ "cases": [
+  {
+   "name": "strong-player-wins-vs-level-1",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 19
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 26
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 21
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 29
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 43
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 11
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 40
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 39
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 55
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 23
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 10
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 12
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 41
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 17
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 13
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 25
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 8
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 52
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 53
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 7
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 45
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 59
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 60
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 9
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 63
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 31
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 56
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "random-player-loses-to-level-5",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 44
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 19
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 11
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 42
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 37
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 21
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 9
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 15
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 33
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 12
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 13
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 41
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 8
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 49
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 57
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 48
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 32
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 55
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 59
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 52
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 54
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 31
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 14
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 25
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 47
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 17
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": -1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 62
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 60
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": -1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "player-vs-level-3-narrow-win",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 26
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 21
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 19
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 33
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 12
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 16
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 23
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 41
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 40
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 9
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 29
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 45
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 39
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 46
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 51
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 44
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 58
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 60
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 55
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 38
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 6
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 15
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 7
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 48
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 57
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 63
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 61
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "game-with-pass",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 19
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 26
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 37
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 43
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 29
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 34
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 45
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 11
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 14
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 41
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 40
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 61
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 10
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 47
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 56
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 25
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 63
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 13
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 17
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 38
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 23
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 58
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 52
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 8
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": -1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 60
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 57
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "timeout-by-count",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 19
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 42
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 26
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 12
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 37
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 21
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 51
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 46
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 39
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "both-seats-written-out",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 4000000003,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "cell": 26
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 20
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 21
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 22
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 13
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 42
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 45
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 12
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 43
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 14
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 29
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 37
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 38
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 34
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 7
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 50
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 4
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 53
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 49
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 15
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 6
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 41
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 61
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 54
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 23
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 25
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 17
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 52
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 58
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 9
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 32
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 31
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 51
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 5
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 47
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 56
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 18
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 30
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 39
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 46
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 48
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 63
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 59
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 62
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 57
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 44
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 33
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 8
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 19
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 11
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 40
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 0
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 60
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 24
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 16
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 55
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": -1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "cell": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "cell": 10
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ai-a-level-3-vs-ai-b-level-2-timeout",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": null
+    }
+   ],
+   "result": null
+  }
+ ]
+}

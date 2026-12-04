@@ -846,7 +846,10 @@ class TuningGamesReversi {
         aiErrorPct = r.il('ai_error_pct'),
         star3Margin = r.i('star3_margin'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        flipMs = r.i('flip_ms'),
+        flipStaggerMs = r.i('flip_stagger_ms'),
+        passMs = r.i('pass_ms');
 
   List<int> aiDepth;
 
@@ -859,12 +862,24 @@ class TuningGamesReversi {
 
   double aiThinkS;
 
+  /// one disc turning over (UI)
+  int flipMs;
+
+  /// delay per cell of distance from the placed disc
+  int flipStaggerMs;
+
+  /// the "no move" notice before the pass is played
+  int passMs;
+
   Map<String, Object> toJson() => {
         'ai_depth': aiDepth,
         'ai_error_pct': aiErrorPct,
         'star3_margin': star3Margin,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'flip_ms': flipMs,
+        'flip_stagger_ms': flipStaggerMs,
+        'pass_ms': passMs,
       };
 }
 

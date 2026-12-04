@@ -21,5 +21,6 @@ workspace:
   - packages/sound_kit
   - packages/tg_dama
   - packages/tg_ctyri
+  - packages/tg_reversi
 dev_dependencies:
   flutter_lints: ^6.0.0

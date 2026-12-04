@@ -136,6 +136,9 @@ games:
     star3_margin: 20 # win by this many discs = 3 stars
     time_cap_s: 480
     ai_think_s: 0.5
+    flip_ms: 320 # one disc turning over (UI)
+    flip_stagger_ms: 60 # delay per cell of distance from the placed disc
+    pass_ms: 1400 # the "no move" notice before the pass is played
   sirky:
     start: 15
     min_start: 12
