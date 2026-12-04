@@ -45,6 +45,24 @@ dependencies:
     path: ../packages/tg_vrhcaby
   tg_hokej:
     path: ../packages/tg_hokej
+  tg_kulecnik:
+    path: ../packages/tg_kulecnik
+  tg_minigolf:
+    path: ../packages/tg_minigolf
+  tg_had:
+    path: ../packages/tg_had
+  tg_pinkani:
+    path: ../packages/tg_pinkani
+  tg_soupana:
+    path: ../packages/tg_soupana
+  tg_knofliky:
+    path: ../packages/tg_knofliky
+  tg_kdodriv:
+    path: ../packages/tg_kdodriv
+  tg_plechovky:
+    path: ../packages/tg_plechovky
+  tg_petanque:
+    path: ../packages/tg_petanque
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:
@@ -77,6 +95,10 @@ dependencies:
     path: ../packages/tg_placacka
   tg_postreh:
     path: ../packages/tg_postreh
+  tg_pretahovana:
+    path: ../packages/tg_pretahovana
+  tg_posuvne:
+    path: ../packages/tg_posuvne
   tg_trefa:
     path: ../packages/tg_trefa
   tg_krabicka:
@@ -91,6 +113,20 @@ dependencies:
     path: ../packages/tg_machacek
   tg_domino:
     path: ../packages/tg_domino
+  tg_kulicky:
+    path: ../packages/tg_kulicky
+  tg_cara:
+    path: ../packages/tg_cara
+  tg_blechy:
+    path: ../packages/tg_blechy
+  tg_krtek:
+    path: ../packages/tg_krtek
+  tg_sipky:
+    path: ../packages/tg_sipky
+  tg_bowling:
+    path: ../packages/tg_bowling
+  tg_rybky:
+    path: ../packages/tg_rybky
 
 dev_dependencies:
   flutter_test:

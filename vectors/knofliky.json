@@ -1,0 +1,10470 @@
+{
+ "module": "knofliky",
+ "specVersion": 1,
+ "$comment": "specs/games/knofliky.md v1. AI steps are {by: a|b, level}, decided with the seat's own stream. States, events and results recorded by `naproti vectors record --module knofliky`.",
+ "cases": [
+  {
+   "name": "kickoff-flicks-and-timeout",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 900,
+      "power": 60
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        41050
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "angle": 2700,
+      "power": 50
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        41050
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        43140
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "angle": 450,
+      "power": 100
+     },
+     "state": {
+      "a": [
+       [
+        39540,
+        38462
+       ],
+       [
+        22392,
+        68938
+       ],
+       [
+        45327,
+        32739
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44243,
+        43397
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       46687,
+       77121
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 3,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "angle": 2500,
+      "power": 75
+     },
+     "state": {
+      "a": [
+       [
+        39540,
+        38462
+       ],
+       [
+        22392,
+        68938
+       ],
+       [
+        45327,
+        32739
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44243,
+        43397
+       ],
+       [
+        4586,
+        21477
+       ]
+      ],
+      "ball": [
+       46687,
+       77121
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 4,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "a": [
+       [
+        39540,
+        38462
+       ],
+       [
+        22392,
+        68938
+       ],
+       [
+        45327,
+        32739
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44243,
+        43397
+       ],
+       [
+        4586,
+        21477
+       ]
+      ],
+      "ball": [
+       46687,
+       77121
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 4,
+      "goal": "",
+      "over": true,
+      "winner": "draw"
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 0,
+     "b": 0
+    },
+    "stars": 0,
+    "flicks": 4
+   }
+  },
+  {
+   "name": "miss-the-ball",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "angle": 1800,
+      "power": 30
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        9100,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "angle": 0,
+      "power": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        9100,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30230,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "own-goal-then-the-conceding-seat-kicks-off",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 2,
+      "angle": 3321,
+      "power": 48
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        55518,
+        26128
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "angle": 2799,
+      "power": 72
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        12502,
+        29996
+       ],
+       [
+        55518,
+        26128
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        27434,
+        31681
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 1016,
+      "power": 62
+     },
+     "state": {
+      "a": [
+       [
+        27009,
+        25951
+       ],
+       [
+        12502,
+        29996
+       ],
+       [
+        55518,
+        26128
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        26555,
+        44561
+       ]
+      ],
+      "ball": [
+       31946,
+       50805
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 3,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "angle": 367,
+      "power": 59
+     },
+     "state": {
+      "a": [
+       [
+        27009,
+        25951
+       ],
+       [
+        12502,
+        29996
+       ],
+       [
+        55518,
+        26128
+       ]
+      ],
+      "b": [
+       [
+        29735,
+        82074
+       ],
+       [
+        46976,
+        62152
+       ],
+       [
+        34576,
+        47721
+       ]
+      ],
+      "ball": [
+       36961,
+       85362
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 4,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 1043,
+      "power": 63
+     },
+     "state": {
+      "a": [
+       [
+        19271,
+        55207
+       ],
+       [
+        12502,
+        29996
+       ],
+       [
+        55518,
+        26128
+       ]
+      ],
+      "b": [
+       [
+        29735,
+        82074
+       ],
+       [
+        46976,
+        62152
+       ],
+       [
+        34576,
+        47721
+       ]
+      ],
+      "ball": [
+       36961,
+       85362
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 5,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "angle": 1181,
+      "power": 70
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 6,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ],
+       "detail": "own"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "angle": 2700,
+      "power": 40
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        69856
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 7,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        11728,
+        47489
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        69856
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       14393,
+       88310
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 8,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-5-vs-level-1-full-game",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        10461,
+        48074
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       16007,
+       88441
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        10461,
+        48074
+       ]
+      ],
+      "b": [
+       [
+        14200,
+        88502
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       2361,
+       83934
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        3664,
+        81780
+       ]
+      ],
+      "b": [
+       [
+        15001,
+        88143
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       10442,
+       93581
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 3,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        3553,
+        80935
+       ]
+      ],
+      "b": [
+       [
+        13918,
+        91651
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       10884,
+       87311
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 4,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        7121,
+        83953
+       ]
+      ],
+      "b": [
+       [
+        16905,
+        91757
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       15144,
+       85249
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 5,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        4948,
+        74006
+       ]
+      ],
+      "b": [
+       [
+        4606,
+        92574
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       15919,
+       82181
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 6,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 7,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        32556,
+        51813
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       27162,
+       41038
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 8,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        30287,
+        43660
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        32556,
+        51813
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       25127,
+       93339
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 9,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        30287,
+        43660
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30039,
+        80810
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       25127,
+       93339
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 10,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 11,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        45488,
+        33988
+       ]
+      ],
+      "b": [
+       [
+        21100,
+        41878
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       36177,
+       16545
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 12,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        50026,
+        4224
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        45488,
+        33988
+       ]
+      ],
+      "b": [
+       [
+        21100,
+        41878
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       56688,
+       36455
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 13,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        50026,
+        4224
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        35583,
+        24779
+       ]
+      ],
+      "b": [
+       [
+        21100,
+        41878
+       ],
+       [
+        50799,
+        37353
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       56688,
+       36455
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 14,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        55637,
+        33045
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        35583,
+        24779
+       ]
+      ],
+      "b": [
+       [
+        21100,
+        41878
+       ],
+       [
+        46519,
+        41516
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       53321,
+       84097
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 15,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        55637,
+        33045
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        35583,
+        24779
+       ]
+      ],
+      "b": [
+       [
+        30660,
+        60688
+       ],
+       [
+        46519,
+        41516
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       53321,
+       84097
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 16,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        56068,
+        85027
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        35583,
+        24779
+       ]
+      ],
+      "b": [
+       [
+        30660,
+        60688
+       ],
+       [
+        46519,
+        41516
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       38729,
+       83622
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 17,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        56068,
+        85027
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        35583,
+        24779
+       ]
+      ],
+      "b": [
+       [
+        35009,
+        80659
+       ],
+       [
+        46519,
+        41516
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       41088,
+       85994
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 0
+      },
+      "flicks": 18,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 3,
+       "b": 0
+      },
+      "flicks": 19,
+      "goal": "a",
+      "over": true,
+      "winner": "a"
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 3,
+     "b": 0
+    },
+    "stars": 3,
+    "flicks": 19
+   }
+  },
+  {
+   "name": "level-1-vs-level-5-full-game",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30790,
+        40117
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        34796,
+        22447
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        31705,
+        48443
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       15658,
+       46722
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        34796,
+        22447
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        31705,
+        48443
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        14333,
+        67868
+       ]
+      ],
+      "ball": [
+       23874,
+       56200
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 3,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        34796,
+        22447
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        31705,
+        48443
+       ],
+       [
+        44693,
+        63167
+       ],
+       [
+        56044,
+        46147
+       ]
+      ],
+      "ball": [
+       25233,
+       7144
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 4,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        29459,
+        5989
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        31705,
+        48443
+       ],
+       [
+        44693,
+        63167
+       ],
+       [
+        56044,
+        46147
+       ]
+      ],
+      "ball": [
+       12255,
+       3524
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 5,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        29459,
+        5989
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        24482,
+        35382
+       ],
+       [
+        44693,
+        63167
+       ],
+       [
+        56044,
+        46147
+       ]
+      ],
+      "ball": [
+       12255,
+       3524
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 6,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        15901,
+        3492
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        24482,
+        35382
+       ],
+       [
+        44693,
+        63167
+       ],
+       [
+        56044,
+        46147
+       ]
+      ],
+      "ball": [
+       6215,
+       3334
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 7,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        24063,
+        5681
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        4260,
+        5786
+       ],
+       [
+        44693,
+        63167
+       ],
+       [
+        56044,
+        46147
+       ]
+      ],
+      "ball": [
+       9694,
+       2377
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 8,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        10353,
+        8286
+       ],
+       [
+        13054,
+        45248
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        3668,
+        15700
+       ],
+       [
+        44693,
+        63167
+       ],
+       [
+        56044,
+        46147
+       ]
+      ],
+      "ball": [
+       24422,
+       4468
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 9,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 1
+      },
+      "flicks": 10,
+      "goal": "b",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        22230,
+        51884
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44300,
+        61929
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       41821,
+       79728
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 1
+      },
+      "flicks": 11,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        22230,
+        51884
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        46625,
+        79019
+       ],
+       [
+        44300,
+        61929
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       22296,
+       62983
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 1
+      },
+      "flicks": 12,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 13,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30723,
+        12530
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       25281,
+       18209
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 14,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        27867,
+        17535
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       5081,
+       16162
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 15,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        27867,
+        17535
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        4608,
+        18730
+       ]
+      ],
+      "ball": [
+       3173,
+       11757
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 16,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        15081,
+        9412
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        4608,
+        18730
+       ]
+      ],
+      "ball": [
+       3173,
+       11757
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 17,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        15081,
+        9412
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        3509,
+        15303
+       ]
+      ],
+      "ball": [
+       7039,
+       1984
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 18,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        11712,
+        4645
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        3509,
+        15303
+       ]
+      ],
+      "ball": [
+       5318,
+       9582
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 19,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        15559,
+        5659
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        4261,
+        12255
+       ]
+      ],
+      "ball": [
+       8358,
+       3054
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 20,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        31851,
+        5160
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        9678,
+        7400
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        3654,
+        46775
+       ],
+       [
+        4261,
+        12255
+       ]
+      ],
+      "ball": [
+       12856,
+       2292
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 21,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 22,
+      "goal": "b",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        26687,
+        48022
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       43469,
+       90981
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 23,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        26687,
+        48022
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        45705,
+        92370
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       26491,
+       72052
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 24,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        22508,
+        70647
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        45705,
+        92370
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       34431,
+       89493
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 25,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        22508,
+        70647
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        26583,
+        96912
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       27012,
+       32506
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 26,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        22508,
+        70647
+       ],
+       [
+        26135,
+        26429
+       ],
+       [
+        44929,
+        33638
+       ]
+      ],
+      "b": [
+       [
+        26583,
+        96912
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       39577,
+       38379
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 27,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        22508,
+        70647
+       ],
+       [
+        26135,
+        26429
+       ],
+       [
+        44929,
+        33638
+       ]
+      ],
+      "b": [
+       [
+        26583,
+        96912
+       ],
+       [
+        40865,
+        41009
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       28219,
+       -1362
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 28,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {
+      "a": [
+       [
+        23439,
+        66558
+       ],
+       [
+        26135,
+        26429
+       ],
+       [
+        44929,
+        33638
+       ]
+      ],
+      "b": [
+       [
+        26583,
+        96912
+       ],
+       [
+        40865,
+        41009
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       28219,
+       -1362
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 2
+      },
+      "flicks": 29,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 3
+      },
+      "flicks": 30,
+      "goal": "b",
+      "over": true,
+      "winner": "b"
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 1,
+     "b": 3
+    },
+    "stars": 0,
+    "flicks": 30
+   }
+  },
+  {
+   "name": "level-3-both-ten-flicks",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        29106,
+        49558
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        25308,
+        96487
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       43727,
+       73764
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        29106,
+        49558
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        42037,
+        68264
+       ],
+       [
+        44783,
+        59575
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       21599,
+       18330
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        13664,
+        18232
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        42037,
+        68264
+       ],
+       [
+        44783,
+        59575
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       28816,
+       14405
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 3,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 1
+      },
+      "flicks": 4,
+      "goal": "b",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        36826,
+        51849
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       9296,
+       90672
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 1
+      },
+      "flicks": 5,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        36826,
+        51849
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        10647,
+        90069
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       23387,
+       75830
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 1
+      },
+      "flicks": 6,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 7,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        25430,
+        45835
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       48414,
+       13597
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 8,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        54680,
+        16642
+       ]
+      ],
+      "b": [
+       [
+        25430,
+        45835
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       45719,
+       2763
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 9,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        54680,
+        16642
+       ]
+      ],
+      "b": [
+       [
+        25430,
+        45835
+       ],
+       [
+        38199,
+        5489
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       55721,
+       6739
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 10,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-2-both-to-the-flick-cap",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        35858,
+        52935
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       6725,
+       73231
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 1,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        35858,
+        52935
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        12276,
+        91097
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       6725,
+       73231
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 2,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        35858,
+        52935
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        12165,
+        92614
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       15740,
+       84677
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 3,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        36055,
+        52973
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        15043,
+        86315
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       32970,
+       36052
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 4,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        36055,
+        52973
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        15043,
+        86315
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       8202,
+       42537
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 5,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        36055,
+        52973
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        15043,
+        86315
+       ],
+       [
+        9518,
+        28300
+       ]
+      ],
+      "ball": [
+       18913,
+       36012
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 6,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        22102,
+        37791
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        15043,
+        86315
+       ],
+       [
+        6126,
+        25440
+       ]
+      ],
+      "ball": [
+       14085,
+       32423
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 7,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        22102,
+        37791
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        8166,
+        31370
+       ],
+       [
+        3487,
+        17113
+       ]
+      ],
+      "ball": [
+       34368,
+       9032
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 8,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        35414,
+        7298
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        8166,
+        31370
+       ],
+       [
+        3656,
+        17345
+       ]
+      ],
+      "ball": [
+       9946,
+       18107
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 9,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        35414,
+        7298
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        8595,
+        23567
+       ],
+       [
+        3656,
+        17345
+       ]
+      ],
+      "ball": [
+       9946,
+       18107
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 10,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        6143,
+        11083
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        8747,
+        23713
+       ],
+       [
+        3808,
+        19033
+       ]
+      ],
+      "ball": [
+       9946,
+       18107
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 11,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        6140,
+        11082
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        36496,
+        34724
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        10650,
+        22136
+       ],
+       [
+        3382,
+        18218
+       ]
+      ],
+      "ball": [
+       14063,
+       4272
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 12,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        6008,
+        12315
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        15687,
+        6200
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        10650,
+        22136
+       ],
+       [
+        3348,
+        18791
+       ]
+      ],
+      "ball": [
+       2971,
+       3095
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 13,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        4449,
+        8508
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        15740,
+        5598
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        16211,
+        12662
+       ],
+       [
+        10112,
+        16847
+       ]
+      ],
+      "ball": [
+       2616,
+       2817
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 14,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        4485,
+        11948
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        7741,
+        3402
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        16211,
+        12662
+       ],
+       [
+        10112,
+        16847
+       ]
+      ],
+      "ball": [
+       2091,
+       2697
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 15,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3354,
+        12702
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        7450,
+        3796
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        10700,
+        10057
+       ],
+       [
+        10112,
+        16847
+       ]
+      ],
+      "ball": [
+       2261,
+       2345
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 16,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3354,
+        12702
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        6732,
+        4564
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        10700,
+        10057
+       ],
+       [
+        10112,
+        16847
+       ]
+      ],
+      "ball": [
+       1999,
+       5346
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 17,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        5659,
+        10325
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        8260,
+        4163
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        13935,
+        7907
+       ],
+       [
+        9497,
+        16467
+       ]
+      ],
+      "ball": [
+       2002,
+       5406
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 18,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        8065,
+        10283
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        11694,
+        20835
+       ]
+      ],
+      "ball": [
+       8008,
+       52383
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 19,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        8065,
+        10283
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        4293,
+        52914
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        11694,
+        20835
+       ]
+      ],
+      "ball": [
+       23965,
+       41202
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 20,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        14599,
+        14794
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        4293,
+        52914
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        12745,
+        31037
+       ]
+      ],
+      "ball": [
+       23965,
+       41202
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 21,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        14599,
+        14794
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        55540,
+        38151
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        12745,
+        31037
+       ]
+      ],
+      "ball": [
+       23965,
+       41202
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 22,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        38715,
+        45351
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        55540,
+        38151
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        9043,
+        33574
+       ]
+      ],
+      "ball": [
+       20886,
+       90055
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 23,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        38715,
+        45351
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        24328,
+        93814
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        9043,
+        33574
+       ]
+      ],
+      "ball": [
+       19996,
+       88932
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 24,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        24328,
+        93814
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        9043,
+        33574
+       ]
+      ],
+      "ball": [
+       19996,
+       88932
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 25,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        4715,
+        70296
+       ],
+       [
+        3729,
+        3427
+       ]
+      ],
+      "b": [
+       [
+        14991,
+        86108
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        15925,
+        25511
+       ]
+      ],
+      "ball": [
+       4760,
+       35069
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 26,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        8914,
+        83570
+       ],
+       [
+        8615,
+        37726
+       ]
+      ],
+      "b": [
+       [
+        15143,
+        86178
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        15925,
+        25511
+       ]
+      ],
+      "ball": [
+       3407,
+       64049
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 27,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        5943,
+        80103
+       ],
+       [
+        8615,
+        37726
+       ]
+      ],
+      "b": [
+       [
+        15972,
+        78514
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        15925,
+        25511
+       ]
+      ],
+      "ball": [
+       3407,
+       64049
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 28,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        12853,
+        87946
+       ],
+       [
+        12183,
+        68440
+       ]
+      ],
+      "b": [
+       [
+        15972,
+        78514
+       ],
+       [
+        15839,
+        7137
+       ],
+       [
+        15925,
+        25511
+       ]
+      ],
+      "ball": [
+       9580,
+       81739
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 29,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        12853,
+        87946
+       ],
+       [
+        12183,
+        68440
+       ]
+      ],
+      "b": [
+       [
+        15972,
+        78514
+       ],
+       [
+        13877,
+        19255
+       ],
+       [
+        15984,
+        25690
+       ]
+      ],
+      "ball": [
+       9580,
+       81739
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 30,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        12933,
+        88062
+       ],
+       [
+        6637,
+        77617
+       ]
+      ],
+      "b": [
+       [
+        20028,
+        83293
+       ],
+       [
+        13877,
+        19255
+       ],
+       [
+        15984,
+        25690
+       ]
+      ],
+      "ball": [
+       9735,
+       83654
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 31,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        11269,
+        87400
+       ],
+       [
+        7352,
+        74905
+       ]
+      ],
+      "b": [
+       [
+        13640,
+        80973
+       ],
+       [
+        13877,
+        19255
+       ],
+       [
+        15984,
+        25690
+       ]
+      ],
+      "ball": [
+       3295,
+       82890
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 32,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        11269,
+        87400
+       ],
+       [
+        5987,
+        79146
+       ]
+      ],
+      "b": [
+       [
+        13640,
+        80973
+       ],
+       [
+        13877,
+        19255
+       ],
+       [
+        15984,
+        25690
+       ]
+      ],
+      "ball": [
+       3619,
+       89756
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 33,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        8538,
+        89899
+       ],
+       [
+        3904,
+        77425
+       ]
+      ],
+      "b": [
+       [
+        11540,
+        81805
+       ],
+       [
+        13877,
+        19255
+       ],
+       [
+        15984,
+        25690
+       ]
+      ],
+      "ball": [
+       2012,
+       89351
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 34,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        11696,
+        88390
+       ],
+       [
+        3904,
+        77425
+       ]
+      ],
+      "b": [
+       [
+        11574,
+        81751
+       ],
+       [
+        13877,
+        19255
+       ],
+       [
+        15984,
+        25690
+       ]
+      ],
+      "ball": [
+       7501,
+       85165
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 35,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        11696,
+        88390
+       ],
+       [
+        3904,
+        77425
+       ]
+      ],
+      "b": [
+       [
+        11574,
+        81751
+       ],
+       [
+        10885,
+        21714
+       ],
+       [
+        19510,
+        34720
+       ]
+      ],
+      "ball": [
+       7501,
+       85165
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 36,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        6480,
+        91086
+       ],
+       [
+        3445,
+        67525
+       ]
+      ],
+      "b": [
+       [
+        11981,
+        79879
+       ],
+       [
+        10885,
+        21714
+       ],
+       [
+        19510,
+        34720
+       ]
+      ],
+      "ball": [
+       18003,
+       90166
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 37,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        6480,
+        91086
+       ],
+       [
+        3445,
+        67525
+       ]
+      ],
+      "b": [
+       [
+        11981,
+        79879
+       ],
+       [
+        12207,
+        44386
+       ],
+       [
+        20056,
+        34775
+       ]
+      ],
+      "ball": [
+       18003,
+       90166
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 38,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        33811,
+        70293
+       ],
+       [
+        3445,
+        67525
+       ]
+      ],
+      "b": [
+       [
+        11959,
+        79854
+       ],
+       [
+        12207,
+        44386
+       ],
+       [
+        20056,
+        34775
+       ]
+      ],
+      "ball": [
+       27150,
+       97388
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 39,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        33811,
+        70293
+       ],
+       [
+        3445,
+        67525
+       ]
+      ],
+      "b": [
+       [
+        16834,
+        88659
+       ],
+       [
+        12207,
+        44386
+       ],
+       [
+        20056,
+        34775
+       ]
+      ],
+      "ball": [
+       27150,
+       97388
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 40,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        22387,
+        92208
+       ],
+       [
+        3445,
+        67525
+       ]
+      ],
+      "b": [
+       [
+        16780,
+        88620
+       ],
+       [
+        12207,
+        44386
+       ],
+       [
+        20056,
+        34775
+       ]
+      ],
+      "ball": [
+       27150,
+       97388
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 41,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        32715,
+        58930
+       ],
+       [
+        22387,
+        92208
+       ],
+       [
+        3445,
+        67525
+       ]
+      ],
+      "b": [
+       [
+        16780,
+        88620
+       ],
+       [
+        15199,
+        63690
+       ],
+       [
+        20056,
+        34775
+       ]
+      ],
+      "ball": [
+       27150,
+       97388
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 0,
+       "b": 0
+      },
+      "flicks": 42,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 43,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        8074,
+        23156
+       ],
+       [
+        48950,
+        29375
+       ]
+      ],
+      "b": [
+       [
+        19543,
+        38404
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       39087,
+       38218
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 44,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        53973,
+        53153
+       ],
+       [
+        8074,
+        23156
+       ],
+       [
+        48950,
+        29375
+       ]
+      ],
+      "b": [
+       [
+        19543,
+        38404
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       28362,
+       55967
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 45,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        53973,
+        53153
+       ],
+       [
+        8074,
+        23156
+       ],
+       [
+        48950,
+        29375
+       ]
+      ],
+      "b": [
+       [
+        19543,
+        38404
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        26138,
+        58821
+       ]
+      ],
+      "ball": [
+       48611,
+       41880
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 46,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        54296,
+        56381
+       ],
+       [
+        8074,
+        23156
+       ],
+       [
+        53764,
+        46990
+       ]
+      ],
+      "b": [
+       [
+        19543,
+        38404
+       ],
+       [
+        37782,
+        85453
+       ],
+       [
+        26138,
+        58821
+       ]
+      ],
+      "ball": [
+       47356,
+       51918
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 47,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        54722,
+        54114
+       ],
+       [
+        8074,
+        23156
+       ],
+       [
+        53764,
+        46990
+       ]
+      ],
+      "b": [
+       [
+        19543,
+        38404
+       ],
+       [
+        46895,
+        54705
+       ],
+       [
+        26138,
+        58821
+       ]
+      ],
+      "ball": [
+       42432,
+       15938
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 48,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        54722,
+        54114
+       ],
+       [
+        53227,
+        6274
+       ],
+       [
+        53764,
+        46990
+       ]
+      ],
+      "b": [
+       [
+        19543,
+        38404
+       ],
+       [
+        46895,
+        54705
+       ],
+       [
+        26138,
+        58821
+       ]
+      ],
+      "ball": [
+       42432,
+       15938
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 0
+      },
+      "flicks": 49,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 50,
+      "goal": "b",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        22254,
+        54099
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       56786,
+       85006
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 51,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        22254,
+        54099
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        51474,
+        90274
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       28799,
+       61300
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 1,
+       "b": 1
+      },
+      "flicks": 52,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 1
+      },
+      "flicks": 53,
+      "goal": "a",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "a"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        27872,
+        48736
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       31577,
+       -521
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 1
+      },
+      "flicks": 54,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        22315,
+        16318
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        27872,
+        48736
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       31577,
+       -521
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 1
+      },
+      "flicks": 55,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30660,
+        12414
+       ],
+       [
+        16512,
+        6389
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        27872,
+        48736
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        29187,
+        20573
+       ]
+      ],
+      "ball": [
+       31577,
+       -521
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 1
+      },
+      "flicks": 56,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30660,
+        12414
+       ],
+       [
+        22054,
+        4115
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        27872,
+        48736
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        29187,
+        20573
+       ]
+      ],
+      "ball": [
+       31577,
+       -521
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 1
+      },
+      "flicks": 57,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        30000,
+        14000
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       30000,
+       48000
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 58,
+      "goal": "b",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        6
+       ]
+      },
+      {
+       "type": "nearWin",
+       "seat": "b"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        38972,
+        56179
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        16000,
+        62000
+       ]
+      ],
+      "ball": [
+       3597,
+       81585
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 59,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        38972,
+        56179
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        10515,
+        82187
+       ]
+      ],
+      "ball": [
+       4276,
+       76075
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 60,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        9590,
+        73609
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        30000,
+        82000
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        10515,
+        82187
+       ]
+      ],
+      "ball": [
+       4747,
+       80819
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 61,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        9980,
+        71302
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        4645,
+        86667
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        9887,
+        79397
+       ]
+      ],
+      "ball": [
+       4786,
+       77270
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 62,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        8803,
+        72667
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        6373,
+        91224
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        9962,
+        79329
+       ]
+      ],
+      "ball": [
+       6423,
+       83672
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 63,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        8891,
+        70106
+       ],
+       [
+        16000,
+        34000
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        6468,
+        85002
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        17481,
+        76591
+       ]
+      ],
+      "ball": [
+       11107,
+       45385
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 64,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        8891,
+        70106
+       ],
+       [
+        14835,
+        62911
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        6468,
+        85002
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        17481,
+        76591
+       ]
+      ],
+      "ball": [
+       30214,
+       58071
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 65,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        8891,
+        70106
+       ],
+       [
+        14835,
+        62911
+       ],
+       [
+        44000,
+        34000
+       ]
+      ],
+      "b": [
+       [
+        6468,
+        85002
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       30152,
+       57996
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 66,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        10654,
+        64801
+       ],
+       [
+        19264,
+        58697
+       ]
+      ],
+      "b": [
+       [
+        7320,
+        86549
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 67,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        10654,
+        64801
+       ],
+       [
+        19264,
+        58697
+       ]
+      ],
+      "b": [
+       [
+        47860,
+        91700
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 68,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        51029,
+        78974
+       ],
+       [
+        19264,
+        58697
+       ]
+      ],
+      "b": [
+       [
+        47860,
+        91700
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 69,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        51029,
+        78974
+       ],
+       [
+        19264,
+        58697
+       ]
+      ],
+      "b": [
+       [
+        11335,
+        57398
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 70,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        4799,
+        63498
+       ],
+       [
+        19264,
+        58697
+       ]
+      ],
+      "b": [
+       [
+        11335,
+        57398
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 71,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        4799,
+        63498
+       ],
+       [
+        22684,
+        58428
+       ]
+      ],
+      "b": [
+       [
+        13837,
+        66970
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 72,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        4799,
+        63498
+       ],
+       [
+        45594,
+        90627
+       ]
+      ],
+      "b": [
+       [
+        13837,
+        66970
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       39362,
+       80847
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 73,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "a",
+       "pieces": [
+        2
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        4799,
+        63498
+       ],
+       [
+        52134,
+        90059
+       ]
+      ],
+      "b": [
+       [
+        39340,
+        91891
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       43031,
+       77779
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 74,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        44456,
+        73637
+       ],
+       [
+        52731,
+        92426
+       ]
+      ],
+      "b": [
+       [
+        39340,
+        91891
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       56812,
+       80786
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 75,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        44456,
+        73637
+       ],
+       [
+        55686,
+        90905
+       ]
+      ],
+      "b": [
+       [
+        51754,
+        81914
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       57603,
+       80551
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 76,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        3
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        43374,
+        73512
+       ],
+       [
+        54843,
+        92529
+       ]
+      ],
+      "b": [
+       [
+        51754,
+        81914
+       ],
+       [
+        44000,
+        62000
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       57910,
+       85687
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 77,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        1
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        3446,
+        79440
+       ],
+       [
+        43374,
+        73512
+       ],
+       [
+        54843,
+        92529
+       ]
+      ],
+      "b": [
+       [
+        51728,
+        82086
+       ],
+       [
+        52886,
+        75506
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       57910,
+       85687
+      ],
+      "turn": "a",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 78,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        4
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        45454,
+        80851
+       ],
+       [
+        43374,
+        73512
+       ],
+       [
+        54321,
+        92266
+       ]
+      ],
+      "b": [
+       [
+        56508,
+        81618
+       ],
+       [
+        52886,
+        75506
+       ],
+       [
+        48967,
+        28941
+       ]
+      ],
+      "ball": [
+       57013,
+       87632
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 79,
+      "goal": "",
+      "over": false,
+      "winner": ""
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "a",
+       "pieces": [
+        0
+       ]
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {
+      "a": [
+       [
+        45454,
+        80851
+       ],
+       [
+        43374,
+        73512
+       ],
+       [
+        54321,
+        92266
+       ]
+      ],
+      "b": [
+       [
+        56508,
+        81618
+       ],
+       [
+        52886,
+        75506
+       ],
+       [
+        52076,
+        41506
+       ]
+      ],
+      "ball": [
+       57013,
+       87632
+      ],
+      "turn": "b",
+      "goals": {
+       "a": 2,
+       "b": 2
+      },
+      "flicks": 80,
+      "goal": "",
+      "over": true,
+      "winner": "draw"
+     },
+     "events": [
+      {
+       "type": "moved",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "missed",
+       "seat": "b",
+       "pieces": [
+        5
+       ]
+      },
+      {
+       "type": "draw"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 2,
+     "b": 2
+    },
+    "stars": 0,
+    "flicks": 80
+   }
+  }
+ ]
+}

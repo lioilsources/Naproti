@@ -88,3 +88,19 @@ func TestRewriteKeepsSharedPhysics(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 }
+
+func TestRewriteKeepsTuningReadsInTests(t *testing.T) {
+	src := "import 'dart:io';\n\nimport 'package:mg_x/mg_x.dart';\nimport 'package:rules_core/vector_test_support.dart';\n\n" +
+		"void main() {\n  final tuning = Tuning.fromYaml(File('$repoRoot/content/tuning.yaml').readAsStringSync());\n" +
+		"  final cfg = XConfig.fromTuning(tuning.minigames.x);\n}\n"
+	got := string(Rewrite(Entry{To: "packages/tg_x/test/gtt_rules_test.dart"}, []byte(src)))
+	for _, want := range []string{"import 'dart:io';", "package:table_api/vector_test_support.dart' show repoRoot", "tuning.games.x", "package:tg_x/tg_x.dart"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in:\n%s", want, got)
+		}
+	}
+	plain := "import 'dart:io';\nimport 'package:rules_core/vector_test_support.dart';\n\nvoid main() {}\n"
+	if got := string(Rewrite(Entry{To: "packages/tg_x/test/gtt_rules_test.dart"}, []byte(plain))); strings.Contains(got, "import") {
+		t.Errorf("unused imports must go:\n%s", got)
+	}
+}

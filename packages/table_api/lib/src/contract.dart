@@ -120,6 +120,13 @@ abstract class TableRules<S, A, R extends TableResult> {
   Map<String, Object?> view(S s, Seat? seat);
   HintReason explain(S s, A action) => HintReason.generic;
 
+  /// True when [seat] may play [action] in [s]. Default: the action is in [legalActions]. Games with continuous
+  /// actions (aim and power of TF games) list only a sample in [legalActions] and override this.
+  bool isLegal(S s, Seat seat, A action) {
+    final json = canonical(actionToJson(action));
+    return legalActions(s, seat).any((a) => canonical(actionToJson(a)) == json);
+  }
+
   A actionFromJson(Map<String, Object?> json);
   Map<String, Object?> actionToJson(A action);
   Map<String, Object?> stateToJson(S s);

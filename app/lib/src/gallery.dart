@@ -3,33 +3,51 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
+import 'package:tg_blechy/tg_blechy.dart' show BlechyGame;
+import 'package:tg_bowling/tg_bowling.dart' show BowlingGame;
+import 'package:tg_cara/tg_cara.dart' show CaraGame;
 import 'package:tg_clovece/tg_clovece.dart' show CloveceGame;
 import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_desetitisic/tg_desetitisic.dart' show DesetitisicGame;
 import 'package:tg_domino/tg_domino.dart' show DominoGame;
+import 'package:tg_had/tg_had.dart' show HadGame;
 import 'package:tg_halma/tg_halma.dart' show HalmaGame;
 import 'package:tg_hokej/tg_hokej.dart';
+import 'package:tg_kdodriv/tg_kdodriv.dart' show KdodrivGame;
+import 'package:tg_knofliky/tg_knofliky.dart' show KnoflikyGame;
 import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_krabicka/tg_krabicka.dart' show KrabickaGame;
+import 'package:tg_krtek/tg_krtek.dart' show KrtekGame;
+import 'package:tg_kulecnik/tg_kulecnik.dart' show KulecnikGame;
+import 'package:tg_kulicky/tg_kulicky.dart' show KulickyGame;
 import 'package:tg_kvarteto/tg_kvarteto.dart' show KvartetoGame;
 import 'package:tg_machacek/tg_machacek.dart' show MachacekGame;
 import 'package:tg_mankala/tg_mankala.dart' show MankalaGame;
+import 'package:tg_minigolf/tg_minigolf.dart' show MinigolfGame;
 import 'package:tg_mlyn/tg_mlyn.dart' show MlynGame;
 import 'package:tg_ovecky/tg_ovecky.dart';
+import 'package:tg_petanque/tg_petanque.dart' show PetanqueGame;
 import 'package:tg_petr/tg_petr.dart' show PetrGame;
 import 'package:tg_pexeso/tg_pexeso.dart';
+import 'package:tg_pinkani/tg_pinkani.dart' show PinkaniGame;
 import 'package:tg_piskvorky/tg_piskvorky.dart';
 import 'package:tg_placacka/tg_placacka.dart' show PlacackaGame;
+import 'package:tg_plechovky/tg_plechovky.dart' show PlechovkyGame;
 import 'package:tg_postreh/tg_postreh.dart' show PostrehGame;
+import 'package:tg_posuvne/tg_posuvne.dart' show PosuvneGame;
 import 'package:tg_prase/tg_prase.dart' show PraseGame;
 import 'package:tg_prebijena/tg_prebijena.dart' show PrebijenaGame;
+import 'package:tg_pretahovana/tg_pretahovana.dart' show PretahovanaGame;
 import 'package:tg_prsi/tg_prsi.dart' show PrsiGame;
 import 'package:tg_reversi/tg_reversi.dart';
+import 'package:tg_rybky/tg_rybky.dart' show RybkyGame;
 import 'package:tg_rychlik/tg_rychlik.dart' show RychlikGame;
 import 'package:tg_sachy/tg_sachy.dart' show SachyGame;
+import 'package:tg_sipky/tg_sipky.dart' show SipkyGame;
 import 'package:tg_sirky/tg_sirky.dart';
 import 'package:tg_sneci/tg_sneci.dart' show SneciGame;
+import 'package:tg_soupana/tg_soupana.dart' show SoupanaGame;
 import 'package:tg_tecky/tg_tecky.dart' show TeckyGame;
 import 'package:tg_trefa/tg_trefa.dart' show TrefaGame;
 import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyGame;
@@ -66,6 +84,8 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.prase: (setup, onExit, skin) => PraseGame(setup: setup, onExit: onExit, skin: skin),
   GameId.placacka: (setup, onExit, skin) => PlacackaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.postreh: (setup, onExit, skin) => PostrehGame(setup: setup, onExit: onExit),
+  GameId.pretahovana: (setup, onExit, skin) => PretahovanaGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.posuvne: (setup, onExit, skin) => PosuvneGame(setup: setup, onExit: onExit),
   GameId.trefa: (setup, onExit, skin) => TrefaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.krabicka: (setup, onExit, skin) => KrabickaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.rychlik: (setup, onExit, skin) => RychlikGame(setup: setup, onExit: onExit),
@@ -74,6 +94,22 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.kvarteto: (setup, onExit, skin) => KvartetoGame(setup: setup, onExit: onExit),
   GameId.machacek: (setup, onExit, skin) => MachacekGame(setup: setup, onExit: onExit, skin: skin),
   GameId.domino: (setup, onExit, skin) => DominoGame(setup: setup, onExit: onExit),
+  GameId.kulicky: (setup, onExit, skin) => KulickyGame(setup: setup, onExit: onExit),
+  GameId.cara: (setup, onExit, skin) => CaraGame(setup: setup, onExit: onExit),
+  GameId.kulecnik: (setup, onExit, skin) => KulecnikGame(setup: setup, onExit: onExit),
+  GameId.krtek: (setup, onExit, skin) => KrtekGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.sipky: (setup, onExit, skin) => SipkyGame(setup: setup, onExit: onExit),
+  GameId.minigolf: (setup, onExit, skin) => MinigolfGame(setup: setup, onExit: onExit),
+  GameId.had: (setup, onExit, skin) => HadGame(setup: setup, onExit: onExit),
+  GameId.bowling: (setup, onExit, skin) => BowlingGame(setup: setup, onExit: onExit),
+  GameId.pinkani: (setup, onExit, skin) => PinkaniGame(setup: setup, onExit: onExit),
+  GameId.soupana: (setup, onExit, skin) => SoupanaGame(setup: setup, onExit: onExit),
+  GameId.blechy: (setup, onExit, skin) => BlechyGame(setup: setup, onExit: onExit),
+  GameId.knofliky: (setup, onExit, skin) => KnoflikyGame(setup: setup, onExit: onExit),
+  GameId.kdodriv: (setup, onExit, skin) => KdodrivGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.plechovky: (setup, onExit, skin) => PlechovkyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.rybky: (setup, onExit, skin) => RybkyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.petanque: (setup, onExit, skin) => PetanqueGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.

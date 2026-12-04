@@ -1,0 +1,3823 @@
+{
+ "module": "pretahovana",
+ "specVersion": 1,
+ "$comment": "specs/games/pretahovana.md v1. AI steps are {by: a|b, level} = one tap; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module pretahovana`.",
+ "cases": [
+  {
+   "name": "a-pulls-over-the-line",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": [
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 10,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 10,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 10,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 6,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 12,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 6
+      },
+      "tick": 12,
+      "over": true
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 12,
+     "b": 5
+    },
+    "stars": 3,
+    "rope": 6
+   }
+  },
+  {
+   "name": "cap-ignores-drumming",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 1
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 1,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 1,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 1
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 1
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 2
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": -1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 3,
+       "b": 4
+      },
+      "worst": {
+       "a": 1,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "handicap-pull-strength",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     2,
+     1
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 1
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 2
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 1
+      },
+      "pulls": {
+       "a": 4,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 2
+      },
+      "pulls": {
+       "a": 4,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 6,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 2
+      },
+      "pulls": {
+       "a": 6,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 8
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "b-near-then-a-comeback",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": -2,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 2
+      },
+      "worst": {
+       "a": 2,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -2,
+      "taps": {
+       "a": 0,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 2
+      },
+      "worst": {
+       "a": 2,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": -3,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": [
+      {
+       "type": "nearWin",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -3,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -3,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": -1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -1,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 3,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 3,
+       "b": 3
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 10,
+      "over": false
+     },
+     "events": [
+      {
+       "type": "comeback",
+       "seat": "a",
+       "detail": "3"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 10,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 10,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": [
+      {
+       "type": "nearWin",
+       "seat": "a"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 14,
+      "over": false
+     },
+     "events": []
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "time-up-closer-wins",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 7,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 1
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 3,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 1
+      },
+      "pulls": {
+       "a": 3,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 2
+      },
+      "pulls": {
+       "a": 3,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 6,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 5
+     },
+     "state": {
+      "rope": -1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 3,
+       "b": 4
+      },
+      "worst": {
+       "a": 1,
+       "b": 0
+      },
+      "tick": 7,
+      "over": true
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 3,
+     "b": 4
+    },
+    "stars": 0,
+    "rope": -1
+   }
+  },
+  {
+   "name": "time-up-draw",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 4,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 9
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 4,
+      "over": true
+     },
+     "events": [
+      {
+       "type": "draw"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "score": {
+     "a": 2,
+     "b": 2
+    },
+    "stars": 1,
+    "rope": 0
+   }
+  },
+  {
+   "name": "timeout-b-ahead",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 0,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": -2,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 2
+      },
+      "worst": {
+       "a": 2,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -2,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 2
+      },
+      "worst": {
+       "a": 2,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -2,
+      "taps": {
+       "a": 1,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 2
+      },
+      "worst": {
+       "a": 2,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     },
+     "state": {
+      "rope": -2,
+      "taps": {
+       "a": 1,
+       "b": 2
+      },
+      "pulls": {
+       "a": 0,
+       "b": 2
+      },
+      "worst": {
+       "a": 2,
+       "b": 0
+      },
+      "tick": 2,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     },
+     "state": {
+      "rope": -3,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 1,
+       "b": 4
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": [
+      {
+       "type": "nearWin",
+       "seat": "b"
+      }
+     ]
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "rope": -3,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 1,
+       "b": 4
+      },
+      "worst": {
+       "a": 3,
+       "b": 0
+      },
+      "tick": 4,
+      "over": true
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 1,
+     "b": 4
+    },
+    "stars": 0,
+    "rope": -3
+   }
+  },
+  {
+   "name": "default-config-ai-both",
+   "config": {
+    "goal": 24,
+    "windowTicks": 4,
+    "cap": 2,
+    "gameTicks": 600,
+    "nearPct": 75,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 8,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 0,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 0,
+       "b": 0
+      },
+      "worst": {
+       "a": 0,
+       "b": 0
+      },
+      "tick": 0,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 1,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 2,
+       "b": 1
+      },
+      "worst": {
+       "a": 0,
+       "b": 1
+      },
+      "tick": 4,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 2,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 4,
+       "b": 2
+      },
+      "worst": {
+       "a": 0,
+       "b": 2
+      },
+      "tick": 8,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 3,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 6,
+       "b": 3
+      },
+      "worst": {
+       "a": 0,
+       "b": 3
+      },
+      "tick": 12,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 16,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 16,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 16,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 4,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 8,
+       "b": 4
+      },
+      "worst": {
+       "a": 0,
+       "b": 4
+      },
+      "tick": 16,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 20,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 20,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 20,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 5,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 10,
+       "b": 5
+      },
+      "worst": {
+       "a": 0,
+       "b": 5
+      },
+      "tick": 20,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 6,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 12,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 6
+      },
+      "tick": 24,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 6,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 12,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 6
+      },
+      "tick": 24,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 6,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 12,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 6
+      },
+      "tick": 24,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 6,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 12,
+       "b": 6
+      },
+      "worst": {
+       "a": 0,
+       "b": 6
+      },
+      "tick": 24,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 7,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 14,
+       "b": 7
+      },
+      "worst": {
+       "a": 0,
+       "b": 7
+      },
+      "tick": 28,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 7,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 14,
+       "b": 7
+      },
+      "worst": {
+       "a": 0,
+       "b": 7
+      },
+      "tick": 28,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 7,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 14,
+       "b": 7
+      },
+      "worst": {
+       "a": 0,
+       "b": 7
+      },
+      "tick": 28,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 7,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 14,
+       "b": 7
+      },
+      "worst": {
+       "a": 0,
+       "b": 7
+      },
+      "tick": 28,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 8,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 16,
+       "b": 8
+      },
+      "worst": {
+       "a": 0,
+       "b": 8
+      },
+      "tick": 32,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 8,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 16,
+       "b": 8
+      },
+      "worst": {
+       "a": 0,
+       "b": 8
+      },
+      "tick": 32,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 8,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 16,
+       "b": 8
+      },
+      "worst": {
+       "a": 0,
+       "b": 8
+      },
+      "tick": 32,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 8,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 16,
+       "b": 8
+      },
+      "worst": {
+       "a": 0,
+       "b": 8
+      },
+      "tick": 32,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 9,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 18,
+       "b": 9
+      },
+      "worst": {
+       "a": 0,
+       "b": 9
+      },
+      "tick": 36,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 9,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 18,
+       "b": 9
+      },
+      "worst": {
+       "a": 0,
+       "b": 9
+      },
+      "tick": 36,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 9,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 18,
+       "b": 9
+      },
+      "worst": {
+       "a": 0,
+       "b": 9
+      },
+      "tick": 36,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 9,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 18,
+       "b": 9
+      },
+      "worst": {
+       "a": 0,
+       "b": 9
+      },
+      "tick": 36,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 10,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 20,
+       "b": 10
+      },
+      "worst": {
+       "a": 0,
+       "b": 10
+      },
+      "tick": 40,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 10,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 20,
+       "b": 10
+      },
+      "worst": {
+       "a": 0,
+       "b": 10
+      },
+      "tick": 40,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 10,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 20,
+       "b": 10
+      },
+      "worst": {
+       "a": 0,
+       "b": 10
+      },
+      "tick": 40,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 10,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 20,
+       "b": 10
+      },
+      "worst": {
+       "a": 0,
+       "b": 10
+      },
+      "tick": 40,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 11,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 22,
+       "b": 11
+      },
+      "worst": {
+       "a": 0,
+       "b": 11
+      },
+      "tick": 44,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 11,
+      "taps": {
+       "a": 1,
+       "b": 0
+      },
+      "pulls": {
+       "a": 22,
+       "b": 11
+      },
+      "worst": {
+       "a": 0,
+       "b": 11
+      },
+      "tick": 44,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {
+      "rope": 11,
+      "taps": {
+       "a": 2,
+       "b": 0
+      },
+      "pulls": {
+       "a": 22,
+       "b": 11
+      },
+      "worst": {
+       "a": 0,
+       "b": 11
+      },
+      "tick": 44,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {
+      "rope": 11,
+      "taps": {
+       "a": 2,
+       "b": 1
+      },
+      "pulls": {
+       "a": 22,
+       "b": 11
+      },
+      "worst": {
+       "a": 0,
+       "b": 11
+      },
+      "tick": 44,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {
+      "rope": 12,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 24,
+       "b": 12
+      },
+      "worst": {
+       "a": 0,
+       "b": 12
+      },
+      "tick": 48,
+      "over": false
+     },
+     "events": []
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "rope": 12,
+      "taps": {
+       "a": 0,
+       "b": 0
+      },
+      "pulls": {
+       "a": 24,
+       "b": 12
+      },
+      "worst": {
+       "a": 0,
+       "b": 12
+      },
+      "tick": 48,
+      "over": true
+     },
+     "events": [
+      {
+       "type": "won",
+       "seat": "a"
+      }
+     ]
+    }
+   ],
+   "result": {
+    "winner": "a",
+    "score": {
+     "a": 24,
+     "b": 12
+    },
+    "stars": 2,
+    "rope": 12
+   }
+  }
+ ]
+}

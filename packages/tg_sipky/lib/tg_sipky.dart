@@ -1,0 +1,6 @@
+/// Šipky 101, specs/games/sipky.md.
+library;
+
+export 'src/game.dart';
+export 'src/rules.dart';
+export 'src/table_rules.dart';
