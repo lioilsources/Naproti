@@ -2,16 +2,18 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'pitch.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'pitch_painter.dart';
 
-/// Cvrnkací fotbal at the table (specs/games/knofliky.md v1): the pitch seen from above stays put (rules A defends
+/// Cvrnkací fotbal at the table (specs/games/knofliky.md v2): the pitch seen from above stays put (rules A defends
 /// the goal at A's edge), the seat to move puts a finger on one of its buttons, pulls back and lets go; the flick
 /// plays out step by step and only then the table tilts to the next seat (4.8).
 class KnoflikyGame extends StatefulWidget {
@@ -62,14 +64,87 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.init(knoflikyConfigJson(_g), roundSeed);
     resetShell(first: first);
+    _st = _rules.init({...knoflikyConfigJson(_g), 'targetScale': _targetScale}, roundSeed);
     _playback.cancel();
     _shown = null;
     _drag = null;
     _hint = null;
     _toast = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['knofliky']!, KnoflikyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Fér hra (8.4, flick): the goal the helped seat attacks is wider (rules `targetScale`, per mille of
+  /// `goal_half`) ...
+  Map<String, int> get _targetScale => {
+    for (final s in Seat.values) s.id: (_s.tuning.handicap.flick.targetScale[handicapEdge(phys(s))] * 1000).round(),
+  };
+
+  /// ... and its aim line longer.
+  double _aimScale(Seat rulesSeat) => _s.tuning.handicap.flick.aimScale[handicapEdge(phys(rulesSeat))];
+
+  TutorialRun<KnoflikyState, KnoflikyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _play(before, a, tut.state, () => setState(() => _shown = null));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _drag = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _playback.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's flick in the tutorial: played when the step accepts it, otherwise nothing changes (8.1).
+  void _tutorialFlick(KnoflikyAction a) {
+    final tut = _tut!;
+    final before = tut.state;
+    if (!tut.tryMove(a)) {
+      _s.sound.play('flip');
+      return;
+    }
+    _play(before, a, tut.state, () {
+      setState(() => _shown = null);
+      Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+    });
   }
 
   @override
@@ -87,7 +162,7 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const KnoflikyAction.timeout());
       return;
@@ -101,12 +176,31 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
 
   void _apply(KnoflikyAction a) {
     final prev = _st;
+    final next = _rules.apply(prev, a);
     if (a.by == null) {
-      _st = _rules.apply(prev, a);
+      _st = next;
       widget.onState?.call(_st);
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    _play(prev, a, next, () {
+      final goal = _st.goal;
+      if (goal != '') {
+        _s.sound.play('goal');
+        _toastTimer?.cancel();
+        _toastTimer = Timer(Duration(milliseconds: _g.toastMs), () => mounted ? setState(() => _toast = null) : null);
+      }
+      setState(() {
+        _shown = null;
+        if (goal != '') _toast = goal == a.by!.id ? MessageKey.knoflikyGoal : MessageKey.knoflikyOwnGoal;
+      });
+      afterMove();
+    });
+  }
+
+  /// Plays the flick [a] from [prev] step by step, then [then] with the state already [next].
+  void _play(KnoflikyState prev, KnoflikyAction a, KnoflikyState next, VoidCallback then) {
     final frames = <List<P>>[];
     var step = 0;
     _rules.flick(
@@ -116,7 +210,7 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
         if (++step % _g.stepsPerFrame == 0) frames.add([for (final b in bodies) P(b.x, b.y)]);
       },
     );
-    _st = _rules.apply(prev, a);
+    _st = next;
     widget.onState?.call(_st);
     _s.sound.play('place');
     seesaw.swingTo(null);
@@ -133,17 +227,7 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
       },
       () {
         if (!mounted) return;
-        final goal = _st.goal;
-        if (goal != '') {
-          _s.sound.play('goal');
-          _toastTimer?.cancel();
-          _toastTimer = Timer(Duration(milliseconds: _g.toastMs), () => mounted ? setState(() => _toast = null) : null);
-        }
-        setState(() {
-          _shown = null;
-          if (goal != '') _toast = goal == a.by!.id ? MessageKey.knoflikyGoal : MessageKey.knoflikyOwnGoal;
-        });
-        afterMove();
+        then();
       },
     );
   }
@@ -181,7 +265,12 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
         if (d == null || d.pointer != p.pointer) return;
         final a = _actionOf(d, size);
         setState(() => _drag = null);
-        if (a != null && _rules.isLegal(_st, _st.turn, a)) _apply(a);
+        if (a == null || !_rules.isLegal(_st, _st.turn, a)) return;
+        if (_tut != null) {
+          if (_tut!.waitsForPlayer) _tutorialFlick(a);
+        } else {
+          _apply(a);
+        }
       case PointerPhase.cancel:
         if (d != null && d.pointer == p.pointer) setState(() => _drag = null);
     }
@@ -276,6 +365,20 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: tableTuning.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     final String notice;

@@ -1,0 +1,21 @@
+# Blechy tutorial (NAPROTI_PLAN 8.1, specs/games/blechy.md "Průvodce"). Millimetres in seat A's view, bowl at
+# (150, 250). setup: a, b ([[x, y]] counters lying on the field, the rest in hand), turn, seed (fixes the scatter);
+# demo: by, piece, x, y (the aim); expect: by, bowl (the counter must land in the bowl).
+# `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: blechy_t1                # Drag from the flea to where it should jump: into the bowl!
+    setup: {turn: a, seed: 3}
+    demo: {by: a, piece: 0, x: 150, y: 250}
+  - say: blechy_t2                # Your turn: flick a flea towards the bowl.
+    setup: {turn: a, seed: 3}
+    expect: {by: a}
+  - say: blechy_t3                # From far it often misses. Hop closer first.
+    setup: {turn: a, seed: 1}
+    demo: {by: a, piece: 0, x: 150, y: 180}
+  - say: blechy_t4                # From close it is easy. Into the bowl!
+    setup: {a: [[150, 180]], turn: a, seed: 1}
+    expect: {by: a, bowl: true}
+  - say: blechy_t5                # A flea can push another one; this one fell in for its owner.
+    setup: {a: [[150, 180]], b: [[150, 205]], turn: a, seed: 1}
+    demo: {by: a, piece: 0, x: 150, y: 200}

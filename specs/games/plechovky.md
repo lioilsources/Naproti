@@ -1,6 +1,6 @@
 # Plechovky
 
-**version: 1** · engine `sport` · tahy `turns` (TF) · vektory `vectors/plechovky.json` · fyzika `specs/games/fyzika.gtt.md` v1
+**version: 2** · engine `sport` · tahy `turns` (TF) · vektory `vectors/plechovky.json` · fyzika `specs/games/fyzika.gtt.md` v1
 (`mg_physics`) · kód `packages/tg_plechovky`
 
 Nová hra (NAPROTI_PLAN 5.2 č. 44). Varianta: pouťové házení míčkem na pyramidu plechovek (pyramida 3-2-1, tři míčky
@@ -36,6 +36,7 @@ Partie 3–5 minut, věk 5+.
 | `starPoints` | body A pro 3★ a 2★ po výhře |
 | `aiTries`, `aiAngleScatter`, `aiXScatter`, `aiPower`, `aiPowerScatter` | AI podle úrovně 1–5 (viz AI) |
 | `sampleX`, `sampleAngles`, `samplePowers` | vzorek `legalActions` |
+| `targetScale` | `{a, b}` v promile `ballR`, default 1000 (chybí-li, 1000): poloměr míčku sedadla (Fér hra, 8.4) |
 
 Jen UI: `steps_per_frame`, `time_cap_s`, `table_aspect`, `throw_zone` (podíl hřiště u hrany hráče, kde švih začíná),
 `drag_full_share` (švih této části výšky hřiště = síla 100), `hold_ms` (po konci kola zůstanou plechovky ležet),
@@ -77,7 +78,8 @@ a každou sílu ze `samplePowers` (v tomto pořadí vnoření). Hráči na tahu 
 - **Úhel celými čísly:** `sin(d) = trunc(40000 · p / (40500 − p))`, `p = d (180 − d)` pro `0 ≤ d ≤ 180`,
   `sin(−d) = −sin(d)`, `cos(d) = sin(90 + d)` (× 10000, Bhaskarův vzorec). Rychlost: `sp = trunc(power · maxSpeed / 100)`,
   `vx = trunc(sp · sin(angle) / 10000)`, `vy = trunc(sp · cos(angle) / 10000)`.
-- **Simulace** (`fyzika.gtt.md`): tělesa 0 = míček v `(x, throwY)` s `(vx, vy)`, 1–6 = plechovky 0–5 (`on = up`),
+- **Simulace** (`fyzika.gtt.md`): tělesa 0 = míček házejícího v `(x, throwY)` s `(vx, vy)`, poloměr
+  `trunc(ballR · targetScale[házející] / 1000)`, hmotnost `ballM` (i v simulacích AI), 1–6 = plechovky 0–5 (`on = up`),
   bez statiky, `e = eBody`, tření míčku `ballDec`, plechovek `canDec`. Zachycení (krok 2): míček mimo hřiště
   (`x < 0`, `x > fieldW`, `y < 0`, `y > fieldH`) se vypne; plechovka, jejíž střed je mimo poličku, se vypne. Zachycení
   simulaci neukončí. Konec jako u úderu: `simulate` do klidu, nejvýš `maxSteps` kroků.
@@ -143,9 +145,22 @@ Hřiště a polička jsou vždy z kódu.
 ## Průvodce
 
 Bobr (kategorie sport). Nápověda: `aiAction` na úrovni `ai.hint_level` vlastním proudem sedadla, ukáže šipku hodu na
-3 s; důvod `score` (hod shodí aspoň jednu plechovku), jinak `generic`. Tutoriál (M5): 1) ukaž švih od hrany, 2) zkus
-hod, 3) mířit do základny. Handicap (M5, 8.4): širší `laneX` nebo delší šipka pro slabšího.
+3 s; důvod `score` (hod shodí aspoň jednu plechovku), jinak `generic`.
+
+**Tutoriál** (`content/games/plechovky/tutorial.yaml`, adaptér `PlechovkyTutorial`): `setup {turn, balls, down}`
+(čerstvá pyramida, `down` = plechovky, které už leží), `demo {by, x, angle, power}`, `expect {by, down}` (`down: true`
+= míček musí shodit aspoň jednu plechovku). Kroky: 1) Bobr švihne od hrany doprostřed (spadnou 1, 3, 4, 5),
+2) „zkus to“ (jakýkoli hod), 3) Bobr míří šikmo do spodní řady a shodí všech šest, 4) „shoď aspoň jednu“.
+Hod je spojitý: `legal` vrací vzorek pravidel, ale obsahuje každý hod, který projde `isLegal`. Špatný pokus nic
+nezmění. Hřiště je během tutoriálu u sedadla A, nic se neotáčí.
+
+**Komentáře** (`comments.yaml`): `scored`, `scored.clear`, `missed.rest`, `missed.out`, `won`, `draw`;
+hra po každém míčku volá `shellEvents(rules.events(...))`.
+
+**Fér hra** (8.4, `sport`): zvýhodněné sedadlo hází větší míček (`targetScale` = `handicap.sport.target_scale[e]`
+× 1000, takže snáz trefí pyramidu) a jeho šipka hodu je × `handicap.sport.aim_scale[e]` delší (jen UI).
 
 ## Změny
 
 - 1: první verze.
+- 2: `targetScale` (Fér hra): poloměr míčku podle sedadla; tutoriál a komentáře.

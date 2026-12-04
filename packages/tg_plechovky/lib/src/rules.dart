@@ -4,7 +4,7 @@ import 'package:table_api/table_api.dart';
 import 'config.dart';
 import 'throw.dart';
 
-/// Plechovky, specs/games/plechovky.md version 1: every turn the thrower gets a fresh pyramid of six cans and three
+/// Plechovky, specs/games/plechovky.md version 2: every turn the thrower gets a fresh pyramid of six cans and three
 /// balls; cans knocked down score, all six with fewer balls earn a bonus. Pure Dart: no Flutter here (a test checks
 /// it).
 
@@ -132,7 +132,7 @@ class PlechovkyRules extends TableRules<PlechovkyState, PlechovkyAction, Plechov
   @override
   String get id => 'plechovky';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
   @override
   TurnModel get turnModel => TurnModel.turns;
 
@@ -182,7 +182,7 @@ class PlechovkyRules extends TableRules<PlechovkyState, PlechovkyAction, Plechov
 
   /// The ball's simulation for the UI: [onStep] sees ball and cans after every step.
   ThrowOut simulate(PlechovkyState s, PlechovkyAction a, {void Function(List<Body> bodies)? onStep}) =>
-      simulateThrow(s.config, s.cans, a.x, a.angle, a.power, onStep: onStep);
+      simulateThrow(s.config, s.cans, a.x, a.angle, a.power, ballR: s.config.ballROf(a.by!), onStep: onStep);
 
   @override
   PlechovkyState apply(PlechovkyState s, PlechovkyAction a) {

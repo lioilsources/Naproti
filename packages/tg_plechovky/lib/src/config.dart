@@ -1,7 +1,8 @@
 import 'package:mg_physics/mg_physics.dart' show isqrt;
 import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart' show Seat;
 
-/// The rules config of specs/games/plechovky.md v1 ("Config"). Lengths in u, the thrower's edge at y = 0.
+/// The rules config of specs/games/plechovky.md v2 ("Config"). Lengths in u, the thrower's edge at y = 0.
 /// Pure Dart: no Flutter here.
 class PlechovkyConfig {
   PlechovkyConfig({
@@ -35,44 +36,16 @@ class PlechovkyConfig {
     required this.sampleX,
     required this.sampleAngles,
     required this.samplePowers,
+    this.targetA = 1000,
+    this.targetB = 1000,
   });
 
-  factory PlechovkyConfig.fromTuning(TuningGamesPlechovky g) => PlechovkyConfig.fromJson({
-    'fieldW': g.fieldW,
-    'fieldH': g.fieldH,
-    'throwY': g.throwY,
-    'laneX': g.laneX,
-    'shelf': g.shelf,
-    'canX': g.canX,
-    'canY': g.canY,
-    'canR': g.canR,
-    'ballR': g.ballR,
-    'ballM': g.ballM,
-    'canM': g.canM,
-    'eBody': g.eBody,
-    'maxSpeed': g.maxSpeed,
-    'ballDec': g.ballDec,
-    'canDec': g.canDec,
-    'topple': g.topple,
-    'maxSteps': g.maxSteps,
-    'maxAngle': g.maxAngle,
-    'balls': g.balls,
-    'rounds': g.rounds,
-    'clearBonus': g.clearBonus,
-    'starPoints': g.starPoints,
-    'aiTries': g.aiTries,
-    'aiAngleScatter': g.aiAngleScatter,
-    'aiXScatter': g.aiXScatter,
-    'aiPower': g.aiPower,
-    'aiPowerScatter': g.aiPowerScatter,
-    'sampleX': g.sampleX,
-    'sampleAngles': g.sampleAngles,
-    'samplePowers': g.samplePowers,
-  });
+  factory PlechovkyConfig.fromTuning(TuningGamesPlechovky g) => PlechovkyConfig.fromJson(plechovkyConfigJson(g));
 
   factory PlechovkyConfig.fromJson(Map<String, Object?> j) {
     int i(String k) => j[k] as int;
     List<int> l(String k) => List.unmodifiable((j[k] as List).cast<int>());
+    final ts = (j['targetScale'] as Map?) ?? const {};
     return PlechovkyConfig(
       fieldW: i('fieldW'),
       fieldH: i('fieldH'),
@@ -104,6 +77,8 @@ class PlechovkyConfig {
       sampleX: l('sampleX'),
       sampleAngles: l('sampleAngles'),
       samplePowers: l('samplePowers'),
+      targetA: ts['a'] as int? ?? 1000,
+      targetB: ts['b'] as int? ?? 1000,
     );
   }
 
@@ -115,6 +90,12 @@ class PlechovkyConfig {
   final List<int> clearBonus, starPoints;
   final List<int> aiTries, aiAngleScatter, aiXScatter, aiPower, aiPowerScatter;
   final List<int> sampleX, sampleAngles, samplePowers;
+
+  /// Fér hra (8.4): each seat's ball radius in per mille of `ballR` (`targetScale: {a, b}`, default 1000).
+  final int targetA, targetB;
+
+  /// The radius of the ball rules seat [seat] throws.
+  int ballROf(Seat seat) => ballR * (seat == Seat.a ? targetA : targetB) ~/ 1000;
 
   /// Distance between the rows of the pyramid: the rows touch without overlapping (`isqrt(3 r²) + 1`).
   int get rowDy => isqrt(3 * canR * canR) + 1;
@@ -141,4 +122,38 @@ const canSupports = <int, List<int>>{
   3: [0, 1],
   4: [1, 2],
   5: [3, 4],
+};
+
+/// The vector config of `games.plechovky` (rules keys only; Fér hra adds `targetScale`).
+Map<String, Object?> plechovkyConfigJson(TuningGamesPlechovky g) => {
+  'fieldW': g.fieldW,
+  'fieldH': g.fieldH,
+  'throwY': g.throwY,
+  'laneX': g.laneX,
+  'shelf': g.shelf,
+  'canX': g.canX,
+  'canY': g.canY,
+  'canR': g.canR,
+  'ballR': g.ballR,
+  'ballM': g.ballM,
+  'canM': g.canM,
+  'eBody': g.eBody,
+  'maxSpeed': g.maxSpeed,
+  'ballDec': g.ballDec,
+  'canDec': g.canDec,
+  'topple': g.topple,
+  'maxSteps': g.maxSteps,
+  'maxAngle': g.maxAngle,
+  'balls': g.balls,
+  'rounds': g.rounds,
+  'clearBonus': g.clearBonus,
+  'starPoints': g.starPoints,
+  'aiTries': g.aiTries,
+  'aiAngleScatter': g.aiAngleScatter,
+  'aiXScatter': g.aiXScatter,
+  'aiPower': g.aiPower,
+  'aiPowerScatter': g.aiPowerScatter,
+  'sampleX': g.sampleX,
+  'sampleAngles': g.sampleAngles,
+  'samplePowers': g.samplePowers,
 };

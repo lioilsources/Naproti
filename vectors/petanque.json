@@ -6442,6 +6442,158 @@
     "stars": 0,
     "rounds": 3
    }
+  },
+  {
+   "name": "fair-play-bigger-jack-for-b",
+   "config": {
+    "fieldW": 100000,
+    "fieldH": 180000,
+    "ballR": 3800,
+    "ballM": 8,
+    "jackR": 1600,
+    "jackM": 1,
+    "startInset": 6000,
+    "jackJitter": 15000,
+    "maxSpeed": 1300,
+    "dec": 4,
+    "eBall": 600,
+    "eWall": 400,
+    "maxSteps": 1500,
+    "angleMax": 600,
+    "ballsPerSide": 3,
+    "target": 5,
+    "maxRounds": 7,
+    "aiBudget": [
+     3,
+     6,
+     12,
+     20,
+     28
+    ],
+    "aiAngleStep": 15,
+    "aiPowerStep": 3,
+    "aiAngleScatter": [
+     90,
+     60,
+     35,
+     18,
+     6
+    ],
+    "aiPowerScatter": [
+     9,
+     6,
+     4,
+     2,
+     1
+    ],
+    "starOpp": [
+     1,
+     3
+    ],
+    "sampleAngles": [
+     -200,
+     0,
+     200
+    ],
+    "samplePowers": [
+     40,
+     60,
+     80
+    ],
+    "targetScale": {
+     "a": 1000,
+     "b": 1500
+    }
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "angle": 0,
+      "power": 60
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "angle": 0,
+      "power": 60
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    }
+   ]
   }
  ]
 }

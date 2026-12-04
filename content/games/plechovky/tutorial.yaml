@@ -1,0 +1,17 @@
+# Plechovky tutorial (NAPROTI_PLAN 8.1, specs/games/plechovky.md "Průvodce"). Units u, the thrower's edge at y = 0.
+# setup: turn, balls, down (cans already fallen); demo: by, x, angle, power; expect: by, down (the ball brings at
+# least one can down). `say` is an i18n key and a voice file.
+guide: bobr
+steps:
+  - say: plechovky_t1             # Swipe from your edge towards the cans.
+    setup: {turn: a}
+    demo: {by: a, x: 30000, angle: 0, power: 60}
+  - say: plechovky_t2             # Your turn: swipe the ball at the cans.
+    setup: {turn: a}
+    expect: {by: a}
+  - say: plechovky_t3             # Aim at the bottom row: the cans on top fall too.
+    setup: {turn: a}
+    demo: {by: a, x: 40000, angle: -5, power: 85}
+  - say: plechovky_t4             # Knock down at least one can.
+    setup: {turn: a}
+    expect: {by: a, down: true}

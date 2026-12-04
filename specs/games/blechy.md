@@ -119,7 +119,19 @@ Zvuky `flip` (cvrnk), `place` (dopad), `goal` (v misce).
 
 ## Průvodce
 
-Bobr (fyzikální). Tutoriál (M5): 1) ukáže cvrnk k misce, 2) „zkus to“ (`expect` cvrnk), 3) dlouhý cvrnk víc
-rozptyluje, popojdi blíž, 4) žeton odstrčí jiný. Nápověda ukáže cíl `aiAction` úrovně `ai.hint_level`; důvod
-`score`, když cíl je v misce a `s ≤ bowlR`, `risk`, když je v misce a `s > bowlR`, jinak `develop` (popojití).
-Handicap `flick`: menší rozptyl slabšímu přes `scatterA/B`.
+Bobr (fyzikální). Nápověda ukáže cíl `aiAction` úrovně `ai.hint_level`; důvod `score`, když cíl je v misce
+a `s ≤ bowlR`, `risk`, když je v misce a `s > bowlR`, jinak `develop` (popojití).
+
+**Tutoriál** (`content/games/blechy/tutorial.yaml`, `BlechyTutorial`, 8.1): rozptyl obou `seat_scatter` (jinak by
+ukázky v sólu dopadly jinak), `setup {a, b, turn, seed}`: vypsané žetony leží na hřišti, ostatní v ruce, `seed`
+určí rozptyl, takže ukázka dopadne vždy stejně. 1) ukázka cvrnku z ruky do misky, 2) „zkus to“ (`expect {by: a}`,
+platí každý legální cvrnk), 3) z dálky blecha často mine, ukázka popojití blíž, 4) zblízka do misky
+(`expect {by: a, bowl: true}`), 5) ukázka odstrčení: soupeřův žeton na okraji spadne do misky svému majiteli.
+Legalitu pokusu rozhoduje `isLegal` (akce je spojitá, `legal` vrací vzorek, jehož `contains` se ptá pravidel).
+
+**Komentáře** (`content/games/blechy/comments.yaml`, 8.3): `scored`, `scored.nudge`, `moved.nudge`, `missed`,
+`nearWin`, `draw`; klíče `blechy_comment_<štítek>_<n>`. Hra volá `shellEvents` po každém cvrnku.
+
+**Fér hra** (8.4, `handicap.flick`): pravidla se nemění. Zvýhodněné sedadlo (`e = handicapEdge`) má rozptyl
+`scatterX / target_scale[e]` (zaokrouhleno): menší rozptyl je totéž jako větší miska pro jeho cvrnky.
+`aim_scale` se nepoužije: čára vede přímo do zamířeného bodu, delší čára by nic nepřidala.

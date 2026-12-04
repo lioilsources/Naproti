@@ -74,12 +74,50 @@ const guidePools = <GuideId, Map<String, List<MessageKey>>>{
 
 /// A game's own comment lines on top of its guide's pool (content/games/<id>/comments.yaml).
 const gameComments = <GameId, Map<String, List<MessageKey>>>{
+  GameId.blechy: {
+    'draw': [MessageKey.blechyCommentDraw1],
+    'missed': [MessageKey.blechyCommentMissed1, MessageKey.blechyCommentMissed2],
+    'moved.nudge': [MessageKey.blechyCommentMovedNudge1],
+    'nearWin': [MessageKey.blechyCommentNearWin1],
+    'scored': [MessageKey.blechyCommentScored1, MessageKey.blechyCommentScored2],
+    'scored.nudge': [MessageKey.blechyCommentScoredNudge1],
+  },
+  GameId.knofliky: {
+    'draw': [MessageKey.knoflikyCommentDraw1],
+    'missed': [MessageKey.knoflikyCommentMissed1, MessageKey.knoflikyCommentMissed2],
+    'nearWin': [MessageKey.knoflikyCommentNearWin1],
+    'scored': [MessageKey.knoflikyCommentScored1, MessageKey.knoflikyCommentScored2],
+    'scored.own': [MessageKey.knoflikyCommentScoredOwn1],
+    'won': [MessageKey.knoflikyCommentWon1],
+  },
   GameId.ovecky: {
     'blocked': [MessageKey.oveckyCommentBlocked1, MessageKey.oveckyCommentBlocked2, MessageKey.oveckyCommentBlocked3],
     'nearWin.a': [MessageKey.oveckyCommentNearWinA1],
     'nearWin.b': [MessageKey.oveckyCommentNearWinB1],
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
+  },
+  GameId.petanque: {
+    'missed': [MessageKey.petanqueCommentMissed1, MessageKey.petanqueCommentMissed2],
+    'moved.point': [MessageKey.petanqueCommentMovedPoint1, MessageKey.petanqueCommentMovedPoint2],
+    'nearWin': [MessageKey.petanqueCommentNearWin1],
+    'scored.round': [MessageKey.petanqueCommentScoredRound1, MessageKey.petanqueCommentScoredRound2],
+    'won': [MessageKey.petanqueCommentWon1],
+  },
+  GameId.plechovky: {
+    'draw': [MessageKey.plechovkyCommentDraw1],
+    'missed.out': [MessageKey.plechovkyCommentMissedOut1],
+    'missed.rest': [MessageKey.plechovkyCommentMissedRest1],
+    'scored': [MessageKey.plechovkyCommentScored1, MessageKey.plechovkyCommentScored2],
+    'scored.clear': [MessageKey.plechovkyCommentScoredClear1, MessageKey.plechovkyCommentScoredClear2],
+    'won': [MessageKey.plechovkyCommentWon1],
+  },
+  GameId.soupana: {
+    'captured': [MessageKey.soupanaCommentCaptured1, MessageKey.soupanaCommentCaptured2],
+    'draw': [MessageKey.soupanaCommentDraw1],
+    'missed': [MessageKey.soupanaCommentMissed1, MessageKey.soupanaCommentMissed2],
+    'scored.end': [MessageKey.soupanaCommentScoredEnd1, MessageKey.soupanaCommentScoredEnd2],
+    'won': [MessageKey.soupanaCommentWon1],
   },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],

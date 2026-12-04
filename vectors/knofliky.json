@@ -10465,6 +10465,126 @@
     "stars": 0,
     "flicks": 80
    }
+  },
+  {
+   "name": "fair-play-wide-goal",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ],
+    "targetScale": {
+     "a": 1500,
+     "b": 1000
+    }
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 900,
+      "power": 80
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    }
+   ]
   }
  ]
 }

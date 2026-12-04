@@ -27,11 +27,42 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'blechy': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.blechyT1, setup: {'seed': 3, 'turn': 'a'}, demo: {'by': 'a', 'piece': 0, 'x': 150, 'y': 250}),
+    TutorialStep(say: MessageKey.blechyT2, setup: {'seed': 3, 'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.blechyT3, setup: {'seed': 1, 'turn': 'a'}, demo: {'by': 'a', 'piece': 0, 'x': 150, 'y': 180}),
+    TutorialStep(say: MessageKey.blechyT4, setup: {'a': [[150, 180]], 'seed': 1, 'turn': 'a'}, expect: {'bowl': true, 'by': 'a'}),
+    TutorialStep(say: MessageKey.blechyT5, setup: {'a': [[150, 180]], 'b': [[150, 205]], 'seed': 1, 'turn': 'a'}, demo: {'by': 'a', 'piece': 0, 'x': 150, 'y': 200}),
+  ]),
+  'knofliky': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.knoflikyT1, setup: {'turn': 'a'}, demo: {'angle': 900, 'by': 'a', 'piece': 0, 'power': 80}),
+    TutorialStep(say: MessageKey.knoflikyT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.knoflikyT3, setup: {'a': [[30000, 80000], [16000, 34000], [44000, 34000]], 'b': [[12000, 82000], [48000, 82000], [30000, 60000]], 'ball': [30000, 88000], 'turn': 'a'}, demo: {'angle': 900, 'by': 'a', 'piece': 0, 'power': 50}),
+    TutorialStep(say: MessageKey.knoflikyT4, setup: {'a': [[30000, 80000], [16000, 34000], [44000, 34000]], 'b': [[12000, 82000], [48000, 82000], [30000, 60000]], 'ball': [30000, 88000], 'turn': 'a'}, expect: {'by': 'a', 'hit': 'ball'}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
+  ]),
+  'petanque': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.petanqueT1, setup: {'jack': [50000, 90000], 'turn': 'a'}, demo: {'angle': 0, 'by': 'a', 'power': 61}),
+    TutorialStep(say: MessageKey.petanqueT2, setup: {'jack': [50000, 90000], 'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.petanqueT3, setup: {'a': [[50000, 80000]], 'jack': [50000, 90000], 'turn': 'b'}, demo: {'angle': 50, 'by': 'b', 'power': 56}),
+    TutorialStep(say: MessageKey.petanqueT4, setup: {'b': [[57000, 97000]], 'jack': [50000, 90000], 'turn': 'a'}, expect: {'by': 'a', 'point': true}),
+  ]),
+  'plechovky': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.plechovkyT1, setup: {'turn': 'a'}, demo: {'angle': 0, 'by': 'a', 'power': 60, 'x': 30000}),
+    TutorialStep(say: MessageKey.plechovkyT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.plechovkyT3, setup: {'turn': 'a'}, demo: {'angle': -5, 'by': 'a', 'power': 85, 'x': 40000}),
+    TutorialStep(say: MessageKey.plechovkyT4, setup: {'turn': 'a'}, expect: {'by': 'a', 'down': true}),
+  ]),
+  'soupana': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.soupanaT1, setup: {'starter': 'a'}, demo: {'angle': 0, 'by': 'a', 'power': 57}),
+    TutorialStep(say: MessageKey.soupanaT2, setup: {'starter': 'a'}, expect: {'by': 'a'}),
+    TutorialStep(say: MessageKey.soupanaT3, setup: {'a': [[0, -4000]], 'starter': 'a', 'thrown': 1}, demo: {'angle': 0, 'by': 'b', 'power': 60}),
+    TutorialStep(say: MessageKey.soupanaT4, setup: {'b': [[1000, -1000]], 'starter': 'b', 'thrown': 1}, expect: {'by': 'a', 'house': true}),
   ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
@@ -10,6 +11,7 @@ import 'package:table_kit/table_kit.dart';
 import 'config.dart';
 import 'model.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'field.dart';
 
@@ -72,15 +74,82 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
     // In solo the guide sits at physical B; its rules seat depends on the draw.
     final solo = _s.mode == SeatMode.solo;
     final lv = _s.aiLevel - 1;
-    int scatter(Seat rulesSeat) =>
+    int base(Seat rulesSeat) =>
         solo ? (phys(rulesSeat) == Seat.b ? _g.aiScatter[lv] : _g.scatter[lv]) : _g.seatScatter;
+    // Fér hra (8.4, flick): the helped seat scatters less, as if the bowl were `target_scale` times bigger.
+    int scatter(Seat rulesSeat) =>
+        (base(rulesSeat) / _s.tuning.handicap.flick.targetScale[handicapEdge(phys(rulesSeat))]).round();
     _st = _rules.start(blechyConfig(_g, scatterA: scatter(Seat.a), scatterB: scatter(Seat.b)), roundSeed);
     _aim = null;
     _hop = null;
     _hint = null;
     _note = null;
     _hopTimer?.cancel();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw. The same scatter for
+      // everyone, so the guide's demos land where the lesson says.
+      final c = blechyConfig(_g, scatterA: _g.seatScatter, scatterB: _g.seatScatter);
+      _tut = TutorialRun(tutorials['blechy']!, BlechyTutorial(_rules, c), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<BlechyState, BlechyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _play(before, a, tut.state, () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _aim = null;
+      _note = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _hopTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// The player's flick in the tutorial: played when the step accepts it, otherwise nothing changes (8.1).
+  void _tutorialFlick(BlechyAction a) {
+    final tut = _tut!;
+    final before = tut.state;
+    if (!tut.tryMove(a)) {
+      _s.sound.play('flip');
+      return;
+    }
+    _play(before, a, tut.state, () => Future.delayed(const Duration(milliseconds: 600), _tutorialNext));
   }
 
   @override
@@ -98,7 +167,7 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const BlechyAction.timeout());
       return;
@@ -112,16 +181,24 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
 
   void _apply(BlechyAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
-    widget.onState?.call(_st);
-    final by = a.by;
-    if (by == null) {
+    final next = _rules.apply(prev, a);
+    if (a.by == null) {
+      _st = next;
+      widget.onState?.call(_st);
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    _play(prev, a, next, afterMove);
+  }
+
+  /// Shows the flick [a] from [prev]: the hop, the landing and the nudges, then [then] with the state [next].
+  void _play(BlechyState prev, BlechyAction a, BlechyState next, VoidCallback then) {
+    final by = a.by!;
+    _st = next;
+    widget.onState?.call(_st);
     _hintTimer?.cancel();
-    final events = _rules.events(prev, a, _st);
-    shellEvents(events);
+    final events = _rules.events(prev, a, next);
     setState(() {
       _hint = null;
       _note = null;
@@ -139,7 +216,7 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
       _hopTimer = Timer(Duration(milliseconds: _g.nudgeMs + _g.restMs), () {
         if (!mounted) return;
         setState(() => _hop = null);
-        afterMove();
+        then();
       });
     });
   }
@@ -167,7 +244,12 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
         setState(() => _aim = null);
         if (a == null || !a.far || !playing) return;
         final act = BlechyAction(seat, a.piece, a.x.round(), a.y.round());
-        if (_rules.isLegal(_st, seat, act)) _apply(act);
+        if (!_rules.isLegal(_st, seat, act)) return;
+        if (_tut != null) {
+          if (_tut!.waitsForPlayer) _tutorialFlick(act);
+        } else {
+          _apply(act);
+        }
       case PointerPhase.cancel:
         setState(() => _aim = null);
     }
@@ -256,6 +338,20 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
   );
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !_busy && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final shown = _hop?.before ?? _st;
     final toMove = phase == TablePhase.play && !_busy && _physToMove == p;

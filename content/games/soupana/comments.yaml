@@ -1,0 +1,7 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key soupana_comment_<label>_<n>.
+captured: 2
+scored.end: 2
+missed: 2
+won: 1
+draw: 1
