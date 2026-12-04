@@ -55,6 +55,8 @@ abstract final class Tokens {
   static const int colorMankalaStone4 = 0xFFC77DD9;
   static const int colorMankalaStoneEdge = 0x40000000;
   static const int colorMankalaShine = 0x99FFFFFF;
+  static const int colorPetrPeter = 0xFF2B2B33;
+  static const int colorPetrPeterEdge = 0xFFF4C430;
   static const int colorPeekCup = 0xFF8A5A34;
   static const int colorPeekCupRim = 0xFFB07A48;
   static const int colorPeekCupEdge = 0xFF5E3B22;

@@ -104,6 +104,8 @@
   "hintGeneric": "Try this move.",
   "pexesoAgain": "A pair! Go again.",
   "pexesoPairs": "Pairs: {n}",
+  "petrDraw": "Draw a card from your friend.",
+  "petrWait": "Your friend is drawing. You may shuffle.",
   "kostkyRoll": "Roll ({n} left)",
   "kostkyCat0": "Ones",
   "kostkyCat1": "Twos",

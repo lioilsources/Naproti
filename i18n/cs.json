@@ -104,6 +104,8 @@
   "hintGeneric": "Zkus tenhle tah.",
   "pexesoAgain": "Pár! Hraješ znovu.",
   "pexesoPairs": "Páry: {n}",
+  "petrDraw": "Vytáhni si kartu od soupeře.",
+  "petrWait": "Soupeř tahá. Můžeš zamíchat.",
   "kostkyRoll": "Hodit (zbývá {n})",
   "kostkyCat0": "Jedničky",
   "kostkyCat1": "Dvojky",
