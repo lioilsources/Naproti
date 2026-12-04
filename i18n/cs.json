@@ -228,5 +228,10 @@
   "dominoEnd": "Kámen se hodí na oba konce. Ťukni na stole, kam ho dáš.",
   "dominoDraw": "Nemáš kam hrát. Lížeš si.",
   "dominoPass": "Nemáš kam hrát a hromádka je prázdná.",
-  "dominoNoFit": "Tenhle kámen se nikam nehodí."
+  "dominoNoFit": "Tenhle kámen se nikam nehodí.",
+  "minigolfHole": "Jamka {n} · par {par} · rány {s}",
+  "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
+  "minigolfWater": "Šplouch! Rána navíc.",
+  "minigolfHoled": "V jamce!",
+  "minigolfPicked": "Moc ran, míček se zvedá."
 }

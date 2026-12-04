@@ -228,5 +228,10 @@
   "dominoEnd": "The tile fits both ends. Tap the table where it goes.",
   "dominoDraw": "Nowhere to play. You draw.",
   "dominoPass": "Nowhere to play and the pile is empty.",
-  "dominoNoFit": "This tile fits nowhere."
+  "dominoNoFit": "This tile fits nowhere.",
+  "minigolfHole": "Hole {n} · par {par} · strokes {s}",
+  "minigolfAim": "Put a finger on your ball, pull back and let go.",
+  "minigolfWater": "Splash! One extra stroke.",
+  "minigolfHoled": "In the hole!",
+  "minigolfPicked": "Too many strokes, the ball is picked up."
 }

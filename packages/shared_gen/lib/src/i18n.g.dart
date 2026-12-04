@@ -235,6 +235,11 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  minigolfHole('minigolfHole'),
+  minigolfAim('minigolfAim'),
+  minigolfWater('minigolfWater'),
+  minigolfHoled('minigolfHoled'),
+  minigolfPicked('minigolfPicked'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +480,11 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'minigolfHole': 'Jamka {n} · par {par} · rány {s}',
+    'minigolfAim': 'Polož prst na míček, táhni dozadu a pusť.',
+    'minigolfWater': 'Šplouch! Rána navíc.',
+    'minigolfHoled': 'V jamce!',
+    'minigolfPicked': 'Moc ran, míček se zvedá.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +717,11 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'minigolfHole': 'Hole {n} · par {par} · strokes {s}',
+    'minigolfAim': 'Put a finger on your ball, pull back and let go.',
+    'minigolfWater': 'Splash! One extra stroke.',
+    'minigolfHoled': 'In the hole!',
+    'minigolfPicked': 'Too many strokes, the ball is picked up.',
   },
 };
 

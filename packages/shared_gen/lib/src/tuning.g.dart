@@ -2618,7 +2618,18 @@ class TuningGamesMinigolf {
         scatter = r.il('scatter'),
         starOver = r.il('star_over'),
         stepsPerFrame = r.i('steps_per_frame'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        humanScatter = r.i('human_scatter'),
+        guideScatter = r.il('guide_scatter'),
+        aiBudget = r.il('ai_budget'),
+        aiCupOffsets = r.il('ai_cup_offsets'),
+        aiSides = r.il('ai_sides'),
+        aiPowers = r.il('ai_powers'),
+        aiPick = r.il('ai_pick'),
+        tableAspect = r.d('table_aspect'),
+        grabDp = r.d('grab_dp'),
+        dragFullShare = r.d('drag_full_share'),
+        toastMs = r.i('toast_ms');
 
   /// holes in mm: [w, h, par, sx, sy, cx, cy, nRect, rects.., nCirc, circles.., nSand, rects.., nWater, rects..]
   List<int> h1;
@@ -2663,6 +2674,40 @@ class TuningGamesMinigolf {
 
   int timeCapS;
 
+  /// Naproti v2 (specs/games/minigolf.md)
+  /// u, aim scatter of a person's putt
+  int humanScatter;
+
+  /// u, the guide's putt by AI level 1-5
+  List<int> guideScatter;
+
+  /// candidate putts simulated by AI level 1-5
+  List<int> aiBudget;
+
+  /// power added to the rolling power at the cup
+  List<int> aiCupOffsets;
+
+  /// u beside the cup
+  List<int> aiSides;
+
+  /// compass putts
+  List<int> aiPowers;
+
+  /// the AI picks one of this many cheapest putts, by level 1-5
+  List<int> aiPick;
+
+  /// UI: width / height of the table
+  double tableAspect;
+
+  /// UI: a drag starts this close to your ball
+  double grabDp;
+
+  /// UI: drag of this share of the table height = power 100
+  double dragFullShare;
+
+  /// UI: splash / holed notice
+  int toastMs;
+
   Map<String, Object> toJson() => {
         'h1': h1,
         'h2': h2,
@@ -2684,6 +2729,17 @@ class TuningGamesMinigolf {
         'star_over': starOver,
         'steps_per_frame': stepsPerFrame,
         'time_cap_s': timeCapS,
+        'human_scatter': humanScatter,
+        'guide_scatter': guideScatter,
+        'ai_budget': aiBudget,
+        'ai_cup_offsets': aiCupOffsets,
+        'ai_sides': aiSides,
+        'ai_powers': aiPowers,
+        'ai_pick': aiPick,
+        'table_aspect': tableAspect,
+        'grab_dp': grabDp,
+        'drag_full_share': dragFullShare,
+        'toast_ms': toastMs,
       };
 }
 

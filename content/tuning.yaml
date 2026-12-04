@@ -481,6 +481,18 @@ games:
     star_over: [2, 5, 9] # strokes over par for 3, 2, 1 stars
     steps_per_frame: 4
     time_cap_s: 480
+    # Naproti v2 (specs/games/minigolf.md)
+    human_scatter: 500 # u, aim scatter of a person's putt
+    guide_scatter: [2100, 1700, 1300, 900, 500] # u, the guide's putt by AI level 1-5
+    ai_budget: [5, 9, 17, 33, 81] # candidate putts simulated by AI level 1-5
+    ai_cup_offsets: [0, 3, 6, 10, 15] # power added to the rolling power at the cup
+    ai_sides: [3000, 8000, 15000] # u beside the cup
+    ai_powers: [30, 50, 70, 90] # compass putts
+    ai_pick: [6, 4, 3, 2, 1] # the AI picks one of this many cheapest putts, by level 1-5
+    table_aspect: 0.5 # UI: width / height of the table
+    grab_dp: 64.0 # UI: a drag starts this close to your ball
+    drag_full_share: 0.35 # UI: drag of this share of the table height = power 100
+    toast_ms: 1600 # UI: splash / holed notice
   sipky:
     start: 301
     max_rounds: 15
