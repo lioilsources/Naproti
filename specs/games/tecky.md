@@ -105,5 +105,14 @@ Nápověda: úroveň `ai.hint_level` s čerstvým proudem `seatAiPrng(seed XOR p
 
 ## Průvodce
 
-Sova. Tutoriál zatím není (M2 ho nežádá). Důvody nápovědy: `score` (čára uzavře čtvereček), `safe` (bezpečná čára),
-`generic` (dvojitý obchod, nejmenší dar).
+Sova. Důvody nápovědy: `score` (čára uzavře čtvereček), `safe` (bezpečná čára), `generic` (dvojitý obchod, nejmenší dar).
+
+- **Tutoriál** (`content/games/tecky/tutorial.yaml`, adaptér `TeckyTutorial`) na mřížce 3 × 3: setup
+  `{size, a, b, turn}` (`a`/`b` čáry nakreslené sedadlem, setup žádný čtvereček neuzavírá), demo `{by, edge}`, expect
+  `{by, edge, safe}` (`safe: true` = čára nedá žádnému čtverečku třetí stranu a nic neuzavře). Kroky: čára (ukázka),
+  tvoje čára (zkus), čtvrtá čára zavře čtvereček a hraješ znovu (zkus), bezpečná čára (zkus).
+- **Komentáře** (`comments.yaml`): `scored`, `nearWin`, `won`, `draw`; hra volá `shellEvents(rules.events(…))` po
+  každém tahu.
+- **Fér hra** (table.md 4.9, druh `board`): hra nemá kameny, které by šlo soupeři ubrat (čáry i čtverečky jsou
+  společné), takže nic navíc; platí jen obecné nápovědy bez omezení a vrácení tahu bez potvrzení z `TableShell`.
+  Pravidla beze změny (verze 1).

@@ -109,5 +109,14 @@ Figurky: `pawn` týmu A a týmu B ze světa (Farma), 9.2. L0 je zástupná figur
 
 ## Průvodce
 
-Sova. Důvody nápovědy: `score` (tah do cíle), `develop` (řetěz aspoň 2 skoků), `generic`. Tutoriál zatím není
-(`content/games/halma/tutorial.yaml` přijde s ním; config `board` je pro něj připravený).
+Sova. Důvody nápovědy: `score` (tah do cíle), `develop` (řetěz aspoň 2 skoků), `generic`.
+
+- **Tutoriál** (`content/games/halma/tutorial.yaml`, adaptér `HalmaTutorial`) vždy na 8 × 8 (i v junior variantě):
+  setup `{size, corner, a, b, turn}` jde přes config `board`, demo `{by, from, to}`, expect `{by, from, to, goal}`
+  (`goal: true` = tah končí v cíli tahajícího). Kroky: krok (ukázka), skok (zkus), řetěz skoků přes svou i cizí
+  figurku (zkus), poslední figurka zaplní roh a vyhraje (zkus).
+- **Komentáře** (`comments.yaml`): `streak`, `scored`, `nearWin`, `blocked`, `won`; hra volá
+  `shellEvents(rules.events(…))` po každém tahu, věta Režiséra jde přes `guideCommentLine`.
+- **Fér hra** (table.md 4.9, druh `board`): ubrat soupeři figurky pravidla nedovolí (cíl se plní **vlastními**
+  figurkami, s méně figurkami než polí cíle by soupeř před `squatPlies` vyhrát nemohl a hra by se změnila). Proto nic
+  navíc; platí obecné nápovědy bez omezení a vrácení tahu bez potvrzení z `TableShell`. Pravidla beze změny (verze 1).

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -10,6 +11,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'board.dart';
 import 'rules.dart';
+import 'tutorial.dart';
 
 /// Tečky a čtverečky at the table (specs/games/tecky.md): a dot grid on the seesaw, lines in team colours, and a
 /// figure of the player hops into every box they close. Size by device: phone `size_phone`, tablet `size_tablet`,
@@ -132,7 +134,57 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
     _hint = null;
     _again = null;
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['tecky']!, TeckyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  TutorialRun<TeckyState, TeckyAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _picked = -1;
+      _again = null;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   /// Neighbouring figures of one team chat after a quiet spell (7.3 idle).
@@ -169,7 +221,7 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const TeckyAction.timeout());
       return;
@@ -188,16 +240,26 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
 
   void _apply(TeckyAction a) {
     final prev = _st;
-    _st = _rules.apply(_st, a);
-    widget.onState?.call(_st);
-    _picked = -1;
-    _hint = null;
+    final next = _rules.apply(_st, a);
     if (a.by == null) {
+      _st = next;
+      widget.onState?.call(_st);
+      _picked = -1;
+      _hint = null;
       afterMove();
       return;
     }
+    shellEvents(_rules.events(prev, a, next));
+    _show(prev, a, next, then: afterMove);
+  }
+
+  /// Shows the line [a] from [prev] to [next]: it grows, figures hop in, then [then] (the game flow, or the tutorial).
+  void _show(TeckyState prev, TeckyAction a, TeckyState next, {required VoidCallback then}) {
+    _st = next;
+    widget.onState?.call(_st);
+    _picked = -1;
+    _hint = null;
     final events = _rules.events(prev, a, _st);
-    shellEvents(events);
     final closed = [
       for (final e in events)
         if (e.type == GameEventType.scored) ...e.cells,
@@ -207,22 +269,23 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
       _anim = (edge: a.edge, boxes: closed, t0: _frame.value);
     });
     _s.sound.play(closed.isEmpty ? 'place' : 'capture');
-    _cues.apply(
-      _director.react(events, _frame.value, (e) {
-        final seat = e.seat ?? a.by!;
-        return {
-          'actor': seat == a.by ? closed : const [],
-          'team_of_actor': _boxesOf(seat),
-          'team_of_victim': _boxesOf(seat.other),
-        };
-      }),
-      _frame.value,
-    );
+    final d = _director.react(events, _frame.value, (e) {
+      final seat = e.seat ?? a.by!;
+      return {
+        'actor': seat == a.by ? closed : const [],
+        'team_of_actor': _boxesOf(seat),
+        'team_of_victim': _boxesOf(seat.other),
+      };
+    });
+    _cues.apply(d, _frame.value);
+    // The Director's guide line goes under the comment gap (8.3).
+    final line = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+    if (line != null && _tut == null) guideCommentLine(line);
     final ms = _g.lineMs + (closed.isEmpty ? 60 : (_hopS * 1000).round() + 60);
     Future.delayed(Duration(milliseconds: ms), () {
       if (!mounted) return;
       setState(() => _anim = null);
-      afterMove();
+      then();
     });
   }
 
@@ -237,7 +300,19 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
       setState(() => _picked = e); // small boxes: the first tap picks, the second draws (4.1)
       return;
     }
-    _apply(TeckyAction(_st.turn, e));
+    final tut = _tut;
+    if (tut == null) {
+      _apply(TeckyAction(_st.turn, e));
+      return;
+    }
+    final before = _st;
+    final a = TeckyAction(_st.turn, e);
+    if (tut.tryMove(a)) {
+      _show(before, a, tut.state, then: () => Future.delayed(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null));
+    } else {
+      // A wrong try changes nothing (8.1).
+      setState(() => _picked = -1);
+    }
   }
 
   void _askHint(Seat p) {
@@ -281,7 +356,9 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -354,6 +431,20 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     String? notice;

@@ -1,0 +1,7 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key mankala_comment_<label>_<n>.
+captured: 2
+scored.extra: 2
+nearWin: 1
+won: 2
+draw: 1

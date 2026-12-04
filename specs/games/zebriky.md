@@ -100,5 +100,14 @@ a kostky jsou kresba kódem (barvy `design/tokens.json` → `color.zebriky`, `co
 
 ## Průvodce
 
-Sova. V sólu hraje sedadlo B: po `ai.think_ms` hodí. Tutoriál není (jediná akce je hod). Důvod nápovědy `generic`
-s vlastní větou `zebrikyHint`. Handicap (8.4, dice: hod navíc) přijde s M5.
+Sova. V sólu hraje sedadlo B: po `ai.think_ms` hodí. Důvod nápovědy `generic` s vlastní větou `zebrikyHint`.
+
+- **Tutoriál** (`content/games/zebriky/tutorial.yaml`, adaptér `ZebrikyTutorial`): setup `{pos, turn, face, layout}`,
+  demo a expect `{by}`. Hod zůstává hodem pravidel: setup zvolí stav PRNG, jehož příští hod je `face` (1–4, platí pro
+  d4, d6 i d8), takže každý krok je deterministický. Rozložení 0 (`layout_1`). Kroky: hod a chůze (ukázka), žebřík
+  (zkus), had (ukázka soupeře), doběhnout do cíle (zkus). Během tutoriálu se kostka nevolí.
+- **Komentáře** (`comments.yaml`): `promoted.ladder`, `missed.snake`, `nearWin`, `won`; hra volá
+  `shellEvents(rules.events(…))` po každém hodu, věta Režiséra jde přes `guideCommentLine`.
+- **Fér hra** (table.md 4.9): katalog řadí hru k enginu `board`, takže druh je `board`; každý má jedinou figurku
+  a ubrat není co. Proto nic navíc (ani hod navíc z řádku `dice`, ten platí jen pro engine `dice`); platí obecné
+  nápovědy bez omezení z `TableShell`. Pravidla beze změny (verze 1).

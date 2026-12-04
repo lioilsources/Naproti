@@ -4,12 +4,14 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
+import 'tutorial.dart';
 
 part 'board.dart';
 
@@ -90,20 +92,77 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
+    // The draw first: Fér hra takes stones from the pits of the stronger physical seat (spec v2, table.md 4.9).
+    resetShell(first: first);
     _st = _rules.init({
       'stones': widget.junior ? _g.stonesJunior : _g.stones,
       'aiDepth': _g.aiDepth,
       'aiErrorPct': _g.aiErrorPct,
       'aiNodes': _g.aiNodes,
       'starMargin': _g.starMargin,
+      'fewerA': _fewer(Seat.a),
+      'fewerB': _fewer(Seat.b),
     }, roundSeed);
-    resetShell(first: first);
     _moveTimer?.cancel();
     _last = -1;
     _extra = false;
     _anim = null;
     _hint = null;
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['mankala']!, MankalaTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
     widget.onState?.call(_st);
+  }
+
+  /// Stones fewer per pit of rules seat [seat]: it is the stronger one when the other physical seat is helped.
+  int _fewer(Seat seat) => _s.tuning.handicap.board.fewerPieces[handicapEdge(phys(seat).other)];
+
+  TutorialRun<MankalaState, MankalaAction>? _tut;
+  bool _tutorialSeen = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    _moveTimer?.cancel();
+    _moveTimer = Timer(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final before = tut.state;
+      final a = tut.playDemo();
+      _show(before, a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = tut.state;
+      _last = -1;
+      _extra = false;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
   }
 
   @override
@@ -120,7 +179,7 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const MankalaAction.timeout());
       return;
@@ -159,7 +218,14 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
 
   void _apply(MankalaAction a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    final next = _rules.apply(prev, a);
+    shellEvents(_rules.events(prev, a, next));
+    _show(prev, a, next, then: afterMove);
+  }
+
+  /// Shows [a] from [prev] to [next]: the stones fly, then [then] (the game flow, or nothing in the tutorial).
+  void _show(MankalaState prev, MankalaAction a, MankalaState next, {required VoidCallback then}) {
+    _st = next;
     widget.onState?.call(_st);
     _hintTimer?.cancel();
     final steps = _steps(prev, a);
@@ -178,7 +244,7 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
     _moveTimer = Timer(Duration(milliseconds: at + 60), () {
       if (!mounted) return;
       setState(() => _anim = null);
-      afterMove();
+      then();
     });
   }
 
@@ -231,7 +297,24 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
   void _onTable(SeatPointer p, _Board board) {
     if (p.phase != PointerPhase.down) return;
     final pit = board.hit(p.local, MankalaRules.moves(_st.pits, _st.turn));
-    if (pit >= 0) _apply(MankalaAction(_st.turn, pit));
+    if (pit < 0) return;
+    final tut = _tut;
+    if (tut == null) {
+      _apply(MankalaAction(_st.turn, pit));
+      return;
+    }
+    final before = _st;
+    final a = MankalaAction(_st.turn, pit);
+    if (tut.tryMove(a)) {
+      _s.sound.play('place');
+      _show(
+        before,
+        a,
+        tut.state,
+        then: () => _moveTimer = Timer(const Duration(milliseconds: 600), () => mounted ? _tutorialNext() : null),
+      );
+    }
+    // A wrong try changes nothing (8.1).
   }
 
   void _askHint(Seat p) {
@@ -286,7 +369,9 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _board(size, seesaw.deg)),
             ),
           );
@@ -296,6 +381,20 @@ class _MankalaGameState extends State<MankalaGame> with TickerProviderStateMixin
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p;
     String? notice;

@@ -1,0 +1,19 @@
+# Hadi a žebříky tutorial (NAPROTI_PLAN 8.1, specs/games/zebriky.md "Průvodce"). Layout 0 (layout_1): ladders
+# 4→14, 9→22, 20→31, 28→40, snakes 18→7, 35→24, 43→30, 47→36. `face` (1–4) fixes the next roll of the real rules.
+# setup: pos [A, B], turn (a|b), face, layout; demo/expect: by. `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: zebriky_t1               # Roll the die and your figure walks that many fields.
+    setup: {pos: [0, 0], turn: a, face: 3, layout: 0}
+    demo: {by: a}
+  - say: zebriky_t2               # Your turn: tap your die! A ladder takes you up.
+    setup: {pos: [1, 3], turn: a, face: 3, layout: 0}
+    expect: {by: a}
+    highlight: legal
+  - say: zebriky_t3               # A snake slides you down. Never mind, the game goes on!
+    setup: {pos: [14, 16], turn: b, face: 2, layout: 0}
+    demo: {by: b}
+  - say: zebriky_t4               # Whoever reaches the finish first wins. Roll!
+    setup: {pos: [48, 30], turn: a, face: 2, layout: 0}
+    expect: {by: a}
+    highlight: legal
