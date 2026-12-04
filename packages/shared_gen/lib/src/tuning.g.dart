@@ -475,7 +475,8 @@ class TuningGames {
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
         ctyri = TuningGamesCtyri._(r.sub('ctyri')),
         reversi = TuningGamesReversi._(r.sub('reversi')),
-        sirky = TuningGamesSirky._(r.sub('sirky'));
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby'));
 
   final TuningGamesDama dama;
 
@@ -497,6 +498,8 @@ class TuningGames {
 
   final TuningGamesSirky sirky;
 
+  final TuningGamesVrhcaby vrhcaby;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -508,6 +511,7 @@ class TuningGames {
         'ctyri': ctyri.toJson(),
         'reversi': reversi.toJson(),
         'sirky': sirky.toJson(),
+        'vrhcaby': vrhcaby.toJson(),
       };
 }
 
@@ -951,5 +955,42 @@ class TuningGamesSirky {
         'aspect': aspect,
         'take_ms': takeMs,
         'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesVrhcaby {
+  TuningGamesVrhcaby._(_R r)
+      : aiErrorPct = r.il('ai_error_pct'),
+        aiReplies = r.il('ai_replies'),
+        aiNodes = r.i('ai_nodes'),
+        timeCapS = r.i('time_cap_s'),
+        moveMs = r.i('move_ms'),
+        passMs = r.i('pass_ms');
+
+  /// random step per AI level 1..5 (specs/games/vrhcaby.md)
+  List<int> aiErrorPct;
+
+  /// best candidates checked against all opponent rolls
+  List<int> aiReplies;
+
+  /// evaluations per step
+  int aiNodes;
+
+  /// then the lower pip count wins
+  int timeCapS;
+
+  /// a checker slides (UI only)
+  int moveMs;
+
+  /// the "no move" notice before the turn passes on (UI only)
+  int passMs;
+
+  Map<String, Object> toJson() => {
+        'ai_error_pct': aiErrorPct,
+        'ai_replies': aiReplies,
+        'ai_nodes': aiNodes,
+        'time_cap_s': timeCapS,
+        'move_ms': moveMs,
+        'pass_ms': passMs,
       };
 }

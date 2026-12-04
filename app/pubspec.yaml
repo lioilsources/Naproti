@@ -35,6 +35,8 @@ dependencies:
     path: ../packages/tg_kostky
   tg_ovecky:
     path: ../packages/tg_ovecky
+  tg_vrhcaby:
+    path: ../packages/tg_vrhcaby
   tg_hokej:
     path: ../packages/tg_hokej
   tg_ctyri:

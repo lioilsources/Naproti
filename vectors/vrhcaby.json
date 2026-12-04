@@ -1,0 +1,551 @@
+{
+ "module": "vrhcaby",
+ "specVersion": 1,
+ "$comment": "specs/games/vrhcaby.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module vrhcaby`.",
+ "cases": [
+  {
+   "name": "ai-opening",
+   "config": {},
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "junior-ai",
+   "config": {
+    "junior": true
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "doubles-four-moves",
+   "config": {},
+   "seed": 48,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 23,
+      "to": 17,
+      "die": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 23,
+      "to": 17,
+      "die": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 12,
+      "to": 6,
+      "die": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 12,
+      "to": 6,
+      "die": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "bar-entry-and-hit",
+   "config": {
+    "setup": {
+     "points": [
+      -12,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -2,
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "bar": [
+      1,
+      0
+     ],
+     "off": [
+      0,
+      0
+     ]
+    }
+   },
+   "seed": 60,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 24,
+      "to": 20,
+      "die": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 20,
+      "to": 14,
+      "die": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "forced-larger-die",
+   "config": {
+    "setup": {
+     "points": [
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -13,
+      0,
+      0,
+      0
+     ],
+     "bar": [
+      0,
+      0
+     ],
+     "off": [
+      14,
+      0
+     ]
+    }
+   },
+   "seed": 257,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 12,
+      "to": 6,
+      "die": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-legal-move",
+   "config": {
+    "setup": {
+     "points": [
+      -3,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2
+     ],
+     "bar": [
+      1,
+      0
+     ],
+     "off": [
+      0,
+      0
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "bear-off-and-win",
+   "config": {
+    "setup": {
+     "points": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "bar": [
+      0,
+      0
+     ],
+     "off": [
+      13,
+      0
+     ]
+    }
+   },
+   "seed": 60,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 3,
+      "to": 25,
+      "die": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "from": 0,
+      "to": 25,
+      "die": 6
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -53,6 +53,10 @@ abstract final class Tokens {
   static const int colorDiceSheetInk = 0xFF2B2420;
   static const int colorDiceSheetPreview = 0xFF3D8B4A;
   static const int colorDiceSheetMuted = 0xFF8E8070;
+  static const int colorVrhcabyFelt = 0xFF2F5D46;
+  static const int colorVrhcabyPointLight = 0xFFE8D2A6;
+  static const int colorVrhcabyPointDark = 0xFFA0522D;
+  static const int colorVrhcabyGutter = 0xFF1F3D2E;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

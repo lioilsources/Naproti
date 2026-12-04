@@ -142,6 +142,9 @@ enum MessageKey {
   mlynTake('mlynTake'),
   mlynPlace('mlynPlace'),
   piskvorkyConfirm('piskvorkyConfirm'),
+  vrhcabyRoll('vrhcabyRoll'),
+  vrhcabyPick('vrhcabyPick'),
+  vrhcabyNoMove('vrhcabyNoMove'),
   ;
 
   const MessageKey(this.key);
@@ -289,6 +292,9 @@ const Map<String, Map<String, String>> _messages = {
     'mlynTake': 'Mlýn! Vezmi soupeři kámen',
     'mlynPlace': 'Polož kámen',
     'piskvorkyConfirm': 'Ťukni ještě jednou a položíš kámen',
+    'vrhcabyRoll': 'Hoď kostkami',
+    'vrhcabyPick': 'Ťukni na kámen, pak kam půjde',
+    'vrhcabyNoMove': 'Nemáš tah, hraje soupeř',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -428,6 +434,9 @@ const Map<String, Map<String, String>> _messages = {
     'mlynTake': 'Mill! Take a stone',
     'mlynPlace': 'Place a stone',
     'piskvorkyConfirm': 'Tap again to place your stone',
+    'vrhcabyRoll': 'Roll the dice',
+    'vrhcabyPick': 'Tap a checker, then where it goes',
+    'vrhcabyNoMove': 'No move, the other player goes',
   },
 };
 
