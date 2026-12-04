@@ -203,5 +203,9 @@
   "krabickaVariantClassic": "1–9, dvě kostky",
   "krabickaVariantD12": "1–12, kostka d12",
   "krabickaVariantJunior": "1–6, jedna kostka",
-  "krabickaHint": "Sklop nejdřív velká čísla, malá se hodí na konec."
+  "krabickaHint": "Sklop nejdřív velká čísla, malá se hodí na konec.",
+  "rychlikStall": "Nikdo nemůže. Otáčím!",
+  "rychlikGo": "Přilož kartu o jedna vyšší nebo nižší",
+  "rychlikNothing": "Teď ti nic nesedí, počkej.",
+  "rychlikLeft": "Karty: {n}"
 }

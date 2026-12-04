@@ -326,3 +326,21 @@ games:
     time_cap_s: 480 # then only full rounds count
     flip_ms: 260 # a tile flips down (UI only)
     pass_ms: 1400 # "nothing to shut" notice before the turn passes (UI only)
+  rychlik:
+    ranks: 10 # card values 1..ranks in `colors` colours (specs/games/rychlik.md)
+    colors: 4
+    hand: 15 # cards per player: open row + draw pile
+    row: 4 # places in the open row
+    ranks_junior: 6
+    hand_junior: 8
+    wrap: true # 10 and 1 are neighbours
+    max_stalls: 20 # side flips in a row without a play end the game by count
+    near_win: 3
+    streak: 4
+    ai_miss_pct: [30, 20, 12, 6, 2] # the AI overlooks its play, per level 1..5
+    ai_smart_from: 3 # from this level the AI prefers chains over random plays
+    ai_react_ms: [2600, 1900, 1400, 1000, 700] # time after the last change before the AI acts
+    star_margin: 6 # A wins with B holding at least this many cards = 3 stars
+    stall_ms: 1500 # nobody can play this long before the table flips the side cards
+    bounce_ms: 350 # a refused card shakes this long
+    time_cap_s: 300

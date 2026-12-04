@@ -1,0 +1,515 @@
+{
+ "module": "rychlik",
+ "specVersion": 1,
+ "$comment": "specs/games/rychlik.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module rychlik`.",
+ "cases": [
+  {
+   "name": "plays-wait-ai-timeout",
+   "config": {
+    "ranks": 10,
+    "colors": 4,
+    "hand": 15,
+    "row": 4,
+    "wrap": true,
+    "maxStalls": 20,
+    "nearWin": 3,
+    "streak": 4,
+    "aiMissPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "aiSmartFrom": 3,
+    "starMargin": 6
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "play",
+      "slot": 3,
+      "pile": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "wait"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "junior-flip-to-win",
+   "config": {
+    "ranks": 6,
+    "colors": 4,
+    "hand": 8,
+    "row": 4,
+    "wrap": true,
+    "maxStalls": 20,
+    "nearWin": 3,
+    "streak": 4,
+    "aiMissPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "aiSmartFrom": 3,
+    "starMargin": 6
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "stalls-shuffle-wrap-win",
+   "config": {
+    "ranks": 10,
+    "colors": 4,
+    "hand": 15,
+    "row": 4,
+    "wrap": true,
+    "maxStalls": 20,
+    "nearWin": 3,
+    "streak": 4,
+    "aiMissPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "aiSmartFrom": 3,
+    "starMargin": 6
+   },
+   "seed": 81,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -45,6 +45,7 @@ void main() {
       GameId.postreh,
       GameId.trefa,
       GameId.krabicka,
+      GameId.rychlik,
     });
   });
 

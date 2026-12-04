@@ -79,6 +79,8 @@ dependencies:
     path: ../packages/tg_trefa
   tg_krabicka:
     path: ../packages/tg_krabicka
+  tg_rychlik:
+    path: ../packages/tg_rychlik
 
 dev_dependencies:
   flutter_test:

@@ -203,5 +203,9 @@
   "krabickaVariantClassic": "1–9, two dice",
   "krabickaVariantD12": "1–12, d12 die",
   "krabickaVariantJunior": "1–6, one die",
-  "krabickaHint": "Flip the big numbers first, small ones help at the end."
+  "krabickaHint": "Flip the big numbers first, small ones help at the end.",
+  "rychlikStall": "Nobody can play. Flipping!",
+  "rychlikGo": "Play a card one higher or lower",
+  "rychlikNothing": "Nothing fits now, wait.",
+  "rychlikLeft": "Cards: {n}"
 }
