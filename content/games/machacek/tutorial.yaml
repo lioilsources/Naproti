@@ -1,0 +1,25 @@
+# Macháček tutorial (NAPROTI_PLAN 8.1, specs/games/machacek.md "Průvodce"). The player is seat A.
+# setup: holder (a|b), phase (roll|claim|answer), roll and claim (codes, higher die first: 42, 21 …), livesA,
+# livesB, seed (the next roll); demo/expect: by, op (roll|claim|believe|doubt), v (claim code).
+# `say` is an i18n key and a voice file.
+guide: zajic
+steps:
+  - say: machacek_t1              # Tap the cup to roll.
+    setup: {holder: a, phase: roll, seed: 1}
+    expect: {by: a, op: roll}
+    highlight: legal
+  - say: machacek_t2              # Hold the cup to peek, then call your roll. You may fib!
+    setup: {holder: a, phase: claim, roll: 42, seed: 1}
+    expect: {by: a, op: claim}
+    highlight: legal
+  - say: machacek_t3              # The hare calls more. Don't you believe it? Tap the cross.
+    setup: {holder: b, phase: claim, roll: 31, claim: 54, seed: 1}
+    demo: {by: b, op: claim, v: 63}
+    expect: {by: a, op: doubt}
+    highlight: legal
+  - say: machacek_t4              # Believe it: the cup is yours and you must call more.
+    setup: {holder: b, phase: answer, roll: 55, claim: 43, seed: 1}
+    expect: {by: a, op: believe}
+    highlight: legal
+  - say: machacek_t5              # Two and one is Macháček: nothing beats it.
+    setup: {holder: b, phase: answer, roll: 21, claim: 21, seed: 1}

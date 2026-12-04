@@ -588,5 +588,18 @@
   "prase_comment_scored_2": "Clever, the points are safe.",
   "prase_comment_nearWin_1": "The end of the track is near!",
   "prase_comment_won_1": "Finish! The piggy made it.",
-  "prase_comment_won_2": "All the way to the end, hooray!"
+  "prase_comment_won_2": "All the way to the end, hooray!",
+  "machacek_t1": "Tap the cup to roll.",
+  "machacek_t2": "Hold the cup to peek, then call your roll. You may fib!",
+  "machacek_t3": "The hare called higher. Don't believe it? Tap the cross!",
+  "machacek_t4": "If you believe it, the cup is yours and you must call higher.",
+  "machacek_t5": "Two and one is Macháček. Nothing beats it!",
+  "machacek_comment_bluffCalled_lie_1": "Caught fibbing! The cup never lies.",
+  "machacek_comment_bluffCalled_lie_2": "Ha, that wasn't under the cup!",
+  "machacek_comment_bluffCalled_true_1": "And it was true!",
+  "machacek_comment_bluffCalled_true_2": "Whoever doubted loses a heart.",
+  "machacek_comment_missed_gave_1": "Macháček! Nothing to be done.",
+  "machacek_comment_rolled_again_1": "One more shake!",
+  "machacek_comment_won_1": "The last heart is gone, we have a winner!",
+  "machacek_comment_won_2": "The cup is done, hooray!"
 }

@@ -41,6 +41,13 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.kostkyT4, setup: {'dice': [6, 6, 6, 2, 3], 'rolls': 2, 'seed': 7, 'turn': 'a'}, expect: {'by': 'a', 'cat': 5, 'op': 'score'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.kostkyT5, setup: {'dice': [4, 4, 4, 4, 4], 'rolls': 1, 'seed': 9, 'turn': 'a'}, expect: {'by': 'a', 'cat': 11, 'op': 'score'}, highlight: 'legal'),
   ]),
+  'machacek': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.machacekT1, setup: {'holder': 'a', 'phase': 'roll', 'seed': 1}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT2, setup: {'holder': 'a', 'phase': 'claim', 'roll': 42, 'seed': 1}, expect: {'by': 'a', 'op': 'claim'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT3, setup: {'claim': 54, 'holder': 'b', 'phase': 'claim', 'roll': 31, 'seed': 1}, demo: {'by': 'b', 'op': 'claim', 'v': 63}, expect: {'by': 'a', 'op': 'doubt'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT4, setup: {'claim': 43, 'holder': 'b', 'phase': 'answer', 'roll': 55, 'seed': 1}, expect: {'by': 'a', 'op': 'believe'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT5, setup: {'claim': 21, 'holder': 'b', 'phase': 'answer', 'roll': 21, 'seed': 1}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),

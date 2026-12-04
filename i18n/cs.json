@@ -588,5 +588,18 @@
   "prase_comment_scored_2": "Chytré, body jsou v bezpečí.",
   "prase_comment_nearWin_1": "Konec dráhy už je blízko!",
   "prase_comment_won_1": "Cíl! Prasátko doběhlo.",
-  "prase_comment_won_2": "Až na konec dráhy, hurá!"
+  "prase_comment_won_2": "Až na konec dráhy, hurá!",
+  "machacek_t1": "Ťukni na kelímek a hoď.",
+  "machacek_t2": "Přidrž kelímek a kukni. Pak ohlas hod. Klidně i zalži!",
+  "machacek_t3": "Zajíc ohlásil víc. Nevěříš mu? Ťukni na křížek!",
+  "machacek_t4": "Když uvěříš, kelímek je tvůj a musíš ohlásit víc.",
+  "machacek_t5": "Dvojka s jedničkou je Macháček. Ten se nedá přebít!",
+  "machacek_comment_bluffCalled_lie_1": "Lež prasklá! Kelímek nelže.",
+  "machacek_comment_bluffCalled_lie_2": "Ha, tohle pod kelímkem nebylo!",
+  "machacek_comment_bluffCalled_true_1": "A byla to pravda!",
+  "machacek_comment_bluffCalled_true_2": "Kdo nevěřil, přichází o srdíčko.",
+  "machacek_comment_missed_gave_1": "Macháček! Tomu se nedá nic dělat.",
+  "machacek_comment_rolled_again_1": "Ještě jednou zatřást!",
+  "machacek_comment_won_1": "Poslední srdíčko pryč, máme vítěze!",
+  "machacek_comment_won_2": "Kelímek dohrál, hurá!"
 }
