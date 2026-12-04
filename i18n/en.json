@@ -228,5 +228,7 @@
   "dominoEnd": "The tile fits both ends. Tap the table where it goes.",
   "dominoDraw": "Nowhere to play. You draw.",
   "dominoPass": "Nowhere to play and the pile is empty.",
-  "dominoNoFit": "This tile fits nowhere."
+  "dominoNoFit": "This tile fits nowhere.",
+  "kulickyAim": "Drag from your edge towards the hole and let go.",
+  "kulickyHole": "The marble is in the hole!"
 }

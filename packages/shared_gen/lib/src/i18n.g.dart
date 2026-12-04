@@ -235,6 +235,8 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  kulickyAim('kulickyAim'),
+  kulickyHole('kulickyHole'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +477,8 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'kulickyAim': 'Táhni prstem od své hrany k důlku a pusť.',
+    'kulickyHole': 'Kulička je v důlku!',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +711,8 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'kulickyAim': 'Drag from your edge towards the hole and let go.',
+    'kulickyHole': 'The marble is in the hole!',
   },
 };
 
