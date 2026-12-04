@@ -32,5 +32,6 @@ workspace:
   - packages/tg_zebriky
   - packages/tg_tecky
   - packages/tg_vrhcaby
+  - packages/tg_zajic
 dev_dependencies:
   flutter_lints: ^6.0.0

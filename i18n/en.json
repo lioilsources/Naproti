@@ -150,5 +150,9 @@
   "teckyAgain": "A box! Play once more",
   "vrhcabyRoll": "Roll the dice",
   "vrhcabyPick": "Tap a checker, then where it goes",
-  "vrhcabyNoMove": "No move, the other player goes"
+  "vrhcabyNoMove": "No move, the other player goes",
+  "zajic_t1": "Hounds move forward or sideways, never back.",
+  "zajic_t2": "Your turn. Move a hound.",
+  "zajic_t3": "The hare runs along the lines in every direction. It must slip past the hounds.",
+  "zajic_t4": "The hare has one way out. Close it!"
 }

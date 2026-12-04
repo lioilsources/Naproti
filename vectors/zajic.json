@@ -1,0 +1,976 @@
+{
+ "module": "zajic",
+ "specVersion": 1,
+ "$comment": "specs/games/zajic.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module zajic`.",
+ "cases": [
+  {
+   "name": "moves-ai-and-timeout",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 10,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "trap-hounds-5-vs-hare-2",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "escape-hounds-1-vs-hare-5",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "role-swap-rematch-of-trap-seed-2",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "role-swap-hounds-5-vs-hare-2",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "stall-ten-sideways",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 10,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 8
+     }
+    }
+   ]
+  },
+  {
+   "name": "stall-resets-forward",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 10,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 8,
+      "to": 7
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 0,
+      "to": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 7,
+      "to": 8
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 2,
+      "to": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 4,
+      "to": 1
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "level-4-both",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     6,
+     0,
+     0
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     15,
+     10,
+     0
+    ],
+    "aiNodes": 40000,
+    "stallLimit": 10,
+    "fastPlies": 30
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    }
+   ]
+  }
+ ]
+}

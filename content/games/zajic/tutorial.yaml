@@ -1,0 +1,18 @@
+# Zajíc a psi tutorial (NAPROTI_PLAN 8.1, specs/games/zajic.md "Průvodce"). Points: 0–10 by rows from seat B's side.
+# setup: hounds, hare, turn (a|b); demo/expect: by, from, to, piece (hound|hare). `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: zajic_t1                 # Hounds go forward or sideways, never back.
+    setup: {hounds: [7, 9, 10], hare: 0, turn: a}
+    demo: {by: a, from: 10, to: 8}
+  - say: zajic_t2                 # Your turn: move a hound.
+    setup: {hounds: [7, 9, 10], hare: 0, turn: a}
+    expect: {by: a, piece: hound}
+    highlight: legal
+  - say: zajic_t3                 # The hare runs along the lines in every direction and must slip past.
+    setup: {hounds: [4, 6, 8], hare: 2, turn: b}
+    demo: {by: b, from: 2, to: 1}
+  - say: zajic_t4                 # The hare has one way out. Close it!
+    setup: {hounds: [1, 3, 5], hare: 0, turn: a}
+    expect: {by: a, from: 5, to: 2}
+    highlight: legal

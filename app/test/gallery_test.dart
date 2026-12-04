@@ -36,6 +36,8 @@ void main() {
       GameId.halma,
       GameId.tecky,
       GameId.zebriky,
+      GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, //
+      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, GameId.zajic,
     });
   });
 

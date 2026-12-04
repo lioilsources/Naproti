@@ -150,5 +150,9 @@
   "teckyAgain": "Čtvereček! Hraješ ještě jednou",
   "vrhcabyRoll": "Hoď kostkami",
   "vrhcabyPick": "Ťukni na kámen, pak kam půjde",
-  "vrhcabyNoMove": "Nemáš tah, hraje soupeř"
+  "vrhcabyNoMove": "Nemáš tah, hraje soupeř",
+  "zajic_t1": "Psi chodí dopředu nebo do strany, nikdy zpátky.",
+  "zajic_t2": "Teď ty. Posuň psa.",
+  "zajic_t3": "Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.",
+  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!"
 }
