@@ -37,6 +37,8 @@ dependencies:
     path: ../packages/tg_ovecky
   tg_hokej:
     path: ../packages/tg_hokej
+  tg_reversi:
+    path: ../packages/tg_reversi
 
 dev_dependencies:
   flutter_test:
