@@ -475,7 +475,8 @@ class TuningGames {
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
         ctyri = TuningGamesCtyri._(r.sub('ctyri')),
         reversi = TuningGamesReversi._(r.sub('reversi')),
-        sirky = TuningGamesSirky._(r.sub('sirky'));
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        mankala = TuningGamesMankala._(r.sub('mankala'));
 
   final TuningGamesDama dama;
 
@@ -497,6 +498,8 @@ class TuningGames {
 
   final TuningGamesSirky sirky;
 
+  final TuningGamesMankala mankala;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -508,6 +511,7 @@ class TuningGames {
         'ctyri': ctyri.toJson(),
         'reversi': reversi.toJson(),
         'sirky': sirky.toJson(),
+        'mankala': mankala.toJson(),
       };
 }
 
@@ -951,5 +955,60 @@ class TuningGamesSirky {
         'aspect': aspect,
         'take_ms': takeMs,
         'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesMankala {
+  TuningGamesMankala._(_R r)
+      : stones = r.i('stones'),
+        stonesJunior = r.i('stones_junior'),
+        aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        starMargin = r.i('star_margin'),
+        timeCapS = r.i('time_cap_s'),
+        aspect = r.d('aspect'),
+        sowMs = r.i('sow_ms'),
+        takeMs = r.i('take_ms');
+
+  /// stones per pit at the start (specs/games/mankala.md)
+  int stones;
+
+  /// junior variant
+  int stonesJunior;
+
+  /// plies per AI level 1..5; an extra turn is one more ply
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move
+  int aiNodes;
+
+  /// a win by at least this many stones = 3 stars
+  int starMargin;
+
+  int timeCapS;
+
+  /// table width / height (UI only)
+  double aspect;
+
+  /// one stone flies to the next pit (UI only)
+  int sowMs;
+
+  /// a capture or the end sweep flies to the store (UI only)
+  int takeMs;
+
+  Map<String, Object> toJson() => {
+        'stones': stones,
+        'stones_junior': stonesJunior,
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'star_margin': starMargin,
+        'time_cap_s': timeCapS,
+        'aspect': aspect,
+        'sow_ms': sowMs,
+        'take_ms': takeMs,
       };
 }
