@@ -40,6 +40,7 @@ workspace:
   - packages/tg_prase
   - packages/tg_placacka
   - packages/tg_postreh
+  - packages/tg_pretahovana
   - packages/tg_posuvne
   - packages/tg_trefa
   - packages/tg_krabicka

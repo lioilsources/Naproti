@@ -43,6 +43,7 @@ void main() {
       GameId.prase,
       GameId.placacka,
       GameId.postreh,
+      GameId.pretahovana,
       GameId.posuvne,
       GameId.trefa,
       GameId.krabicka,

@@ -83,6 +83,8 @@ dependencies:
     path: ../packages/tg_placacka
   tg_postreh:
     path: ../packages/tg_postreh
+  tg_pretahovana:
+    path: ../packages/tg_pretahovana
   tg_posuvne:
     path: ../packages/tg_posuvne
   tg_trefa:

@@ -1,0 +1,1079 @@
+{
+ "module": "pretahovana",
+ "specVersion": 1,
+ "$comment": "specs/games/pretahovana.md v1. AI steps are {by: a|b, level} = one tap; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module pretahovana`.",
+ "cases": [
+  {
+   "name": "a-pulls-over-the-line",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "cap-ignores-drumming",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "handicap-pull-strength",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     2,
+     1
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "b-near-then-a-comeback",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "time-up-closer-wins",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 7,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "time-up-draw",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 4,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 9
+     }
+    }
+   ]
+  },
+  {
+   "name": "timeout-b-ahead",
+   "config": {
+    "goal": 6,
+    "windowTicks": 2,
+    "cap": 2,
+    "gameTicks": 40,
+    "nearPct": 50,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap"
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 2
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "default-config-ai-both",
+   "config": {
+    "goal": 24,
+    "windowTicks": 4,
+    "cap": 2,
+    "gameTicks": 600,
+    "nearPct": 75,
+    "comebackPct": 50,
+    "starPct": 50,
+    "pull": [
+     1,
+     1
+    ]
+   },
+   "seed": 8,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}
