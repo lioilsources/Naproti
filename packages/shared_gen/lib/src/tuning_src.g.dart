@@ -644,6 +644,179 @@ games:
     figure_share: 0.085 # figure height, share of the table height (UI only)
     rope_ease: 0.2 # the drawn rope follows the rules' rope by this share per frame (UI only)
     strain: 0.12 # sway in radians of a figure pulling at full rate (UI only)
+  pinkani:
+    w: 6000 # field width, rules units (specs/games/pinkani.md)
+    h: 10000 # field length between the two edges
+    ball_r: 150
+    paddle_half: 700 # half of a paddle's width
+    paddle_y: 700 # paddle front line, distance from its own edge
+    speed_start: 70 # ball speed per tick after a serve
+    speed_step: 6 # added on every paddle hit ...
+    speed_max: 180 # ... up to this
+    bend: 800 # permille of speed that goes sideways off a paddle's tip
+    serve_bend: 400 # permille sideways at most on a serve (from rng)
+    paddle_speed: 500 # a human paddle's top speed per tick
+    ai_speed: [40, 60, 80, 100, 120] # the guide's paddle speed per level 1..5
+    ai_react: [20, 14, 10, 7, 4] # ticks between the guide's new targets
+    ai_error: [1500, 1100, 800, 500, 300] # the guide's aim error at most, rules units
+    ai_attack: [0, 150, 300, 450, 600] # how far off its paddle centre the guide meets the ball
+    points: 7 # first to this many points wins
+    point_pause: 60 # ticks the ball rests in the middle before a serve
+    rally_streak: 10 # hits in one rally that make a streak event
+    star_margins: [5, 3] # point margins for 3 and 2 stars
+    tick_hz: 60
+    time_cap_s: 360
+  soupana:
+    rounds: 3 # ends
+    stones: 4 # per seat and end
+    extra_ends: 1 # tied after the ends: this many extra ends, then a draw
+    field_w: 36000 # u = 0.01 mm, field symmetric about the target at (0, 0)
+    field_h: 64000
+    zone_y: 20000 # u, stones resting farther from the centre line leave the field
+    start_y: 27000 # u, a seat's stone starts at (0, ∓start_y)
+    stone_r: 1500
+    house_r: 9000 # u, the target; a stone touching it counts
+    rings: [9000, 6000, 3000] # u, rings drawn in the target (UI only)
+    max_speed: 700 # u per step at power 100
+    dec: 3 # u per step², friction
+    e_stone: 900 # per mille
+    max_steps: 4000
+    angle_max: 400 # slope dx/dy in per mille, either side
+    star_margin: 3 # seat A's points ahead for 3 stars
+    ai_candidates: [4, 8, 14, 20, 28] # random throws simulated on top of the aimed ones, per level
+    ai_scatter_angle: [120, 70, 35, 15, 4] # per mille of slope
+    ai_scatter_power: [14, 9, 5, 3, 1]
+    ai_hit_power: 18 # power over a draw to a stone, to knock it out
+    sample_angles: [-200, 0, 200] # legalActions sample ...
+    sample_powers: [45, 57, 70] # ... with these powers
+    steps_per_frame: 4
+    time_cap_s: 600
+    drag_full_share: 0.45 # a drag of this share of the table height = power 100 (UI only)
+    drag_min_dp: 12.0 # shorter drags do not throw
+    end_show_ms: 1600 # the scored end stays on the field this long (UI only)
+  knofliky:
+    # Cvrnkací fotbal (specs/games/knofliky.md); u = 0.01 mm, A's goal line y = 0, B's y = h
+    w: 60000
+    h: 96000
+    button_r: 3300
+    ball_r: 2000
+    button_m: 2 # masses for body collisions
+    ball_m: 1
+    goal_half: 9000 # half the goal mouth
+    goal_depth: 4400 # net behind the goal line (less than a button, more than the ball)
+    max_speed: 1800 # u per step at power 100; also the speed cap after a hit (below ball_r: no tunnelling)
+    button_dec: 22 # friction per step
+    ball_dec: 14
+    e_body: 850 # per mille
+    e_wall: 600
+    max_steps: 1500
+    goals: 3 # first to this many wins
+    max_flicks: 80 # flicks of both seats together, then the game ends on goals
+    start: [30000, 14000, 16000, 34000, 44000, 34000] # A's buttons at kickoff (x, y); B's turned 180°
+    ai_budget: [6, 12, 18, 30, 42] # candidate flicks simulated by AI level 1-5
+    ai_powers: [45, 70, 95] # powers of the aimed candidates
+    ai_scatter: [120, 80, 50, 25, 8] # tenths of a degree added to the chosen angle, by level
+    ai_power_scatter: [25, 15, 10, 5, 2] # power scatter by level
+    sample_powers: [50, 100] # legalActions sample
+    star_margins: [3, 2] # goal margin of seat A for 3 and 2 stars
+    steps_per_frame: 2 # UI: physics steps shown per frame (60 frames a second)
+    time_cap_s: 480 # UI: then the game ends on goals
+    drag_full_share: 0.35 # UI: a pull of this share of the table height = power 100
+    drag_min_dp: 12.0 # UI: shorter pulls do not flick
+    grab_dp: 56.0 # UI: a pull starts this close to your button
+    aim_len: 30000 # u, UI: aiming line at power 100
+    toast_ms: 1600 # UI: goal notice
+  kdodriv:
+    rounds: 7 # challenges per game (specs/games/kdodriv.md)
+    extra_rounds: 3 # sudden-death rounds on a tie, then a draw
+    kinds: [0, 1, 2] # challenges drawn from: 0 wake the figure, 1 find the animal, 2 count the marbles
+    tick_hz: 10
+    wait_min: 15 # ticks before the challenge shows (1.5 s); a tap before = point to the other seat
+    wait_max: 45
+    go_ticks: 80 # the challenge waits this long for a tap, then nobody scores
+    show_ticks: 20 # the round's result shows before the next round
+    cells: 9 # animals in the find grid (3 x 3)
+    cells_junior: 6 # 3 x 2
+    animals: 8 # animal kinds drawn by code
+    count_min: 2 # marbles to count
+    count_max: 9
+    count_max_junior: 5
+    choices: 4 # number buttons in each half
+    choices_junior: 3
+    ai_react_ms: [900, 750, 620, 500, 400] # guide reaction to the wake per level 1..5
+    ai_find_ms: [3400, 2700, 2100, 1600, 1200] # guide time to find or count per level 1..5
+    ai_jitter_ms: 250 # plus or minus around the reaction time
+    ai_error_pct: [30, 20, 12, 6, 2] # wrong pick in find and count
+    ai_early_pct: [25, 15, 8, 4, 0] # the guide jumps too early at a wake
+    star_lead: [4, 2] # seat A's lead for 3 and 2 stars
+    table_aspect: 0.62 # table width / height: each half holds its owner's copy (UI only)
+    hint_ms: 1500 # a hint lights the right cell or button this long
+    time_cap_s: 300
+  plechovky:
+    # specs/games/plechovky.md; lengths in u (abstract units of the field), the thrower's edge at y = 0
+    field_w: 60000
+    field_h: 100000
+    throw_y: 8000 # the ball starts on this line
+    lane_x: [12000, 48000] # where along the thrower's edge the ball may start
+    shelf: [15000, 78000, 45000, 94000] # x0, y0, x1, y1; a can whose centre leaves it is off the shelf
+    can_x: 30000 # centre of the pyramid
+    can_y: 82000 # the base row
+    can_r: 2600
+    ball_r: 2000
+    ball_m: 3
+    can_m: 1
+    e_body: 500 # restitution per mille
+    max_speed: 1500 # u per step at power 100
+    ball_dec: 2
+    can_dec: 45
+    topple: 1300 # a can pushed this far from its place has fallen
+    max_steps: 400
+    max_angle: 25 # degrees either side of straight ahead
+    balls: 3 # per turn
+    rounds: 5 # turns of each seat
+    clear_bonus: [3, 1, 0] # added when all six are down after 1, 2, 3 balls
+    star_points: [30, 20] # seat A's points for 3 and 2 stars after a win
+    ai_tries: [1, 1, 2, 4, 6] # throws the guide simulates by level 1-5, the best one is thrown
+    ai_angle_scatter: [7, 5, 3, 2, 1] # degrees
+    ai_x_scatter: [6000, 4000, 3000, 2500, 2500] # u, the aim point slips sideways
+    ai_power: [55, 65, 75, 85, 90]
+    ai_power_scatter: [25, 18, 12, 8, 4]
+    sample_x: [20000, 30000, 40000] # legalActions sample (soak)
+    sample_angles: [-10, 0, 10]
+    sample_powers: [40, 85]
+    steps_per_frame: 3 # UI
+    time_cap_s: 420
+    table_aspect: 0.6 # UI: width / height of the table
+    throw_zone: 0.3 # UI: share of the court at the thrower's edge where a swipe starts
+    drag_full_share: 0.45 # UI: swipe of this share of the court height = power 100
+    hold_ms: 900 # UI: the cans stay down this long before the next turn
+    toast_ms: 1500 # UI
+  rybky:
+    tick_hz: 30
+    game_ticks: 1800 # 60 s at tick_hz (specs/games/rybky.md)
+    width: 1000 # pond in rules units, seat A's frame; A owns y >= height / 2
+    height: 1400
+    bank: 100 # fish swim between bank and height - bank, bouncing off the banks
+    out: 120 # fish enter and leave this far beyond the side edges
+    max_fish: 10
+    start_pairs: 2 # fish pairs already in the pond at the start
+    spawn_every: 30 # ticks between new pairs
+    size_pct: [55, 30] # small and medium chance in %, large is the rest
+    points: [1, 2, 3] # small, medium, large
+    fish_r: [50, 65, 85] # fish radius per size
+    speed: [8, 10, 12] # units per tick per size
+    max_vy: 4 # drift towards the banks per tick, plus or minus
+    reach: 40 # a cast catches a fish within its radius plus this
+    reel_ticks: 6 # after a catch the line is back this many ticks later
+    miss_ticks: 15 # after a cast into empty water
+    ai_react_ms: [1500, 1150, 850, 650, 480] # guide reaction time per level 1..5 after a fish shows in its half
+    ai_jitter_ms: 200 # plus or minus around the reaction time
+    ai_miss_pct: [35, 25, 15, 8, 3] # chance the guide casts at a random point of its half
+    ai_big_pct: [0, 30, 55, 80, 100] # chance the guide goes for the biggest fish instead of a random one
+    star_lead: [8, 3] # point lead for 3 and 2 stars
+    time_cap_s: 90
+    catch_ms: 600 # a caught fish flies to its bank (UI only)
+    splash_ms: 450 # a cast into empty water ripples (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

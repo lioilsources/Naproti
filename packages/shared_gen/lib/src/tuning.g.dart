@@ -581,7 +581,13 @@ class TuningGames {
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
         had = TuningGamesHad._(r.sub('had')),
-        pretahovana = TuningGamesPretahovana._(r.sub('pretahovana'));
+        pretahovana = TuningGamesPretahovana._(r.sub('pretahovana')),
+        pinkani = TuningGamesPinkani._(r.sub('pinkani')),
+        soupana = TuningGamesSoupana._(r.sub('soupana')),
+        knofliky = TuningGamesKnofliky._(r.sub('knofliky')),
+        kdodriv = TuningGamesKdodriv._(r.sub('kdodriv')),
+        plechovky = TuningGamesPlechovky._(r.sub('plechovky')),
+        rybky = TuningGamesRybky._(r.sub('rybky'));
 
   final TuningGamesDama dama;
 
@@ -669,6 +675,18 @@ class TuningGames {
 
   final TuningGamesPretahovana pretahovana;
 
+  final TuningGamesPinkani pinkani;
+
+  final TuningGamesSoupana soupana;
+
+  final TuningGamesKnofliky knofliky;
+
+  final TuningGamesKdodriv kdodriv;
+
+  final TuningGamesPlechovky plechovky;
+
+  final TuningGamesRybky rybky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -713,6 +731,12 @@ class TuningGames {
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
         'pretahovana': pretahovana.toJson(),
+        'pinkani': pinkani.toJson(),
+        'soupana': soupana.toJson(),
+        'knofliky': knofliky.toJson(),
+        'kdodriv': kdodriv.toJson(),
+        'plechovky': plechovky.toJson(),
+        'rybky': rybky.toJson(),
       };
 }
 
@@ -3442,5 +3466,833 @@ class TuningGamesPretahovana {
         'figure_share': figureShare,
         'rope_ease': ropeEase,
         'strain': strain,
+      };
+}
+
+class TuningGamesPinkani {
+  TuningGamesPinkani._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        ballR = r.i('ball_r'),
+        paddleHalf = r.i('paddle_half'),
+        paddleY = r.i('paddle_y'),
+        speedStart = r.i('speed_start'),
+        speedStep = r.i('speed_step'),
+        speedMax = r.i('speed_max'),
+        bend = r.i('bend'),
+        serveBend = r.i('serve_bend'),
+        paddleSpeed = r.i('paddle_speed'),
+        aiSpeed = r.il('ai_speed'),
+        aiReact = r.il('ai_react'),
+        aiError = r.il('ai_error'),
+        aiAttack = r.il('ai_attack'),
+        points = r.i('points'),
+        pointPause = r.i('point_pause'),
+        rallyStreak = r.i('rally_streak'),
+        starMargins = r.il('star_margins'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  /// field width, rules units (specs/games/pinkani.md)
+  int w;
+
+  /// field length between the two edges
+  int h;
+
+  int ballR;
+
+  /// half of a paddle's width
+  int paddleHalf;
+
+  /// paddle front line, distance from its own edge
+  int paddleY;
+
+  /// ball speed per tick after a serve
+  int speedStart;
+
+  /// added on every paddle hit ...
+  int speedStep;
+
+  /// ... up to this
+  int speedMax;
+
+  /// permille of speed that goes sideways off a paddle's tip
+  int bend;
+
+  /// permille sideways at most on a serve (from rng)
+  int serveBend;
+
+  /// a human paddle's top speed per tick
+  int paddleSpeed;
+
+  /// the guide's paddle speed per level 1..5
+  List<int> aiSpeed;
+
+  /// ticks between the guide's new targets
+  List<int> aiReact;
+
+  /// the guide's aim error at most, rules units
+  List<int> aiError;
+
+  /// how far off its paddle centre the guide meets the ball
+  List<int> aiAttack;
+
+  /// first to this many points wins
+  int points;
+
+  /// ticks the ball rests in the middle before a serve
+  int pointPause;
+
+  /// hits in one rally that make a streak event
+  int rallyStreak;
+
+  /// point margins for 3 and 2 stars
+  List<int> starMargins;
+
+  int tickHz;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'ball_r': ballR,
+        'paddle_half': paddleHalf,
+        'paddle_y': paddleY,
+        'speed_start': speedStart,
+        'speed_step': speedStep,
+        'speed_max': speedMax,
+        'bend': bend,
+        'serve_bend': serveBend,
+        'paddle_speed': paddleSpeed,
+        'ai_speed': aiSpeed,
+        'ai_react': aiReact,
+        'ai_error': aiError,
+        'ai_attack': aiAttack,
+        'points': points,
+        'point_pause': pointPause,
+        'rally_streak': rallyStreak,
+        'star_margins': starMargins,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesSoupana {
+  TuningGamesSoupana._(_R r)
+      : rounds = r.i('rounds'),
+        stones = r.i('stones'),
+        extraEnds = r.i('extra_ends'),
+        fieldW = r.i('field_w'),
+        fieldH = r.i('field_h'),
+        zoneY = r.i('zone_y'),
+        startY = r.i('start_y'),
+        stoneR = r.i('stone_r'),
+        houseR = r.i('house_r'),
+        rings = r.il('rings'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        eStone = r.i('e_stone'),
+        maxSteps = r.i('max_steps'),
+        angleMax = r.i('angle_max'),
+        starMargin = r.i('star_margin'),
+        aiCandidates = r.il('ai_candidates'),
+        aiScatterAngle = r.il('ai_scatter_angle'),
+        aiScatterPower = r.il('ai_scatter_power'),
+        aiHitPower = r.i('ai_hit_power'),
+        sampleAngles = r.il('sample_angles'),
+        samplePowers = r.il('sample_powers'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        dragFullShare = r.d('drag_full_share'),
+        dragMinDp = r.d('drag_min_dp'),
+        endShowMs = r.i('end_show_ms');
+
+  /// ends
+  int rounds;
+
+  /// per seat and end
+  int stones;
+
+  /// tied after the ends: this many extra ends, then a draw
+  int extraEnds;
+
+  /// u = 0.01 mm, field symmetric about the target at (0, 0)
+  int fieldW;
+
+  int fieldH;
+
+  /// u, stones resting farther from the centre line leave the field
+  int zoneY;
+
+  /// u, a seat's stone starts at (0, ∓start_y)
+  int startY;
+
+  int stoneR;
+
+  /// u, the target; a stone touching it counts
+  int houseR;
+
+  /// u, rings drawn in the target (UI only)
+  List<int> rings;
+
+  /// u per step at power 100
+  int maxSpeed;
+
+  /// u per step², friction
+  int dec;
+
+  /// per mille
+  int eStone;
+
+  int maxSteps;
+
+  /// slope dx/dy in per mille, either side
+  int angleMax;
+
+  /// seat A's points ahead for 3 stars
+  int starMargin;
+
+  /// random throws simulated on top of the aimed ones, per level
+  List<int> aiCandidates;
+
+  /// per mille of slope
+  List<int> aiScatterAngle;
+
+  List<int> aiScatterPower;
+
+  /// power over a draw to a stone, to knock it out
+  int aiHitPower;
+
+  /// legalActions sample ...
+  List<int> sampleAngles;
+
+  /// ... with these powers
+  List<int> samplePowers;
+
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  /// a drag of this share of the table height = power 100 (UI only)
+  double dragFullShare;
+
+  /// shorter drags do not throw
+  double dragMinDp;
+
+  /// the scored end stays on the field this long (UI only)
+  int endShowMs;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'stones': stones,
+        'extra_ends': extraEnds,
+        'field_w': fieldW,
+        'field_h': fieldH,
+        'zone_y': zoneY,
+        'start_y': startY,
+        'stone_r': stoneR,
+        'house_r': houseR,
+        'rings': rings,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'e_stone': eStone,
+        'max_steps': maxSteps,
+        'angle_max': angleMax,
+        'star_margin': starMargin,
+        'ai_candidates': aiCandidates,
+        'ai_scatter_angle': aiScatterAngle,
+        'ai_scatter_power': aiScatterPower,
+        'ai_hit_power': aiHitPower,
+        'sample_angles': sampleAngles,
+        'sample_powers': samplePowers,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'drag_full_share': dragFullShare,
+        'drag_min_dp': dragMinDp,
+        'end_show_ms': endShowMs,
+      };
+}
+
+class TuningGamesKnofliky {
+  TuningGamesKnofliky._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        buttonR = r.i('button_r'),
+        ballR = r.i('ball_r'),
+        buttonM = r.i('button_m'),
+        ballM = r.i('ball_m'),
+        goalHalf = r.i('goal_half'),
+        goalDepth = r.i('goal_depth'),
+        maxSpeed = r.i('max_speed'),
+        buttonDec = r.i('button_dec'),
+        ballDec = r.i('ball_dec'),
+        eBody = r.i('e_body'),
+        eWall = r.i('e_wall'),
+        maxSteps = r.i('max_steps'),
+        goals = r.i('goals'),
+        maxFlicks = r.i('max_flicks'),
+        start = r.il('start'),
+        aiBudget = r.il('ai_budget'),
+        aiPowers = r.il('ai_powers'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerScatter = r.il('ai_power_scatter'),
+        samplePowers = r.il('sample_powers'),
+        starMargins = r.il('star_margins'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        dragFullShare = r.d('drag_full_share'),
+        dragMinDp = r.d('drag_min_dp'),
+        grabDp = r.d('grab_dp'),
+        aimLen = r.i('aim_len'),
+        toastMs = r.i('toast_ms');
+
+  /// Cvrnkací fotbal (specs/games/knofliky.md); u = 0.01 mm, A's goal line y = 0, B's y = h
+  int w;
+
+  int h;
+
+  int buttonR;
+
+  int ballR;
+
+  /// masses for body collisions
+  int buttonM;
+
+  int ballM;
+
+  /// half the goal mouth
+  int goalHalf;
+
+  /// net behind the goal line (less than a button, more than the ball)
+  int goalDepth;
+
+  /// u per step at power 100; also the speed cap after a hit (below ball_r: no tunnelling)
+  int maxSpeed;
+
+  /// friction per step
+  int buttonDec;
+
+  int ballDec;
+
+  /// per mille
+  int eBody;
+
+  int eWall;
+
+  int maxSteps;
+
+  /// first to this many wins
+  int goals;
+
+  /// flicks of both seats together, then the game ends on goals
+  int maxFlicks;
+
+  /// A's buttons at kickoff (x, y); B's turned 180°
+  List<int> start;
+
+  /// candidate flicks simulated by AI level 1-5
+  List<int> aiBudget;
+
+  /// powers of the aimed candidates
+  List<int> aiPowers;
+
+  /// tenths of a degree added to the chosen angle, by level
+  List<int> aiScatter;
+
+  /// power scatter by level
+  List<int> aiPowerScatter;
+
+  /// legalActions sample
+  List<int> samplePowers;
+
+  /// goal margin of seat A for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI: physics steps shown per frame (60 frames a second)
+  int stepsPerFrame;
+
+  /// UI: then the game ends on goals
+  int timeCapS;
+
+  /// UI: a pull of this share of the table height = power 100
+  double dragFullShare;
+
+  /// UI: shorter pulls do not flick
+  double dragMinDp;
+
+  /// UI: a pull starts this close to your button
+  double grabDp;
+
+  /// u, UI: aiming line at power 100
+  int aimLen;
+
+  /// UI: goal notice
+  int toastMs;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'button_r': buttonR,
+        'ball_r': ballR,
+        'button_m': buttonM,
+        'ball_m': ballM,
+        'goal_half': goalHalf,
+        'goal_depth': goalDepth,
+        'max_speed': maxSpeed,
+        'button_dec': buttonDec,
+        'ball_dec': ballDec,
+        'e_body': eBody,
+        'e_wall': eWall,
+        'max_steps': maxSteps,
+        'goals': goals,
+        'max_flicks': maxFlicks,
+        'start': start,
+        'ai_budget': aiBudget,
+        'ai_powers': aiPowers,
+        'ai_scatter': aiScatter,
+        'ai_power_scatter': aiPowerScatter,
+        'sample_powers': samplePowers,
+        'star_margins': starMargins,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'drag_full_share': dragFullShare,
+        'drag_min_dp': dragMinDp,
+        'grab_dp': grabDp,
+        'aim_len': aimLen,
+        'toast_ms': toastMs,
+      };
+}
+
+class TuningGamesKdodriv {
+  TuningGamesKdodriv._(_R r)
+      : rounds = r.i('rounds'),
+        extraRounds = r.i('extra_rounds'),
+        kinds = r.il('kinds'),
+        tickHz = r.i('tick_hz'),
+        waitMin = r.i('wait_min'),
+        waitMax = r.i('wait_max'),
+        goTicks = r.i('go_ticks'),
+        showTicks = r.i('show_ticks'),
+        cells = r.i('cells'),
+        cellsJunior = r.i('cells_junior'),
+        animals = r.i('animals'),
+        countMin = r.i('count_min'),
+        countMax = r.i('count_max'),
+        countMaxJunior = r.i('count_max_junior'),
+        choices = r.i('choices'),
+        choicesJunior = r.i('choices_junior'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiFindMs = r.il('ai_find_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiEarlyPct = r.il('ai_early_pct'),
+        starLead = r.il('star_lead'),
+        tableAspect = r.d('table_aspect'),
+        hintMs = r.i('hint_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// challenges per game (specs/games/kdodriv.md)
+  int rounds;
+
+  /// sudden-death rounds on a tie, then a draw
+  int extraRounds;
+
+  /// challenges drawn from: 0 wake the figure, 1 find the animal, 2 count the marbles
+  List<int> kinds;
+
+  int tickHz;
+
+  /// ticks before the challenge shows (1.5 s); a tap before = point to the other seat
+  int waitMin;
+
+  int waitMax;
+
+  /// the challenge waits this long for a tap, then nobody scores
+  int goTicks;
+
+  /// the round's result shows before the next round
+  int showTicks;
+
+  /// animals in the find grid (3 x 3)
+  int cells;
+
+  /// 3 x 2
+  int cellsJunior;
+
+  /// animal kinds drawn by code
+  int animals;
+
+  /// marbles to count
+  int countMin;
+
+  int countMax;
+
+  int countMaxJunior;
+
+  /// number buttons in each half
+  int choices;
+
+  int choicesJunior;
+
+  /// guide reaction to the wake per level 1..5
+  List<int> aiReactMs;
+
+  /// guide time to find or count per level 1..5
+  List<int> aiFindMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  /// wrong pick in find and count
+  List<int> aiErrorPct;
+
+  /// the guide jumps too early at a wake
+  List<int> aiEarlyPct;
+
+  /// seat A's lead for 3 and 2 stars
+  List<int> starLead;
+
+  /// table width / height: each half holds its owner's copy (UI only)
+  double tableAspect;
+
+  /// a hint lights the right cell or button this long
+  int hintMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'extra_rounds': extraRounds,
+        'kinds': kinds,
+        'tick_hz': tickHz,
+        'wait_min': waitMin,
+        'wait_max': waitMax,
+        'go_ticks': goTicks,
+        'show_ticks': showTicks,
+        'cells': cells,
+        'cells_junior': cellsJunior,
+        'animals': animals,
+        'count_min': countMin,
+        'count_max': countMax,
+        'count_max_junior': countMaxJunior,
+        'choices': choices,
+        'choices_junior': choicesJunior,
+        'ai_react_ms': aiReactMs,
+        'ai_find_ms': aiFindMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_error_pct': aiErrorPct,
+        'ai_early_pct': aiEarlyPct,
+        'star_lead': starLead,
+        'table_aspect': tableAspect,
+        'hint_ms': hintMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesPlechovky {
+  TuningGamesPlechovky._(_R r)
+      : fieldW = r.i('field_w'),
+        fieldH = r.i('field_h'),
+        throwY = r.i('throw_y'),
+        laneX = r.il('lane_x'),
+        shelf = r.il('shelf'),
+        canX = r.i('can_x'),
+        canY = r.i('can_y'),
+        canR = r.i('can_r'),
+        ballR = r.i('ball_r'),
+        ballM = r.i('ball_m'),
+        canM = r.i('can_m'),
+        eBody = r.i('e_body'),
+        maxSpeed = r.i('max_speed'),
+        ballDec = r.i('ball_dec'),
+        canDec = r.i('can_dec'),
+        topple = r.i('topple'),
+        maxSteps = r.i('max_steps'),
+        maxAngle = r.i('max_angle'),
+        balls = r.i('balls'),
+        rounds = r.i('rounds'),
+        clearBonus = r.il('clear_bonus'),
+        starPoints = r.il('star_points'),
+        aiTries = r.il('ai_tries'),
+        aiAngleScatter = r.il('ai_angle_scatter'),
+        aiXScatter = r.il('ai_x_scatter'),
+        aiPower = r.il('ai_power'),
+        aiPowerScatter = r.il('ai_power_scatter'),
+        sampleX = r.il('sample_x'),
+        sampleAngles = r.il('sample_angles'),
+        samplePowers = r.il('sample_powers'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        tableAspect = r.d('table_aspect'),
+        throwZone = r.d('throw_zone'),
+        dragFullShare = r.d('drag_full_share'),
+        holdMs = r.i('hold_ms'),
+        toastMs = r.i('toast_ms');
+
+  /// specs/games/plechovky.md; lengths in u (abstract units of the field), the thrower's edge at y = 0
+  int fieldW;
+
+  int fieldH;
+
+  /// the ball starts on this line
+  int throwY;
+
+  /// where along the thrower's edge the ball may start
+  List<int> laneX;
+
+  /// x0, y0, x1, y1; a can whose centre leaves it is off the shelf
+  List<int> shelf;
+
+  /// centre of the pyramid
+  int canX;
+
+  /// the base row
+  int canY;
+
+  int canR;
+
+  int ballR;
+
+  int ballM;
+
+  int canM;
+
+  /// restitution per mille
+  int eBody;
+
+  /// u per step at power 100
+  int maxSpeed;
+
+  int ballDec;
+
+  int canDec;
+
+  /// a can pushed this far from its place has fallen
+  int topple;
+
+  int maxSteps;
+
+  /// degrees either side of straight ahead
+  int maxAngle;
+
+  /// per turn
+  int balls;
+
+  /// turns of each seat
+  int rounds;
+
+  /// added when all six are down after 1, 2, 3 balls
+  List<int> clearBonus;
+
+  /// seat A's points for 3 and 2 stars after a win
+  List<int> starPoints;
+
+  /// throws the guide simulates by level 1-5, the best one is thrown
+  List<int> aiTries;
+
+  /// degrees
+  List<int> aiAngleScatter;
+
+  /// u, the aim point slips sideways
+  List<int> aiXScatter;
+
+  List<int> aiPower;
+
+  List<int> aiPowerScatter;
+
+  /// legalActions sample (soak)
+  List<int> sampleX;
+
+  List<int> sampleAngles;
+
+  List<int> samplePowers;
+
+  /// UI
+  int stepsPerFrame;
+
+  int timeCapS;
+
+  /// UI: width / height of the table
+  double tableAspect;
+
+  /// UI: share of the court at the thrower's edge where a swipe starts
+  double throwZone;
+
+  /// UI: swipe of this share of the court height = power 100
+  double dragFullShare;
+
+  /// UI: the cans stay down this long before the next turn
+  int holdMs;
+
+  /// UI
+  int toastMs;
+
+  Map<String, Object> toJson() => {
+        'field_w': fieldW,
+        'field_h': fieldH,
+        'throw_y': throwY,
+        'lane_x': laneX,
+        'shelf': shelf,
+        'can_x': canX,
+        'can_y': canY,
+        'can_r': canR,
+        'ball_r': ballR,
+        'ball_m': ballM,
+        'can_m': canM,
+        'e_body': eBody,
+        'max_speed': maxSpeed,
+        'ball_dec': ballDec,
+        'can_dec': canDec,
+        'topple': topple,
+        'max_steps': maxSteps,
+        'max_angle': maxAngle,
+        'balls': balls,
+        'rounds': rounds,
+        'clear_bonus': clearBonus,
+        'star_points': starPoints,
+        'ai_tries': aiTries,
+        'ai_angle_scatter': aiAngleScatter,
+        'ai_x_scatter': aiXScatter,
+        'ai_power': aiPower,
+        'ai_power_scatter': aiPowerScatter,
+        'sample_x': sampleX,
+        'sample_angles': sampleAngles,
+        'sample_powers': samplePowers,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'table_aspect': tableAspect,
+        'throw_zone': throwZone,
+        'drag_full_share': dragFullShare,
+        'hold_ms': holdMs,
+        'toast_ms': toastMs,
+      };
+}
+
+class TuningGamesRybky {
+  TuningGamesRybky._(_R r)
+      : tickHz = r.i('tick_hz'),
+        gameTicks = r.i('game_ticks'),
+        width = r.i('width'),
+        height = r.i('height'),
+        bank = r.i('bank'),
+        out = r.i('out'),
+        maxFish = r.i('max_fish'),
+        startPairs = r.i('start_pairs'),
+        spawnEvery = r.i('spawn_every'),
+        sizePct = r.il('size_pct'),
+        points = r.il('points'),
+        fishR = r.il('fish_r'),
+        speed = r.il('speed'),
+        maxVy = r.i('max_vy'),
+        reach = r.i('reach'),
+        reelTicks = r.i('reel_ticks'),
+        missTicks = r.i('miss_ticks'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiMissPct = r.il('ai_miss_pct'),
+        aiBigPct = r.il('ai_big_pct'),
+        starLead = r.il('star_lead'),
+        timeCapS = r.i('time_cap_s'),
+        catchMs = r.i('catch_ms'),
+        splashMs = r.i('splash_ms');
+
+  int tickHz;
+
+  /// 60 s at tick_hz (specs/games/rybky.md)
+  int gameTicks;
+
+  /// pond in rules units, seat A's frame; A owns y >= height / 2
+  int width;
+
+  int height;
+
+  /// fish swim between bank and height - bank, bouncing off the banks
+  int bank;
+
+  /// fish enter and leave this far beyond the side edges
+  int out;
+
+  int maxFish;
+
+  /// fish pairs already in the pond at the start
+  int startPairs;
+
+  /// ticks between new pairs
+  int spawnEvery;
+
+  /// small and medium chance in %, large is the rest
+  List<int> sizePct;
+
+  /// small, medium, large
+  List<int> points;
+
+  /// fish radius per size
+  List<int> fishR;
+
+  /// units per tick per size
+  List<int> speed;
+
+  /// drift towards the banks per tick, plus or minus
+  int maxVy;
+
+  /// a cast catches a fish within its radius plus this
+  int reach;
+
+  /// after a catch the line is back this many ticks later
+  int reelTicks;
+
+  /// after a cast into empty water
+  int missTicks;
+
+  /// guide reaction time per level 1..5 after a fish shows in its half
+  List<int> aiReactMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  /// chance the guide casts at a random point of its half
+  List<int> aiMissPct;
+
+  /// chance the guide goes for the biggest fish instead of a random one
+  List<int> aiBigPct;
+
+  /// point lead for 3 and 2 stars
+  List<int> starLead;
+
+  int timeCapS;
+
+  /// a caught fish flies to its bank (UI only)
+  int catchMs;
+
+  /// a cast into empty water ripples (UI only)
+  int splashMs;
+
+  Map<String, Object> toJson() => {
+        'tick_hz': tickHz,
+        'game_ticks': gameTicks,
+        'width': width,
+        'height': height,
+        'bank': bank,
+        'out': out,
+        'max_fish': maxFish,
+        'start_pairs': startPairs,
+        'spawn_every': spawnEvery,
+        'size_pct': sizePct,
+        'points': points,
+        'fish_r': fishR,
+        'speed': speed,
+        'max_vy': maxVy,
+        'reach': reach,
+        'reel_ticks': reelTicks,
+        'miss_ticks': missTicks,
+        'ai_react_ms': aiReactMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_miss_pct': aiMissPct,
+        'ai_big_pct': aiBigPct,
+        'star_lead': starLead,
+        'time_cap_s': timeCapS,
+        'catch_ms': catchMs,
+        'splash_ms': splashMs,
       };
 }
