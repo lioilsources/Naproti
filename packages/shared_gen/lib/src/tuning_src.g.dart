@@ -258,6 +258,16 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+  domino:
+    hand: 7 # tiles dealt to each player (specs/games/domino.md)
+    target_rounds: 3 # rounds won to win the game
+    target_rounds_junior: 2 # junior variant with open tiles
+    ai_error_pct: [40, 20, 10, 5, 0]
+    time_cap_s: 600
+    move_ms: 320 # a played tile pops onto the line
+    auto_ms: 900 # a player with no fitting tile draws or passes by itself after this long
+    round_pause_ms: 1800 # the finished round stays on the table this long
+    line_cols: 12 # the line snakes in this many half-tile cells across the table
 ''';
 
 /// Tuning parsed from [tuningYaml].

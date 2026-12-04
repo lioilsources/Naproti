@@ -161,6 +161,10 @@ enum MessageKey {
   zajicT2('zajic_t2'),
   zajicT3('zajic_t3'),
   zajicT4('zajic_t4'),
+  dominoEnd('dominoEnd'),
+  dominoDraw('dominoDraw'),
+  dominoPass('dominoPass'),
+  dominoNoFit('dominoNoFit'),
   ;
 
   const MessageKey(this.key);
@@ -327,6 +331,10 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Teď ty. Posuň psa.',
     'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
     'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
+    'dominoEnd': 'Kámen se hodí na oba konce. Ťukni na stole, kam ho dáš.',
+    'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
+    'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
+    'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -485,6 +493,10 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Your turn. Move a hound.',
     'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
     'zajic_t4': 'The hare has one way out. Close it!',
+    'dominoEnd': 'The tile fits both ends. Tap the table where it goes.',
+    'dominoDraw': 'Nowhere to play. You draw.',
+    'dominoPass': 'Nowhere to play and the pile is empty.',
+    'dominoNoFit': 'This tile fits nowhere.',
   },
 };
 

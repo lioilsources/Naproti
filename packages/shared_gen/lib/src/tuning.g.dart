@@ -559,7 +559,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        domino = TuningGamesDomino._(r.sub('domino'));
 
   final TuningGamesDama dama;
 
@@ -603,6 +604,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesDomino domino;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -625,6 +628,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'domino': domino.toJson(),
       };
 }
 
@@ -1507,5 +1511,55 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesDomino {
+  TuningGamesDomino._(_R r)
+      : hand = r.i('hand'),
+        targetRounds = r.i('target_rounds'),
+        targetRoundsJunior = r.i('target_rounds_junior'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        moveMs = r.i('move_ms'),
+        autoMs = r.i('auto_ms'),
+        roundPauseMs = r.i('round_pause_ms'),
+        lineCols = r.i('line_cols');
+
+  /// tiles dealt to each player (specs/games/domino.md)
+  int hand;
+
+  /// rounds won to win the game
+  int targetRounds;
+
+  /// junior variant with open tiles
+  int targetRoundsJunior;
+
+  List<int> aiErrorPct;
+
+  int timeCapS;
+
+  /// a played tile pops onto the line
+  int moveMs;
+
+  /// a player with no fitting tile draws or passes by itself after this long
+  int autoMs;
+
+  /// the finished round stays on the table this long
+  int roundPauseMs;
+
+  /// the line snakes in this many half-tile cells across the table
+  int lineCols;
+
+  Map<String, Object> toJson() => {
+        'hand': hand,
+        'target_rounds': targetRounds,
+        'target_rounds_junior': targetRoundsJunior,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'move_ms': moveMs,
+        'auto_ms': autoMs,
+        'round_pause_ms': roundPauseMs,
+        'line_cols': lineCols,
       };
 }

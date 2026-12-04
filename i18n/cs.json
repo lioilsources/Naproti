@@ -154,5 +154,9 @@
   "zajic_t1": "Psi chodí dopředu nebo do strany, nikdy zpátky.",
   "zajic_t2": "Teď ty. Posuň psa.",
   "zajic_t3": "Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.",
-  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!"
+  "zajic_t4": "Zajíc má jen jednu cestu ven. Zavři mu ji!",
+  "dominoEnd": "Kámen se hodí na oba konce. Ťukni na stole, kam ho dáš.",
+  "dominoDraw": "Nemáš kam hrát. Lížeš si.",
+  "dominoPass": "Nemáš kam hrát a hromádka je prázdná.",
+  "dominoNoFit": "Tenhle kámen se nikam nehodí."
 }
