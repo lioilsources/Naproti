@@ -252,5 +252,15 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "kdodrivWake": "Pst, spí! Až se probudí, ťukni na ni.",
+  "kdodrivFind": "Najdi stejné zvíře!",
+  "kdodrivCount": "Kolik je kuliček?",
+  "kdodrivPoint": "Bod pro tebe!",
+  "kdodrivEarly": "Moc brzy! Bod má soupeř.",
+  "kdodrivWrong": "Vedle! Bod má soupeř.",
+  "kdodrivLost": "Soupeř byl rychlejší.",
+  "kdodrivNobody": "Nikdo to nestihl.",
+  "kdodrivRound": "Kolo {n} z {m}",
+  "kdodrivExtra": "Rozhoduje další kolo!"
 }

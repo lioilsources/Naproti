@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        kdodriv = TuningGamesKdodriv._(r.sub('kdodriv'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesKdodriv kdodriv;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'kdodriv': kdodriv.toJson(),
       };
 }
 
@@ -3183,5 +3187,131 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesKdodriv {
+  TuningGamesKdodriv._(_R r)
+      : rounds = r.i('rounds'),
+        extraRounds = r.i('extra_rounds'),
+        kinds = r.il('kinds'),
+        tickHz = r.i('tick_hz'),
+        waitMin = r.i('wait_min'),
+        waitMax = r.i('wait_max'),
+        goTicks = r.i('go_ticks'),
+        showTicks = r.i('show_ticks'),
+        cells = r.i('cells'),
+        cellsJunior = r.i('cells_junior'),
+        animals = r.i('animals'),
+        countMin = r.i('count_min'),
+        countMax = r.i('count_max'),
+        countMaxJunior = r.i('count_max_junior'),
+        choices = r.i('choices'),
+        choicesJunior = r.i('choices_junior'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiFindMs = r.il('ai_find_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiEarlyPct = r.il('ai_early_pct'),
+        starLead = r.il('star_lead'),
+        tableAspect = r.d('table_aspect'),
+        hintMs = r.i('hint_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// challenges per game (specs/games/kdodriv.md)
+  int rounds;
+
+  /// sudden-death rounds on a tie, then a draw
+  int extraRounds;
+
+  /// challenges drawn from: 0 wake the figure, 1 find the animal, 2 count the marbles
+  List<int> kinds;
+
+  int tickHz;
+
+  /// ticks before the challenge shows (1.5 s); a tap before = point to the other seat
+  int waitMin;
+
+  int waitMax;
+
+  /// the challenge waits this long for a tap, then nobody scores
+  int goTicks;
+
+  /// the round's result shows before the next round
+  int showTicks;
+
+  /// animals in the find grid (3 x 3)
+  int cells;
+
+  /// 3 x 2
+  int cellsJunior;
+
+  /// animal kinds drawn by code
+  int animals;
+
+  /// marbles to count
+  int countMin;
+
+  int countMax;
+
+  int countMaxJunior;
+
+  /// number buttons in each half
+  int choices;
+
+  int choicesJunior;
+
+  /// guide reaction to the wake per level 1..5
+  List<int> aiReactMs;
+
+  /// guide time to find or count per level 1..5
+  List<int> aiFindMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  /// wrong pick in find and count
+  List<int> aiErrorPct;
+
+  /// the guide jumps too early at a wake
+  List<int> aiEarlyPct;
+
+  /// seat A's lead for 3 and 2 stars
+  List<int> starLead;
+
+  /// table width / height: each half holds its owner's copy (UI only)
+  double tableAspect;
+
+  /// a hint lights the right cell or button this long
+  int hintMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'extra_rounds': extraRounds,
+        'kinds': kinds,
+        'tick_hz': tickHz,
+        'wait_min': waitMin,
+        'wait_max': waitMax,
+        'go_ticks': goTicks,
+        'show_ticks': showTicks,
+        'cells': cells,
+        'cells_junior': cellsJunior,
+        'animals': animals,
+        'count_min': countMin,
+        'count_max': countMax,
+        'count_max_junior': countMaxJunior,
+        'choices': choices,
+        'choices_junior': choicesJunior,
+        'ai_react_ms': aiReactMs,
+        'ai_find_ms': aiFindMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_error_pct': aiErrorPct,
+        'ai_early_pct': aiEarlyPct,
+        'star_lead': starLead,
+        'table_aspect': tableAspect,
+        'hint_ms': hintMs,
+        'time_cap_s': timeCapS,
       };
 }

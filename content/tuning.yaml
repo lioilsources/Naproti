@@ -587,3 +587,29 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  kdodriv:
+    rounds: 7 # challenges per game (specs/games/kdodriv.md)
+    extra_rounds: 3 # sudden-death rounds on a tie, then a draw
+    kinds: [0, 1, 2] # challenges drawn from: 0 wake the figure, 1 find the animal, 2 count the marbles
+    tick_hz: 10
+    wait_min: 15 # ticks before the challenge shows (1.5 s); a tap before = point to the other seat
+    wait_max: 45
+    go_ticks: 80 # the challenge waits this long for a tap, then nobody scores
+    show_ticks: 20 # the round's result shows before the next round
+    cells: 9 # animals in the find grid (3 x 3)
+    cells_junior: 6 # 3 x 2
+    animals: 8 # animal kinds drawn by code
+    count_min: 2 # marbles to count
+    count_max: 9
+    count_max_junior: 5
+    choices: 4 # number buttons in each half
+    choices_junior: 3
+    ai_react_ms: [900, 750, 620, 500, 400] # guide reaction to the wake per level 1..5
+    ai_find_ms: [3400, 2700, 2100, 1600, 1200] # guide time to find or count per level 1..5
+    ai_jitter_ms: 250 # plus or minus around the reaction time
+    ai_error_pct: [30, 20, 12, 6, 2] # wrong pick in find and count
+    ai_early_pct: [25, 15, 8, 4, 0] # the guide jumps too early at a wake
+    star_lead: [4, 2] # seat A's lead for 3 and 2 stars
+    table_aspect: 0.62 # table width / height: each half holds its owner's copy (UI only)
+    hint_ms: 1500 # a hint lights the right cell or button this long
+    time_cap_s: 300
