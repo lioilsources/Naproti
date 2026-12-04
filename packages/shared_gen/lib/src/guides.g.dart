@@ -99,6 +99,13 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'mismatched': [MessageKey.placackaCommentMismatched1, MessageKey.placackaCommentMismatched2, MessageKey.placackaCommentMismatched3],
     'won': [MessageKey.placackaCommentWon1, MessageKey.placackaCommentWon2],
   },
+  GameId.prase: {
+    'nearWin': [MessageKey.praseCommentNearWin1],
+    'rolled.low': [MessageKey.praseCommentRolledLow1, MessageKey.praseCommentRolledLow2],
+    'rolled.saved': [MessageKey.praseCommentRolledSaved1],
+    'scored': [MessageKey.praseCommentScored1, MessageKey.praseCommentScored2],
+    'won': [MessageKey.praseCommentWon1, MessageKey.praseCommentWon2],
+  },
   GameId.rychlik: {
     'blocked': [MessageKey.rychlikCommentBlocked1],
     'blocked.shuffle': [MessageKey.rychlikCommentBlockedShuffle1],

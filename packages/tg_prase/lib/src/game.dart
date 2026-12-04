@@ -5,6 +5,7 @@ import 'package:dice_kit/dice_kit.dart';
 import 'package:figure_kit/figure_kit.dart' show SpriteSheet;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
@@ -12,6 +13,7 @@ import 'package:table_kit/table_kit.dart';
 
 import 'rules.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 part 'court.dart';
 
@@ -57,6 +59,9 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
   int _rolls = 0;
   late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
 
+  TutorialRun<PraseV2State, PraseV2Action>? _tut;
+  bool _tutorialSeen = false;
+
   @override
   void initState() {
     super.initState();
@@ -70,13 +75,82 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _st = _rules.start(PraseConfig.fromTuning(_g), roundSeed, nearWin: _g.nearWin);
-    _shown = _st;
     resetShell(first: first);
+    // Fér hra (8.4 dice): the helped seat has extra rolls per turn; the adapter takes them per rules seat.
+    final extra = _s.tuning.handicap.dice.extraRolls;
+    _st = _rules.start(
+      PraseConfig.fromTuning(_g),
+      roundSeed,
+      nearWin: _g.nearWin,
+      extraRolls: [for (final seat in Seat.values) extra[handicapEdge(phys(seat))]],
+    );
     _hint = null;
     _rollT0 = null;
     _rollTimer?.cancel();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      _tut = TutorialRun(tutorials['prase']!, PraseTutorial(_rules), _st);
+      tutorialActive = true;
+      _st = _tut!.state;
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
+    _shown = _st;
     widget.onState?.call(_st);
+  }
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _busy) return;
+      final a = tut.playDemo();
+      _show(a, tut.state, then: () {});
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _st = _shown = tut.state;
+    });
+    widget.onState?.call(_st);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    _rollTimer?.cancel();
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _start(first: true);
+    });
+  }
+
+  /// A move by the player: the rules in the game, the tutorial's check during the lesson (a wrong try changes
+  /// nothing, 8.1).
+  void _act(PraseV2Action a) {
+    final tut = _tut;
+    if (tut == null) {
+      _apply(a);
+      return;
+    }
+    if (!tut.waitsForPlayer || !tut.tryMove(a)) return;
+    _show(
+      a,
+      tut.state,
+      then: () =>
+          Future.delayed(const Duration(milliseconds: 600), () => mounted && _tut == tut ? _tutorialNext() : null),
+    );
   }
 
   @override
@@ -94,7 +168,7 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_st.over)) return;
+    if (!mounted || _tut != null || finishIfOver(_st.over)) return;
     if (clock.elapsed.inSeconds >= _g.timeCapS) {
       _apply(const PraseV2Action.timeout());
       return;
@@ -108,7 +182,14 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
 
   void _apply(PraseV2Action a) {
     final prev = _st;
-    _st = _rules.apply(prev, a);
+    final next = _rules.apply(prev, a);
+    _show(a, next, then: afterMove);
+    shellEvents(_rules.events(prev, a, next));
+  }
+
+  /// Puts [next] on the table: a roll tumbles for `dice.roll_ms` before the aprons show it, then [then] runs.
+  void _show(PraseV2Action a, PraseV2State next, {required VoidCallback then}) {
+    _st = next;
     widget.onState?.call(_st);
     _hint = null;
     if (a.isRoll) {
@@ -121,23 +202,23 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
           _rollT0 = null;
           _shown = _st;
         });
-        afterMove();
+        then();
       });
       return;
     }
     if (a.isHold) _s.sound.play('place');
     setState(() => _shown = _st);
-    afterMove();
+    then();
   }
 
-  bool _canAct(Seat p) => _physToMove == p && !_busy && playing && !isGuide(p);
+  bool _canAct(Seat p) => _physToMove == p && !_busy && playing && !isGuide(p) && (_tut == null || p == Seat.a);
 
   void _roll(Seat p) {
-    if (_canAct(p)) _apply(PraseV2Action.roll(_st.turn));
+    if (_canAct(p)) _act(PraseV2Action.roll(_st.turn));
   }
 
   void _hold(Seat p) {
-    if (_canAct(p) && _st.turnScore > 0) _apply(PraseV2Action.hold(_st.turn));
+    if (_canAct(p) && _st.turnScore > 0) _act(PraseV2Action.hold(_st.turn));
   }
 
   void _onTable(SeatPointer p, _Court court) {
@@ -158,7 +239,7 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
   };
 
   void _askHint(Seat p) {
-    if (_busy || !takeHint(p, _physToMove)) return;
+    if (_busy || _tut != null || !takeHint(p, _physToMove)) return;
     final seat = rulesOf(p);
     final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(_s.seed ^ (_st.round * 64 + _rolls), seat));
     final key = _hintText(_rules.explain(_st, a));
@@ -224,6 +305,8 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
     final v = _shown;
     if (phase != TablePhase.play) return null;
     if (toMove) {
+      // Fér hra: a one taken back by an extra roll; the turn goes on.
+      if (v.saved > 0 && v.die == 1 && !v.bust) return tr(_loc, MessageKey.praseSaved);
       return v.turnScore > 0 ? tr(_loc, MessageKey.praseTurn, {'n': v.turnScore}) : tr(_loc, MessageKey.yourTurn);
     }
     // The seat that just rolled a one keeps the news until the next player rolls.
@@ -232,6 +315,20 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
   }
 
   Widget _apron(Seat p) {
+    final tut = _tut;
+    if (tut != null && p == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: _loc,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: !tut.waitsForPlayer && _rollT0 == null ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(p);
     final toMove = phase == TablePhase.play && _physToMove == p && !_busy;
     final act = toMove && !isGuide(p) && playing;

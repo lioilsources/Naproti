@@ -575,5 +575,18 @@
   "kostky_comment_scored_1": "Zapsáno, tabulka roste.",
   "kostky_comment_scored_2": "Pěkné body do sbírky!",
   "kostky_comment_won_1": "Tabulka je plná a máme vítěze!",
-  "kostky_comment_won_2": "Hody dohrány, hurá!"
+  "kostky_comment_won_2": "Hody dohrány, hurá!",
+  "prase_t1": "Hoď kostkou. Co padne, přičte se k tvému tahu.",
+  "prase_t2": "Zapiš si body, ať o ně nepřijdeš.",
+  "prase_t3": "Pozor na jedničku! Body z tahu propadnou a hraje soupeř.",
+  "prase_t4": "Kdo první dojede na konec dráhy, vyhrává. Zapiš a vyhraj!",
+  "praseSaved": "Jednička, ale máš hod navíc. Hraj dál!",
+  "prase_comment_rolled_saved_1": "Jednička neplatí, ještě jedna šance!",
+  "prase_comment_rolled_low_1": "Ou, jednička. Prasátko utíká!",
+  "prase_comment_rolled_low_2": "Jednička! Body jsou pryč.",
+  "prase_comment_scored_1": "Zapsáno, prasátko je v chlívku.",
+  "prase_comment_scored_2": "Chytré, body jsou v bezpečí.",
+  "prase_comment_nearWin_1": "Konec dráhy už je blízko!",
+  "prase_comment_won_1": "Cíl! Prasátko doběhlo.",
+  "prase_comment_won_2": "Až na konec dráhy, hurá!"
 }

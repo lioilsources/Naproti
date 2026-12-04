@@ -575,5 +575,18 @@
   "kostky_comment_scored_1": "Written down, the table grows.",
   "kostky_comment_scored_2": "Nice points for the pile!",
   "kostky_comment_won_1": "The table is full and we have a winner!",
-  "kostky_comment_won_2": "All rolled out, hooray!"
+  "kostky_comment_won_2": "All rolled out, hooray!",
+  "prase_t1": "Roll the die. What you roll adds to your turn.",
+  "prase_t2": "Write your points down so you keep them.",
+  "prase_t3": "Watch out for the one! The turn's points are lost and the other player goes.",
+  "prase_t4": "The first to the end of the track wins. Write it down and win!",
+  "praseSaved": "A one, but you have an extra roll. Keep going!",
+  "prase_comment_rolled_saved_1": "The one doesn't count, one more chance!",
+  "prase_comment_rolled_low_1": "Oh, a one. The piggy runs away!",
+  "prase_comment_rolled_low_2": "A one! The points are gone.",
+  "prase_comment_scored_1": "Written down, the piggy is in its pen.",
+  "prase_comment_scored_2": "Clever, the points are safe.",
+  "prase_comment_nearWin_1": "The end of the track is near!",
+  "prase_comment_won_1": "Finish! The piggy made it.",
+  "prase_comment_won_2": "All the way to the end, hooray!"
 }

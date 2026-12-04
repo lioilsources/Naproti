@@ -54,6 +54,12 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.placackaT4, setup: {'a': [1, 3], 'b': [0, 5, 2], 'pile': [3, 5], 'turn': 'a'}, demo: {'by': 'b', 'op': 'slap'}),
     TutorialStep(say: MessageKey.placackaT5),
   ]),
+  'prase': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.praseT1, setup: {'seed': 1, 'turn': 'a'}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.praseT2, setup: {'die': 5, 'seed': 1, 'turn': 'a', 'turnScore': 9}, expect: {'by': 'a', 'op': 'hold'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.praseT3, setup: {'b': 20, 'die': 6, 'seed': 2, 'turn': 'b', 'turnScore': 12}, demo: {'by': 'b', 'op': 'roll'}),
+    TutorialStep(say: MessageKey.praseT4, setup: {'a': 92, 'b': 60, 'die': 4, 'seed': 1, 'turn': 'a', 'turnScore': 10}, expect: {'by': 'a', 'op': 'hold'}, highlight: 'legal'),
+  ]),
   'rychlik': TutorialScript('lisak', [
     TutorialStep(say: MessageKey.rychlikT1, setup: {'a': [4, 8, 2, 9], 'b': [1, 6, 3, 10], 'piles': [5, 1], 'stock': [7, 3]}, demo: {'by': 'a', 'pile': 0, 'slot': 0}),
     TutorialStep(say: MessageKey.rychlikT2, setup: {'a': [3, 7, 9, 2], 'b': [5, 1, 4, 6], 'piles': [8, 5], 'stock': [6, 2]}, expect: {'by': 'a'}, highlight: 'legal'),
