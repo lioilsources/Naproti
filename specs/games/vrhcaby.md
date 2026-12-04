@@ -122,5 +122,16 @@ přijde se světem). Kostky: `dice` materiál světa, d6 (10).
 
 ## Průvodce
 
-Sova. Tutoriál zatím není (M2 bez něj). Důvody nápovědy: `capture` (vyhození), `score` (vyvedení), `block` (nový
-bod se 2 kameny), `safe` (ubude blotů), `risk` (přibude blot na dostřel 6), `develop` (vstup z baru), jinak `generic`.
+Sova. Důvody nápovědy: `capture` (vyhození), `score` (vyvedení), `block` (nový bod se 2 kameny), `safe` (ubude blotů),
+`risk` (přibude blot na dostřel 6), `develop` (vstup z baru), jinak `generic`.
+
+- **Tutoriál** (`content/games/vrhcaby/tutorial.yaml`, adaptér `VrhcabyTutorial`): setup `{a, b, bar, off, dice, turn}`
+  (`a`/`b` jeden index bodu za každý kámen, bez nich základní rozestavení; `dice` je už hozený hod, takže je každý krok
+  deterministický a nehází se), demo a expect `{by, from, to, die}`. Kroky: kámen jde podle kostky (ukázka), tvůj tah
+  (zkus), vyhození blotu na bar (zkus), vyvedení (zkus). Platí i pro junior variantu.
+- **Komentáře** (`comments.yaml`): `rolled.special`, `captured`, `scored`, `nearWin`, `won`; hra volá
+  `shellEvents(rules.events(…))` po každém hodu a kroku.
+- **Fér hra** (table.md 4.9): katalog řadí hru k enginu `board`, druh je `board`. Ubrat soupeři kameny pravidla
+  nedovolí: vyhrává, kdo první vyvede všechny, takže by méně kamenů soupeři pomohlo. Proto nic navíc (hod navíc
+  z řádku `dice` patří jen enginu `dice`); platí obecné nápovědy bez omezení a vrácení tahu bez potvrzení
+  z `TableShell`. Pravidla beze změny (verze 1).
