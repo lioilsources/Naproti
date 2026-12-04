@@ -1,6 +1,6 @@
 # Čára
 
-**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/cara.json` · kontrakt `specs/README.md` ·
+**version: 3** · engine `flick` · tahy `turns` (TF) · vektory `vectors/cara.json` · kontrakt `specs/README.md` ·
 převzato z GTT (`specs/games/cara.gtt.md` v1, `vectors/gtt/cara.json`)
 
 ## Účel
@@ -11,7 +11,8 @@ mince přesně na čáře je „čára!“ a bere víc. 7 kol, partie 2–3 minu
 ## Config
 
 `content/tuning.yaml` → `games.cara`; ve vektoru
-`{rounds, linePoints, roundPoints, scatterA, scatterB, aiAim, aimMin, aimMax, starMargins}`.
+`{rounds, linePoints, roundPoints, scatterA, scatterB, aiAim, aimMin, aimMax, starMargins}` a od verze 3 nepovinné
+`lineTolA`, `lineTolB` (mm, default 0).
 
 | klíč | význam | default |
 |---|---|---|
@@ -29,7 +30,7 @@ mince přesně na čáře je „čára!“ a bere víc. 7 kol, partie 2–3 minu
 | `time_cap_s` | časový strop | 240 |
 
 `scatterA`, `scatterB` jsou rozptyly sedadel v mm; UI je dosadí podle režimu (sólo: člověk `scatter`, průvodce
-`ai_scatter` podle úrovně; jinak oba `seat_scatter`). Tady se později zapojí handicap (8.4). Telefon i tablet
+`ai_scatter` podle úrovně; jinak oba `seat_scatter`). Handicap (8.4) je v Průvodci. Telefon i tablet
 stejně, hřiště se roztáhne. Junior varianta není potřeba; mladším pomůže větší `seat_scatter` soupeři.
 
 ## Stav
@@ -56,6 +57,9 @@ Adaptér nad GTT pravidly (`player` = A, `ai` = B): vnitřní config má `scatte
   (obě mohou) a bod za bližší se pak nedává; jinak bližší nepřehozená mince (větší `y'`) dá `roundPoints`, obě
   přehozené nebo shoda = nikdo; `round += 1`, tah má A; po kole `rounds` `over`.
 - `timeout`: `over`.
+- Verze 3, tolerance čáry: má-li házející `lineTol > 0`, adaptér předem spočítá dopad ze stejného `rng` a rozptylu
+  jako pravidla; je-li `0 < |y'| ≤ lineTol`, posune míření o `y'`, takže mince dopadne přesně na čáru (`y' = 0`).
+  Proud `rng` se spotřebuje stejně; `rules.dart` se nemění.
 
 Rozlosování: začíná-li horní hráč, sedí na sedadle A pravidel a hřiště se kreslí otočené (`flip`).
 
@@ -88,8 +92,20 @@ jen pohled.
 
 `coin` (žeton týmu A a B, L0 kód), `field` (materiál hřiště), `line` (čára). Zvuky `flip` (hod), `place` (dopad).
 
+## Změny
+
+- 3: `lineTolA`, `lineTolB` (Fér hra), nové vektory `handicap-*`.
+
 ## Průvodce
 
-Bobr (fyzikální). Tutoriál (M5): 1) ukáže hod k čáře, 2) „zkus to“ (`expect` hod), 3) přehozená mince se
-nepočítá, 4) mince na čáře = 3 body. Nápověda ukáže cíl `aiAction` úrovně `ai.hint_level`; důvod `safe`, když
-`y + rozptyl ≤ 0` (nepřehodí), jinak `risk`. Handicap `flick`: menší rozptyl slabšímu přes `scatterA/B`.
+Bobr (fyzikální). Nápověda ukáže cíl `aiAction` úrovně `ai.hint_level`; důvod `safe`, když `y + rozptyl ≤ 0`
+(nepřehodí), jinak `risk`.
+
+- **Tutoriál** (`content/games/cara/tutorial.yaml`, `CaraTutorial`): bez rozptylu (`caraTutorialConfig`).
+  1) Bobr hodí kousek před čáru, 2) dítě hodí (platí jakýkoli hod A), 3) přehozená mince B se nepočítá, bod bere A,
+  4) mince B na čáře = 3 body, 5) dítě ještě jednou. `legal` je konečný seznam milimetrů rozsahu, takže
+  `contains` přijme každý hod dítěte.
+- **Věty** (`comments.yaml`): `moved.line`, `scored.line`, `scored`, `missed`, `won`; `shellEvents` po každém kroku.
+- **Fér hra** (`handicap.flick`, rozdíl `e`): zvýhodněné sedadlo má rozptyl `/ target_scale[e]`, toleranci čáry
+  `lineTol = coin_mm / 2 × (target_scale[e] − 1)` (širší čára, jen pro jeho mince) a mířicí čáru prodlouženou
+  `× aim_scale[e]` (slabá čára od hrany za kroužek cíle).

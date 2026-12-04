@@ -1,0 +1,6 @@
+# Own guide comment lines of the game (8.3, specs/guides.md): event label → number of lines;
+# line n is the i18n key kulicky_comment_<label>_<n>.
+scored.hole: 3
+scored.closer: 2
+missed: 2
+won: 1

@@ -1,10 +1,10 @@
 # Kuličky
 
-**version: 2** · engine `flick` · tahy `turns` (TF) · vektory `vectors/kulicky.json` (v2), `vectors/gtt/kulicky.json` (v1 z GTT)
+**version: 3** · engine `flick` · tahy `turns` (TF) · vektory `vectors/kulicky.json` (v3), `vectors/gtt/kulicky.json` (v1 z GTT)
 
 Pravidla jsou převzatá z GTT beze změny (`specs/games/kulicky.gtt.md`, `packages/tg_kulicky/lib/src/rules.dart`).
 Verze 2 je kontrakt v2 (`specs/README.md`): sedadla, vlastní řada rozptylu pro každé sedadlo, události, pohled,
-důvod nápovědy, AI pro obě sedadla.
+důvod nápovědy, AI pro obě sedadla. Verze 3 přidává poloměr důlku pro každé sedadlo (Fér hra, 8.4).
 
 ## Účel
 
@@ -16,6 +16,9 @@ partie 2–3 minuty, věk 5+.
 `content/tuning.yaml` → `games.kulicky`. Ve vektoru `{rounds, holeR, holePoints, closerPoints, scatterA, scatterB,
 starMargins}`; `scatterA` a `scatterB` jsou řady rozptylu sedadel (mm pro úroveň 1–5). Adaptér přijme i klíče GTT
 `scatter` (= A) a `aiScatter` (= B), takže vektory GTT procházejí beze změny.
+
+Verze 3: nepovinné `holeRA`, `holeRB` (mm, default `holeR`) = důlek, který platí pro výstřely sedadla. Adaptér má
+dvě instance převzatých pravidel (důlek A a důlek B) a výstřel vyhodnotí ta střelcova; `rules.dart` se nemění.
 
 UI sestaví config takto:
 
@@ -86,7 +89,19 @@ Po výstřelu v tomto pořadí:
 Zatím L0 z kódu: hřiště, důlek a kuličky v barvách týmů (`design/tokens.json` → `color.kulicky`). Ze světa později
 `props.kulicka` (9.2) a materiál hřiště.
 
+## Změny
+
+- 3: `holeRA`, `holeRB` (Fér hra), nové vektory `handicap-*`.
+
 ## Průvodce
 
-Důvod nápovědy `score` (mířit do důlku); nápověda ukáže čáru od značky k důlku. Tutoriál zatím není. Handicap (8.4,
-M5): větší důlek nebo delší mířicí čára pro slabšího; v configu jde přes řadu rozptylu sedadla.
+Průvodce Bobr. Důvod nápovědy `score` (mířit do důlku); nápověda ukáže čáru od značky k důlku.
+
+- **Tutoriál** (`content/games/kulicky/tutorial.yaml`, `KulickyTutorial`): bez rozptylu (`kulickyTutorialConfig`),
+  takže ukázka dopadne, kam Bobr řekne. 1. Bobr cvrnkne do důlku; 2. dítě cvrnkne (platí jakýkoli výstřel A);
+  3. B cvrnkne blíž než kulička A, bližší bere bod; 4. dítě ještě jednou. Míření je spojité: `legal` vrací vzorek
+  pravidel, jehož `contains` přijme každý výstřel sedadla na tahu.
+- **Věty** (`comments.yaml`): `scored.hole`, `scored.closer`, `missed`, `won`. Hra volá `shellEvents` po každém kroku.
+- **Fér hra** (`handicap.flick`): zvýhodněné sedadlo s rozdílem `e` má důlek `holeR × target_scale[e]` (config
+  `holeRA`/`holeRB`, kreslí se důlek střelce na tahu) a mířicí čáru prodlouženou za bod míření `× aim_scale[e]`.
+  Řada rozptylu se handicapem nemění.

@@ -57,7 +57,7 @@ List<MinigolfV2Action> candidatePutts(MinigolfV2State s, Seat seat) {
   final b = s.ball(a.by!);
   final n = normalizedAim(b.x, b.y, a.x, a.y)!;
   final v = shotVelocity(b.x, b.y, n.x, n.y, trunc(a.power * s.config.base.maxSpeed, 100))!;
-  return simulatePutt(s.config.base, s.config.hole(s.hole), b.x, b.y, (vx: v.vx, vy: v.vy));
+  return simulatePutt(s.config.baseOf(a.by!), s.config.hole(s.hole), b.x, b.y, (vx: v.vx, vy: v.vy));
 }
 
 /// Cost of an outcome: in the cup 0, water worst, otherwise the squared distance to the cup (+1).

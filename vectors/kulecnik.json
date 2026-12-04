@@ -1,7 +1,7 @@
 {
  "module": "kulecnik",
- "specVersion": 2,
- "$comment": "Contract v2 (specs/games/kulecnik.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Cases only; states, events and results are recorded by `naproti vectors record --module kulecnik`.",
+ "specVersion": 3,
+ "$comment": "Contract v2 (specs/games/kulecnik.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Cases only; states, events and results are recorded by `naproti vectors record --module kulecnik`. Version 3: per-seat pocket size pocketPmA / pocketPmB (Fér hra, 8.4); cases handicap-* to be recorded.",
  "cases": [
   {
    "name": "a-misses-b-ai-l3-then-timeout",
@@ -10765,6 +10765,215 @@
      "b": 0
     }
    }
+  },
+  {
+   "name": "handicap-a-break-big-pockets",
+   "config": {
+    "tableW": 99000,
+    "tableH": 198000,
+    "ballR": 2860,
+    "pockets": [
+     0,
+     0,
+     5600,
+     99000,
+     0,
+     5600,
+     0,
+     99000,
+     4800,
+     99000,
+     99000,
+     4800,
+     0,
+     198000,
+     5600,
+     99000,
+     198000,
+     5600
+    ],
+    "rackDx": 5740,
+    "rackDy": 4972,
+    "rack": [
+     1,
+     9,
+     2,
+     10,
+     8,
+     3,
+     11,
+     7,
+     14,
+     4,
+     5,
+     13,
+     15,
+     6,
+     12
+    ],
+    "maxSpeed": 2500,
+    "dec": 4,
+    "eBall": 950,
+    "eCushion": 750,
+    "maxSteps": 4800,
+    "aiCandidates": [
+     3,
+     6,
+     12,
+     18,
+     24
+    ],
+    "aiScatter": [
+     3500,
+     2200,
+     1400,
+     800,
+     400
+    ],
+    "aiPowerBase": 25,
+    "aiPowerPerM": 30,
+    "starLeft": [
+     4,
+     2
+    ],
+    "removed": [],
+    "sampleAimR": 40000,
+    "samplePowers": [
+     35,
+     70,
+     100
+    ],
+    "pocketPmA": 1500,
+    "pocketPmB": 1000
+   },
+   "seed": 35,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "shot",
+      "x": 49700,
+      "y": 148500,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "handicap-b-big-pockets",
+   "config": {
+    "tableW": 99000,
+    "tableH": 198000,
+    "ballR": 2860,
+    "pockets": [
+     0,
+     0,
+     5600,
+     99000,
+     0,
+     5600,
+     0,
+     99000,
+     4800,
+     99000,
+     99000,
+     4800,
+     0,
+     198000,
+     5600,
+     99000,
+     198000,
+     5600
+    ],
+    "rackDx": 5740,
+    "rackDy": 4972,
+    "rack": [
+     1,
+     9,
+     2,
+     10,
+     8,
+     3,
+     11,
+     7,
+     14,
+     4,
+     5,
+     13,
+     15,
+     6,
+     12
+    ],
+    "maxSpeed": 2500,
+    "dec": 4,
+    "eBall": 950,
+    "eCushion": 750,
+    "maxSteps": 4800,
+    "aiCandidates": [
+     3,
+     6,
+     12,
+     18,
+     24
+    ],
+    "aiScatter": [
+     3500,
+     2200,
+     1400,
+     800,
+     400
+    ],
+    "aiPowerBase": 25,
+    "aiPowerPerM": 30,
+    "starLeft": [
+     4,
+     2
+    ],
+    "removed": [],
+    "sampleAimR": 40000,
+    "samplePowers": [
+     35,
+     70,
+     100
+    ],
+    "pocketPmA": 1000,
+    "pocketPmB": 1500
+   },
+   "seed": 31,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "shot",
+      "x": 49500,
+      "y": 39500,
+      "power": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
   }
  ]
 }
