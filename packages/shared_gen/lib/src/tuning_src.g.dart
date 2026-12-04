@@ -154,6 +154,15 @@ games:
     aspect: 0.8 # table width / height (UI only)
     take_ms: 450 # taken matches slide to the taker's edge (UI only)
     round_pause_ms: 900 # empty table before the next round is laid out (UI only)
+  clovece:
+    figures: 4 # full game (specs/games/clovece.md)
+    figures_short: 2 # short game
+    max_sixes: 3 # sixes in a row that give another roll
+    tries: 3 # tries to roll a six when nothing else can move
+    ai_error_pct: [50, 30, 15, 5, 0] # random move per AI level 1..5
+    ai_safety_from: 3 # from this AI level on, figures avoid and escape danger
+    time_cap_s: 600
+    step_ms: 130 # a figure hops one square (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

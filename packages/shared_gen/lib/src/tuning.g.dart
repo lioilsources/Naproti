@@ -475,7 +475,8 @@ class TuningGames {
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
         ctyri = TuningGamesCtyri._(r.sub('ctyri')),
         reversi = TuningGamesReversi._(r.sub('reversi')),
-        sirky = TuningGamesSirky._(r.sub('sirky'));
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        clovece = TuningGamesClovece._(r.sub('clovece'));
 
   final TuningGamesDama dama;
 
@@ -497,6 +498,8 @@ class TuningGames {
 
   final TuningGamesSirky sirky;
 
+  final TuningGamesClovece clovece;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -508,6 +511,7 @@ class TuningGames {
         'ctyri': ctyri.toJson(),
         'reversi': reversi.toJson(),
         'sirky': sirky.toJson(),
+        'clovece': clovece.toJson(),
       };
 }
 
@@ -951,5 +955,51 @@ class TuningGamesSirky {
         'aspect': aspect,
         'take_ms': takeMs,
         'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesClovece {
+  TuningGamesClovece._(_R r)
+      : figures = r.i('figures'),
+        figuresShort = r.i('figures_short'),
+        maxSixes = r.i('max_sixes'),
+        tries = r.i('tries'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiSafetyFrom = r.i('ai_safety_from'),
+        timeCapS = r.i('time_cap_s'),
+        stepMs = r.i('step_ms');
+
+  /// full game (specs/games/clovece.md)
+  int figures;
+
+  /// short game
+  int figuresShort;
+
+  /// sixes in a row that give another roll
+  int maxSixes;
+
+  /// tries to roll a six when nothing else can move
+  int tries;
+
+  /// random move per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// from this AI level on, figures avoid and escape danger
+  int aiSafetyFrom;
+
+  int timeCapS;
+
+  /// a figure hops one square (UI only)
+  int stepMs;
+
+  Map<String, Object> toJson() => {
+        'figures': figures,
+        'figures_short': figuresShort,
+        'max_sixes': maxSixes,
+        'tries': tries,
+        'ai_error_pct': aiErrorPct,
+        'ai_safety_from': aiSafetyFrom,
+        'time_cap_s': timeCapS,
+        'step_ms': stepMs,
       };
 }
