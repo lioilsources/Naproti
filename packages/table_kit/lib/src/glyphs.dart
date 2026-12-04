@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// Icons drawn by code, so the table needs no reading and no icon font (NAPROTI_PLAN 1).
-enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no }
+enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no, peek }
 
 class GlyphPainter extends CustomPainter {
   const GlyphPainter(this.glyph, this.color);
@@ -69,6 +69,17 @@ class GlyphPainter extends CustomPainter {
       case Glyph.no:
         canvas.drawLine(p(.25, .25), p(.75, .75), stroke);
         canvas.drawLine(p(.75, .25), p(.25, .75), stroke);
+      case Glyph.peek:
+        // An eye: hold a finger here to look (4.4).
+        canvas.drawPath(
+          Path()
+            ..moveTo(.1 * s, .5 * s)
+            ..quadraticBezierTo(.5 * s, .1 * s, .9 * s, .5 * s)
+            ..quadraticBezierTo(.5 * s, .9 * s, .1 * s, .5 * s)
+            ..close(),
+          stroke,
+        );
+        canvas.drawCircle(p(.5, .5), .13 * s, fill);
     }
   }
 

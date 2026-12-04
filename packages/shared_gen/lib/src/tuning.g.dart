@@ -144,7 +144,8 @@ class TuningTable {
         rotateCourtMs = r.i('rotate_court_ms'),
         draw = TuningTableDraw._(r.sub('draw')),
         undo = TuningTableUndo._(r.sub('undo')),
-        hintsPerGame = r.i('hints_per_game');
+        hintsPerGame = r.i('hints_per_game'),
+        peek = TuningTablePeek._(r.sub('peek'));
 
   /// smallest apron height (4.1)
   double apronMinDp;
@@ -173,6 +174,9 @@ class TuningTable {
   /// guide hints per game (8.2)
   int hintsPerGame;
 
+  /// the peephole: PeekHand and PeekCup in the owner's apron (4.4, specs/table.md)
+  final TuningTablePeek peek;
+
   Map<String, Object> toJson() => {
         'apron_min_dp': apronMinDp,
         'button_dp': buttonDp,
@@ -184,6 +188,7 @@ class TuningTable {
         'draw': draw.toJson(),
         'undo': undo.toJson(),
         'hints_per_game': hintsPerGame,
+        'peek': peek.toJson(),
       };
 }
 
@@ -252,6 +257,74 @@ class TuningTableUndo {
 
   Map<String, Object> toJson() => {
         'confirm': confirm,
+      };
+}
+
+/// the peephole: PeekHand and PeekCup in the owner's apron (4.4, specs/table.md)
+class TuningTablePeek {
+  TuningTablePeek._(_R r)
+      : holdMs = r.i('hold_ms'),
+        revealMs = r.i('reveal_ms'),
+        revealScale = r.d('reveal_scale'),
+        edgeInset = r.d('edge_inset'),
+        handShare = r.d('hand_share'),
+        cardAspect = r.d('card_aspect'),
+        selectLift = r.d('select_lift'),
+        slopDp = r.d('slop_dp'),
+        playDragDp = r.d('play_drag_dp'),
+        cupShare = r.d('cup_share'),
+        cupLift = r.d('cup_lift'),
+        hintShare = r.d('hint_share');
+
+  /// a finger held this long reveals; a quicker tap does not
+  int holdMs;
+
+  /// flip of the cards, lift of the cup; instant with reduced motion
+  int revealMs;
+
+  /// revealed things are this share of their hidden size
+  double revealScale;
+
+  /// revealed things sit this share of the box height above the owner's edge
+  double edgeInset;
+
+  /// hidden card height, share of the box height
+  double handShare;
+
+  /// card width / height (8 : 11)
+  double cardAspect;
+
+  /// a selected card rises by this share of its height
+  double selectLift;
+
+  /// a finger moving less than this still taps
+  double slopDp;
+
+  /// dragging the held card this far away from the owner plays it
+  double playDragDp;
+
+  /// cup height, share of the box height
+  double cupShare;
+
+  /// the held cup rises by this share of its height
+  double cupLift;
+
+  /// the hold-to-peek glyph, share of the box height
+  double hintShare;
+
+  Map<String, Object> toJson() => {
+        'hold_ms': holdMs,
+        'reveal_ms': revealMs,
+        'reveal_scale': revealScale,
+        'edge_inset': edgeInset,
+        'hand_share': handShare,
+        'card_aspect': cardAspect,
+        'select_lift': selectLift,
+        'slop_dp': slopDp,
+        'play_drag_dp': playDragDp,
+        'cup_share': cupShare,
+        'cup_lift': cupLift,
+        'hint_share': hintShare,
       };
 }
 
