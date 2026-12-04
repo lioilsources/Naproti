@@ -235,6 +235,11 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  kulecnikSolids('kulecnikSolids'),
+  kulecnikStripes('kulecnikStripes'),
+  kulecnikOpen('kulecnikOpen'),
+  kulecnikFoul('kulecnikFoul'),
+  kulecnikAim('kulecnikAim'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +480,11 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'kulecnikSolids': 'Plné koule',
+    'kulecnikStripes': 'Půlené koule',
+    'kulecnikOpen': 'Stůl je otevřený',
+    'kulecnikFoul': 'Faul! Hraje soupeř.',
+    'kulecnikAim': 'Táhni prstem po stole: směr a síla.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +717,11 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'kulecnikSolids': 'Solids',
+    'kulecnikStripes': 'Stripes',
+    'kulecnikOpen': 'Open table',
+    'kulecnikFoul': 'Foul! Your opponent plays.',
+    'kulecnikAim': 'Drag on the table: direction and power.',
   },
 };
 

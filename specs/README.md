@@ -44,6 +44,9 @@ Každá akce má pole `by`:
 - `"clock"` – tik simulace: `{"by": "clock", "op": "tick", "n": 1}`,
 - `"timeout"` – vypršel časový strop; čas měří UI.
 
+Spojité akce (míření a síla v hrách TF): `legalActions` vrací jen vzorek tahů (pro soak a náhodnou hru) a o
+legalitě rozhoduje `isLegal(state, seat, action)`; jinde je `isLegal` totéž co „je v `legalActions`".
+
 Realtime: vstup hráče je akce (`{"by": "a", "op": "move", "x": …, "y": …}`), čas posouvá `clock`. AI v sólu
 vydává stejné akce jako člověk, nesedí uvnitř tiku.
 

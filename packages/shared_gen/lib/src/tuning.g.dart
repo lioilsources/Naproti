@@ -2434,7 +2434,15 @@ class TuningGamesKulecnik {
         starLeft = r.il('star_left'),
         stepsPerFrame = r.i('steps_per_frame'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        juniorRemoved = r.il('junior_removed'),
+        starLeftJunior = r.il('star_left_junior'),
+        foulToastMs = r.i('foul_toast_ms'),
+        dragFullShare = r.d('drag_full_share'),
+        dragMinDp = r.d('drag_min_dp'),
+        guideLen = r.i('guide_len'),
+        sampleAimR = r.i('sample_aim_r'),
+        samplePowers = r.il('sample_powers');
 
   /// u = 0.01 mm, portrait table, the player breaks from the bottom
   int tableW;
@@ -2481,6 +2489,29 @@ class TuningGamesKulecnik {
 
   double aiThinkS;
 
+  /// junior variant: four balls per group, off the table from the start
+  List<int> juniorRemoved;
+
+  List<int> starLeftJunior;
+
+  /// UI: the foul notice in both aprons
+  int foulToastMs;
+
+  /// a drag of this share of the table height = power 100
+  double dragFullShare;
+
+  /// shorter drags do not shoot
+  double dragMinDp;
+
+  /// u, aiming line from the cue ball (direction only)
+  int guideLen;
+
+  /// legalActions sample: the eight compass directions at this distance ...
+  int sampleAimR;
+
+  /// ... with these powers; plus every ball on the table at the last one
+  List<int> samplePowers;
+
   Map<String, Object> toJson() => {
         'table_w': tableW,
         'table_h': tableH,
@@ -2502,6 +2533,14 @@ class TuningGamesKulecnik {
         'steps_per_frame': stepsPerFrame,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'junior_removed': juniorRemoved,
+        'star_left_junior': starLeftJunior,
+        'foul_toast_ms': foulToastMs,
+        'drag_full_share': dragFullShare,
+        'drag_min_dp': dragMinDp,
+        'guide_len': guideLen,
+        'sample_aim_r': sampleAimR,
+        'sample_powers': samplePowers,
       };
 }
 

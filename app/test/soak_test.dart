@@ -11,6 +11,7 @@ import 'package:tg_domino/tg_domino.dart' show DominoRules;
 import 'package:tg_halma/tg_halma.dart' show HalmaRules;
 import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_krabicka/tg_krabicka.dart' show KrabickaRules;
+import 'package:tg_kulecnik/tg_kulecnik.dart' show KulecnikTable;
 import 'package:tg_kvarteto/tg_kvarteto.dart' show KvartetoRules;
 import 'package:tg_machacek/tg_machacek.dart' show MachacekRules;
 import 'package:tg_mankala/tg_mankala.dart' show MankalaRules;
@@ -60,6 +61,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   PetrRules(),
   MachacekRules(),
   DominoRules(),
+  KulecnikTable(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).

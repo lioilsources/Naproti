@@ -57,9 +57,8 @@ String? _play<S, A, R extends TableResult>(TableRules<S, A, R> rules, Map<String
       action = legal[pick.nextInt(legal.length)];
     } else {
       action = rules.aiAction(s, seat, 1 + pick.nextInt(5), ai[seat]!);
-      final json = canonical(rules.actionToJson(action));
-      if (!legal.any((a) => canonical(rules.actionToJson(a)) == json)) {
-        return 'ply $ply: AI chose $json, not a legal action';
+      if (!rules.isLegal(s, seat, action)) {
+        return 'ply $ply: AI chose ${canonical(rules.actionToJson(action))}, not a legal action';
       }
     }
     final next = rules.apply(s, action);
