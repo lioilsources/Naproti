@@ -161,6 +161,10 @@ enum MessageKey {
   zajicT2('zajic_t2'),
   zajicT3('zajic_t3'),
   zajicT4('zajic_t4'),
+  rychlikStall('rychlikStall'),
+  rychlikGo('rychlikGo'),
+  rychlikNothing('rychlikNothing'),
+  rychlikLeft('rychlikLeft'),
   ;
 
   const MessageKey(this.key);
@@ -327,6 +331,10 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Teď ty. Posuň psa.',
     'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
     'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
+    'rychlikStall': 'Nikdo nemůže. Otáčím!',
+    'rychlikGo': 'Přilož kartu o jedna vyšší nebo nižší',
+    'rychlikNothing': 'Teď ti nic nesedí, počkej.',
+    'rychlikLeft': 'Karty: {n}',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -485,6 +493,10 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Your turn. Move a hound.',
     'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
     'zajic_t4': 'The hare has one way out. Close it!',
+    'rychlikStall': 'Nobody can play. Flipping!',
+    'rychlikGo': 'Play a card one higher or lower',
+    'rychlikNothing': 'Nothing fits now, wait.',
+    'rychlikLeft': 'Cards: {n}',
   },
 };
 

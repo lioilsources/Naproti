@@ -486,7 +486,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        rychlik = TuningGamesRychlik._(r.sub('rychlik'));
 
   final TuningGamesDama dama;
 
@@ -530,6 +531,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesRychlik rychlik;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -552,6 +555,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'rychlik': rychlik.toJson(),
       };
 }
 
@@ -1434,5 +1438,91 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesRychlik {
+  TuningGamesRychlik._(_R r)
+      : ranks = r.i('ranks'),
+        colors = r.i('colors'),
+        hand = r.i('hand'),
+        row = r.i('row'),
+        ranksJunior = r.i('ranks_junior'),
+        handJunior = r.i('hand_junior'),
+        wrap = r.b('wrap'),
+        maxStalls = r.i('max_stalls'),
+        nearWin = r.i('near_win'),
+        streak = r.i('streak'),
+        aiMissPct = r.il('ai_miss_pct'),
+        aiSmartFrom = r.i('ai_smart_from'),
+        aiReactMs = r.il('ai_react_ms'),
+        starMargin = r.i('star_margin'),
+        stallMs = r.i('stall_ms'),
+        bounceMs = r.i('bounce_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// card values 1..ranks in `colors` colours (specs/games/rychlik.md)
+  int ranks;
+
+  int colors;
+
+  /// cards per player: open row + draw pile
+  int hand;
+
+  /// places in the open row
+  int row;
+
+  int ranksJunior;
+
+  int handJunior;
+
+  /// 10 and 1 are neighbours
+  bool wrap;
+
+  /// side flips in a row without a play end the game by count
+  int maxStalls;
+
+  int nearWin;
+
+  int streak;
+
+  /// the AI overlooks its play, per level 1..5
+  List<int> aiMissPct;
+
+  /// from this level the AI prefers chains over random plays
+  int aiSmartFrom;
+
+  /// time after the last change before the AI acts
+  List<int> aiReactMs;
+
+  /// A wins with B holding at least this many cards = 3 stars
+  int starMargin;
+
+  /// nobody can play this long before the table flips the side cards
+  int stallMs;
+
+  /// a refused card shakes this long
+  int bounceMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ranks': ranks,
+        'colors': colors,
+        'hand': hand,
+        'row': row,
+        'ranks_junior': ranksJunior,
+        'hand_junior': handJunior,
+        'wrap': wrap,
+        'max_stalls': maxStalls,
+        'near_win': nearWin,
+        'streak': streak,
+        'ai_miss_pct': aiMissPct,
+        'ai_smart_from': aiSmartFrom,
+        'ai_react_ms': aiReactMs,
+        'star_margin': starMargin,
+        'stall_ms': stallMs,
+        'bounce_ms': bounceMs,
+        'time_cap_s': timeCapS,
       };
 }
