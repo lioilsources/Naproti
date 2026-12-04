@@ -1,0 +1,21 @@
+# Přebíjená tutorial (NAPROTI_PLAN 8.1, specs/games/prebijena.md "Průvodce"). setup: a, b = piles, top card first;
+# card id = suit × 8 + value − 1 (5 = 6, 10 = 3, 3 = 4, 11 = 4, 12 = 5, 7 = 8). demo/expect: by (a|b).
+# Both play at once; the player is seat A, the guide flips its card as a demo. `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: prebijena_t1             # I turn my top card. The higher number takes both cards.
+    setup: {a: [5, 0, 1], b: [10, 2, 4]}
+    demo: {by: b}
+  - say: prebijena_t2             # Your turn: tap your half of the table to turn your card.
+    expect: {by: a}
+    highlight: legal
+  - say: prebijena_t3             # The same number? That means war!
+    setup: {a: [3, 0, 7, 1], b: [11, 2, 12, 4]}
+    demo: {by: b}
+  - say: prebijena_t4             # Turn yours too.
+    expect: {by: a}
+    highlight: legal
+  - say: prebijena_t5             # War: one card face down, one face up. The higher one takes everything!
+    demo: {by: b}
+    expect: {by: a}
+    highlight: legal

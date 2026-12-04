@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  guide_kit:
+    path: ../guide_kit
   card_kit:
     path: ../card_kit
   shared_gen:

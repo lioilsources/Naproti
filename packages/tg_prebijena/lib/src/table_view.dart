@@ -58,6 +58,18 @@ class _TablePainter extends CustomPainter {
     for (final s in Seat.values) {
       _pile(canvas, geo.pile(s), st.piles[s]!.length);
     }
+    if (g._glowA) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: geo.pile(Seat.a), width: geo.cardW, height: geo.cardH).inflate(geo.cardW * 0.08),
+          Radius.circular(geo.cardW * 0.14),
+        ),
+        Paint()
+          ..color = const Color(Tokens.colorBoardHighlight)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = geo.cardW * 0.06,
+      );
+    }
     final shown = g._shown;
     final battle = shown?.battle ?? st.table;
     for (final s in [Seat.b, Seat.a]) {

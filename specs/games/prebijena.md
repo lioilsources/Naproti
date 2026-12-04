@@ -100,5 +100,12 @@ Později může číslo doplnit živý obrázek světa (7.5); v1 ho nemá. Figur
 
 ## Průvodce
 
-Lišák (karty). Tutoriál (M5): ťukni na hromádku, vyšší bere, stejné = válka. Důvody nápovědy: žádné.
-Handicap (M5): žádný, hra je čistá náhoda.
+Lišák (karty). Důvody nápovědy: žádné (nápověda se nezobrazuje).
+
+- **Tutoriál (8.1)** `content/games/prebijena/tutorial.yaml`, `PrebijenaTutorial`: pevné hromádky (`a, b`, vrchní
+  karta první; id pro 8 hodnot, `ranks` jde změnit v kroku, i v junior hře). Hra je simultánní: hráč je sedadlo A,
+  průvodce otočí svou kartu jako ukázku (`demo: {by: b}`) a čeká. Kroky: průvodce otočí, hráč otočí a vyšší bere;
+  shoda = válka; válka jedna karta rubem a jedna lícem, vyšší bere všechno. Během tutoriálu není rozlosování, hodiny, AI ani komentáře; zástěra B ukazuje průvodce (`GuideSay`), špatný pokus nic nezmění, krok s `highlight: legal` rozsvítí tahy, které krok čeká.
+- **Komentáře (8.3)** `comments.yaml`: `matched` (válka), `captured.war`, `captured`, `streak`.
+- **Fér hra (8.4)**: druh `postreh` (`turns: S`), ale v Přebíjené se nic nehledá ani nerozhoduje, je to čistá náhoda;
+  zpoždění by nic nezměnilo. Handicap proto nedělá nic navíc (ani nápovědy, hra je nemá). Výsledek se nemění.

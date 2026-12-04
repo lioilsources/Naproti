@@ -1,0 +1,16 @@
+# Kvarteto tutorial (NAPROTI_PLAN 8.1, specs/games/kvarteto.md "Průvodce"). Three quartets: card = 4 × quartet +
+# member (0–3, 4–7, 8–11). setup: quartets, a, b (hands), stock (top card last), turn (a|b);
+# demo: by, card; expect: by, card, quartet. `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: kvarteto_t1              # Hold your finger on your cards to look at them. Only you can see them.
+    setup: {quartets: 3, a: [0, 1, 2, 5], b: [3, 4, 8, 9], stock: [6, 7, 10, 11], turn: a}
+  - say: kvarteto_t2              # You have three cards of one family. Tap the one that is missing!
+    expect: {by: a, quartet: 0}
+    highlight: legal
+  - say: kvarteto_t3              # All four together go down by themselves. Ask again!
+    expect: {by: a}
+    highlight: legal
+  - say: kvarteto_t4              # If you don't have the card, I take one from the pile and you play.
+    setup: {quartets: 3, a: [0, 5, 9], b: [1, 4, 10], stock: [3, 7, 11], turn: b}
+    demo: {by: b, card: 2}

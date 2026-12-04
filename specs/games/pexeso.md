@@ -92,5 +92,14 @@ totéž, 12 `critter`, 13 `racer`) a 4 předměty (14 míč, 15 puk, 16 kulička
 
 ## Průvodce
 
-Lišák (karty). Tutoriál (M5): otoč dvě, pár = hraješ znovu, zapamatuj si. Důvody nápovědy: `score` (zná pár),
-`generic`. Handicap (M5): delší `reveal_ms` pro slabšího.
+Lišák (karty). Důvody nápovědy: `score` (zná pár), `generic`.
+
+- **Tutoriál (8.1)** `content/games/pexeso/tutorial.yaml`, `PexesoTutorial`: malý stůl 4 × 2 s pevným rozdáním (krok smí
+  dát `cols, rows, cards, taken, open, seen, turn`; UI kreslí mřížku podle `config` stavu). Kroky: průvodce otočí druhou kartu páru
+  (pár patří tobě), nepár (otočí se zpět, hraje druhý, zapamatuj si), hráč najde zapamatovanou dvojici
+  (`expect: {pair: true}`), za pár hraje znovu. Během tutoriálu není rozlosování, hodiny, AI ani komentáře; zástěra B ukazuje průvodce (`GuideSay`), špatný pokus nic nezmění, krok s `highlight: legal` rozsvítí tahy, které krok čeká.
+- **Komentáře (8.3)** `comments.yaml`: `matched`, `mismatched`, `streak`, `nearWin`.
+- **Fér hra (8.4, `handicap.cards`)**: otočit jde každá kartička, „hratelné“ karty tu nejsou. Zvýhodněnému na tahu
+  (`e = handicapEdge ≥ highlight_from`) proto jemně svítí kartičky, které už někdo otočil a ještě leží na stole
+  (`seen`, veřejné), průhlednost `highlight_alpha[e]`, barva `color.board.highlight`. Jen UI; pravidla a vektory beze
+  změny. (Delší `reveal_ms` pro slabšího zamítnuto: odkrytí vidí oba.)

@@ -1,0 +1,23 @@
+# Prší tutorial (NAPROTI_PLAN 8.1, specs/games/prsi.md "Průvodce"), over the vendored rules through PrsiTable.
+# Cards 0–31: suit × 8 + rank (suits červené, zelené, kule, žaludy; ranks 7, 8, 9, 10, spodek, svršek, král, eso).
+# setup: a, b (hands), pile (top last), deck (top first), turn (a|b); suit defaults to the top card's.
+# demo: by, op (play|draw|stand), card, suit; expect: by, op, card. `say` is an i18n key and a voice file.
+guide: lisak
+steps:
+  - say: prsi_t1                  # Hold your finger on your cards to see them. Only you can see them.
+    setup: {a: [2, 17, 27, 12], b: [3, 22, 30, 9], pile: [6], deck: [1, 14, 15, 19, 20, 21, 23, 25], turn: b}
+  - say: prsi_t2                  # Put down a card of the same colour or the same value.
+    demo: {by: b, card: 3}
+  - say: prsi_t3                  # Your turn: play a card that fits.
+    expect: {by: a, op: play}
+    highlight: legal
+  - say: prsi_t4                  # A seven! The next one draws two cards, or answers with a seven.
+    setup: {a: [17, 12, 27], b: [16, 30], pile: [18], deck: [1, 14, 15, 19, 20], turn: b}
+    demo: {by: b, card: 16}
+  - say: prsi_t5                  # No seven? Tap the deck and draw.
+    expect: {by: a, op: draw}
+    highlight: legal
+  - say: prsi_t6                  # The svršek goes on anything, and you pick the colour.
+    setup: {a: [13, 17], b: [30, 22], pile: [4], deck: [1, 14, 15], turn: a}
+    expect: {by: a, card: 13}
+    highlight: legal

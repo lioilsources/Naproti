@@ -61,7 +61,7 @@ class _TablePainter extends CustomPainter {
     if (sevens > 0) _badge(canvas, dp.center, dp.width * 0.3, '+${2 * sevens}', turn);
     if (ace) _stop(canvas, dp.center, dp.width * 0.3);
     final hint = g._hint;
-    if (hint != null && hint.card == null) {
+    if ((hint != null && hint.card == null) || g._glow(Seat.a).pile) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(dp.inflate(dp.width * 0.08), Radius.circular(dp.width * 0.16)),
         Paint()
