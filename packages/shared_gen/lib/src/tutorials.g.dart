@@ -33,4 +33,10 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
   ]),
+  'zajic': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),
+    TutorialStep(say: MessageKey.zajicT2, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, expect: {'by': 'a', 'piece': 'hound'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.zajicT3, setup: {'hare': 2, 'hounds': [4, 6, 8], 'turn': 'b'}, demo: {'by': 'b', 'from': 2, 'to': 1}),
+    TutorialStep(say: MessageKey.zajicT4, setup: {'hare': 0, 'hounds': [1, 3, 5], 'turn': 'a'}, expect: {'by': 'a', 'from': 5, 'to': 2}, highlight: 'legal'),
+  ]),
 };

@@ -3,11 +3,24 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
+import 'package:tg_clovece/tg_clovece.dart' show CloveceGame;
+import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
+import 'package:tg_halma/tg_halma.dart' show HalmaGame;
 import 'package:tg_hokej/tg_hokej.dart';
 import 'package:tg_kostky/tg_kostky.dart';
+import 'package:tg_mankala/tg_mankala.dart' show MankalaGame;
+import 'package:tg_mlyn/tg_mlyn.dart' show MlynGame;
 import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
+import 'package:tg_piskvorky/tg_piskvorky.dart';
+import 'package:tg_reversi/tg_reversi.dart';
+import 'package:tg_sachy/tg_sachy.dart' show SachyGame;
+import 'package:tg_sirky/tg_sirky.dart';
+import 'package:tg_tecky/tg_tecky.dart' show TeckyGame;
+import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyGame;
+import 'package:tg_zajic/tg_zajic.dart' show ZajicGame;
+import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 
 import 'audio.dart';
 import 'bench.dart';
@@ -20,6 +33,19 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.kostky: (setup, onExit, skin) => KostkyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.ovecky: (setup, onExit, skin) => OveckyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.hokej: (setup, onExit, skin) => HokejGame(setup: setup, onExit: onExit),
+  GameId.ctyri: (setup, onExit, skin) => CtyriGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.reversi: (setup, onExit, skin) => ReversiGame(setup: setup, onExit: onExit),
+  GameId.mlyn: (setup, onExit, skin) => MlynGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.piskvorky: (setup, onExit, skin) => PiskvorkyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.sirky: (setup, onExit, skin) => SirkyGame(setup: setup, onExit: onExit),
+  GameId.mankala: (setup, onExit, skin) => MankalaGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.halma: (setup, onExit, skin) => HalmaGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.clovece: (setup, onExit, skin) => CloveceGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.zebriky: (setup, onExit, skin) => ZebrikyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.sachy: (setup, onExit, skin) => SachyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.tecky: (setup, onExit, skin) => TeckyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.vrhcaby: (setup, onExit, skin) => VrhcabyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.zajic: (setup, onExit, skin) => ZajicGame(setup: setup, onExit: onExit, skin: skin),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.
@@ -136,7 +162,8 @@ class _GalleryState extends State<Gallery> {
                 _Chip(
                   label: t(MessageKey.galleryCredits),
                   on: true,
-                  onTap: () => _open((ctx) => CreditsScreen(locale: widget.locale, onBack: () => Navigator.of(ctx).pop())),
+                  onTap: () =>
+                      _open((ctx) => CreditsScreen(locale: widget.locale, onBack: () => Navigator.of(ctx).pop())),
                 ),
               ],
             ),

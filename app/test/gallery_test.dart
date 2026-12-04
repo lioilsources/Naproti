@@ -18,7 +18,26 @@ void main() {
     expect(gameCatalog, hasLength(50));
     expect(find.text(tr('cs', MessageKey.gameDama)), findsOneWidget);
     expect(find.text(tr('cs', MessageKey.gamePexeso)), findsOneWidget);
-    expect(playableGames.keys, [GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej]);
+    expect(playableGames.keys.toSet(), {
+      GameId.dama,
+      GameId.pexeso,
+      GameId.kostky,
+      GameId.ovecky,
+      GameId.hokej,
+      GameId.mlyn,
+      GameId.piskvorky,
+      GameId.ctyri,
+      GameId.reversi,
+      GameId.sirky,
+      GameId.sachy,
+      GameId.vrhcaby,
+      GameId.clovece,
+      GameId.mankala,
+      GameId.halma,
+      GameId.tecky,
+      GameId.zebriky,
+      GameId.zajic,
+    });
   });
 
   test('every game and world has a name in every locale', () {

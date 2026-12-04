@@ -1,7 +1,7 @@
 {
  "module": "dama",
  "specVersion": 1,
- "$comment": "Player moves are written out (seeded random policy, or a stronger player using the AI search); AI moves are {by: ai, level} and decided by aiAction (specs/minigames/README.md). Cases capped at 120 plies end with a timeout (material decides). States recorded by the lead client (web).",
+ "$comment": "Player moves are written out (seeded random policy, or a stronger player using the AI search); AI moves are {by: ai, level} and decided by aiAction (specs/minigames/README.md). Cases capped at 120 plies end with a timeout (material decides). States recorded by the lead client (web). Contract v2: \"table: …\" cases write out the moves of both sides (the guest at one table plays side ai, specs/minigames/README.md).",
  "cases": [
   {
    "name": "random-player-vs-level-1",
@@ -6016,6 +6016,1426 @@
     "score": 300,
     "byMaterial": true,
     "plies": 30
+   }
+  },
+  {
+   "name": "table: host and guest moves written out",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "quietLimit": 50,
+    "fastPlies": 80
+   },
+   "seed": 4000000004,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       22,
+       17
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbbbbbb.....w..ww.wwwwwwwww",
+      "turn": "ai",
+      "plies": 1,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       8,
+       12
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbb.bbbb....w..ww.wwwwwwwww",
+      "turn": "player",
+      "plies": 2,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       23,
+       19
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbb.bbbb....w.www..wwwwwwww",
+      "turn": "ai",
+      "plies": 3,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       9,
+       14
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbb..bbb.b..w.www..wwwwwwww",
+      "turn": "player",
+      "plies": 4,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       17,
+       13
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbb..bbbwb....www..wwwwwwww",
+      "turn": "ai",
+      "plies": 5,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       10,
+       15
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbb...bbwbb...www..wwwwwwww",
+      "turn": "player",
+      "plies": 6,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       19,
+       10
+      ]
+     },
+     "state": {
+      "board": "bbbbbbbb..wbbwb.....ww..wwwwwwww",
+      "turn": "ai",
+      "plies": 7,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       6,
+       15
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...bbwbb....ww..wwwwwwww",
+      "turn": "player",
+      "plies": 8,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       20,
+       16
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...bbwbbw....w..wwwwwwww",
+      "turn": "ai",
+      "plies": 9,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       15,
+       19
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...bbwb.w..b.w..wwwwwwww",
+      "turn": "player",
+      "plies": 10,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       25,
+       22
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...bbwb.w..b.ww.w.wwwwww",
+      "turn": "ai",
+      "plies": 11,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       14,
+       17
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...bbw..wb.b.ww.w.wwwwww",
+      "turn": "player",
+      "plies": 12,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       21,
+       14
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...bbww.w..b..w.w.wwwwww",
+      "turn": "ai",
+      "plies": 13,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       12,
+       21
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...b.ww....b.bw.w.wwwwww",
+      "turn": "player",
+      "plies": 14,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       24,
+       17
+      ]
+     },
+     "state": {
+      "board": "bbbbbb.b...b.ww..w.b..w...wwwwww",
+      "turn": "ai",
+      "plies": 15,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       2,
+       6
+      ]
+     },
+     "state": {
+      "board": "bb.bbbbb...b.ww..w.b..w...wwwwww",
+      "turn": "player",
+      "plies": 16,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       14,
+       10
+      ]
+     },
+     "state": {
+      "board": "bb.bbbbb..wb.w...w.b..w...wwwwww",
+      "turn": "ai",
+      "plies": 17,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       6,
+       15
+      ]
+     },
+     "state": {
+      "board": "bb.bbb.b...b.w.b.w.b..w...wwwwww",
+      "turn": "player",
+      "plies": 18,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       13,
+       9
+      ]
+     },
+     "state": {
+      "board": "bb.bbb.b.w.b...b.w.b..w...wwwwww",
+      "turn": "ai",
+      "plies": 19,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       5,
+       14,
+       21
+      ]
+     },
+     "state": {
+      "board": "bb.bb..b...b...b...b.bw...wwwwww",
+      "turn": "player",
+      "plies": 20,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       29,
+       24
+      ]
+     },
+     "state": {
+      "board": "bb.bb..b...b...b...b.bw.w.www.ww",
+      "turn": "ai",
+      "plies": 21,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       15,
+       18
+      ]
+     },
+     "state": {
+      "board": "bb.bb..b...b......bb.bw.w.www.ww",
+      "turn": "player",
+      "plies": 22,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       22,
+       15
+      ]
+     },
+     "state": {
+      "board": "bb.bb..b...b...w...b.b..w.www.ww",
+      "turn": "ai",
+      "plies": 23,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       11,
+       18
+      ]
+     },
+     "state": {
+      "board": "bb.bb..b..........bb.b..w.www.ww",
+      "turn": "player",
+      "plies": 24,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       24,
+       17
+      ]
+     },
+     "state": {
+      "board": "bb.bb..b.........wbb......www.ww",
+      "turn": "ai",
+      "plies": 25,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       7,
+       10
+      ]
+     },
+     "state": {
+      "board": "bb.bb.....b......wbb......www.ww",
+      "turn": "player",
+      "plies": 26,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       28,
+       24
+      ]
+     },
+     "state": {
+      "board": "bb.bb.....b......wbb....w.ww..ww",
+      "turn": "ai",
+      "plies": 27,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       10,
+       14
+      ]
+     },
+     "state": {
+      "board": "bb.bb.........b..wbb....w.ww..ww",
+      "turn": "player",
+      "plies": 28,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       17,
+       10
+      ]
+     },
+     "state": {
+      "board": "bb.bb.....w.......bb....w.ww..ww",
+      "turn": "ai",
+      "plies": 29,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       18,
+       23
+      ]
+     },
+     "state": {
+      "board": "bb.bb.....w........b...bw.ww..ww",
+      "turn": "player",
+      "plies": 30,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       27,
+       18
+      ]
+     },
+     "state": {
+      "board": "bb.bb.....w.......wb....w.w...ww",
+      "turn": "ai",
+      "plies": 31,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       1,
+       5
+      ]
+     },
+     "state": {
+      "board": "b..bbb....w.......wb....w.w...ww",
+      "turn": "player",
+      "plies": 32,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       31,
+       27
+      ]
+     },
+     "state": {
+      "board": "b..bbb....w.......wb....w.ww..w.",
+      "turn": "ai",
+      "plies": 33,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       5,
+       8
+      ]
+     },
+     "state": {
+      "board": "b..bb...b.w.......wb....w.ww..w.",
+      "turn": "player",
+      "plies": 34,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       10,
+       7
+      ]
+     },
+     "state": {
+      "board": "b..bb..wb.........wb....w.ww..w.",
+      "turn": "ai",
+      "plies": 35,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       3,
+       10
+      ]
+     },
+     "state": {
+      "board": "b...b...b.b.......wb....w.ww..w.",
+      "turn": "player",
+      "plies": 36,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       24,
+       20
+      ]
+     },
+     "state": {
+      "board": "b...b...b.b.......wbw.....ww..w.",
+      "turn": "ai",
+      "plies": 37,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       8,
+       13
+      ]
+     },
+     "state": {
+      "board": "b...b.....b..b....wbw.....ww..w.",
+      "turn": "player",
+      "plies": 38,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       26,
+       22
+      ]
+     },
+     "state": {
+      "board": "b...b.....b..b....wbw.w....w..w.",
+      "turn": "ai",
+      "plies": 39,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       4,
+       8
+      ]
+     },
+     "state": {
+      "board": "b.......b.b..b....wbw.w....w..w.",
+      "turn": "player",
+      "plies": 40,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       22,
+       17
+      ]
+     },
+     "state": {
+      "board": "b.......b.b..b...wwbw......w..w.",
+      "turn": "ai",
+      "plies": 41,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       13,
+       22
+      ]
+     },
+     "state": {
+      "board": "b.......b.b.......wbw.b....w..w.",
+      "turn": "player",
+      "plies": 42,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       20,
+       16
+      ]
+     },
+     "state": {
+      "board": "b.......b.b.....w.wb..b....w..w.",
+      "turn": "ai",
+      "plies": 43,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       19,
+       23
+      ]
+     },
+     "state": {
+      "board": "b.......b.b.....w.w...bb...w..w.",
+      "turn": "player",
+      "plies": 44,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       16,
+       12
+      ]
+     },
+     "state": {
+      "board": "b.......b.b.w.....w...bb...w..w.",
+      "turn": "ai",
+      "plies": 45,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       23,
+       26
+      ]
+     },
+     "state": {
+      "board": "b.......b.b.w.....w...b...bw..w.",
+      "turn": "player",
+      "plies": 46,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       30,
+       23
+      ]
+     },
+     "state": {
+      "board": "b.......b.b.w.....w...bw...w....",
+      "turn": "ai",
+      "plies": 47,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       8,
+       13
+      ]
+     },
+     "state": {
+      "board": "b.........b.wb....w...bw...w....",
+      "turn": "player",
+      "plies": 48,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       23,
+       19
+      ]
+     },
+     "state": {
+      "board": "b.........b.wb....ww..b....w....",
+      "turn": "ai",
+      "plies": 49,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       13,
+       16
+      ]
+     },
+     "state": {
+      "board": "b.........b.w...b.ww..b....w....",
+      "turn": "player",
+      "plies": 50,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       18,
+       14
+      ]
+     },
+     "state": {
+      "board": "b.........b.w.w.b..w..b....w....",
+      "turn": "ai",
+      "plies": 51,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       10,
+       17
+      ]
+     },
+     "state": {
+      "board": "b...........w...bb.w..b....w....",
+      "turn": "player",
+      "plies": 52,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       12,
+       8
+      ]
+     },
+     "state": {
+      "board": "b.......w.......bb.w..b....w....",
+      "turn": "ai",
+      "plies": 53,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       0,
+       5
+      ]
+     },
+     "state": {
+      "board": ".....b..w.......bb.w..b....w....",
+      "turn": "player",
+      "plies": 54,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       8,
+       1
+      ]
+     },
+     "state": {
+      "board": ".W..............bb.w..b....w....",
+      "turn": "ai",
+      "plies": 55,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       22,
+       25
+      ]
+     },
+     "state": {
+      "board": ".W..............bb.w.....b.w....",
+      "turn": "player",
+      "plies": 56,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       1,
+       10
+      ]
+     },
+     "state": {
+      "board": "..........W.....bb.w.....b.w....",
+      "turn": "ai",
+      "plies": 57,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       16,
+       21
+      ]
+     },
+     "state": {
+      "board": "..........W......b.w.b...b.w....",
+      "turn": "player",
+      "plies": 58,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       10,
+       6
+      ]
+     },
+     "state": {
+      "board": "......W..........b.w.b...b.w....",
+      "turn": "ai",
+      "plies": 59,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       25,
+       29
+      ]
+     },
+     "state": {
+      "board": "......W..........b.w.b.....w.B..",
+      "turn": "player",
+      "plies": 60,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       6,
+       1
+      ]
+     },
+     "state": {
+      "board": ".W...............b.w.b.....w.B..",
+      "turn": "ai",
+      "plies": 61,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       17,
+       22
+      ]
+     },
+     "state": {
+      "board": ".W.................w.bb....w.B..",
+      "turn": "player",
+      "plies": 62,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       1,
+       12
+      ]
+     },
+     "state": {
+      "board": "............W......w.bb....w.B..",
+      "turn": "ai",
+      "plies": 63,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       29,
+       24
+      ]
+     },
+     "state": {
+      "board": "............W......w.bb.B..w....",
+      "turn": "player",
+      "plies": 64,
+      "quiet": 2,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       12,
+       25,
+       15
+      ]
+     },
+     "state": {
+      "board": "...............W...w....B..w....",
+      "turn": "ai",
+      "plies": 65,
+      "quiet": 0,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       24,
+       14
+      ]
+     },
+     "state": {
+      "board": "..............BW...w.......w....",
+      "turn": "player",
+      "plies": 66,
+      "quiet": 1,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       15,
+       25
+      ]
+     },
+     "state": {
+      "board": "..............B....w.....W.w....",
+      "turn": "ai",
+      "plies": 67,
+      "quiet": 2,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       14,
+       3
+      ]
+     },
+     "state": {
+      "board": "...B...............w.....W.w....",
+      "turn": "player",
+      "plies": 68,
+      "quiet": 3,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       25,
+       29
+      ]
+     },
+     "state": {
+      "board": "...B...............w.......w.W..",
+      "turn": "ai",
+      "plies": 69,
+      "quiet": 4,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       3,
+       14
+      ]
+     },
+     "state": {
+      "board": "..............B....w.......w.W..",
+      "turn": "player",
+      "plies": 70,
+      "quiet": 5,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       29,
+       25
+      ]
+     },
+     "state": {
+      "board": "..............B....w.....W.w....",
+      "turn": "ai",
+      "plies": 71,
+      "quiet": 6,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "path": [
+       14,
+       23
+      ]
+     },
+     "state": {
+      "board": "...................w...B.W.w....",
+      "turn": "player",
+      "plies": 72,
+      "quiet": 7,
+      "over": false,
+      "winner": "",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "path": [
+       27,
+       18
+      ]
+     },
+     "state": {
+      "board": "..................ww.....W......",
+      "turn": "ai",
+      "plies": 73,
+      "quiet": 0,
+      "over": true,
+      "winner": "player",
+      "byMaterial": false,
+      "rng": 4000000004
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 1200,
+    "byMaterial": false,
+    "plies": 73
    }
   }
  ]

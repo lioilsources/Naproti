@@ -54,19 +54,56 @@ items:
      started: 2026-12-01T05:27, done: 2026-12-01T05:33, evidence: "specs/games/hokej.md v3; vectors/gtt/hokej.json přehrané pravidly v3 (automat jako aiAction); vectors/hokej.json; widget test dvou prstů po polovinách"}
   - {id: M1-S8, milestone: M1, name: "guide_kit: tutoriál, nápověda, komentář; tutoriál Oveček", size: M, status: hotovo,
      started: 2026-12-01T05:42, done: 2026-12-01T05:47, evidence: "content/games/ovecky/tutorial.yaml (tutorials.g.dart z naproti gen); flutter test v packages/guide_kit a tg_ovecky (každý expect splnitelný, widget test celé lekce); nápověda v TableShell; komentář průvodce v Dámě"}
-  - {id: M1-S9, milestone: M1, name: "zvuk přes flutter_soloud", size: S, status: "čeká na Ol1na",
+  - {id: M1-S9, milestone: M1, name: "zvuk přes flutter_soloud", size: S, status: ověřeno,
      started: 2026-12-01T05:50, done: 2026-12-01T05:58, evidence: "packages/sound_kit (zástupné zvuky z kódu, test WAV); flutter build ios projde; chybí poslech na zařízení"}
   # ---------- M1 – Svislý řez: Farma (acceptance)
   - {id: M1-S10, milestone: M1, name: "hlas průvodce a žvatlání figurek; zvuky světa z balíčku", size: M, status: hotovo,
      started: 2026-12-02T01:20, done: 2026-12-02T01:58, evidence: "specs/pack.md v3, specs/art-delivery.md v3; naproti art qa|pack --voice; go test internal/art (Ogg, žvatlání, hlas); flutter test sound_kit, skin_kit, guide_kit"}
-  - {id: M1-A1, milestone: M1, name: "pět her Farmy naproti, solo i loutky", size: M, status: "čeká na Ol1na",
+  - {id: M1-A1, milestone: M1, name: "pět her Farmy naproti, solo i loutky", size: M, status: ověřeno,
      started: 2026-12-01T04:58, done: 2026-12-01T05:58, evidence: "Galerie: dama, ovecky, pexeso, kostky, hokej; widget testy každé hry (naproti i solo); chybí partie na zařízení"}
   - {id: M1-A2, milestone: M1, name: "Farma z balíčku: figurky L2, živé kartičky, mluvící Sova", size: M, status: wip,
      started: 2026-12-02T09:00, evidence: "pack-farma-2-2x v app/assets/packs/farma (L1: 14 postav, portréty, deska, rekvizity, 7 zvuků a hudba), hlas Sovy cs/en (pack-voice-*-1), Titulky; testy app/test/farma_pack_test.dart, credits_test.dart; chybí L2 klipy, obrázek Sovy a žvatlání (pack-guides)"}
   - {id: M1-A3, milestone: M1, name: "změřeno: čas na klip, velikost balíčku, fps, paměť", size: S, status: todo}
   - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
 
+  # ---------- M2 – Deskovky (scope), plans/M2_DESKOVKY.md
+  - {id: M2-S1, milestone: M2, name: "převzetí z GTT: mlyn, piskvorky, ctyri, reversi, sirky", size: S, status: hotovo,
+     started: 2026-12-04T03:35, done: 2026-12-04T03:40, evidence: "VENDORED.md (GTT 967a592); gtt_rules_test.dart v tg_mlyn, tg_piskvorky, tg_ctyri, tg_reversi, tg_sirky"}
+  - {id: M2-S2, milestone: M2, name: "mlyn: Mlýn (převzato)", size: M, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/mlyn.json v2; tg_mlyn: table_rules_test, vectors_test, game_test (naproti, solo)"}
+  - {id: M2-S3, milestone: M2, name: "piskvorky: Piškvorky (převzato)", size: M, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/piskvorky.json v3 (15×15, telefon 9×9, junior 3×3); tg_piskvorky testy"}
+  - {id: M2-S4, milestone: M2, name: "ctyri: Čtyři v řadě (převzato)", size: M, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/ctyri.json v2; tg_ctyri testy (mříž napříč)"}
+  - {id: M2-S5, milestone: M2, name: "reversi: Reversi (převzato)", size: M, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/reversi.json v2; tg_reversi testy (otočení žetonů)"}
+  - {id: M2-S6, milestone: M2, name: "sirky: Sirky (převzato)", size: S, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T03:57, evidence: "vectors/sirky.json v2; tg_sirky testy"}
+  - {id: M2-S7, milestone: M2, name: "sachy: Šachy, junior 5×6 (nová)", size: L, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/sachy.md v1; vectors/sachy.json; tg_sachy testy (perft 20/400/8902)"}
+  - {id: M2-S8, milestone: M2, name: "vrhcaby: Vrhcáby (nová)", size: L, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/vrhcaby.md v1; vectors/vrhcaby.json; tg_vrhcaby testy"}
+  - {id: M2-S9, milestone: M2, name: "clovece: Člověče, nezlob se (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/clovece.md v1; vectors/clovece.json; tg_clovece testy"}
+  - {id: M2-S10, milestone: M2, name: "mankala: Mankala (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/mankala.md v1; vectors/mankala.json; tg_mankala testy"}
+  - {id: M2-S11, milestone: M2, name: "zajic: Zajíc a psi (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/zajic.md v1; vectors/zajic.json; tg_zajic testy včetně tutoriálu"}
+  - {id: M2-S12, milestone: M2, name: "halma: Halma (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/halma.md v1; vectors/halma.json; tg_halma testy"}
+  - {id: M2-S13, milestone: M2, name: "tecky: Tečky a čtverečky (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/tecky.md v1; vectors/tecky.json; tg_tecky testy"}
+  - {id: M2-S14, milestone: M2, name: "zebriky: Hadi a žebříky (nová)", size: M, status: hotovo,
+     started: 2026-12-04T04:03, done: 2026-12-04T04:26, evidence: "specs/games/zebriky.md v1; vectors/zebriky.json; tg_zebriky testy"}
+  - {id: M2-S15, milestone: M2, name: "naproti soak: náhodné partie všech her", size: M, status: hotovo,
+     started: 2026-12-04T04:00, done: 2026-12-04T04:09, evidence: "table_api/soak_support.dart, app/test/soak_test.dart (5 seedů v gate), naproti soak --seeds N; 100 seedů na 9 hrách bez chyby"}
+  # ---------- M2 – Deskovky (acceptance)
+  - {id: M2-A1, milestone: M2, name: "všech 15 deskovek naproti, solo i loutky", size: M, status: "čeká na Ol1na",
+     started: 2026-12-04T03:38, done: 2026-12-04T04:26, evidence: "Galerie: 15 deskovek; widget testy naproti i solo u každé hry; chybí partie na zařízení"}
+  - {id: M2-A2, milestone: M2, name: "vektory všech 15 her projdou", size: S, status: hotovo,
+     started: 2026-12-04T03:38, done: 2026-12-04T04:26, evidence: "naproti vectors check; vectors_test v každém tg_*; naproti soak --seeds 50 na 17 hrách"}
+
 counters:
-  tests: {total: 154, passing: 154, measured: 2026-12-02T12:50}
+  tests: {total: 382, passing: 382, measured: 2026-12-04T04:32}
   fps:
     referenční telefon: {}

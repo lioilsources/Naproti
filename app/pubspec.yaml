@@ -35,8 +35,34 @@ dependencies:
     path: ../packages/tg_kostky
   tg_ovecky:
     path: ../packages/tg_ovecky
+  tg_sachy:
+    path: ../packages/tg_sachy
+  tg_vrhcaby:
+    path: ../packages/tg_vrhcaby
   tg_hokej:
     path: ../packages/tg_hokej
+  tg_ctyri:
+    path: ../packages/tg_ctyri
+  tg_reversi:
+    path: ../packages/tg_reversi
+  tg_mlyn:
+    path: ../packages/tg_mlyn
+  tg_piskvorky:
+    path: ../packages/tg_piskvorky
+  tg_sirky:
+    path: ../packages/tg_sirky
+  tg_mankala:
+    path: ../packages/tg_mankala
+  tg_halma:
+    path: ../packages/tg_halma
+  tg_clovece:
+    path: ../packages/tg_clovece
+  tg_zebriky:
+    path: ../packages/tg_zebriky
+  tg_tecky:
+    path: ../packages/tg_tecky
+  tg_zajic:
+    path: ../packages/tg_zajic
 
 dev_dependencies:
   flutter_test:

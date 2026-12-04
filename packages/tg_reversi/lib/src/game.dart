@@ -1,0 +1,350 @@
+import 'dart:async';
+
+import 'package:figure_kit/figure_kit.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:guide_kit/guide_kit.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart';
+import 'package:table_kit/table_kit.dart';
+
+import 'disc_painter.dart';
+import 'rules.dart';
+import 'table_rules.dart';
+
+/// Reversi at the table (specs/games/reversi.md): 8×8 board on the seesaw, discs with a team face on each
+/// side that turn over when captured, legal cells marked, hints, undo, the guide in solo.
+class ReversiGame extends StatefulWidget {
+  const ReversiGame({super.key, required this.setup, required this.onExit, this.onState});
+
+  final TableSetup setup;
+  final VoidCallback onExit;
+
+  /// Called with every new state (tests and the Gallery inspect it).
+  final void Function(ReversiV2State state)? onState;
+
+  @override
+  State<ReversiGame> createState() => _ReversiGameState();
+}
+
+class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin, TableShell<ReversiGame> {
+  @override
+  TableSetup get setup => widget.setup;
+  @override
+  VoidCallback get onExit => widget.onExit;
+  @override
+  TableResult? get rulesResult => _rules.result(_st);
+  TableSetup get _s => widget.setup;
+  TuningTable get _t => tableTuning;
+  TuningGamesReversi get _g => _s.tuning.games.reversi;
+
+  final _rules = ReversiTable();
+  late ReversiV2State _st;
+  late Map<Seat, Prng> _ai;
+  final List<ReversiV2State> _history = [];
+  late final Ticker _ticker;
+  final _frame = ValueNotifier<double>(0);
+  late final _director = Director(
+    prng: Prng(_s.seed ^ 0x51ED),
+    tuning: _s.tuning.figures,
+    teamOf: (f) => DiscsPainter.teamOf(_st.board[f as int]),
+  );
+
+  DiscFlip? _anim;
+  int _last = -1;
+  ({int cell, String text, Seat seat})? _hint;
+  Seat? _undoAsk, _passing; // physical seats: waiting for the other's yes; shown "no move"
+  Timer? _hintTimer, _commentTimer, _passTimer;
+  String? _comment;
+
+  @override
+  void initState() {
+    super.initState();
+    initShell();
+    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _start(first: true);
+  }
+
+  @override
+  void newGame() => _start(first: false);
+
+  void _start({required bool first}) {
+    _st = _rules.start(ReversiConfig.fromTuning(_g), roundSeed);
+    _ai = {for (final s in Seat.values) s: seatAiPrng(roundSeed, s)};
+    _history.clear();
+    resetShell(first: first); // the draw decides who starts (4.7); a rematch lets the other seat start
+    _anim = null;
+    _last = -1;
+    _hint = null;
+    _undoAsk = null;
+    _passing = null;
+    _passTimer?.cancel();
+    widget.onState?.call(_st);
+  }
+
+  @override
+  void dispose() {
+    disposeShell();
+    _hintTimer?.cancel();
+    _commentTimer?.cancel();
+    _passTimer?.cancel();
+    _ticker.dispose();
+    _frame.dispose();
+    super.dispose();
+  }
+
+  Seat? get _physToMove => _rules.toMove(_st) == null ? null : phys(_st.turn);
+
+  List<ReversiV2Action> get _legal => _rules.toMove(_st) == null ? const [] : _rules.legalActions(_st, _st.turn);
+
+  Set<int> get _targets => {
+    for (final a in _legal)
+      if (!a.isPass) a.cell,
+  };
+
+  @override
+  void afterMove() {
+    _passTimer?.cancel();
+    if (!mounted || finishIfOver(_rules.result(_st) != null)) return;
+    if (clock.elapsed.inSeconds >= _g.timeCapS) {
+      _apply(const ReversiV2Action.timeout());
+      return;
+    }
+    final mover = _physToMove!;
+    swingAndGuide(mover, () => _anim == null ? _physToMove : null, () {
+      final seat = rulesOf(mover);
+      _apply(_rules.aiAction(_st, seat, _s.aiLevel, _ai[seat]!));
+    });
+    if (!isGuide(mover) && _targets.isEmpty) {
+      // No legal cell: the UI passes for the player after a short notice (spec "UI").
+      final st = _st;
+      setState(() => _passing = mover);
+      _passTimer = Timer(Duration(milliseconds: _g.passMs), () {
+        if (mounted && playing && identical(_st, st)) _apply(ReversiV2Action(st.turn, -1));
+      });
+    }
+  }
+
+  void _apply(ReversiV2Action a) {
+    final prev = _st;
+    final next = _rules.apply(prev, a);
+    final events = _rules.events(prev, a, next);
+    _history.add(prev);
+    _st = next;
+    widget.onState?.call(_st);
+    _hint = null;
+    _passing = null;
+    if (a.by == null || a.isPass) {
+      setState(() {});
+      afterMove();
+      return;
+    }
+    final flips = ReversiTable.flipped(prev.board, next.board, a.by!);
+    final anim = (before: prev.board, cell: a.cell, flips: flips, t0: _frame.value);
+    setState(() {
+      _last = a.cell;
+      _anim = anim;
+    });
+    _s.sound.play('place');
+    final d = _director.react(events, _frame.value, (e) {
+      final seat = e.seat ?? a.by!;
+      return {
+        'actor': [a.cell],
+        'victim': flips,
+        'team_of_actor': _discsOf(seat),
+        'team_of_victim': _discsOf(seat.other),
+      };
+    });
+    for (final sfx in d.sfx) {
+      _s.sound.play(sfx);
+    }
+    final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
+    if (key != null) {
+      // The guide comments (8.3): both aprons show it for a moment.
+      _commentTimer?.cancel();
+      _comment = tr(locale, key);
+      guideSpeak(key);
+      _commentTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _comment = null) : null);
+    }
+    final span = flipSpan(anim, _g.flipMs / 1000, _g.flipStaggerMs / 1000);
+    Future.delayed(Duration(milliseconds: _g.flipMs ~/ 2), () {
+      if (mounted) _s.sound.play('flip');
+    });
+    Future.delayed(Duration(milliseconds: (span * 1000).round() + 80), () {
+      if (!mounted || _anim != anim) return;
+      setState(() => _anim = null);
+      afterMove();
+    });
+  }
+
+  List<int> _discsOf(Seat seat) => [
+    for (var i = 0; i < 64; i++)
+      if (_st.board[i] == seat.id) i,
+  ];
+
+  void _onTable(SeatPointer p, GridBoardView view) {
+    if (p.phase != PointerPhase.down) return;
+    final targets = _targets;
+    final sq = view.cellAt(p.local, targets: targets, snapCells: _t.snapCells);
+    if (targets.contains(sq)) _apply(ReversiV2Action(_st.turn, sq));
+  }
+
+  void _askHint(Seat p) {
+    if (_anim != null || _targets.isEmpty || !takeHint(p, _physToMove)) return;
+    final seat = rulesOf(p);
+    final a = _rules.aiAction(_st, seat, _s.tuning.ai.hintLevel, seatAiPrng(roundSeed ^ _st.plies, seat));
+    final reason = hintKey(_rules.explain(_st, a));
+    _hintTimer?.cancel();
+    setState(() => _hint = (cell: a.cell, text: tr(locale, reason), seat: p));
+    guideSpeak(reason);
+    _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
+  }
+
+  /// Takes back moves until it is [p]'s turn again (one ply in naproti, two in solo).
+  void _undo(Seat p, {bool confirmed = false}) {
+    if (_history.isEmpty || _anim != null) return;
+    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+      setState(() => _undoAsk = p);
+      return;
+    }
+    guideTimer?.cancel();
+    _passTimer?.cancel();
+    final seat = rulesOf(p);
+    setState(() {
+      while (_history.isNotEmpty) {
+        _st = _history.removeLast();
+        if (_st.turn == seat && _rules.legalActions(_st, seat).any((a) => !a.isPass)) break;
+      }
+      _undoAsk = null;
+      _passing = null;
+      _last = -1;
+    });
+    widget.onState?.call(_st);
+    afterMove();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return ColoredBox(
+      color: const Color(Tokens.colorUiBackground),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final layout = TableLayout.compute(
+            c.biggest,
+            topInset: mq.padding.top,
+            bottomInset: mq.padding.bottom,
+            apronMin: _t.apronMinDp,
+            puppets: _s.mode == SeatMode.loutky,
+          );
+          final side = layout.table.width;
+          seesaw.maxDeg = _s.noSwing
+              ? 0
+              : TableProjection.safeDeg(
+                  Size.square(side),
+                  side / 8,
+                  deg: _t.tilt.deg,
+                  camera: _t.tilt.camera,
+                  minDp: _t.cellMinTiltedDp,
+                );
+          return shellStack(
+            layout: layout,
+            table: _table(side),
+            apron: _apron,
+            router: SeatPointerRouter(
+              layout: layout,
+              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              onTable: (p) => _onTable(p, _view(side)),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  GridBoardView _view(double side) => GridBoardView(
+    side,
+    8,
+    flip: flip,
+    projection: TableProjection(Size.square(side), deg: seesaw.deg, camera: _t.tilt.camera),
+  );
+
+  Widget _table(double side) => AnimatedBuilder(
+    animation: Listenable.merge([seesaw, _frame]),
+    builder: (context, _) {
+      final view = _view(side);
+      final mover = _physToMove;
+      final mine = playing && _anim == null && mover != null && !isGuide(mover);
+      return Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: CheckerBoardPainter(
+                view: view,
+                thickness: _t.tilt.thickness,
+                highlights: mine ? _targets : const {},
+                selected: [if (_hint != null) _hint!.cell],
+                lastMove: [if (_last >= 0) _last],
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: CustomPaint(
+              painter: DiscsPainter(
+                view: view,
+                board: _st.board,
+                anim: _anim,
+                now: _frame.value,
+                flipS: _g.flipMs / 1000,
+                staggerS: _g.flipStaggerMs / 1000,
+                facing: (team) => _s.tiltFigures == TiltFigures.turn && mover != null
+                    ? SeatTransform.angleFor(mover)
+                    : SeatTransform.angleFor(phys(team == 0 ? Seat.a : Seat.b)),
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+
+  Widget _apron(Seat p) {
+    final rulesSeat = rulesOf(p);
+    final toMove = phase == TablePhase.play && _physToMove == p;
+    String? notice;
+    if (_hint != null && _hint!.seat == p) {
+      notice = _hint!.text;
+    } else if (_passing == p) {
+      notice = tr(locale, MessageKey.reversiPass);
+    } else if (_comment != null) {
+      notice = _comment;
+    } else if (toMove) {
+      notice = tr(locale, MessageKey.yourTurn);
+    }
+    final asked = _undoAsk != null && _undoAsk != p;
+    return Apron(
+      turned: _s.mode == SeatMode.naproti && p == Seat.b,
+      buttonDp: _t.buttonDp,
+      data: ApronData(
+        seat: p,
+        team: rulesSeat == Seat.a ? 0 : 1,
+        score: '${_st.discsOf(rulesSeat)}',
+        toMove: toMove,
+        notice: notice,
+        guide: isGuide(p),
+        hintsLeft: hints[p],
+        onHint: toMove && _targets.isNotEmpty ? () => _askHint(p) : null,
+        onUndo: phase == TablePhase.play && _history.isNotEmpty && _undoAsk == null ? () => _undo(p) : null,
+        onPause: phase == TablePhase.play ? () => setPaused(true) : null,
+      ),
+      overlay: asked
+          ? ApronQuestion(
+              text: tr(locale, MessageKey.undoConfirm),
+              buttonDp: _t.buttonDp,
+              onYes: () => _undo(_undoAsk!, confirmed: true),
+              onNo: () => setState(() => _undoAsk = null),
+            )
+          : null,
+    );
+  }
+}

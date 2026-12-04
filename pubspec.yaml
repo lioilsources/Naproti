@@ -16,9 +16,22 @@ workspace:
   - packages/dice_kit
   - packages/tg_kostky
   - packages/tg_ovecky
+  - packages/tg_sachy
   - packages/tg_hokej
+  - packages/tg_piskvorky
   - packages/guide_kit
   - packages/sound_kit
   - packages/tg_dama
+  - packages/tg_ctyri
+  - packages/tg_reversi
+  - packages/tg_mlyn
+  - packages/tg_sirky
+  - packages/tg_mankala
+  - packages/tg_halma
+  - packages/tg_clovece
+  - packages/tg_zebriky
+  - packages/tg_tecky
+  - packages/tg_vrhcaby
+  - packages/tg_zajic
 dev_dependencies:
   flutter_lints: ^6.0.0

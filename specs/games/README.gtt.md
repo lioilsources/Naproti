@@ -1,6 +1,7 @@
 # Kontrakt miniher
 
-**version: 1** · platí pro všechny `specs/minigames/<id>.md` · plán: METROPOLE_PLAN 9.1–9.2, DUALSTACK 5.4, 6.5
+**version: 2** · platí pro všechny `specs/minigames/<id>.md` · plán: METROPOLE_PLAN 9.1–9.2, DUALSTACK 5.4, 6.5 ·
+v2: místo u stolu (dva lidé u jedné partie, `specs/coop.md` v6, `Prompts/07-METROPOLE_COOP_PLAN.md` 4.6)
 
 ## Dvě vrstvy
 
@@ -65,7 +66,28 @@ na konci porovnej result(state) s case.result
 ```
 
 Hráčovy tahy jsou ve vektoru vypsané celé; tahy AI jen jako `{"by": "ai", "level": L}`, takže
-vektor hlídá i rozhodování AI. Nahrává vedoucí klient (`metro vectors record`).
+vektor hlídá i rozhodování AI. Nahrává vedoucí klient (`metro vectors record`). v2: případy
+`table: …` mají vypsané celé i tahy strany `ai` (tah člověka na místě hosta, níže).
+
+## Místo u stolu (v2)
+
+Hry s úplnou informací (`coop.table_games`: piškvorky, čtyři v řadě, reversi, dáma, mlýn, šachy)
+jde hrát ve dvou u jednoho stolu (Spolu, `specs/coop.md` v6 „Krok 2“). Pravidla se nemění:
+
+- Hostitel (kdo zval) sedí na místě `player`, host na místě `ai`. Obě strany hrají jednu partii
+  `init(config, seed)` se `seed` ze serveru; `aiAction` se nevolá (soupeř je člověk).
+- Tah hosta je akce `{"by": "ai", …}` se stejnými poli jako tah hráče; pravidla ji berou jako
+  každý tah strany `ai`. Kdo je na tahu, říká pole `turn` stavu (`"player"` / `"ai"`).
+- UI kreslí partii z pohledu vlastního místa: bere vstup jen na tahu vlastní strany a tahy druhé
+  strany kreslí, jak přijdou (W `TableSeat` v `MinigameEnv`, F `MinigameContext` v S6). Barvy
+  kamenů zůstávají podle strany pravidel; dáma a šachy hostovi otočí desku o 180°, aby měl své
+  kameny dole.
+- Časový strop hry (`time_cap_s`, akce `timeout`) u stolu neplatí; čas na tah hlídá server.
+- Výsledek pravidel (`winner` podle stran) převede `specs/coop.md` „Výsledek u stolu“ na výhru,
+  prohru, remízu nebo zrušení z pohledu místa; hvězdy výhra 3, remíza 1, jinak 0.
+- Vektory: případ `table: …` hry přehrává partii, kde jsou vypsané tahy obou stran (`by: ai`
+  s poli), takže hlídá, že tah z místa hosta oba klienti použijí stejně. Přehrání beze změny (krok
+  `{"by": "ai", …}` s dalšími poli se použije, jak je).
 
 ## UI (obě strany stejně)
 

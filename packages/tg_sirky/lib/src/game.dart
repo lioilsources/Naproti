@@ -1,0 +1,293 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart';
+import 'package:table_kit/table_kit.dart';
+
+import 'rules.dart';
+import 'table_rules.dart';
+
+part 'pile.dart';
+
+/// Sirky at the table (specs/games/sirky.md v2): the pile lies in the middle, the mover picks 1–3 matches
+/// on the table and confirms in their own apron; won rounds are tallied along each edge.
+class SirkyGame extends StatefulWidget {
+  const SirkyGame({super.key, required this.setup, required this.onExit, this.onState});
+
+  final TableSetup setup;
+  final VoidCallback onExit;
+
+  /// Called with each new state (tests and the Gallery inspect it).
+  final void Function(SirkyV2State state)? onState;
+
+  @override
+  State<SirkyGame> createState() => _SirkyGameState();
+}
+
+class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, TableShell<SirkyGame> {
+  @override
+  TableSetup get setup => widget.setup;
+  @override
+  VoidCallback get onExit => widget.onExit;
+  @override
+  TableResult? get rulesResult => _rules.result(_st);
+  TableSetup get _s => widget.setup;
+  TuningTable get _t => tableTuning;
+  TuningGamesSirky get _sirky => _s.tuning.games.sirky;
+  String get _loc => locale;
+
+  final _rules = SirkyTable();
+  late SirkyV2State _st;
+  late final Ticker _ticker;
+  final _frame = ValueNotifier<double>(0);
+  late final Map<Seat, Prng> _ai = {for (final s in Seat.values) s: seatAiPrng(_s.seed, s)};
+
+  /// Matches laid out this round ([_laid]) and the slots still on the table.
+  int _laid = 0;
+  List<int> _slots = const [];
+  final Set<int> _selected = {};
+  ({List<int> slots, Seat toward, double t0})? _anim;
+  bool _roundPause = false;
+  ({List<int> slots, String text, Seat seat})? _hint;
+  Timer? _hintTimer, _moveTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    initShell();
+    _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
+    _start(first: true);
+  }
+
+  @override
+  void newGame() => _start(first: false);
+
+  void _start({required bool first}) {
+    _st = _rules.start(SirkyConfig.fromTuning(_sirky), roundSeed);
+    resetShell(first: first);
+    _moveTimer?.cancel();
+    _anim = null;
+    _roundPause = false;
+    _hint = null;
+    _layOut();
+    widget.onState?.call(_st);
+  }
+
+  void _layOut() {
+    _laid = _st.left;
+    _slots = [for (var i = 0; i < _laid; i++) i];
+    _selected.clear();
+  }
+
+  @override
+  void dispose() {
+    disposeShell();
+    _hintTimer?.cancel();
+    _moveTimer?.cancel();
+    _ticker.dispose();
+    _frame.dispose();
+    super.dispose();
+  }
+
+  Seat? get _physToMove => _rules.toMove(_st) == null ? null : phys(_st.turn);
+  bool get _busy => _anim != null || _roundPause;
+
+  @override
+  void afterMove() {
+    if (!mounted || finishIfOver(_st.over)) return;
+    if (clock.elapsed.inSeconds >= _sirky.timeCapS) {
+      _apply(const SirkyV2Action.timeout(), const []);
+      return;
+    }
+    final mover = _physToMove!;
+    swingAndGuide(mover, () => _busy ? null : _physToMove, () {
+      final a = _rules.aiAction(_st, rulesOf(mover), _s.aiLevel, _ai[rulesOf(mover)]!);
+      _apply(a, _slots.sublist(_slots.length - a.take));
+    });
+  }
+
+  /// Applies [a]; [taken] are the slots that leave the table.
+  void _apply(SirkyV2Action a, List<int> taken) {
+    final prev = _st;
+    final mover = a.by == null ? null : phys(a.by!);
+    _st = _rules.apply(prev, a);
+    widget.onState?.call(_st);
+    _hintTimer?.cancel();
+    if (mover == null) {
+      afterMove();
+      return;
+    }
+    _s.sound.play('place');
+    setState(() {
+      _hint = null;
+      _selected.clear();
+      _slots = [
+        for (final i in _slots)
+          if (!taken.contains(i)) i,
+      ];
+      _anim = (slots: taken, toward: mover, t0: _frame.value);
+    });
+    final ended = _rules.roundEnded(prev, _st);
+    _moveTimer = Timer(Duration(milliseconds: _sirky.takeMs), () {
+      if (!mounted) return;
+      setState(() {
+        _anim = null;
+        _roundPause = ended && !_st.over;
+      });
+      if (!_roundPause) {
+        afterMove();
+        return;
+      }
+      _s.sound.play('flip');
+      _moveTimer = Timer(Duration(milliseconds: _sirky.roundPauseMs), () {
+        if (!mounted) return;
+        setState(() {
+          _roundPause = false;
+          _layOut();
+        });
+        afterMove();
+      });
+    });
+  }
+
+  void _onTable(SeatPointer p, _Pile pile) {
+    if (p.phase != PointerPhase.down) return;
+    final i = pile.hit(p.local, _slots);
+    if (i == null) return;
+    setState(() {
+      _hint = null;
+      if (!_selected.remove(i) && _selected.length < _rules.maxTake(_st)) _selected.add(i);
+    });
+  }
+
+  void _confirm(Seat p) {
+    if (_physToMove != p || _busy || !playing || _selected.isEmpty) return;
+    final taken = _selected.toList()..sort();
+    _apply(SirkyV2Action(_st.turn, taken.length), taken);
+  }
+
+  void _askHint(Seat p) {
+    if (_busy || !takeHint(p, _physToMove)) return;
+    final seat = rulesOf(p);
+    final a = _rules.aiAction(
+      _st,
+      seat,
+      _s.tuning.ai.hintLevel,
+      seatAiPrng(_s.seed ^ (_st.round * 64 + _st.left), seat),
+    );
+    final key = hintKey(_rules.explain(_st, a));
+    final slots = _slots.sublist(_slots.length - a.take);
+    _hintTimer?.cancel();
+    setState(() {
+      _hint = (slots: slots, text: tr(_loc, key), seat: p);
+      _selected
+        ..clear()
+        ..addAll(slots);
+    });
+    guideSpeak(key);
+    _hintTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _hint = null) : null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return ColoredBox(
+      color: const Color(Tokens.colorUiBackground),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final layout = TableLayout.compute(
+            c.biggest,
+            topInset: mq.padding.top,
+            bottomInset: mq.padding.bottom,
+            apronMin: _t.apronMinDp,
+            square: false,
+            aspect: _sirky.aspect,
+            puppets: _s.mode == SeatMode.loutky,
+          );
+          final size = layout.table.size;
+          final flat = _Pile(size, n: _laid, maxStart: _sirky.maxStart, projection: _flat(size));
+          seesaw.maxDeg = _s.noSwing
+              ? 0
+              : TableProjection.safeDeg(
+                  size,
+                  math.min(flat.cellW, flat.cellH),
+                  deg: _t.tilt.deg,
+                  camera: _t.tilt.camera,
+                  minDp: _t.cellMinTiltedDp,
+                );
+          return shellStack(
+            layout: layout,
+            table: _table(size),
+            apron: _apron,
+            router: SeatPointerRouter(
+              layout: layout,
+              touch: () => touchFor(_physToMove, busy: _busy || seesaw.swinging),
+              onTable: (p) => _onTable(p, _pileOf(size)),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  TableProjection _flat(Size size) => TableProjection(size, deg: 0, camera: _t.tilt.camera);
+
+  _Pile _pileOf(Size size) => _Pile(
+    size,
+    n: _laid,
+    maxStart: _sirky.maxStart,
+    projection: TableProjection(size, deg: seesaw.deg, camera: _t.tilt.camera),
+  );
+
+  Widget _table(Size size) => AnimatedBuilder(
+    animation: Listenable.merge([seesaw, _frame]),
+    builder: (context, _) => CustomPaint(size: size, painter: _PilePainter(this, _pileOf(size))),
+  );
+
+  Widget _apron(Seat p) {
+    final rulesSeat = rulesOf(p);
+    final toMove = phase == TablePhase.play && _physToMove == p;
+    final max = _rules.maxTake(_st);
+    String? notice;
+    if (_hint != null && _hint!.seat == p) {
+      notice = _hint!.text;
+    } else if (toMove) {
+      notice = tr(_loc, MessageKey.sirkyPick, {'n': max});
+    } else if (phase == TablePhase.play && _st.round == 1 && _st.left == _rules.config.start) {
+      notice = tr(_loc, MessageKey.sirkyLast);
+    }
+    final canTake = toMove && !_busy && _selected.isNotEmpty && !isGuide(p);
+    return Apron(
+      turned: _s.mode == SeatMode.naproti && p == Seat.b,
+      buttonDp: _t.buttonDp,
+      data: ApronData(
+        seat: p,
+        team: rulesSeat == Seat.a ? 0 : 1,
+        score: '${_st.rounds(rulesSeat)}',
+        toMove: toMove,
+        notice: notice,
+        guide: isGuide(p),
+        hand: toMove && !isGuide(p)
+            ? Align(
+                child: Semantics(
+                  button: true,
+                  label: tr(_loc, MessageKey.sirkyTake, {'n': _selected.length}),
+                  child: GlyphButton(
+                    glyph: Glyph.yes,
+                    size: _t.buttonDp,
+                    strong: true,
+                    onTap: canTake ? () => _confirm(p) : null,
+                  ),
+                ),
+              )
+            : null,
+        hintsLeft: hints[p],
+        onHint: toMove ? () => _askHint(p) : null,
+        onPause: phase == TablePhase.play ? () => setPaused(true) : null,
+      ),
+    );
+  }
+}

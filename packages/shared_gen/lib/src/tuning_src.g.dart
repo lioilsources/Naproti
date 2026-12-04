@@ -87,6 +87,19 @@ games:
     ai_nodes: 20000 # search budget per move
     fast_plies: 30 # sheep win within this many plies = 3 stars
     time_cap_s: 420
+  sachy:
+    ai_depth: [1, 1, 2, 3, 4] # plies per AI level 1..5 (specs/games/sachy.md)
+    ai_error_pct: [40, 20, 10, 4, 0]
+    ai_nodes: 30000 # search budget per move, quiescence included
+    draw_halfmoves: 100 # plies without a capture or a pawn move = draw (50-move rule)
+    time_cap_s: 600 # then more material wins
+  zajic:
+    ai_depth: [1, 2, 6, 0, 0] # plies per AI level 1..5; 0 = exact search to the end (specs/games/zajic.md)
+    ai_error_pct: [40, 25, 15, 10, 0]
+    ai_nodes: 40000 # search budget per move (positions for the exact search)
+    stall_limit: 10 # sideways hound moves in a row = the hare wins
+    fast_plies: 30 # hounds win within this many plies = 3 stars
+    time_cap_s: 300
   hokej:
     w: 6000
     h: 10000
@@ -108,6 +121,118 @@ games:
     star_margins: [5, 3]
     tick_hz: 60
     time_cap_s: 360
+  mlyn:
+    ai_depth: [1, 2, 2, 3, 4]
+    ai_error_pct: [35, 20, 10, 5, 0]
+    quiet_limit: 50 # plies of the moving phase without a mill = draw
+    flying: true # three stones left may jump
+    star3_pieces: 6 # win with this many stones on the board = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.6
+  piskvorky:
+    size: 15
+    ai_error_pct: [40, 25, 12, 5, 0]
+    defense_pct: [50, 70, 90, 100, 110] # weight of blocking the player, %
+    fast_moves: 15 # a win within this many player moves = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.5
+    size_phone: 9 # board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
+    size_junior: 3 # junior variant: 3 × 3 ...
+    line_junior: 3 # ... and three in a row wins
+  ctyri:
+    ai_depth: [1, 2, 3, 5, 7] # negamax plies per AI level 1..5
+    ai_error_pct: [35, 20, 10, 5, 0]
+    fast_moves: 12
+    time_cap_s: 300
+    ai_think_s: 0.5
+    slide_s: 0.4 # a dropped disc slides across the grid (UI)
+  reversi:
+    ai_depth: [1, 2, 3, 4, 5]
+    ai_error_pct: [35, 20, 10, 5, 0]
+    star3_margin: 20 # win by this many discs = 3 stars
+    time_cap_s: 480
+    ai_think_s: 0.5
+    flip_ms: 320 # one disc turning over (UI)
+    flip_stagger_ms: 60 # delay per cell of distance from the placed disc
+    pass_ms: 1400 # the "no move" notice before the pass is played
+  sirky:
+    start: 15
+    min_start: 12
+    max_start: 25
+    max_take: 3
+    rounds_to_win: 5
+    ai_error_pct: [60, 45, 30, 15, 0] # per AI level 1..5
+    time_cap_s: 300
+    ai_think_s: 0.7 # pause before the opponent's move (UI only)
+    aspect: 0.8 # table width / height (UI only)
+    take_ms: 450 # taken matches slide to the taker's edge (UI only)
+    round_pause_ms: 900 # empty table before the next round is laid out (UI only)
+  mankala:
+    stones: 4 # stones per pit at the start (specs/games/mankala.md)
+    stones_junior: 3 # junior variant
+    ai_depth: [1, 2, 4, 6, 8] # plies per AI level 1..5; an extra turn is one more ply
+    ai_error_pct: [35, 20, 10, 4, 0]
+    ai_nodes: 20000 # search budget per move
+    star_margin: 10 # a win by at least this many stones = 3 stars
+    time_cap_s: 480
+    aspect: 1.6 # table width / height (UI only)
+    sow_ms: 170 # one stone flies to the next pit (UI only)
+    take_ms: 420 # a capture or the end sweep flies to the store (UI only)
+  halma:
+    size: 8 # board side (specs/games/halma.md)
+    corner: 4 # rows of the start triangle: 4 = 10 pieces
+    size_junior: 6 # junior variant: 6 × 6 ...
+    corner_junior: 3 # ... with 6 pieces
+    ai_depth: [1, 1, 2, 2, 3] # plies per AI level 1..5
+    ai_error_pct: [40, 20, 8, 0, 0]
+    ai_nodes: 4000 # search budget per move
+    fast_plies: 80 # a win within this many plies = 3 stars
+    fast_plies_junior: 40
+    max_plies: 240 # safety limit, ends like a timeout
+    squat_plies: 60 # from this ply on, the opponent's pieces left in my goal count as filled (anti-blocking)
+    squat_plies_junior: 36
+    time_cap_s: 600
+    hop_ms: 260 # one step or jump of the moving piece (UI only)
+  clovece:
+    figures: 4 # full game (specs/games/clovece.md)
+    figures_short: 2 # short game
+    max_sixes: 3 # sixes in a row that give another roll
+    tries: 3 # tries to roll a six when nothing else can move
+    ai_error_pct: [50, 30, 15, 5, 0] # random move per AI level 1..5
+    ai_safety_from: 3 # from this AI level on, figures avoid and escape danger
+    time_cap_s: 600
+    step_ms: 130 # a figure hops one square (UI only)
+  zebriky:
+    faces: 6 # die d4, d6 or d8 (specs/games/zebriky.md); chosen in the apron before the first roll
+    bounce: false # true = overshooting the finish bounces back
+    # Layouts: flat from, to pairs on fields 1..49; ladders up, snakes down; one is drawn per game.
+    layout_1: [4, 14, 9, 22, 20, 31, 28, 40, 18, 7, 35, 24, 43, 30, 47, 36]
+    layout_2: [2, 13, 11, 25, 23, 34, 32, 45, 16, 5, 29, 18, 39, 27, 48, 37]
+    layout_3: [6, 17, 14, 27, 24, 36, 37, 46, 21, 10, 33, 19, 42, 31, 49, 38]
+    time_cap_s: 420 # then the figure further on the path wins
+    step_ms: 170 # the figure hops one field (UI only)
+    jump_ms: 750 # climbing a ladder or sliding down a snake (UI only)
+    turns: 3.0 # spiral turns of the path (UI only)
+  tecky:
+    size_phone: 4 # boxes per side on a phone (specs/games/tecky.md)
+    size_tablet: 5 # when the shortest side is at least tablet_dp
+    size_junior: 3
+    tablet_dp: 600.0
+    ai_error_pct: [40, 20, 8, 0, 0] # random line, per AI level 1..5
+    ai_search_edges: [0, 0, 0, 10, 20] # exact endgame search when this few lines are left
+    ai_nodes: 30000 # search budget in new positions per move
+    star3_margin: 4 # win by this many boxes = 3 stars
+    time_cap_s: 420
+    line_ms: 220 # a new line grows, then the figure hops in (UI only)
+    figure_box: 0.7 # figure height as a share of a box (UI only)
+    margin_box: 0.4 # free border around the dots, in boxes (UI only)
+  vrhcaby:
+    ai_error_pct: [40, 20, 8, 0, 0] # random step per AI level 1..5 (specs/games/vrhcaby.md)
+    ai_replies: [0, 0, 0, 2, 5] # best candidates checked against all opponent rolls
+    ai_nodes: 20000 # evaluations per step
+    time_cap_s: 600 # then the lower pip count wins
+    move_ms: 320 # a checker slides (UI only)
+    pass_ms: 1400 # the "no move" notice before the turn passes on (UI only)
 ''';
 
 /// Tuning parsed from [tuningYaml].

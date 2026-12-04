@@ -470,7 +470,20 @@ class TuningGames {
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
         kostky = TuningGamesKostky._(r.sub('kostky')),
         ovecky = TuningGamesOvecky._(r.sub('ovecky')),
-        hokej = TuningGamesHokej._(r.sub('hokej'));
+        sachy = TuningGamesSachy._(r.sub('sachy')),
+        zajic = TuningGamesZajic._(r.sub('zajic')),
+        hokej = TuningGamesHokej._(r.sub('hokej')),
+        mlyn = TuningGamesMlyn._(r.sub('mlyn')),
+        piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
+        ctyri = TuningGamesCtyri._(r.sub('ctyri')),
+        reversi = TuningGamesReversi._(r.sub('reversi')),
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        mankala = TuningGamesMankala._(r.sub('mankala')),
+        halma = TuningGamesHalma._(r.sub('halma')),
+        clovece = TuningGamesClovece._(r.sub('clovece')),
+        zebriky = TuningGamesZebriky._(r.sub('zebriky')),
+        tecky = TuningGamesTecky._(r.sub('tecky')),
+        vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby'));
 
   final TuningGamesDama dama;
 
@@ -480,14 +493,53 @@ class TuningGames {
 
   final TuningGamesOvecky ovecky;
 
+  final TuningGamesSachy sachy;
+
+  final TuningGamesZajic zajic;
+
   final TuningGamesHokej hokej;
+
+  final TuningGamesMlyn mlyn;
+
+  final TuningGamesPiskvorky piskvorky;
+
+  final TuningGamesCtyri ctyri;
+
+  final TuningGamesReversi reversi;
+
+  final TuningGamesSirky sirky;
+
+  final TuningGamesMankala mankala;
+
+  final TuningGamesHalma halma;
+
+  final TuningGamesClovece clovece;
+
+  final TuningGamesZebriky zebriky;
+
+  final TuningGamesTecky tecky;
+
+  final TuningGamesVrhcaby vrhcaby;
 
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
+        'sachy': sachy.toJson(),
+        'zajic': zajic.toJson(),
         'hokej': hokej.toJson(),
+        'mlyn': mlyn.toJson(),
+        'piskvorky': piskvorky.toJson(),
+        'ctyri': ctyri.toJson(),
+        'reversi': reversi.toJson(),
+        'sirky': sirky.toJson(),
+        'mankala': mankala.toJson(),
+        'halma': halma.toJson(),
+        'clovece': clovece.toJson(),
+        'zebriky': zebriky.toJson(),
+        'tecky': tecky.toJson(),
+        'vrhcaby': vrhcaby.toJson(),
       };
 }
 
@@ -629,6 +681,72 @@ class TuningGamesOvecky {
       };
 }
 
+class TuningGamesSachy {
+  TuningGamesSachy._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        drawHalfmoves = r.i('draw_halfmoves'),
+        timeCapS = r.i('time_cap_s');
+
+  /// plies per AI level 1..5 (specs/games/sachy.md)
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move, quiescence included
+  int aiNodes;
+
+  /// plies without a capture or a pawn move = draw (50-move rule)
+  int drawHalfmoves;
+
+  /// then more material wins
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'draw_halfmoves': drawHalfmoves,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesZajic {
+  TuningGamesZajic._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        stallLimit = r.i('stall_limit'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s');
+
+  /// plies per AI level 1..5; 0 = exact search to the end (specs/games/zajic.md)
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move (positions for the exact search)
+  int aiNodes;
+
+  /// sideways hound moves in a row = the hare wins
+  int stallLimit;
+
+  /// hounds win within this many plies = 3 stars
+  int fastPlies;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'stall_limit': stallLimit,
+        'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+      };
+}
+
 class TuningGamesHokej {
   TuningGamesHokej._(_R r)
       : w = r.i('w'),
@@ -713,5 +831,548 @@ class TuningGamesHokej {
         'star_margins': starMargins,
         'tick_hz': tickHz,
         'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesMlyn {
+  TuningGamesMlyn._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        quietLimit = r.i('quiet_limit'),
+        flying = r.b('flying'),
+        star3Pieces = r.i('star3_pieces'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// plies of the moving phase without a mill = draw
+  int quietLimit;
+
+  /// three stones left may jump
+  bool flying;
+
+  /// win with this many stones on the board = 3 stars
+  int star3Pieces;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'quiet_limit': quietLimit,
+        'flying': flying,
+        'star3_pieces': star3Pieces,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesPiskvorky {
+  TuningGamesPiskvorky._(_R r)
+      : size = r.i('size'),
+        aiErrorPct = r.il('ai_error_pct'),
+        defensePct = r.il('defense_pct'),
+        fastMoves = r.i('fast_moves'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        sizePhone = r.i('size_phone'),
+        sizeJunior = r.i('size_junior'),
+        lineJunior = r.i('line_junior');
+
+  int size;
+
+  List<int> aiErrorPct;
+
+  /// weight of blocking the player, %
+  List<int> defensePct;
+
+  /// a win within this many player moves = 3 stars
+  int fastMoves;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  /// board side when `size` cells would be under table.cell_min_dp (specs/games/piskvorky.md)
+  int sizePhone;
+
+  /// junior variant: 3 × 3 ...
+  int sizeJunior;
+
+  /// ... and three in a row wins
+  int lineJunior;
+
+  Map<String, Object> toJson() => {
+        'size': size,
+        'ai_error_pct': aiErrorPct,
+        'defense_pct': defensePct,
+        'fast_moves': fastMoves,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'size_phone': sizePhone,
+        'size_junior': sizeJunior,
+        'line_junior': lineJunior,
+      };
+}
+
+class TuningGamesCtyri {
+  TuningGamesCtyri._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        fastMoves = r.i('fast_moves'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        slideS = r.d('slide_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  int fastMoves;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  /// a dropped disc slides across the grid (UI)
+  double slideS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'fast_moves': fastMoves,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'slide_s': slideS,
+      };
+}
+
+class TuningGamesReversi {
+  TuningGamesReversi._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        star3Margin = r.i('star3_margin'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        flipMs = r.i('flip_ms'),
+        flipStaggerMs = r.i('flip_stagger_ms'),
+        passMs = r.i('pass_ms');
+
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// win by this many discs = 3 stars
+  int star3Margin;
+
+  int timeCapS;
+
+  double aiThinkS;
+
+  /// one disc turning over (UI)
+  int flipMs;
+
+  /// delay per cell of distance from the placed disc
+  int flipStaggerMs;
+
+  /// the "no move" notice before the pass is played
+  int passMs;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'star3_margin': star3Margin,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'flip_ms': flipMs,
+        'flip_stagger_ms': flipStaggerMs,
+        'pass_ms': passMs,
+      };
+}
+
+class TuningGamesSirky {
+  TuningGamesSirky._(_R r)
+      : start = r.i('start'),
+        minStart = r.i('min_start'),
+        maxStart = r.i('max_start'),
+        maxTake = r.i('max_take'),
+        roundsToWin = r.i('rounds_to_win'),
+        aiErrorPct = r.il('ai_error_pct'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        aspect = r.d('aspect'),
+        takeMs = r.i('take_ms'),
+        roundPauseMs = r.i('round_pause_ms');
+
+  int start;
+
+  int minStart;
+
+  int maxStart;
+
+  int maxTake;
+
+  int roundsToWin;
+
+  /// per AI level 1..5
+  List<int> aiErrorPct;
+
+  int timeCapS;
+
+  /// pause before the opponent's move (UI only)
+  double aiThinkS;
+
+  /// table width / height (UI only)
+  double aspect;
+
+  /// taken matches slide to the taker's edge (UI only)
+  int takeMs;
+
+  /// empty table before the next round is laid out (UI only)
+  int roundPauseMs;
+
+  Map<String, Object> toJson() => {
+        'start': start,
+        'min_start': minStart,
+        'max_start': maxStart,
+        'max_take': maxTake,
+        'rounds_to_win': roundsToWin,
+        'ai_error_pct': aiErrorPct,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'aspect': aspect,
+        'take_ms': takeMs,
+        'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesMankala {
+  TuningGamesMankala._(_R r)
+      : stones = r.i('stones'),
+        stonesJunior = r.i('stones_junior'),
+        aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        starMargin = r.i('star_margin'),
+        timeCapS = r.i('time_cap_s'),
+        aspect = r.d('aspect'),
+        sowMs = r.i('sow_ms'),
+        takeMs = r.i('take_ms');
+
+  /// stones per pit at the start (specs/games/mankala.md)
+  int stones;
+
+  /// junior variant
+  int stonesJunior;
+
+  /// plies per AI level 1..5; an extra turn is one more ply
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move
+  int aiNodes;
+
+  /// a win by at least this many stones = 3 stars
+  int starMargin;
+
+  int timeCapS;
+
+  /// table width / height (UI only)
+  double aspect;
+
+  /// one stone flies to the next pit (UI only)
+  int sowMs;
+
+  /// a capture or the end sweep flies to the store (UI only)
+  int takeMs;
+
+  Map<String, Object> toJson() => {
+        'stones': stones,
+        'stones_junior': stonesJunior,
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'star_margin': starMargin,
+        'time_cap_s': timeCapS,
+        'aspect': aspect,
+        'sow_ms': sowMs,
+        'take_ms': takeMs,
+      };
+}
+
+class TuningGamesHalma {
+  TuningGamesHalma._(_R r)
+      : size = r.i('size'),
+        corner = r.i('corner'),
+        sizeJunior = r.i('size_junior'),
+        cornerJunior = r.i('corner_junior'),
+        aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        fastPlies = r.i('fast_plies'),
+        fastPliesJunior = r.i('fast_plies_junior'),
+        maxPlies = r.i('max_plies'),
+        squatPlies = r.i('squat_plies'),
+        squatPliesJunior = r.i('squat_plies_junior'),
+        timeCapS = r.i('time_cap_s'),
+        hopMs = r.i('hop_ms');
+
+  /// board side (specs/games/halma.md)
+  int size;
+
+  /// rows of the start triangle: 4 = 10 pieces
+  int corner;
+
+  /// junior variant: 6 × 6 ...
+  int sizeJunior;
+
+  /// ... with 6 pieces
+  int cornerJunior;
+
+  /// plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move
+  int aiNodes;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  int fastPliesJunior;
+
+  /// safety limit, ends like a timeout
+  int maxPlies;
+
+  /// from this ply on, the opponent's pieces left in my goal count as filled (anti-blocking)
+  int squatPlies;
+
+  int squatPliesJunior;
+
+  int timeCapS;
+
+  /// one step or jump of the moving piece (UI only)
+  int hopMs;
+
+  Map<String, Object> toJson() => {
+        'size': size,
+        'corner': corner,
+        'size_junior': sizeJunior,
+        'corner_junior': cornerJunior,
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'fast_plies': fastPlies,
+        'fast_plies_junior': fastPliesJunior,
+        'max_plies': maxPlies,
+        'squat_plies': squatPlies,
+        'squat_plies_junior': squatPliesJunior,
+        'time_cap_s': timeCapS,
+        'hop_ms': hopMs,
+      };
+}
+
+class TuningGamesClovece {
+  TuningGamesClovece._(_R r)
+      : figures = r.i('figures'),
+        figuresShort = r.i('figures_short'),
+        maxSixes = r.i('max_sixes'),
+        tries = r.i('tries'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiSafetyFrom = r.i('ai_safety_from'),
+        timeCapS = r.i('time_cap_s'),
+        stepMs = r.i('step_ms');
+
+  /// full game (specs/games/clovece.md)
+  int figures;
+
+  /// short game
+  int figuresShort;
+
+  /// sixes in a row that give another roll
+  int maxSixes;
+
+  /// tries to roll a six when nothing else can move
+  int tries;
+
+  /// random move per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// from this AI level on, figures avoid and escape danger
+  int aiSafetyFrom;
+
+  int timeCapS;
+
+  /// a figure hops one square (UI only)
+  int stepMs;
+
+  Map<String, Object> toJson() => {
+        'figures': figures,
+        'figures_short': figuresShort,
+        'max_sixes': maxSixes,
+        'tries': tries,
+        'ai_error_pct': aiErrorPct,
+        'ai_safety_from': aiSafetyFrom,
+        'time_cap_s': timeCapS,
+        'step_ms': stepMs,
+      };
+}
+
+class TuningGamesZebriky {
+  TuningGamesZebriky._(_R r)
+      : faces = r.i('faces'),
+        bounce = r.b('bounce'),
+        layout1 = r.il('layout_1'),
+        layout2 = r.il('layout_2'),
+        layout3 = r.il('layout_3'),
+        timeCapS = r.i('time_cap_s'),
+        stepMs = r.i('step_ms'),
+        jumpMs = r.i('jump_ms'),
+        turns = r.d('turns');
+
+  /// die d4, d6 or d8 (specs/games/zebriky.md); chosen in the apron before the first roll
+  int faces;
+
+  /// true = overshooting the finish bounces back
+  bool bounce;
+
+  /// Layouts: flat from, to pairs on fields 1..49; ladders up, snakes down; one is drawn per game.
+  List<int> layout1;
+
+  List<int> layout2;
+
+  List<int> layout3;
+
+  /// then the figure further on the path wins
+  int timeCapS;
+
+  /// the figure hops one field (UI only)
+  int stepMs;
+
+  /// climbing a ladder or sliding down a snake (UI only)
+  int jumpMs;
+
+  /// spiral turns of the path (UI only)
+  double turns;
+
+  Map<String, Object> toJson() => {
+        'faces': faces,
+        'bounce': bounce,
+        'layout_1': layout1,
+        'layout_2': layout2,
+        'layout_3': layout3,
+        'time_cap_s': timeCapS,
+        'step_ms': stepMs,
+        'jump_ms': jumpMs,
+        'turns': turns,
+      };
+}
+
+class TuningGamesTecky {
+  TuningGamesTecky._(_R r)
+      : sizePhone = r.i('size_phone'),
+        sizeTablet = r.i('size_tablet'),
+        sizeJunior = r.i('size_junior'),
+        tabletDp = r.d('tablet_dp'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiSearchEdges = r.il('ai_search_edges'),
+        aiNodes = r.i('ai_nodes'),
+        star3Margin = r.i('star3_margin'),
+        timeCapS = r.i('time_cap_s'),
+        lineMs = r.i('line_ms'),
+        figureBox = r.d('figure_box'),
+        marginBox = r.d('margin_box');
+
+  /// boxes per side on a phone (specs/games/tecky.md)
+  int sizePhone;
+
+  /// when the shortest side is at least tablet_dp
+  int sizeTablet;
+
+  int sizeJunior;
+
+  double tabletDp;
+
+  /// random line, per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// exact endgame search when this few lines are left
+  List<int> aiSearchEdges;
+
+  /// search budget in new positions per move
+  int aiNodes;
+
+  /// win by this many boxes = 3 stars
+  int star3Margin;
+
+  int timeCapS;
+
+  /// a new line grows, then the figure hops in (UI only)
+  int lineMs;
+
+  /// figure height as a share of a box (UI only)
+  double figureBox;
+
+  /// free border around the dots, in boxes (UI only)
+  double marginBox;
+
+  Map<String, Object> toJson() => {
+        'size_phone': sizePhone,
+        'size_tablet': sizeTablet,
+        'size_junior': sizeJunior,
+        'tablet_dp': tabletDp,
+        'ai_error_pct': aiErrorPct,
+        'ai_search_edges': aiSearchEdges,
+        'ai_nodes': aiNodes,
+        'star3_margin': star3Margin,
+        'time_cap_s': timeCapS,
+        'line_ms': lineMs,
+        'figure_box': figureBox,
+        'margin_box': marginBox,
+      };
+}
+
+class TuningGamesVrhcaby {
+  TuningGamesVrhcaby._(_R r)
+      : aiErrorPct = r.il('ai_error_pct'),
+        aiReplies = r.il('ai_replies'),
+        aiNodes = r.i('ai_nodes'),
+        timeCapS = r.i('time_cap_s'),
+        moveMs = r.i('move_ms'),
+        passMs = r.i('pass_ms');
+
+  /// random step per AI level 1..5 (specs/games/vrhcaby.md)
+  List<int> aiErrorPct;
+
+  /// best candidates checked against all opponent rolls
+  List<int> aiReplies;
+
+  /// evaluations per step
+  int aiNodes;
+
+  /// then the lower pip count wins
+  int timeCapS;
+
+  /// a checker slides (UI only)
+  int moveMs;
+
+  /// the "no move" notice before the turn passes on (UI only)
+  int passMs;
+
+  Map<String, Object> toJson() => {
+        'ai_error_pct': aiErrorPct,
+        'ai_replies': aiReplies,
+        'ai_nodes': aiNodes,
+        'time_cap_s': timeCapS,
+        'move_ms': moveMs,
+        'pass_ms': passMs,
       };
 }
