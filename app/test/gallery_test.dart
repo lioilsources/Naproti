@@ -49,6 +49,7 @@ void main() {
       GameId.petr,
       GameId.prsi,
       GameId.kvarteto,
+      GameId.machacek,
     });
   });
 

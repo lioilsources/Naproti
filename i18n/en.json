@@ -218,5 +218,11 @@
   "prsiWins": "Rounds: {n} of {of}",
   "kvartetoAsk": "Tap the card you ask for.",
   "kvartetoGot": "Got it! Ask again.",
-  "kvartetoMiss": "Not here. Draw a card."
+  "kvartetoMiss": "Not here. Draw a card.",
+  "machacek_roll": "Tap the cup to roll",
+  "machacek_claim": "Hold the cup, peek and announce",
+  "machacek_answer": "Believe it? Tick yes, cross no",
+  "machacek_wait": "The other player announces",
+  "machacek_true": "True!",
+  "machacek_lie": "A lie!"
 }

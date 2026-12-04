@@ -218,5 +218,11 @@
   "prsiWins": "Kola: {n} z {of}",
   "kvartetoAsk": "Ťukni na kartu, o kterou si řekneš.",
   "kvartetoGot": "Má ji! Ptáš se znovu.",
-  "kvartetoMiss": "Nemá. Lízneš si."
+  "kvartetoMiss": "Nemá. Lízneš si.",
+  "machacek_roll": "Ťukni na kelímek a hoď",
+  "machacek_claim": "Podrž kelímek, kukni a ohlas",
+  "machacek_answer": "Věříš? Fajfka ano, křížek ne",
+  "machacek_wait": "Soupeř hlásí",
+  "machacek_true": "Pravda!",
+  "machacek_lie": "Lež!"
 }
