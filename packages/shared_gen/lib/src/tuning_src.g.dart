@@ -87,6 +87,12 @@ games:
     ai_nodes: 20000 # search budget per move
     fast_plies: 30 # sheep win within this many plies = 3 stars
     time_cap_s: 420
+  sachy:
+    ai_depth: [1, 1, 2, 3, 4] # plies per AI level 1..5 (specs/games/sachy.md)
+    ai_error_pct: [40, 20, 10, 4, 0]
+    ai_nodes: 30000 # search budget per move, quiescence included
+    draw_halfmoves: 100 # plies without a capture or a pawn move = draw (50-move rule)
+    time_cap_s: 600 # then more material wins
   hokej:
     w: 6000
     h: 10000

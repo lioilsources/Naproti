@@ -470,6 +470,7 @@ class TuningGames {
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
         kostky = TuningGamesKostky._(r.sub('kostky')),
         ovecky = TuningGamesOvecky._(r.sub('ovecky')),
+        sachy = TuningGamesSachy._(r.sub('sachy')),
         hokej = TuningGamesHokej._(r.sub('hokej')),
         mlyn = TuningGamesMlyn._(r.sub('mlyn')),
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
@@ -485,6 +486,8 @@ class TuningGames {
   final TuningGamesKostky kostky;
 
   final TuningGamesOvecky ovecky;
+
+  final TuningGamesSachy sachy;
 
   final TuningGamesHokej hokej;
 
@@ -505,6 +508,7 @@ class TuningGames {
         'pexeso': pexeso.toJson(),
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
+        'sachy': sachy.toJson(),
         'hokej': hokej.toJson(),
         'mlyn': mlyn.toJson(),
         'piskvorky': piskvorky.toJson(),
@@ -649,6 +653,37 @@ class TuningGamesOvecky {
         'ai_error_pct': aiErrorPct,
         'ai_nodes': aiNodes,
         'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningGamesSachy {
+  TuningGamesSachy._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiNodes = r.i('ai_nodes'),
+        drawHalfmoves = r.i('draw_halfmoves'),
+        timeCapS = r.i('time_cap_s');
+
+  /// plies per AI level 1..5 (specs/games/sachy.md)
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// search budget per move, quiescence included
+  int aiNodes;
+
+  /// plies without a capture or a pawn move = draw (50-move rule)
+  int drawHalfmoves;
+
+  /// then more material wins
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'ai_nodes': aiNodes,
+        'draw_halfmoves': drawHalfmoves,
         'time_cap_s': timeCapS,
       };
 }

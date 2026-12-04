@@ -23,7 +23,7 @@ games:
   - {id: ctyri, engine: board, turns: T, hidden: [], source: gtt, min_age: 5, minutes: 4}
   - {id: reversi, engine: board, turns: T, hidden: [], source: gtt, min_age: 7, minutes: 6}
   - {id: ovecky, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 5}
-  - {id: sachy, engine: board, turns: T, hidden: [], source: gtt, min_age: 7, minutes: 8}
+  - {id: sachy, engine: board, turns: T, hidden: [], source: new, min_age: 7, minutes: 8}
   - {id: vrhcaby, engine: board, turns: T, hidden: [], source: new, min_age: 8, minutes: 8}
   - {id: clovece, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 8}
   - {id: mankala, engine: board, turns: T, hidden: [], source: new, min_age: 6, minutes: 5}

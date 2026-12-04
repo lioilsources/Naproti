@@ -192,7 +192,7 @@ const Map<GameId, GameMeta> gameCatalog = {
   GameId.ctyri: GameMeta(id: GameId.ctyri, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 5, minutes: 4),
   GameId.reversi: GameMeta(id: GameId.reversi, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 7, minutes: 6),
   GameId.ovecky: GameMeta(id: GameId.ovecky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 5),
-  GameId.sachy: GameMeta(id: GameId.sachy, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 7, minutes: 8),
+  GameId.sachy: GameMeta(id: GameId.sachy, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 7, minutes: 8),
   GameId.vrhcaby: GameMeta(id: GameId.vrhcaby, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 8, minutes: 8),
   GameId.clovece: GameMeta(id: GameId.clovece, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 8),
   GameId.mankala: GameMeta(id: GameId.mankala, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 6, minutes: 5),

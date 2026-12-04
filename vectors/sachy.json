@@ -1,0 +1,600 @@
+{
+ "module": "sachy",
+ "specVersion": 1,
+ "$comment": "specs/games/sachy.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module sachy`.",
+ "cases": [
+  {
+   "name": "castling-short",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 52,
+      "to": 36
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 12,
+      "to": 28
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 62,
+      "to": 45
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 1,
+      "to": 18
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 61,
+      "to": 34
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 5,
+      "to": 26
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 60,
+      "to": 62
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "en-passant",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 52,
+      "to": 36
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 8,
+      "to": 16
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 36,
+      "to": 28
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 11,
+      "to": 27
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 28,
+      "to": 19
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "promotion-check",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100,
+    "start": "k...........P...............................................K..."
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 12,
+      "to": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "scholars-mate",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 52,
+      "to": 36
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 12,
+      "to": 28
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 61,
+      "to": 34
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 1,
+      "to": 18
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 59,
+      "to": 31
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 6,
+      "to": 21
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 31,
+      "to": 13
+     }
+    }
+   ]
+  },
+  {
+   "name": "stalemate",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100,
+    "start": "k................K................Q............................."
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 34,
+      "to": 10
+     }
+    }
+   ]
+  },
+  {
+   "name": "repetition",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 62,
+      "to": 45
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 6,
+      "to": 21
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 45,
+      "to": 62
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 21,
+      "to": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 62,
+      "to": 45
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 6,
+      "to": 21
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "from": 45,
+      "to": 62
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "from": 21,
+      "to": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-5-vs-1",
+   "config": {
+    "junior": false,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "junior-ai-3-vs-3",
+   "config": {
+    "junior": true,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 8,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "junior-moves",
+   "config": {
+    "junior": true,
+    "aiDepth": [
+     1,
+     1,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     40,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 30000,
+    "drawHalfmoves": 100
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "from": 22,
+      "to": 17
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}
