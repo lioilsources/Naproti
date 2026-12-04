@@ -182,5 +182,15 @@
   "placackaFalse": "False slap, a card to your opponent.",
   "placackaOut": "Out of cards. Slap while you can!",
   "postrehFind": "Find the same picture on your card!",
-  "postrehWait": "Oops! Wait a moment."
+  "postrehWait": "Oops! Wait a moment.",
+  "trefaPick": "Target {target}: pick 1 to 3 different dice",
+  "trefaRoll": "Target {target}: tap your tray to roll!",
+  "trefaBeat": "Target {target}, the other has {theirs}: pick dice and roll!",
+  "trefaTarget": "Target {target}",
+  "trefaMine": "Target {target} · your sum {mine}",
+  "trefaBoth": "Target {target} · you {mine}, other {theirs}",
+  "trefaExact": "Exact! +2 · you {mine}, other {theirs}",
+  "trefaCloser": "Closer! +1 · you {mine}, other {theirs}",
+  "trefaLost": "Other player this time · you {mine}, other {theirs}",
+  "trefaTie": "Equally far, nobody scores · {mine} : {theirs}"
 }

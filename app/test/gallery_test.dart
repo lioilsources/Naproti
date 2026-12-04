@@ -43,6 +43,7 @@ void main() {
       GameId.prase,
       GameId.placacka,
       GameId.postreh,
+      GameId.trefa,
     });
   });
 

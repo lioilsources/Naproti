@@ -1,0 +1,419 @@
+{
+ "module": "trefa",
+ "specVersion": 1,
+ "$comment": "specs/games/trefa.md v1. Cases only: AI steps are {by: a|b, level}; states, events and results are recorded by `naproti vectors record --module trefa`.",
+ "cases": [
+  {
+   "name": "ai-l2-vs-l5-exact-tie-win",
+   "config": {
+    "goal": 5,
+    "maxDice": 3,
+    "targetMin": 2,
+    "targetMax": 30,
+    "pool": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     20
+    ],
+    "maxRounds": 20,
+    "aiErrorPct": [
+     100,
+     45,
+     20,
+     8,
+     0
+    ],
+    "aiAwareLevel": 3
+   },
+   "seed": 184,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-l5-both-exact",
+   "config": {
+    "goal": 5,
+    "maxDice": 3,
+    "targetMin": 2,
+    "targetMax": 30,
+    "pool": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     20
+    ],
+    "maxRounds": 20,
+    "aiErrorPct": [
+     100,
+     45,
+     20,
+     8,
+     0
+    ],
+    "aiAwareLevel": 3
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "junior-goal3-sudden-death",
+   "config": {
+    "goal": 3,
+    "maxDice": 3,
+    "targetMin": 2,
+    "targetMax": 30,
+    "pool": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     20
+    ],
+    "maxRounds": 20,
+    "aiErrorPct": [
+     100,
+     45,
+     20,
+     8,
+     0
+    ],
+    "aiAwareLevel": 3
+   },
+   "seed": 55,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "level1-random-max-rounds-draw",
+   "config": {
+    "goal": 5,
+    "maxDice": 3,
+    "targetMin": 2,
+    "targetMax": 30,
+    "pool": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     20
+    ],
+    "maxRounds": 2,
+    "aiErrorPct": [
+     100,
+     45,
+     20,
+     8,
+     0
+    ],
+    "aiAwareLevel": 3
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "manual-different-dice",
+   "config": {
+    "goal": 5,
+    "maxDice": 3,
+    "targetMin": 2,
+    "targetMax": 30,
+    "pool": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     20
+    ],
+    "maxRounds": 20,
+    "aiErrorPct": [
+     100,
+     45,
+     20,
+     8,
+     0
+    ],
+    "aiAwareLevel": 3
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "dice": [
+       4,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "dice": [
+       10,
+       12,
+       20
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "dice": [
+       20
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "dice": [
+       6,
+       12
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "dice": [
+       4
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    }
+   ]
+  }
+ ]
+}

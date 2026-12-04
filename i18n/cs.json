@@ -182,5 +182,15 @@
   "placackaFalse": "Planý plác, karta soupeři.",
   "placackaOut": "Došly ti karty. Plácni, dokud můžeš!",
   "postrehFind": "Najdi stejný obrázek na své kartě!",
-  "postrehWait": "Ups! Chvilku počkej."
+  "postrehWait": "Ups! Chvilku počkej.",
+  "trefaPick": "Cíl {target}: vyber 1 až 3 různé kostky",
+  "trefaRoll": "Cíl {target}: ťukni do tácku a hoď!",
+  "trefaBeat": "Cíl {target}, soupeř má {theirs}: vyber kostky a hoď!",
+  "trefaTarget": "Cíl {target}",
+  "trefaMine": "Cíl {target} · tvůj součet {mine}",
+  "trefaBoth": "Cíl {target} · ty {mine}, soupeř {theirs}",
+  "trefaExact": "Přesně! +2 · ty {mine}, soupeř {theirs}",
+  "trefaCloser": "Blíž! +1 · ty {mine}, soupeř {theirs}",
+  "trefaLost": "Tentokrát soupeř · ty {mine}, soupeř {theirs}",
+  "trefaTie": "Stejně daleko, nikdo nebere · {mine} : {theirs}"
 }

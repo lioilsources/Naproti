@@ -75,6 +75,8 @@ dependencies:
     path: ../packages/tg_placacka
   tg_postreh:
     path: ../packages/tg_postreh
+  tg_trefa:
+    path: ../packages/tg_trefa
 
 dev_dependencies:
   flutter_test:
