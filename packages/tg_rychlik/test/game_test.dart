@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_rychlik/tg_rychlik.dart';
 
@@ -42,7 +46,7 @@ int goodSeed() {
   }
 }
 
-Future<RychlikState Function()> start(WidgetTester tester, SeatMode mode, int seed, {int level = 1}) async {
+Future<RychlikState Function()> start(WidgetTester tester, SeatMode mode, int seed, {int level = 1, Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -53,7 +57,7 @@ Future<RychlikState Function()> start(WidgetTester tester, SeatMode mode, int se
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: RychlikGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: RychlikGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -132,5 +136,24 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(st().plays[1], greaterThanOrEqualTo(1));
+  });
+
+  testWidgets('world pack: Farma table and kings load, a tap still plays', (tester) async {
+    final skin = (await tester.runAsync(
+      () => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma'))),
+    ))!;
+    // Decode once outside the fake clock; the game then reads the skin's cache.
+    final warm = (await tester.runAsync(() => loadRychlikArt(skin)))!;
+    expect(warm.count, greaterThan(0));
+    final st = await start(tester, SeatMode.naproti, goodSeed(), skin: skin);
+    final art = (tester.state(find.byType(RychlikGame)) as dynamic).art as RychlikArt;
+    expect(art.table, isNotNull);
+    expect(art.kings, hasLength(2));
+    final s = st();
+    final (ia, pa) = single(s, Seat.a)!;
+    await tester.tapAt(places().slot(Seat.a, ia));
+    await tester.pump();
+    expect(st().plays[0], 1);
+    expect(st().top(pa), s.rowOf(Seat.a)[ia]);
   });
 }

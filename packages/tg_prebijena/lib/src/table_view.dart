@@ -41,14 +41,22 @@ class _TablePainter extends CustomPainter {
     final st = g._st;
     final now = g._frame.value;
     final flipS = g._g.flipMs / 1000, revealS = g._g.revealMs / 1000, collectS = g._g.collectMs / 1000;
+    final art = g._art;
     final felt = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.04));
-    canvas.drawRRect(felt, Paint()..color = const Color(Tokens.colorPrebijenaFelt));
     canvas.drawRRect(
       felt,
-      Paint()
-        ..color = const Color(Tokens.colorPrebijenaFeltEdge)
+      art.table != null
+          ? texturePaint(art.table!, size.width * 0.5)
+          : (Paint()..color = const Color(Tokens.colorPrebijenaFelt)),
+    );
+    final rim = art.edge != null
+        ? texturePaint(art.edge!, size.width * 0.25)
+        : (Paint()..color = const Color(Tokens.colorPrebijenaFeltEdge));
+    canvas.drawRRect(
+      felt,
+      rim
         ..style = PaintingStyle.stroke
-        ..strokeWidth = size.width * 0.015,
+        ..strokeWidth = size.width * (art.edge != null ? 0.03 : 0.015),
     );
     canvas.save();
     if (g.flip) {

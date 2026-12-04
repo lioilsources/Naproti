@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'card.dart';
+import 'pack_paint.dart';
 import 'rules.dart';
 import 'tutorial.dart';
 
@@ -24,10 +28,20 @@ Map<String, Object?> postrehConfig(TuningGamesPostreh g, {required bool junior})
 /// Postřeh at the table (specs/games/postreh.md): the middle card on the table, each seat's own card in its apron.
 /// Both seats tap at once on their own card; in solo the guide taps after its reaction time.
 class PostrehGame extends StatefulWidget {
-  const PostrehGame({super.key, required this.setup, required this.onExit, this.onState, this.junior = false});
+  const PostrehGame({
+    super.key,
+    required this.setup,
+    required this.onExit,
+    this.onState,
+    this.junior = false,
+    this.skin,
+  });
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (the table, each team's king in its apron); null draws everything by code (L0).
+  final Skin? skin;
   final void Function(PostrehState state)? onState;
 
   /// Junior variant: order 3, four symbols per card.
@@ -71,6 +85,28 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
       frame: () {},
     );
     _start(first: true);
+    _loadSkin();
+  }
+
+  PostrehArt _art = PostrehArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  PostrehArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadPostrehArt(skin);
+    if (mounted) setState(() => _art = art);
+  }
+
+  /// Who plays this seat: its team's king from the world pack, or nothing (the apron's L0 avatar suffices).
+  Widget? _who(Seat p) {
+    final team = rulesOf(p) == Seat.a ? 0 : 1;
+    final img = _art.kings[team];
+    return img == null ? null : SeatPortrait(image: img, team: team, size: tableTuning.buttonDp);
   }
 
   @override
@@ -300,7 +336,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
           );
           return shellStack(
             layout: layout,
-            table: CustomPaint(size: layout.table.size, painter: _MiddlePainter(this)),
+            table: CustomPaint(size: layout.table.size, painter: _MiddlePainter(this, _art.table)),
             apron: _apron,
             router: SeatPointerRouter(layout: layout, touch: () => const TurnTouch(null), onTable: (_) {}),
           );
@@ -335,6 +371,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
         team: seat == Seat.a ? 0 : 1,
         score: '${_st.scoreOf(seat)}',
         toMove: playing && !frozen,
+        hand: _who(p),
         guide: isGuide(p),
         notice: frozen
             ? tr(locale, MessageKey.postrehWait)
@@ -389,13 +426,23 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
 
 /// The middle card over the pile of cards still to come; face down while the won card shows.
 class _MiddlePainter extends CustomPainter {
-  _MiddlePainter(this.g);
+  _MiddlePainter(this.g, this.table);
 
   final _PostrehGameState g;
+
+  /// The world's table surface (`board.table`), or null for the plain background.
+  final ui.Image? table;
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = g._st;
+    final cloth = table;
+    if (cloth != null) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.shortestSide * 0.04)),
+        texturePaint(cloth, size.width * 0.5),
+      );
+    }
     final radius = math.min(size.width, size.height) * 0.42;
     final centre = size.center(Offset.zero) - Offset(0, radius * 0.06);
     paintPile(canvas, centre, radius, s.deck.length);
@@ -423,4 +470,25 @@ class _OwnPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_OwnPainter old) => true;
+}
+
+/// The world art Postřeh uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class PostrehArt {
+  ui.Image? table;
+
+  /// The teams' kings (0 = seat A's team) in the aprons: who plays.
+  final Map<int, ui.Image> kings = {};
+
+  /// How many pack images are in use.
+  int get count => (table == null ? 0 : 1) + kings.length;
+}
+
+/// Loads Postřeh's art from [skin]; images are decoded once here, never per frame.
+Future<PostrehArt> loadPostrehArt(Skin skin) async {
+  final art = PostrehArt()..table = await skin.image('board.table');
+  for (final team in const [0, 1]) {
+    final king = await skin.portrait(team, Role.king);
+    if (king != null) art.kings[team] = king.still;
+  }
+  return art;
 }

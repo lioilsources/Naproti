@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_petr/tg_petr.dart';
 
@@ -14,7 +18,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<PetrState Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<PetrState Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -25,7 +29,7 @@ Future<PetrState Function()> start(WidgetTester tester, SeatMode mode) async {
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: PetrGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: PetrGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -116,5 +120,22 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(st().draws >= 2 || st().over, isTrue);
+  });
+
+  testWidgets('world pack: Farma portraits, Peter and table load, a draw still plays', (tester) async {
+    final skin = (await tester.runAsync(
+      () => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma'))),
+    ))!;
+    // Decode once outside the fake clock; the game then reads the skin's cache.
+    final warm = (await tester.runAsync(() => loadPetrArt(skin)))!;
+    expect(warm.count, greaterThan(0));
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    final art = (tester.state(find.byType(PetrGame)) as dynamic).art as PetrArt;
+    expect(art.pictures, isNotEmpty);
+    expect(art.peter, isNotNull);
+    final n = st().handB.length;
+    await tester.tapAt(fanOnScreen(0, n, reversed: true));
+    await tester.pump();
+    expect(st().draws, 1);
   });
 }

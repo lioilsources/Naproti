@@ -1,10 +1,12 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart';
 
+import 'pack_paint.dart';
 import 'rules.dart';
 
 /// Where things lie on the table in rules coordinates (seat A at the bottom), specs/games/rychlik.md "Naproti":
@@ -79,6 +81,8 @@ class RychlikScene {
     required this.hint,
     required this.now,
     required this.bounceMs,
+    this.table,
+    this.edge,
   });
 
   final RychlikState state;
@@ -100,6 +104,9 @@ class RychlikScene {
   final Set<int> targets;
   final ({Seat seat, int slot, int pile})? hint;
   final int now, bounceMs;
+
+  /// The world's table surface and rim (`board.table`, `board.edge`), null for the felt drawn by code.
+  final ui.Image? table, edge;
 }
 
 class RychlikPainter extends CustomPainter {
@@ -125,10 +132,20 @@ class RychlikPainter extends CustomPainter {
       canvas.rotate(math.pi);
     }
     final radius = Radius.circular(v.cardW * 0.25);
+    final felt = RRect.fromRectAndRadius(Offset.zero & size, radius);
+    final cloth = sc.table, rim = sc.edge;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, radius),
-      Paint()..color = const Color(Tokens.colorRychlikFelt),
+      felt,
+      cloth != null ? texturePaint(cloth, size.width * 0.5) : (Paint()..color = const Color(Tokens.colorRychlikFelt)),
     );
+    if (rim != null) {
+      canvas.drawRRect(
+        felt.deflate(v.cardW * 0.04),
+        texturePaint(rim, size.width * 0.25)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = v.cardW * 0.08,
+      );
+    }
     final place = Paint()..color = const Color(Tokens.colorRychlikPlace);
     void empty(Rect r) => canvas.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(r.width * 0.12)), place);
     void ring(Rect r, int color, double width) => canvas.drawRRect(

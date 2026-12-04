@@ -89,9 +89,10 @@ class _TablePainter extends CustomPainter {
     final st = g._st;
     canvas.save();
     canvas.transform(projection.matrix);
+    final cloth = g._art.table;
     canvas.drawRRect(
       RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03)),
-      Paint()..color = const Color(Tokens.colorBoardLight),
+      cloth != null ? texturePaint(cloth, size.width * 0.5) : (Paint()..color = const Color(Tokens.colorBoardLight)),
     );
     if (turned) {
       canvas.translate(size.width, size.height);

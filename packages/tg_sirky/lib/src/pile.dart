@@ -54,14 +54,22 @@ class _PilePainter extends CustomPainter {
     final now = g._frame.value;
     canvas.save();
     canvas.transform(pile.projection.matrix);
+    final art = g._art;
     final table = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.04));
-    canvas.drawRRect(table, Paint()..color = const Color(Tokens.colorBoardLight));
     canvas.drawRRect(
       table,
-      Paint()
-        ..color = const Color(Tokens.colorBoardEdge)
+      art.table != null
+          ? texturePaint(art.table!, size.width * 0.5)
+          : (Paint()..color = const Color(Tokens.colorBoardLight)),
+    );
+    final rim = art.edge != null
+        ? texturePaint(art.edge!, size.width * 0.25)
+        : (Paint()..color = const Color(Tokens.colorBoardEdge));
+    canvas.drawRRect(
+      table,
+      rim
         ..style = PaintingStyle.stroke
-        ..strokeWidth = size.width * 0.012,
+        ..strokeWidth = size.width * (art.edge != null ? 0.03 : 0.012),
     );
     for (final phys in Seat.values) {
       _tally(canvas, size, phys);
@@ -90,6 +98,22 @@ class _PilePainter extends CustomPainter {
         RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: w * 4.5, height: len * 1.15), Radius.circular(w * 2)),
         Paint()..color = const Color(Tokens.colorBoardSelected),
       );
+    }
+    final img = g._art.match;
+    if (img != null) {
+      // The pack's match stands head up; the code layout turns every other one over.
+      final h = len, w2 = h * img.width / img.height;
+      canvas.save();
+      canvas.translate(c.dx, c.dy);
+      if (!up) canvas.rotate(math.pi);
+      paintCover(
+        canvas,
+        img,
+        Rect.fromCenter(center: Offset.zero, width: w2, height: h),
+        opacity: alpha,
+      );
+      canvas.restore();
+      return;
     }
     final a = (alpha.clamp(0.0, 1.0) * 255).round();
     final stick = RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: w, height: len), Radius.circular(w / 2));
@@ -125,7 +149,18 @@ class _PilePainter extends CustomPainter {
       // From the seat's own left: seat B reads its row turned by 180°.
       final i = phys == Seat.a ? k : need - 1 - k;
       final c = Offset(size.width / 2 + (i - (need - 1) / 2) * r * 2.8, y);
-      if (k < won) canvas.drawCircle(c, r, Paint()..color = color);
+      final king = g._art.kings[rulesSeat == Seat.a ? 0 : 1];
+      if (k < won && king != null) {
+        canvas.drawCircle(c, r, Paint()..color = color);
+        canvas.save();
+        // The portrait looks at its own seat.
+        canvas.translate(c.dx, c.dy);
+        if (phys == Seat.b) canvas.rotate(math.pi);
+        paintRound(canvas, king, Offset.zero, r * 0.9);
+        canvas.restore();
+      } else if (k < won) {
+        canvas.drawCircle(c, r, Paint()..color = color);
+      }
       canvas.drawCircle(
         c,
         r,

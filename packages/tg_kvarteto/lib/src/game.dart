@@ -1,15 +1,18 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'cards.dart';
 import 'knowledge.dart';
+import 'pack_paint.dart';
 import 'rules.dart';
 import 'tutorial.dart';
 
@@ -18,10 +21,20 @@ part 'table_view.dart';
 /// Kvarteto at the table (specs/games/kvarteto.md): hands face down at the table edges (peephole, 4.4), the ask
 /// picker on the table in the mover's half, turned to the mover.
 class KvartetoGame extends StatefulWidget {
-  const KvartetoGame({super.key, required this.setup, required this.onExit, this.junior = false, this.onState});
+  const KvartetoGame({
+    super.key,
+    required this.setup,
+    required this.onExit,
+    this.junior = false,
+    this.onState,
+    this.skin,
+  });
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, one character per quartet family); null draws everything by code (L0).
+  final Skin? skin;
 
   /// Junior variant: fewer quartets and cards (`quartets_junior`, `hand_junior`).
   final bool junior;
@@ -61,6 +74,22 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  KvartetoArt _art = KvartetoArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  KvartetoArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadKvartetoArt(skin);
+    _cards.pictures.addAll(art.families);
+    if (mounted) setState(() => _art = art);
   }
 
   @override
@@ -383,4 +412,26 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
       ),
     );
   }
+}
+
+/// The world art Kvarteto uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class KvartetoArt {
+  ui.Image? table;
+
+  /// Family pictures by quartet ([kvartetoCharacter]'s portrait).
+  final Map<int, ui.Image> families = {};
+
+  /// How many pack images are in use.
+  int get count => (table == null ? 0 : 1) + families.length;
+}
+
+/// Loads Kvarteto's art from [skin] for all eight quartet colours; decoded once here, never per frame.
+Future<KvartetoArt> loadKvartetoArt(Skin skin) async {
+  final art = KvartetoArt()..table = await skin.image('board.table');
+  for (var q = 0; q < kvartetoColors.length; q++) {
+    final (team, role) = kvartetoCharacter(q);
+    final sheet = await skin.portrait(team, role);
+    if (sheet != null) art.families[q] = sheet.still;
+  }
+  return art;
 }

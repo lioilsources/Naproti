@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_prsi/tg_prsi.dart';
 
@@ -16,7 +20,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<PrsiV2State Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<PrsiV2State Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -34,7 +38,7 @@ Future<PrsiV2State Function()> start(WidgetTester tester, SeatMode mode) async {
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: PrsiGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: PrsiGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -137,5 +141,20 @@ void main() {
     expect(find.text(tr('cs', MessageKey.prsiNo)), findsOneWidget);
     await hold.up();
     await settle(tester, 35);
+  });
+
+  testWidgets('world pack: Farma table and figure cards load, a play still works', (tester) async {
+    final skin = (await tester.runAsync(
+      () => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma'))),
+    ))!;
+    // Decode once outside the fake clock; the game then reads the skin's cache.
+    final warm = (await tester.runAsync(() => loadPrsiArt(skin)))!;
+    expect(warm.count, greaterThan(0));
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    final art = (tester.state(find.byType(PrsiGame)) as dynamic).art as PrsiArt;
+    expect(art.table, isNotNull);
+    expect(art.pictures, hasLength(6));
+    await playA(tester, st());
+    expect(st().turn, Seat.b);
   });
 }
