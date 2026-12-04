@@ -313,8 +313,12 @@ class _DartChips extends StatelessWidget {
   final int team;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.end,
+  // The hand slot can be narrow on a phone: the chips shrink to fit it.
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: _row());
+
+  Widget _row() => Row(
+    mainAxisSize: MainAxisSize.min,
     children: [
       for (var i = 0; i < 3; i++)
         Padding(
