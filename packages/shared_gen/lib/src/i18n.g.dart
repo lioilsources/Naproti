@@ -214,6 +214,8 @@ enum MessageKey {
   rychlikGo('rychlikGo'),
   rychlikNothing('rychlikNothing'),
   rychlikLeft('rychlikLeft'),
+  petrDraw('petrDraw'),
+  petrWait('petrWait'),
   ;
 
   const MessageKey(this.key);
@@ -433,6 +435,8 @@ const Map<String, Map<String, String>> _messages = {
     'rychlikGo': 'Přilož kartu o jedna vyšší nebo nižší',
     'rychlikNothing': 'Teď ti nic nesedí, počkej.',
     'rychlikLeft': 'Karty: {n}',
+    'petrDraw': 'Vytáhni si kartu od soupeře.',
+    'petrWait': 'Soupeř tahá. Můžeš zamíchat.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -644,6 +648,8 @@ const Map<String, Map<String, String>> _messages = {
     'rychlikGo': 'Play a card one higher or lower',
     'rychlikNothing': 'Nothing fits now, wait.',
     'rychlikLeft': 'Cards: {n}',
+    'petrDraw': 'Draw a card from your friend.',
+    'petrWait': 'Your friend is drawing. You may shuffle.',
   },
 };
 

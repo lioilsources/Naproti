@@ -98,6 +98,14 @@ games:
     reveal_ms: 1200 # a decided battle stays in the middle (UI only)
     collect_ms: 450 # the battle slides to the winner's pile (UI only)
     table_aspect: 0.72 # table width over height (UI only)
+  petr:
+    pairs: 12 # picture pairs in the deck, plus one Black Peter; ~7 draws a game (specs/games/petr.md)
+    ai_avoid_pct: [0, 0, 60, 85, 100] # chance the AI avoids the Peter it gave away, per level 1..5
+    ai_shuffle_level: 2 # from this level the AI reshuffles when the opponent knows where its Peter is
+    table_aspect: 0.72 # table width / height: tall, for two hand strips and the cards in the middle
+    strip_share: 0.2 # each hand strip at the table edge, share of the table height
+    fan_share: 0.5 # height of the face-down cards to draw from, share of the middle area
+    time_cap_s: 480
   kostky:
     bonus_at: 63 # upper section total for the bonus
     bonus: 35

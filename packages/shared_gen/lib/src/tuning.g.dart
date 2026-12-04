@@ -542,6 +542,7 @@ class TuningGames {
       : dama = TuningGamesDama._(r.sub('dama')),
         pexeso = TuningGamesPexeso._(r.sub('pexeso')),
         prebijena = TuningGamesPrebijena._(r.sub('prebijena')),
+        petr = TuningGamesPetr._(r.sub('petr')),
         kostky = TuningGamesKostky._(r.sub('kostky')),
         ovecky = TuningGamesOvecky._(r.sub('ovecky')),
         sachy = TuningGamesSachy._(r.sub('sachy')),
@@ -573,6 +574,8 @@ class TuningGames {
   final TuningGamesPexeso pexeso;
 
   final TuningGamesPrebijena prebijena;
+
+  final TuningGamesPetr petr;
 
   final TuningGamesKostky kostky;
 
@@ -628,6 +631,7 @@ class TuningGames {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
         'prebijena': prebijena.toJson(),
+        'petr': petr.toJson(),
         'kostky': kostky.toJson(),
         'ovecky': ovecky.toJson(),
         'sachy': sachy.toJson(),
@@ -784,6 +788,47 @@ class TuningGamesPrebijena {
         'reveal_ms': revealMs,
         'collect_ms': collectMs,
         'table_aspect': tableAspect,
+      };
+}
+
+class TuningGamesPetr {
+  TuningGamesPetr._(_R r)
+      : pairs = r.i('pairs'),
+        aiAvoidPct = r.il('ai_avoid_pct'),
+        aiShuffleLevel = r.i('ai_shuffle_level'),
+        tableAspect = r.d('table_aspect'),
+        stripShare = r.d('strip_share'),
+        fanShare = r.d('fan_share'),
+        timeCapS = r.i('time_cap_s');
+
+  /// picture pairs in the deck, plus one Black Peter; ~7 draws a game (specs/games/petr.md)
+  int pairs;
+
+  /// chance the AI avoids the Peter it gave away, per level 1..5
+  List<int> aiAvoidPct;
+
+  /// from this level the AI reshuffles when the opponent knows where its Peter is
+  int aiShuffleLevel;
+
+  /// table width / height: tall, for two hand strips and the cards in the middle
+  double tableAspect;
+
+  /// each hand strip at the table edge, share of the table height
+  double stripShare;
+
+  /// height of the face-down cards to draw from, share of the middle area
+  double fanShare;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'pairs': pairs,
+        'ai_avoid_pct': aiAvoidPct,
+        'ai_shuffle_level': aiShuffleLevel,
+        'table_aspect': tableAspect,
+        'strip_share': stripShare,
+        'fan_share': fanShare,
+        'time_cap_s': timeCapS,
       };
 }
 
