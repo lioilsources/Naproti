@@ -51,6 +51,8 @@ dependencies:
     path: ../packages/tg_mankala
   tg_halma:
     path: ../packages/tg_halma
+  tg_clovece:
+    path: ../packages/tg_clovece
 
 dev_dependencies:
   flutter_test:

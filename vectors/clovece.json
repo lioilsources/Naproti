@@ -1,0 +1,454 @@
+{
+ "module": "clovece",
+ "specVersion": 1,
+ "$comment": "specs/games/clovece.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module clovece`.",
+ "cases": [
+  {
+   "name": "enter-on-six-extra-roll",
+   "config": {
+    "figures": 4,
+    "maxSixes": 3,
+    "tries": 3,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiSafetyFrom": 3
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "piece": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-six-three-tries",
+   "config": {
+    "figures": 4,
+    "maxSixes": 3,
+    "tries": 3,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiSafetyFrom": 3
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "capture",
+   "config": {
+    "figures": 4,
+    "maxSixes": 3,
+    "tries": 3,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiSafetyFrom": 3,
+    "start": {
+     "a": [
+      0,
+      -1,
+      -1,
+      -1
+     ],
+     "b": [
+      21,
+      22,
+      23,
+      24
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "piece": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "exact-goal",
+   "config": {
+    "figures": 2,
+    "maxSixes": 3,
+    "tries": 3,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiSafetyFrom": 3,
+    "start": {
+     "a": [
+      42,
+      38
+     ],
+     "b": [
+      -1,
+      30
+     ]
+    }
+   },
+   "seed": 13,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-short-timeout",
+   "config": {
+    "figures": 2,
+    "maxSixes": 3,
+    "tries": 3,
+    "aiErrorPct": [
+     50,
+     30,
+     15,
+     5,
+     0
+    ],
+    "aiSafetyFrom": 3
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}
