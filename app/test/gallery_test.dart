@@ -42,6 +42,7 @@ void main() {
       GameId.desetitisic,
       GameId.prase,
       GameId.placacka,
+      GameId.prsi,
     });
   });
 

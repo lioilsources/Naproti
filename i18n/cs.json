@@ -180,5 +180,11 @@
   "placackaFlip": "Otoč kartu",
   "placackaTake": "Plác! Hromádka je tvoje.",
   "placackaFalse": "Planý plác, karta soupeři.",
-  "placackaOut": "Došly ti karty. Plácni, dokud můžeš!"
+  "placackaOut": "Došly ti karty. Plácni, dokud můžeš!",
+  "prsiPeek": "Přidrž kartičky a ťukni na tu, kterou dáš.",
+  "prsiNo": "Tuhle kartu teď dát nejde.",
+  "prsiDrawN": "Sedma! Dej sedmu, nebo si lízni {n}.",
+  "prsiAce": "Eso! Dej eso, nebo stůj: ťukni na balíček.",
+  "prsiSuit": "Vyber barvu.",
+  "prsiWins": "Kola: {n} z {of}"
 }

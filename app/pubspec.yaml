@@ -73,6 +73,8 @@ dependencies:
     path: ../packages/tg_prase
   tg_placacka:
     path: ../packages/tg_placacka
+  tg_prsi:
+    path: ../packages/tg_prsi
 
 dev_dependencies:
   flutter_test:

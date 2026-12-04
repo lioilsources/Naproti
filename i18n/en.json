@@ -180,5 +180,11 @@
   "placackaFlip": "Turn a card",
   "placackaTake": "Slap! The pile is yours.",
   "placackaFalse": "False slap, a card to your opponent.",
-  "placackaOut": "Out of cards. Slap while you can!"
+  "placackaOut": "Out of cards. Slap while you can!",
+  "prsiPeek": "Hold your cards and tap the one to play.",
+  "prsiNo": "You can't play that card now.",
+  "prsiDrawN": "A seven! Play a seven or draw {n}.",
+  "prsiAce": "An ace! Play an ace or stand: tap the deck.",
+  "prsiSuit": "Pick a suit.",
+  "prsiWins": "Rounds: {n} of {of}"
 }
