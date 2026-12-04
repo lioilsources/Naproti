@@ -161,6 +161,8 @@ enum MessageKey {
   zajicT2('zajic_t2'),
   zajicT3('zajic_t3'),
   zajicT4('zajic_t4'),
+  postrehFind('postrehFind'),
+  postrehWait('postrehWait'),
   ;
 
   const MessageKey(this.key);
@@ -327,6 +329,8 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Teď ty. Posuň psa.',
     'zajic_t3': 'Zajíc běhá po čarách všemi směry. Musí proklouznout za psy.',
     'zajic_t4': 'Zajíc má jen jednu cestu ven. Zavři mu ji!',
+    'postrehFind': 'Najdi stejný obrázek na své kartě!',
+    'postrehWait': 'Ups! Chvilku počkej.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -485,6 +489,8 @@ const Map<String, Map<String, String>> _messages = {
     'zajic_t2': 'Your turn. Move a hound.',
     'zajic_t3': 'The hare runs along the lines in every direction. It must slip past the hounds.',
     'zajic_t4': 'The hare has one way out. Close it!',
+    'postrehFind': 'Find the same picture on your card!',
+    'postrehWait': 'Oops! Wait a moment.',
   },
 };
 

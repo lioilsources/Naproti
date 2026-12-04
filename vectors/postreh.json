@@ -1,0 +1,281 @@
+{
+ "module": "postreh",
+ "specVersion": 1,
+ "$comment": "specs/games/postreh.md v1. AI steps are {by: a|b, level}; time advances with clock ticks. States, events and results recorded by `naproti vectors record --module postreh`.",
+ "cases": [
+  {
+   "name": "junior-taps-ai-to-the-end",
+   "config": {
+    "order": 3,
+    "freezeTicks": 10,
+    "showTicks": 8,
+    "aiErrorPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "starPct": [
+     40,
+     15
+    ],
+    "streak": 3
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "symbol": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "tap",
+      "symbol": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "order5-ai-and-timeout",
+   "config": {
+    "order": 5,
+    "freezeTicks": 10,
+    "showTicks": 8,
+    "aiErrorPct": [
+     30,
+     20,
+     12,
+     6,
+     2
+    ],
+    "starPct": [
+     40,
+     15
+    ],
+    "streak": 3
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "tap",
+      "symbol": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}

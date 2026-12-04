@@ -486,7 +486,8 @@ class TuningGames {
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
         prase = TuningGamesPrase._(r.sub('prase')),
-        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic'));
+        desetitisic = TuningGamesDesetitisic._(r.sub('desetitisic')),
+        postreh = TuningGamesPostreh._(r.sub('postreh'));
 
   final TuningGamesDama dama;
 
@@ -530,6 +531,8 @@ class TuningGames {
 
   final TuningGamesDesetitisic desetitisic;
 
+  final TuningGamesPostreh postreh;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -552,6 +555,7 @@ class TuningGames {
         'prsi': prsi.toJson(),
         'prase': prase.toJson(),
         'desetitisic': desetitisic.toJson(),
+        'postreh': postreh.toJson(),
       };
 }
 
@@ -1434,5 +1438,83 @@ class TuningGamesDesetitisic {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningGamesPostreh {
+  TuningGamesPostreh._(_R r)
+      : order = r.i('order'),
+        orderJunior = r.i('order_junior'),
+        tickHz = r.i('tick_hz'),
+        freezeTicks = r.i('freeze_ticks'),
+        showTicks = r.i('show_ticks'),
+        streak = r.i('streak'),
+        aiReactMs = r.il('ai_react_ms'),
+        aiReactJuniorMs = r.il('ai_react_junior_ms'),
+        aiJitterMs = r.i('ai_jitter_ms'),
+        aiErrorPct = r.il('ai_error_pct'),
+        starPct = r.il('star_pct'),
+        cardShare = r.d('card_share'),
+        symbolScalePct = r.il('symbol_scale_pct'),
+        hintMs = r.i('hint_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  /// projective plane order: 31 cards and symbols, 6 per card (specs/games/postreh.md)
+  int order;
+
+  /// 13 cards and symbols, 4 per card
+  int orderJunior;
+
+  int tickHz;
+
+  /// a wrong tap stops the seat for 1 s
+  int freezeTicks;
+
+  /// the won card shows before the next middle card turns up
+  int showTicks;
+
+  /// takes in a row for a streak event
+  int streak;
+
+  /// guide reaction time per level 1..5
+  List<int> aiReactMs;
+
+  List<int> aiReactJuniorMs;
+
+  /// plus or minus around the reaction time
+  int aiJitterMs;
+
+  List<int> aiErrorPct;
+
+  /// lead in % of all middle cards for 3 and 2 stars
+  List<int> starPct;
+
+  /// own card zone in the apron, share of the usable screen height
+  double cardShare;
+
+  /// random symbol size on a card
+  List<int> symbolScalePct;
+
+  /// a hint lights the shared symbol this long
+  int hintMs;
+
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'order': order,
+        'order_junior': orderJunior,
+        'tick_hz': tickHz,
+        'freeze_ticks': freezeTicks,
+        'show_ticks': showTicks,
+        'streak': streak,
+        'ai_react_ms': aiReactMs,
+        'ai_react_junior_ms': aiReactJuniorMs,
+        'ai_jitter_ms': aiJitterMs,
+        'ai_error_pct': aiErrorPct,
+        'star_pct': starPct,
+        'card_share': cardShare,
+        'symbol_scale_pct': symbolScalePct,
+        'hint_ms': hintMs,
+        'time_cap_s': timeCapS,
       };
 }

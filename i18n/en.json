@@ -154,5 +154,7 @@
   "zajic_t1": "Hounds move forward or sideways, never back.",
   "zajic_t2": "Your turn. Move a hound.",
   "zajic_t3": "The hare runs along the lines in every direction. It must slip past the hounds.",
-  "zajic_t4": "The hare has one way out. Close it!"
+  "zajic_t4": "The hare has one way out. Close it!",
+  "postrehFind": "Find the same picture on your card!",
+  "postrehWait": "Oops! Wait a moment."
 }

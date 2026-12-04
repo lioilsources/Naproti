@@ -245,6 +245,22 @@ games:
     star_margins: [1500, 500] # lead for 3 and 2 stars
     time_cap_s: 420
     ai_think_s: 0.8
+  postreh:
+    order: 5 # projective plane order: 31 cards and symbols, 6 per card (specs/games/postreh.md)
+    order_junior: 3 # 13 cards and symbols, 4 per card
+    tick_hz: 10
+    freeze_ticks: 10 # a wrong tap stops the seat for 1 s
+    show_ticks: 8 # the won card shows before the next middle card turns up
+    streak: 3 # takes in a row for a streak event
+    ai_react_ms: [3400, 2700, 2100, 1600, 1200] # guide reaction time per level 1..5
+    ai_react_junior_ms: [2600, 2100, 1600, 1200, 900]
+    ai_jitter_ms: 500 # plus or minus around the reaction time
+    ai_error_pct: [30, 20, 12, 6, 2]
+    star_pct: [40, 15] # lead in % of all middle cards for 3 and 2 stars
+    card_share: 0.22 # own card zone in the apron, share of the usable screen height
+    symbol_scale_pct: [80, 108] # random symbol size on a card
+    hint_ms: 1500 # a hint lights the shared symbol this long
+    time_cap_s: 300
 ''';
 
 /// Tuning parsed from [tuningYaml].
