@@ -36,14 +36,22 @@ class _TablePainter extends CustomPainter {
 
     canvas.save();
     canvas.transform(view.projection.matrix);
+    final art = g._art;
     final felt = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
-    canvas.drawRRect(felt, Paint()..color = const Color(Tokens.colorPrsiFelt));
     canvas.drawRRect(
       felt,
-      Paint()
-        ..color = const Color(Tokens.colorPrsiFeltEdge)
+      art.table != null
+          ? texturePaint(art.table!, size.width * 0.5)
+          : (Paint()..color = const Color(Tokens.colorPrsiFelt)),
+    );
+    final rim = art.edge != null
+        ? texturePaint(art.edge!, size.width * 0.25)
+        : (Paint()..color = const Color(Tokens.colorPrsiFeltEdge));
+    canvas.drawRRect(
+      felt,
+      rim
         ..style = PaintingStyle.stroke
-        ..strokeWidth = size.width * 0.012,
+        ..strokeWidth = size.width * (art.edge != null ? 0.03 : 0.012),
     );
 
     // Draw pile: a few backs give it height.

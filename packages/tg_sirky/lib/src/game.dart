@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
+import 'pack_paint.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';
@@ -17,10 +21,13 @@ part 'pile.dart';
 /// Sirky at the table (specs/games/sirky.md v2): the pile lies in the middle, the mover picks 1–3 matches
 /// on the table and confirms in their own apron; won rounds are tallied along each edge.
 class SirkyGame extends StatefulWidget {
-  const SirkyGame({super.key, required this.setup, required this.onExit, this.onState});
+  const SirkyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, rim, matches, the teams' kings on the won rounds); null draws everything by code.
+  final Skin? skin;
 
   /// Called with each new state (tests and the Gallery inspect it).
   final void Function(SirkyV2State state)? onState;
@@ -62,6 +69,21 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
     initShell();
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  SirkyArt _art = SirkyArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  SirkyArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadSirkyArt(skin);
+    if (mounted) setState(() => _art = art);
   }
 
   @override
@@ -388,4 +410,31 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
       ),
     );
   }
+}
+
+/// The world art Sirky uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class SirkyArt {
+  ui.Image? table, edge;
+
+  /// One match standing upright, head up (`props.match`).
+  ui.Image? match;
+
+  /// The teams' kings (0 = seat A's team) on the tallies of won rounds.
+  final Map<int, ui.Image> kings = {};
+
+  /// How many pack images are in use.
+  int get count => [table, edge, match].whereType<ui.Image>().length + kings.length;
+}
+
+/// Loads Sirky's art from [skin]; images are decoded once here, never per frame.
+Future<SirkyArt> loadSirkyArt(Skin skin) async {
+  final art = SirkyArt()
+    ..table = await skin.image('board.table')
+    ..edge = await skin.image('board.edge')
+    ..match = await skin.image('props.match');
+  for (final team in const [0, 1]) {
+    final king = await skin.portrait(team, Role.king);
+    if (king != null) art.kings[team] = king.still;
+  }
+  return art;
 }

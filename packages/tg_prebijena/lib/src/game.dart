@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
@@ -7,10 +8,12 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'card_face.dart';
+import 'pack_paint.dart';
 import 'rules.dart';
 import 'tutorial.dart';
 
@@ -19,10 +22,13 @@ part 'table_view.dart';
 /// Přebíjená at the table (specs/games/prebijena.md): both seats flip their top card by tapping their half of the
 /// level table, the higher takes the battle, equal values start a war. In solo the guide flips after a short delay.
 class PrebijenaGame extends StatefulWidget {
-  const PrebijenaGame({super.key, required this.setup, required this.onExit, this.ranks, this.onState});
+  const PrebijenaGame({super.key, required this.setup, required this.onExit, this.ranks, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table cloth and rim, the teams' kings by the piles); null draws everything by code (L0).
+  final Skin? skin;
 
   /// Card values per suit; default `ranks` from tuning (junior `ranks_junior`).
   final int? ranks;
@@ -74,6 +80,22 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
       if (_tut == null && playing && !_st.over && clock.elapsed.inSeconds >= _g.timeCapS) _apply(const PrebijenaAction.timeout());
     })..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  PrebijenaArt _art = PrebijenaArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  PrebijenaArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadPrebijenaArt(skin);
+    _figures.sheets.addAll(art.kings);
+    if (mounted) setState(() => _art = art);
   }
 
   @override
@@ -346,4 +368,27 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
       ),
     );
   }
+}
+
+/// The world art Přebíjená uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class PrebijenaArt {
+  ui.Image? table, edge;
+
+  /// The teams' kings standing by their piles, keyed like `FigurePainter.sheets`.
+  final Map<(int, Role), SpriteSheet> kings = {};
+
+  /// How many pack images are in use.
+  int get count => [table, edge].whereType<ui.Image>().length + kings.length;
+}
+
+/// Loads Přebíjená's art from [skin]; images are decoded once here, never per frame.
+Future<PrebijenaArt> loadPrebijenaArt(Skin skin) async {
+  final art = PrebijenaArt()
+    ..table = await skin.image('board.table')
+    ..edge = await skin.image('board.edge');
+  for (final team in const [0, 1]) {
+    final king = await skin.figure(team, Role.king);
+    if (king != null) art.kings[(team, Role.king)] = king;
+  }
+  return art;
 }

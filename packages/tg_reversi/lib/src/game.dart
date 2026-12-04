@@ -1,14 +1,18 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'disc_painter.dart';
+import 'pack_paint.dart';
 import 'rules.dart';
 import 'table_rules.dart';
 import 'tutorial.dart';
@@ -16,10 +20,13 @@ import 'tutorial.dart';
 /// Reversi at the table (specs/games/reversi.md): 8×8 board on the seesaw, discs with a team face on each
 /// side that turn over when captured, legal cells marked, hints, undo, the guide in solo.
 class ReversiGame extends StatefulWidget {
-  const ReversiGame({super.key, required this.setup, required this.onExit, this.onState});
+  const ReversiGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (board cloth and rim, the teams' faces on the discs); null draws everything by code (L0).
+  final Skin? skin;
 
   /// Called with every new state (tests and the Gallery inspect it).
   final void Function(ReversiV2State state)? onState;
@@ -63,6 +70,21 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
     initShell();
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  ReversiArt _art = ReversiArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  ReversiArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadReversiArt(skin);
+    if (mounted) setState(() => _art = art);
   }
 
   @override
@@ -345,13 +367,22 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
         children: [
           Positioned.fill(
             child: CustomPaint(
-              painter: CheckerBoardPainter(
-                view: view,
-                thickness: _t.tilt.thickness,
-                highlights: mine ? _targets : const {},
-                selected: [if (_hint != null) _hint!.cell],
-                lastMove: [if (_last >= 0) _last],
-              ),
+              painter: _art.board
+                  ? _ClothBoardPainter(
+                      art: _art,
+                      view: view,
+                      thickness: _t.tilt.thickness,
+                      highlights: mine ? _targets : const {},
+                      selected: [if (_hint != null) _hint!.cell],
+                      lastMove: [if (_last >= 0) _last],
+                    )
+                  : CheckerBoardPainter(
+                      view: view,
+                      thickness: _t.tilt.thickness,
+                      highlights: mine ? _targets : const {},
+                      selected: [if (_hint != null) _hint!.cell],
+                      lastMove: [if (_last >= 0) _last],
+                    ),
             ),
           ),
           Positioned.fill(
@@ -366,6 +397,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
                 facing: (team) => _s.tiltFigures == TiltFigures.turn && mover != null
                     ? SeatTransform.angleFor(mover)
                     : SeatTransform.angleFor(phys(team == 0 ? Seat.a : Seat.b)),
+                faces: _art.faces,
               ),
             ),
           ),
@@ -425,4 +457,94 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
           : null,
     );
   }
+}
+
+/// The world art Reversi uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class ReversiArt {
+  ui.Image? light, dark, edge;
+
+  /// Disc faces per team (0 = seat A's team): its pawn's portrait.
+  final Map<int, ui.Image> faces = {};
+
+  /// The board has its cloth (light and dark cells).
+  bool get board => light != null && dark != null;
+
+  /// How many pack images are in use.
+  int get count => [light, dark, edge].whereType<ui.Image>().length + faces.length;
+}
+
+/// Loads Reversi's art from [skin]; images are decoded once here, never per frame.
+Future<ReversiArt> loadReversiArt(Skin skin) async {
+  final art = ReversiArt()
+    ..light = await skin.image('board.light')
+    ..dark = await skin.image('board.dark')
+    ..edge = await skin.image('board.edge');
+  for (final team in const [0, 1]) {
+    final face = await skin.portrait(team, Role.pawn);
+    if (face != null) art.faces[team] = face.still;
+  }
+  return art;
+}
+
+/// The checker board with the world's cloth: the code board (stand, edge shade) underneath, then the rim and
+/// the light and dark cells from the pack, then the same marks as [CheckerBoardPainter].
+class _ClothBoardPainter extends CustomPainter {
+  _ClothBoardPainter({
+    required this.art,
+    required this.view,
+    required this.thickness,
+    required this.highlights,
+    required this.selected,
+    required this.lastMove,
+  });
+
+  final ReversiArt art;
+  final GridBoardView view;
+  final double thickness;
+  final Set<int> highlights;
+  final List<int> selected, lastMove;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    CheckerBoardPainter(view: view, thickness: thickness).paint(canvas, size);
+    final s = view.side, c = view.cell;
+    canvas.save();
+    canvas.transform(view.projection.matrix);
+    if (view.flip) {
+      canvas.translate(s, s);
+      canvas.rotate(math.pi);
+    }
+    final edge = art.edge;
+    if (edge != null) {
+      final rim = Rect.fromLTWH(view.x0 - c * 0.15, -c * 0.15, view.cols * c + c * 0.3, s + c * 0.3);
+      canvas.drawRect(rim, texturePaint(edge, c * 2));
+    }
+    final light = texturePaint(art.light!, c * 2), dark = texturePaint(art.dark!, c * 2);
+    for (var i = 0; i < view.n * view.cols; i++) {
+      final cell = Rect.fromCenter(center: view.center(i), width: c, height: c);
+      canvas.drawRect(cell, (view.row(i) + view.col(i)).isOdd ? dark : light);
+    }
+    void mark(Iterable<int> cells, int color, {bool ring = false}) {
+      final p = Paint()..color = Color(color);
+      if (ring) {
+        p
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = c * 0.1;
+      }
+      for (final q in cells) {
+        final k = ring ? 0.86 : 1.0;
+        canvas.drawRect(Rect.fromCenter(center: view.center(q), width: c * k, height: c * k), p);
+      }
+    }
+
+    mark(lastMove, Tokens.colorBoardLastMove);
+    mark(selected, Tokens.colorBoardSelected, ring: true);
+    for (final q in highlights) {
+      canvas.drawCircle(view.center(q), c * 0.2, Paint()..color = const Color(Tokens.colorBoardHighlight));
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ClothBoardPainter old) => true;
 }

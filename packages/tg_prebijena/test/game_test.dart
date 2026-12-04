@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_prebijena/tg_prebijena.dart';
 
@@ -14,7 +18,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<PrebijenaState Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<PrebijenaState Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -25,7 +29,7 @@ Future<PrebijenaState Function()> start(WidgetTester tester, SeatMode mode) asyn
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: PrebijenaGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: PrebijenaGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -81,5 +85,21 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(st().flips, greaterThanOrEqualTo(2));
+  });
+
+  testWidgets('world pack: Farma table and kings load, a flip still plays', (tester) async {
+    final skin = (await tester.runAsync(
+      () => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma'))),
+    ))!;
+    // Decode once outside the fake clock; the game then reads the skin's cache.
+    final warm = (await tester.runAsync(() => loadPrebijenaArt(skin)))!;
+    expect(warm.count, greaterThan(0));
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    final art = (tester.state(find.byType(PrebijenaGame)) as dynamic).art as PrebijenaArt;
+    expect(art.table, isNotNull);
+    expect(art.kings, hasLength(2));
+    await tester.tapAt(half(Seat.a));
+    await tester.pump();
+    expect(st().flips, 1);
   });
 }

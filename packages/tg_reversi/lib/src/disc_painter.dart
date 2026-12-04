@@ -1,8 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_kit/table_kit.dart';
+
+import 'pack_paint.dart';
 
 /// A move being shown: the board before it, the placed cell, the flipped cells and when it started (seconds).
 typedef DiscFlip = ({String before, int cell, List<int> flips, double t0});
@@ -31,6 +34,7 @@ class DiscsPainter extends CustomPainter {
     required this.flipS,
     required this.staggerS,
     required this.facing,
+    this.faces = const {},
     super.repaint,
   });
 
@@ -43,6 +47,9 @@ class DiscsPainter extends CustomPainter {
 
   /// Rotation of each team's face on the flat table (0 faces seat A's edge, π seat B's).
   final double Function(int team) facing;
+
+  /// Each team's face from the world pack (its pawn's portrait); a team without one gets the face drawn by code.
+  final Map<int, ui.Image> faces;
 
   static int? teamOf(String ch) => switch (ch) {
     'a' => 0,
@@ -97,7 +104,10 @@ class DiscsPainter extends CustomPainter {
       r,
       Paint()..color = Color(team == 0 ? Tokens.colorTeamA : Tokens.colorTeamB).withAlpha(a),
     );
-    if (squash > 0.35) {
+    final art = faces[team];
+    if (art != null && squash > 0.35) {
+      paintRound(canvas, art, Offset.zero, r * 0.84, opacity: alpha);
+    } else if (squash > 0.35) {
       final eye = Paint()..color = const Color(Tokens.colorFigureEye).withAlpha(a);
       final pupil = Paint()..color = const Color(Tokens.colorFigurePupil).withAlpha(a);
       for (final x in [-0.32, 0.32]) {

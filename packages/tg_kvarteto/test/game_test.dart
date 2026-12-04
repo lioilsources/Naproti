@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_kvarteto/tg_kvarteto.dart';
 
@@ -14,7 +18,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<KvartetoState Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<KvartetoState Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -25,7 +29,7 @@ Future<KvartetoState Function()> start(WidgetTester tester, SeatMode mode) async
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: KvartetoGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: KvartetoGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -99,5 +103,23 @@ void main() {
     expect(find.byType(PeekHand), findsNWidgets(2));
     expect(find.byKey(const ValueKey('kvarteto-hand-a')), findsOneWidget);
     expect(find.byKey(const ValueKey('kvarteto-hand-b')), findsOneWidget);
+  });
+
+  testWidgets('world pack: Farma table and family pictures load, an ask still plays', (tester) async {
+    final skin = (await tester.runAsync(
+      () => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma'))),
+    ))!;
+    // Decode once outside the fake clock; the game then reads the skin's cache.
+    final warm = (await tester.runAsync(() => loadKvartetoArt(skin)))!;
+    expect(warm.count, greaterThan(0));
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    final art = (tester.state(find.byType(KvartetoGame)) as dynamic).art as KvartetoArt;
+    expect(art.table, isNotNull);
+    expect(art.families, hasLength(8));
+    final s = st();
+    final card = KvartetoRules().legalActions(s, Seat.a).first.card;
+    await tester.tapAt(pickerOnScreen(s, card));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(st().asks.single.card, card);
   });
 }

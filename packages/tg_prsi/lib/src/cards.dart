@@ -1,9 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:flutter/painting.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import 'pack_paint.dart';
 import 'rules.dart';
 
 /// The hand as the owner sees it: by suit, then by rank (card ids already sort that way).
@@ -46,6 +48,10 @@ class PrsiCardPainter {
   final Paint _p = Paint()..isAntiAlias = true;
   final Map<(int, int), TextPainter> _labels = {};
   final TilePainter _tiles = TilePainter();
+
+  /// Pictures of the figure cards from the world pack, keyed by (team, rank): team = suit % 2, spodek the pawn,
+  /// svršek the queen, král the king. A missing one is drawn by code.
+  final Map<(int, int), ui.Image> pictures = {};
 
   static const _suits = [Tokens.colorPrsiSuit0, Tokens.colorPrsiSuit1, Tokens.colorPrsiSuit2, Tokens.colorPrsiSuit3];
 
@@ -115,6 +121,29 @@ class PrsiCardPainter {
   void _figure(Canvas canvas, Rect r, int suit, int rank) {
     final u = r.width;
     final c = r.center;
+    final art = pictures[(suit % 2, rank)];
+    if (art != null) {
+      // The character's portrait, the suit symbol low (spodek) or high (svršek, král) on a frame-coloured disc.
+      final frame = RRect.fromRectAndRadius(r.inflate(u * 0.12), Radius.circular(u * 0.08));
+      canvas.save();
+      canvas.clipRRect(frame);
+      paintCover(canvas, art, frame.outerRect);
+      canvas.restore();
+      canvas.drawRRect(
+        frame,
+        Paint()
+          ..color = suitColor(suit)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = u * 0.05,
+      );
+      final at = rank == 4 ? Offset(c.dx, frame.bottom - u * 0.2) : Offset(c.dx, frame.top + u * 0.2);
+      canvas.drawCircle(at, u * 0.19, _p..color = const Color(Tokens.colorCardFrame));
+      canvas.save();
+      canvas.translate(at.dx, at.dy);
+      pip(canvas, u * 0.26, suit);
+      canvas.restore();
+      return;
+    }
     final ink = Paint()
       ..color = const Color(Tokens.colorPrsiInk)
       ..style = PaintingStyle.stroke
