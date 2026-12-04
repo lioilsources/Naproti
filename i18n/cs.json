@@ -290,5 +290,7 @@
   "plechovkyDown": "Shozeno: {n}",
   "plechovkyMiss": "Vedle.",
   "plechovkyClear": "Všechny dole! +{bonus}",
-  "plechovkyPoints": "Body za kolo: {p}"
+  "plechovkyPoints": "Body za kolo: {p}",
+  "rybkyCatch": "Chytej rybky na své straně rybníka!",
+  "rybkyTime": "Zbývá {s} s"
 }

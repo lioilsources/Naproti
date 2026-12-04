@@ -123,6 +123,8 @@ dependencies:
     path: ../packages/tg_sipky
   tg_bowling:
     path: ../packages/tg_bowling
+  tg_rybky:
+    path: ../packages/tg_rybky
 
 dev_dependencies:
   flutter_test:

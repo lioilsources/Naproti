@@ -67,6 +67,7 @@ void main() {
       GameId.knofliky,
       GameId.kdodriv,
       GameId.plechovky,
+      GameId.rybky,
     });
   });
 

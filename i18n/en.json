@@ -290,5 +290,7 @@
   "plechovkyDown": "Knocked down: {n}",
   "plechovkyMiss": "Missed.",
   "plechovkyClear": "All down! +{bonus}",
-  "plechovkyPoints": "Points this round: {p}"
+  "plechovkyPoints": "Points this round: {p}",
+  "rybkyCatch": "Catch the fish on your side of the pond!",
+  "rybkyTime": "{s} s left"
 }
