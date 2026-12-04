@@ -45,6 +45,8 @@ dependencies:
     path: ../packages/tg_vrhcaby
   tg_hokej:
     path: ../packages/tg_hokej
+  tg_had:
+    path: ../packages/tg_had
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:
