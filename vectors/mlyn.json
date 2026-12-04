@@ -30207,6 +30207,182 @@
     "byPieces": false,
     "plies": 33
    }
+  },
+  {
+   "name": "fewer-a-2-ai-vs-ai",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     2,
+     3,
+     4
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "quietLimit": 50,
+    "flying": true,
+    "star3Pieces": 6,
+    "fewer": {
+     "a": 2,
+     "b": 0
+    }
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": null
+    }
+   ],
+   "result": null
   }
  ]
 }
