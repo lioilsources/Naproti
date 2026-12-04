@@ -80,7 +80,9 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
   void initState() {
     super.initState();
     initShell();
-    _court = AnimationController(vsync: this, duration: Duration(milliseconds: _t.rotateCourtMs));
+    // The aprons read _busy: rebuild them once the court has turned, or the roll button stays dimmed.
+    _court = AnimationController(vsync: this, duration: Duration(milliseconds: _t.rotateCourtMs))
+      ..addStatusListener((s) => s.isAnimating || !mounted ? null : setState(() {}));
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
     widget.skin?.die('d6').then((s) => mounted ? setState(() => _d6 = s) : null);
@@ -301,26 +303,23 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
         notice: notice,
         guide: isGuide(p),
         hand: human
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _RollButton(
-                    size: _t.buttonDp,
-                    label: tr(_loc, MessageKey.desetitisicRoll),
-                    onTap: idle && _canRoll ? () => _commit(p, bank: false) : null,
+            ? _ActButtons(
+                size: _t.buttonDp,
+                roll: (s) => _RollButton(
+                  size: s,
+                  label: tr(_loc, MessageKey.desetitisicRoll),
+                  onTap: idle && _canRoll ? () => _commit(p, bank: false) : null,
+                ),
+                bank: (s) => Semantics(
+                  button: true,
+                  label: tr(_loc, MessageKey.desetitisicBank),
+                  child: GlyphButton(
+                    glyph: Glyph.yes,
+                    size: s,
+                    strong: true,
+                    onTap: idle && _canBank ? () => _commit(p, bank: true) : null,
                   ),
-                  const SizedBox(width: Tokens.spaceSm),
-                  Semantics(
-                    button: true,
-                    label: tr(_loc, MessageKey.desetitisicBank),
-                    child: GlyphButton(
-                      glyph: Glyph.yes,
-                      size: _t.buttonDp,
-                      strong: true,
-                      onTap: idle && _canBank ? () => _commit(p, bank: true) : null,
-                    ),
-                  ),
-                ],
+                ),
               )
             : null,
         hintsLeft: hints[p],

@@ -206,6 +206,30 @@ class _CourtPainter extends CustomPainter {
   bool shouldRepaint(_CourtPainter old) => true;
 }
 
+/// Roll and bank side by side when the apron's hand slot is wide enough, else stacked (narrow phones).
+class _ActButtons extends StatelessWidget {
+  const _ActButtons({required this.size, required this.roll, required this.bank});
+
+  final double size;
+  final Widget Function(double size) roll, bank;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      const gap = Tokens.spaceSm;
+      if (c.maxWidth >= 2 * size + gap) {
+        return Row(mainAxisSize: MainAxisSize.min, children: [roll(size), const SizedBox(width: gap), bank(size)]);
+      }
+      final s = math.min(size, math.min(c.maxWidth, (c.maxHeight - gap) / 2));
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [roll(s), const SizedBox(height: gap), bank(s)],
+      );
+    },
+  );
+}
+
 /// The roll button in the apron of the seat to move.
 class _RollButton extends StatelessWidget {
   const _RollButton({required this.size, required this.onTap, required this.label});
