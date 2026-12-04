@@ -72,7 +72,8 @@ void main() {
   testWidgets('naproti: the draft by tapping lanes, then each seat rolls its own die', (tester) async {
     final st = await start(tester, SeatMode.naproti);
     expect(st().drafting, isTrue);
-    await tapAndSettle(tester, laneOnScreen(1, Seat.b)); // not B's turn: nothing happens
+    // The table belongs to the seat to move (TurnTouch): a die tap in the draft does nothing.
+    await tapAndSettle(tester, dieOnScreen(Seat.a));
     expect(st().plies, 0);
     await tapAndSettle(tester, laneOnScreen(1, Seat.a));
     expect(st().owner[1], Seat.a);
