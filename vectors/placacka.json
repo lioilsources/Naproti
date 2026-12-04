@@ -1,0 +1,649 @@
+{
+ "module": "placacka",
+ "specVersion": 1,
+ "$comment": "specs/games/placacka.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module placacka`.",
+ "cases": [
+  {
+   "name": "flips-slaps-timeout",
+   "config": {
+    "pictures": 8,
+    "copies": 4,
+    "aiFalsePct": [
+     15,
+     10,
+     6,
+     3,
+     0
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "slap"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "slap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "slap"
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "out-of-cards",
+   "config": {
+    "pictures": 3,
+    "copies": 2,
+    "aiFalsePct": [
+     15,
+     10,
+     6,
+     3,
+     0
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "flip"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "slap"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "flip"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-5-vs-ai-1",
+   "config": {
+    "pictures": 8,
+    "copies": 4,
+    "aiFalsePct": [
+     15,
+     10,
+     6,
+     3,
+     0
+    ]
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-2-vs-ai-4-junior",
+   "config": {
+    "pictures": 6,
+    "copies": 4,
+    "aiFalsePct": [
+     15,
+     10,
+     6,
+     3,
+     0
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-3-short-deck",
+   "config": {
+    "pictures": 2,
+    "copies": 4,
+    "aiFalsePct": [
+     15,
+     10,
+     6,
+     3,
+     0
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    }
+   ]
+  }
+ ]
+}
