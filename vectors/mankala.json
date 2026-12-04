@@ -1,7 +1,7 @@
 {
  "module": "mankala",
- "specVersion": 1,
- "$comment": "specs/games/mankala.md v1. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module mankala`.",
+ "specVersion": 2,
+ "$comment": "specs/games/mankala.md v2. AI steps are {by: a|b, level}; states, events and results recorded by `naproti vectors record --module mankala`.",
  "cases": [
   {
    "name": "extra-turn-capture-timeout",
@@ -1651,6 +1651,55 @@
     "stars": 0,
     "plies": 10
    }
+  },
+  {
+   "name": "fair-play-fewer-b",
+   "config": {
+    "stones": 4,
+    "aiDepth": [
+     1,
+     2,
+     4,
+     6,
+     8
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     4,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargin": 10,
+    "fewerB": 2
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "pit": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "pit": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "pit": 7
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
   }
  ]
 }

@@ -27,6 +27,12 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'mankala': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.mankalaT1, setup: {'turn': 'a'}, demo: {'by': 'a', 'pit': 0}),
+    TutorialStep(say: MessageKey.mankalaT2, setup: {'turn': 'a'}, expect: {'by': 'a', 'pit': 2}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.mankalaT3, setup: {'a': [0, 2, 0, 0, 3, 1], 'b': [4, 4, 5, 4, 4, 4], 'stores': [5, 3], 'turn': 'a'}, expect: {'by': 'a', 'pit': 1}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.mankalaT4, setup: {'a': [0, 0, 0, 0, 0, 1], 'b': [2, 1, 0, 3, 0, 1], 'stores': [24, 16], 'turn': 'a'}, demo: {'by': 'a', 'pit': 5}),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
