@@ -252,5 +252,9 @@
   "minigolfAim": "Polož prst na míček, táhni dozadu a pusť.",
   "minigolfWater": "Šplouch! Rána navíc.",
   "minigolfHoled": "V jamce!",
-  "minigolfPicked": "Moc ran, míček se zvedá."
+  "minigolfPicked": "Moc ran, míček se zvedá.",
+  "knoflikyAim": "Vyber svůj knoflík, táhni prstem dozadu a pusť.",
+  "knoflikyGoal": "Gól!",
+  "knoflikyOwnGoal": "Vlastní gól!",
+  "knoflikyTo": "Hraje se do {n} gólů"
 }

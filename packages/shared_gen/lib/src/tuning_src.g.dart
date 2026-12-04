@@ -593,6 +593,38 @@ games:
     ai_fill: [0, 8, 20, 50, 120] # flood-fill cells the guide may count per choice
     ai_miss: [30, 18, 10, 4, 0] # percent of moves the guide does not react
     swipe_dp: 18.0 # finger travel that turns the snake
+  knofliky:
+    # Cvrnkací fotbal (specs/games/knofliky.md); u = 0.01 mm, A's goal line y = 0, B's y = h
+    w: 60000
+    h: 96000
+    button_r: 3300
+    ball_r: 2000
+    button_m: 2 # masses for body collisions
+    ball_m: 1
+    goal_half: 9000 # half the goal mouth
+    goal_depth: 4400 # net behind the goal line (less than a button, more than the ball)
+    max_speed: 1800 # u per step at power 100; also the speed cap after a hit (below ball_r: no tunnelling)
+    button_dec: 22 # friction per step
+    ball_dec: 14
+    e_body: 850 # per mille
+    e_wall: 600
+    max_steps: 1500
+    goals: 3 # first to this many wins
+    max_flicks: 80 # flicks of both seats together, then the game ends on goals
+    start: [30000, 14000, 16000, 34000, 44000, 34000] # A's buttons at kickoff (x, y); B's turned 180°
+    ai_budget: [6, 12, 18, 30, 42] # candidate flicks simulated by AI level 1-5
+    ai_powers: [45, 70, 95] # powers of the aimed candidates
+    ai_scatter: [120, 80, 50, 25, 8] # tenths of a degree added to the chosen angle, by level
+    ai_power_scatter: [25, 15, 10, 5, 2] # power scatter by level
+    sample_powers: [50, 100] # legalActions sample
+    star_margins: [3, 2] # goal margin of seat A for 3 and 2 stars
+    steps_per_frame: 2 # UI: physics steps shown per frame (60 frames a second)
+    time_cap_s: 480 # UI: then the game ends on goals
+    drag_full_share: 0.35 # UI: a pull of this share of the table height = power 100
+    drag_min_dp: 12.0 # UI: shorter pulls do not flick
+    grab_dp: 56.0 # UI: a pull starts this close to your button
+    aim_len: 30000 # u, UI: aiming line at power 100
+    toast_ms: 1600 # UI: goal notice
 ''';
 
 /// Tuning parsed from [tuningYaml].

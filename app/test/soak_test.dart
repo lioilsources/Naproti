@@ -10,6 +10,7 @@ import 'package:tg_dama/tg_dama.dart';
 import 'package:tg_desetitisic/tg_desetitisic.dart' show DesetitisicTable;
 import 'package:tg_domino/tg_domino.dart' show DominoRules;
 import 'package:tg_halma/tg_halma.dart' show HalmaRules;
+import 'package:tg_knofliky/tg_knofliky.dart' show KnoflikyRules;
 import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_krabicka/tg_krabicka.dart' show KrabickaRules;
 import 'package:tg_kulecnik/tg_kulecnik.dart' show KulecnikTable;
@@ -70,6 +71,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   KulecnikTable(),
   SipkyTable(),
   MinigolfTable(),
+  KnoflikyRules(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).

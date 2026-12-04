@@ -579,7 +579,8 @@ class TuningGames {
         sipky = TuningGamesSipky._(r.sub('sipky')),
         krtek = TuningGamesKrtek._(r.sub('krtek')),
         posuvne = TuningGamesPosuvne._(r.sub('posuvne')),
-        had = TuningGamesHad._(r.sub('had'));
+        had = TuningGamesHad._(r.sub('had')),
+        knofliky = TuningGamesKnofliky._(r.sub('knofliky'));
 
   final TuningGamesDama dama;
 
@@ -663,6 +664,8 @@ class TuningGames {
 
   final TuningGamesHad had;
 
+  final TuningGamesKnofliky knofliky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -705,6 +708,7 @@ class TuningGames {
         'krtek': krtek.toJson(),
         'posuvne': posuvne.toJson(),
         'had': had.toJson(),
+        'knofliky': knofliky.toJson(),
       };
 }
 
@@ -3183,5 +3187,155 @@ class TuningGamesHad {
         'ai_fill': aiFill,
         'ai_miss': aiMiss,
         'swipe_dp': swipeDp,
+      };
+}
+
+class TuningGamesKnofliky {
+  TuningGamesKnofliky._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        buttonR = r.i('button_r'),
+        ballR = r.i('ball_r'),
+        buttonM = r.i('button_m'),
+        ballM = r.i('ball_m'),
+        goalHalf = r.i('goal_half'),
+        goalDepth = r.i('goal_depth'),
+        maxSpeed = r.i('max_speed'),
+        buttonDec = r.i('button_dec'),
+        ballDec = r.i('ball_dec'),
+        eBody = r.i('e_body'),
+        eWall = r.i('e_wall'),
+        maxSteps = r.i('max_steps'),
+        goals = r.i('goals'),
+        maxFlicks = r.i('max_flicks'),
+        start = r.il('start'),
+        aiBudget = r.il('ai_budget'),
+        aiPowers = r.il('ai_powers'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerScatter = r.il('ai_power_scatter'),
+        samplePowers = r.il('sample_powers'),
+        starMargins = r.il('star_margins'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        dragFullShare = r.d('drag_full_share'),
+        dragMinDp = r.d('drag_min_dp'),
+        grabDp = r.d('grab_dp'),
+        aimLen = r.i('aim_len'),
+        toastMs = r.i('toast_ms');
+
+  /// Cvrnkací fotbal (specs/games/knofliky.md); u = 0.01 mm, A's goal line y = 0, B's y = h
+  int w;
+
+  int h;
+
+  int buttonR;
+
+  int ballR;
+
+  /// masses for body collisions
+  int buttonM;
+
+  int ballM;
+
+  /// half the goal mouth
+  int goalHalf;
+
+  /// net behind the goal line (less than a button, more than the ball)
+  int goalDepth;
+
+  /// u per step at power 100; also the speed cap after a hit (below ball_r: no tunnelling)
+  int maxSpeed;
+
+  /// friction per step
+  int buttonDec;
+
+  int ballDec;
+
+  /// per mille
+  int eBody;
+
+  int eWall;
+
+  int maxSteps;
+
+  /// first to this many wins
+  int goals;
+
+  /// flicks of both seats together, then the game ends on goals
+  int maxFlicks;
+
+  /// A's buttons at kickoff (x, y); B's turned 180°
+  List<int> start;
+
+  /// candidate flicks simulated by AI level 1-5
+  List<int> aiBudget;
+
+  /// powers of the aimed candidates
+  List<int> aiPowers;
+
+  /// tenths of a degree added to the chosen angle, by level
+  List<int> aiScatter;
+
+  /// power scatter by level
+  List<int> aiPowerScatter;
+
+  /// legalActions sample
+  List<int> samplePowers;
+
+  /// goal margin of seat A for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI: physics steps shown per frame (60 frames a second)
+  int stepsPerFrame;
+
+  /// UI: then the game ends on goals
+  int timeCapS;
+
+  /// UI: a pull of this share of the table height = power 100
+  double dragFullShare;
+
+  /// UI: shorter pulls do not flick
+  double dragMinDp;
+
+  /// UI: a pull starts this close to your button
+  double grabDp;
+
+  /// u, UI: aiming line at power 100
+  int aimLen;
+
+  /// UI: goal notice
+  int toastMs;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'button_r': buttonR,
+        'ball_r': ballR,
+        'button_m': buttonM,
+        'ball_m': ballM,
+        'goal_half': goalHalf,
+        'goal_depth': goalDepth,
+        'max_speed': maxSpeed,
+        'button_dec': buttonDec,
+        'ball_dec': ballDec,
+        'e_body': eBody,
+        'e_wall': eWall,
+        'max_steps': maxSteps,
+        'goals': goals,
+        'max_flicks': maxFlicks,
+        'start': start,
+        'ai_budget': aiBudget,
+        'ai_powers': aiPowers,
+        'ai_scatter': aiScatter,
+        'ai_power_scatter': aiPowerScatter,
+        'sample_powers': samplePowers,
+        'star_margins': starMargins,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'drag_full_share': dragFullShare,
+        'drag_min_dp': dragMinDp,
+        'grab_dp': grabDp,
+        'aim_len': aimLen,
+        'toast_ms': toastMs,
       };
 }

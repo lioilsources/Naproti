@@ -1,0 +1,1579 @@
+{
+ "module": "knofliky",
+ "specVersion": 1,
+ "$comment": "specs/games/knofliky.md v1. AI steps are {by: a|b, level}, decided with the seat's own stream. States, events and results recorded by `naproti vectors record --module knofliky`.",
+ "cases": [
+  {
+   "name": "kickoff-flicks-and-timeout",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 900,
+      "power": 60
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "angle": 2700,
+      "power": 50
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "angle": 450,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "angle": 2500,
+      "power": 75
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "miss-the-ball",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 1,
+      "angle": 1800,
+      "power": 30
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "angle": 0,
+      "power": 5
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "own-goal-then-the-conceding-seat-kicks-off",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "piece": 2,
+      "angle": 3321,
+      "power": 48
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "angle": 2799,
+      "power": 72
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 1016,
+      "power": 62
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 2,
+      "angle": 367,
+      "power": 59
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "piece": 0,
+      "angle": 1043,
+      "power": 63
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 1,
+      "angle": 1181,
+      "power": 70
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "piece": 0,
+      "angle": 2700,
+      "power": 40
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-5-vs-level-1-full-game",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-1-vs-level-5-full-game",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-3-both-ten-flicks",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-2-both-to-the-flick-cap",
+   "config": {
+    "w": 60000,
+    "h": 96000,
+    "buttonR": 3300,
+    "ballR": 2000,
+    "buttonM": 2,
+    "ballM": 1,
+    "goalHalf": 9000,
+    "goalDepth": 4400,
+    "maxSpeed": 1800,
+    "buttonDec": 22,
+    "ballDec": 14,
+    "eBody": 850,
+    "eWall": 600,
+    "maxSteps": 1500,
+    "goals": 3,
+    "maxFlicks": 80,
+    "start": [
+     30000,
+     14000,
+     16000,
+     34000,
+     44000,
+     34000
+    ],
+    "aiBudget": [
+     6,
+     12,
+     18,
+     30,
+     42
+    ],
+    "aiPowers": [
+     45,
+     70,
+     95
+    ],
+    "aiScatter": [
+     120,
+     80,
+     50,
+     25,
+     8
+    ],
+    "aiPowerScatter": [
+     25,
+     15,
+     10,
+     5,
+     2
+    ],
+    "samplePowers": [
+     50,
+     100
+    ],
+    "starMargins": [
+     3,
+     2
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}
