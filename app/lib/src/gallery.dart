@@ -10,8 +10,8 @@ import 'package:tg_kostky/tg_kostky.dart';
 import 'package:tg_mlyn/tg_mlyn.dart' show MlynGame;
 import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
-import 'package:tg_reversi/tg_reversi.dart';
 import 'package:tg_piskvorky/tg_piskvorky.dart';
+import 'package:tg_reversi/tg_reversi.dart';
 import 'package:tg_sirky/tg_sirky.dart';
 
 import 'audio.dart';

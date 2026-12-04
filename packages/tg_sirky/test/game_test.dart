@@ -101,8 +101,8 @@ void main() {
     await tester.tapAt(matchOnScreen(10));
     await tester.pump();
     await tester.tap(takeButton(1));
-    await settle(tester);
-    expect(st().left, 14);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(st().left, 14); // the guide answers after take_ms + ai.think_ms
     await settle(tester, 40);
     expect(st().turn, Seat.a);
     expect(st().left, lessThan(14));

@@ -139,6 +139,9 @@ enum MessageKey {
   galleryCredits('galleryCredits'),
   galleryBack('galleryBack'),
   creditsVoice('creditsVoice'),
+  mlynTake('mlynTake'),
+  mlynPlace('mlynPlace'),
+  piskvorkyConfirm('piskvorkyConfirm'),
   ;
 
   const MessageKey(this.key);
@@ -283,6 +286,9 @@ const Map<String, Map<String, String>> _messages = {
     'galleryCredits': 'Titulky',
     'galleryBack': 'Zpět',
     'creditsVoice': 'Hlas Sovy v češtině: Piper, hlas „Kasandra“, autor ondrazarici, licence CC BY 4.0 (creativecommons.org/licenses/by/4.0). Angličtina: Kokoro, hlas bf_emma.',
+    'mlynTake': 'Mlýn! Vezmi soupeři kámen',
+    'mlynPlace': 'Polož kámen',
+    'piskvorkyConfirm': 'Ťukni ještě jednou a položíš kámen',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -419,6 +425,9 @@ const Map<String, Map<String, String>> _messages = {
     'galleryCredits': 'Credits',
     'galleryBack': 'Back',
     'creditsVoice': 'Owl\'s voice in Czech: Piper voice “Kasandra” by ondrazarici, licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0). English: Kokoro, voice bf_emma.',
+    'mlynTake': 'Mill! Take a stone',
+    'mlynPlace': 'Place a stone',
+    'piskvorkyConfirm': 'Tap again to place your stone',
   },
 };
 
