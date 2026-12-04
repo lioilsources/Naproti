@@ -284,7 +284,7 @@ class _SirkyGameState extends State<SirkyGame> with TickerProviderStateMixin, Ta
                 ),
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

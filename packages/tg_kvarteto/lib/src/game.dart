@@ -105,6 +105,7 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
     final prev = _st;
     final next = _rules.apply(prev, a);
     final events = _rules.events(prev, a, next);
+    shellEvents(events);
     setState(() {
       _st = next;
       _hint = null;
@@ -264,7 +265,7 @@ class _KvartetoGameState extends State<KvartetoGame> with TickerProviderStateMix
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

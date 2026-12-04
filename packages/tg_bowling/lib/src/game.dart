@@ -124,6 +124,7 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
     _st = _rules.apply(prev, a);
     widget.onState?.call(_st);
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     final c = _st.config.of(a.by!);
     final gutter = frames.isNotEmpty && !frames.last[0].on && frames.last[0].y < c.deckY0;
     var hit = false;
@@ -291,7 +292,7 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
         notice: notice,
         guide: isGuide(p),
         hand: _Sheet(rolls: lane.rolls, frames: _st.config.frames, current: lane.over ? 0 : lane.frame),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !_busy ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

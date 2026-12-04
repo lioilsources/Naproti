@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guides.schema.json",
+  "title": "Guide comment pools",
+  "description": "content/guides.yaml (NAPROTI_PLAN 8.3, specs/guides.md). Per guide: event label → number of lines.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pools"],
+  "properties": {
+    "pools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sova", "lisak", "zajic", "bobr", "veverka"],
+      "properties": {
+        "sova": {"$ref": "#/$defs/counts"},
+        "lisak": {"$ref": "#/$defs/counts"},
+        "zajic": {"$ref": "#/$defs/counts"},
+        "bobr": {"$ref": "#/$defs/counts"},
+        "veverka": {"$ref": "#/$defs/counts"}
+      }
+    }
+  },
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-zA-Z]+(\\.[a-z0-9]+)?$"},
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    }
+  }
+}

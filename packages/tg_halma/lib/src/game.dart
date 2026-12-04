@@ -224,7 +224,7 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
   /// Takes back moves until it is [p]'s turn again (one ply in naproti, two in solo).
   void _undo(Seat p, {bool confirmed = false}) {
     if (_history.isEmpty || _anim != null) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(p) && !confirmed) {
       setState(() => _undoAsk = p);
       return;
     }
@@ -384,7 +384,7 @@ class _HalmaGameState extends State<HalmaGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onUndo: phase == TablePhase.play && _history.isNotEmpty && _undoAsk == null && !isGuide(p)
             ? () => _undo(p)

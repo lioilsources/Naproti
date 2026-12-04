@@ -257,7 +257,7 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
                 label: tr(_loc, MessageKey.kostkyRoll, {'n': 3 - _st.rolls}),
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

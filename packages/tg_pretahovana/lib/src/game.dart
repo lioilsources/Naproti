@@ -156,6 +156,7 @@ class _PretahovanaGameState extends State<PretahovanaGame> with TickerProviderSt
       if (pulled > 0) _effort[s] = math.max(_effort[s]!, pulled / (_g.cap * _st.config.pullOf(s)));
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     if (events.isNotEmpty) _react(events);
     if (_st.over && _endT == null) _endT = _now;
     final secs = (_st.ticksLeft + _g.tickHz - 1) ~/ _g.tickHz;

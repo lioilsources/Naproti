@@ -169,8 +169,7 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
   }
 
   void _askHint(Seat p) {
-    if (!_canTouch(p) || (hints[p] ?? 0) <= 0) return;
-    hints[p] = hints[p]! - 1;
+    if (!_canTouch(p) || !spendHint(p)) return;
     final seat = rulesOf(p);
     final action = PosuvneTableAction(seat, _rules.bestTile(_st, seat));
     guideSpeak(hintKey(_rules.explain(_st, action)));
@@ -230,7 +229,7 @@ class _PosuvneGameState extends State<PosuvneGame> with TickerProviderStateMixin
         toMove: playing && !_st.over,
         guide: isGuide(p),
         notice: notice,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: _canTouch(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

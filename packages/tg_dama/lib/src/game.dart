@@ -238,7 +238,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
 
   void _undo(Seat phys, {bool confirmed = false}) {
     if (!_game.canUndo || _anim != null) return;
-    final needConfirm = _s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed;
+    final needConfirm = undoNeedsConfirm(phys) && !confirmed;
     if (needConfirm) {
       setState(() => _undoAsk = phys);
       return;
@@ -423,7 +423,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
         toMove: toMove,
         notice: notice,
         guide: isGuide(phys),
-        hintsLeft: hints[phys],
+        hintsLeft: hintBadge(phys),
         onHint: toMove ? () => _askHint(phys) : null,
         onUndo: phase == TablePhase.play && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,

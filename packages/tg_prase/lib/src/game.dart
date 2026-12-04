@@ -270,7 +270,7 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
                 ],
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: act ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

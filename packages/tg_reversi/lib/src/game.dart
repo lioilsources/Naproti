@@ -129,6 +129,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
     final prev = _st;
     final next = _rules.apply(prev, a);
     final events = _rules.events(prev, a, next);
+    shellEvents(events);
     _history.add(prev);
     _st = next;
     widget.onState?.call(_st);
@@ -203,7 +204,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
   /// Takes back moves until it is [p]'s turn again (one ply in naproti, two in solo).
   void _undo(Seat p, {bool confirmed = false}) {
     if (_history.isEmpty || _anim != null) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(p) && !confirmed) {
       setState(() => _undoAsk = p);
       return;
     }
@@ -332,7 +333,7 @@ class _ReversiGameState extends State<ReversiGame> with TickerProviderStateMixin
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && _targets.isNotEmpty ? () => _askHint(p) : null,
         onUndo: phase == TablePhase.play && _history.isNotEmpty && _undoAsk == null ? () => _undo(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,

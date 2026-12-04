@@ -74,6 +74,7 @@ class Tuning {
         dice = TuningDice._(r.sub('dice')),
         sound = TuningSound._(r.sub('sound')),
         skin = TuningSkin._(r.sub('skin')),
+        guides = TuningGuides._(r.sub('guides')),
         handicap = TuningHandicap._(r.sub('handicap')),
         games = TuningGames._(r.sub('games'));
 
@@ -97,7 +98,11 @@ class Tuning {
 
   final TuningSkin skin;
 
-  /// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
+  /// Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.
+  final TuningGuides guides;
+
+  /// Fair play "Fér hra" per seat, levels 0–3 (8.4, specs/table.md "Fér hra"). Lists are indexed by the level.
+  /// A seat's effective level is its level minus the opponent's (never below 0).
   final TuningHandicap handicap;
 
   /// Per-game numbers; GTT games are copied in by `naproti vendor` (6.3).
@@ -110,6 +115,7 @@ class Tuning {
         'dice': dice.toJson(),
         'sound': sound.toJson(),
         'skin': skin.toJson(),
+        'guides': guides.toJson(),
         'handicap': handicap.toJson(),
         'games': games.toJson(),
       };
@@ -516,24 +522,228 @@ class TuningSkin {
   static const keys = ['cache_mb'];
 }
 
-/// Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
+/// Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.
+class TuningGuides {
+  TuningGuides._(_R r)
+      : voices = TuningGuidesVoices._(r.sub('voices')),
+        commentGapS = r.d('comment_gap_s'),
+        commentPct = r.i('comment_pct'),
+        bigPct = r.i('big_pct'),
+        gameLinePct = r.i('game_line_pct'),
+        recent = r.i('recent'),
+        showMs = r.i('show_ms');
+
+  /// Babble voice of each guide when no recorded line exists (7.4, 8.5).
+  final TuningGuidesVoices voices;
+
+  /// the guide comments at most once in this time (8.3)
+  double commentGapS;
+
+  /// chance that an ordinary event (capture, score, miss) gets a comment
+  int commentPct;
+
+  /// chance for a big event: won, lost, draw, comeback, nearWin, streak
+  int bigPct;
+
+  /// when the game has own lines for the event, the chance to pick one of them
+  int gameLinePct;
+
+  /// lines said lately are not repeated
+  int recent;
+
+  /// the comment bubble stays this long
+  int showMs;
+
+  Map<String, Object> toJson() => {
+        'voices': voices.toJson(),
+        'comment_gap_s': commentGapS,
+        'comment_pct': commentPct,
+        'big_pct': bigPct,
+        'game_line_pct': gameLinePct,
+        'recent': recent,
+        'show_ms': showMs,
+      };
+}
+
+/// Babble voice of each guide when no recorded line exists (7.4, 8.5).
+class TuningGuidesVoices {
+  TuningGuidesVoices._(_R r)
+      : sova = r.s('sova'),
+        lisak = r.s('lisak'),
+        zajic = r.s('zajic'),
+        bobr = r.s('bobr'),
+        veverka = r.s('veverka');
+
+  String sova;
+
+  String lisak;
+
+  String zajic;
+
+  String bobr;
+
+  String veverka;
+
+  Map<String, Object> toJson() => {
+        'sova': sova,
+        'lisak': lisak,
+        'zajic': zajic,
+        'bobr': bobr,
+        'veverka': veverka,
+      };
+}
+
+/// Fair play "Fér hra" per seat, levels 0–3 (8.4, specs/table.md "Fér hra"). Lists are indexed by the level.
+/// A seat's effective level is its level minus the opponent's (never below 0).
 class TuningHandicap {
   TuningHandicap._(_R r)
-      : levels = r.i('levels');
+      : levels = r.i('levels'),
+        unlimitedHintsFrom = r.i('unlimited_hints_from'),
+        freeUndoFrom = r.i('free_undo_from'),
+        board = TuningHandicapBoard._(r.sub('board')),
+        cards = TuningHandicapCards._(r.sub('cards')),
+        dice = TuningHandicapDice._(r.sub('dice')),
+        flick = TuningHandicapFlick._(r.sub('flick')),
+        sport = TuningHandicapSport._(r.sub('sport')),
+        realtime = TuningHandicapRealtime._(r.sub('realtime')),
+        postreh = TuningHandicapPostreh._(r.sub('postreh'));
 
   int levels;
 
+  /// every engine with hints: the helped seat has unlimited hints
+  int unlimitedHintsFrom;
+
+  /// every engine with undo: the helped seat undoes without the opponent's confirmation
+  int freeUndoFrom;
+
+  final TuningHandicapBoard board;
+
+  final TuningHandicapCards cards;
+
+  final TuningHandicapDice dice;
+
+  final TuningHandicapFlick flick;
+
+  final TuningHandicapSport sport;
+
+  final TuningHandicapRealtime realtime;
+
+  final TuningHandicapPostreh postreh;
+
   Map<String, Object> toJson() => {
         'levels': levels,
+        'unlimited_hints_from': unlimitedHintsFrom,
+        'free_undo_from': freeUndoFrom,
+        'board': board.toJson(),
+        'cards': cards.toJson(),
+        'dice': dice.toJson(),
+        'flick': flick.toJson(),
+        'sport': sport.toJson(),
+        'realtime': realtime.toJson(),
+        'postreh': postreh.toJson(),
       };
+}
 
-  /// Value by YAML key, null when the key is unknown.
-  int? operator [](String key) => switch (key) {
-        'levels' => levels,
-        _ => null,
+class TuningHandicapBoard {
+  TuningHandicapBoard._(_R r)
+      : fewerPieces = r.il('fewer_pieces');
+
+  /// opponent pieces left out at the start, where the rules allow
+  List<int> fewerPieces;
+
+  Map<String, Object> toJson() => {
+        'fewer_pieces': fewerPieces,
       };
+}
 
-  static const keys = ['levels'];
+class TuningHandicapCards {
+  TuningHandicapCards._(_R r)
+      : highlightFrom = r.i('highlight_from'),
+        highlightAlpha = r.dl('highlight_alpha');
+
+  /// playable cards of the helped seat glow gently
+  int highlightFrom;
+
+  List<double> highlightAlpha;
+
+  Map<String, Object> toJson() => {
+        'highlight_from': highlightFrom,
+        'highlight_alpha': highlightAlpha,
+      };
+}
+
+class TuningHandicapDice {
+  TuningHandicapDice._(_R r)
+      : extraRolls = r.il('extra_rolls');
+
+  /// extra rolls per round for the helped seat
+  List<int> extraRolls;
+
+  Map<String, Object> toJson() => {
+        'extra_rolls': extraRolls,
+      };
+}
+
+class TuningHandicapFlick {
+  TuningHandicapFlick._(_R r)
+      : aimScale = r.dl('aim_scale'),
+        targetScale = r.dl('target_scale');
+
+  /// aim line length of the helped seat
+  List<double> aimScale;
+
+  /// hole, pit or target size for the helped seat
+  List<double> targetScale;
+
+  Map<String, Object> toJson() => {
+        'aim_scale': aimScale,
+        'target_scale': targetScale,
+      };
+}
+
+class TuningHandicapSport {
+  TuningHandicapSport._(_R r)
+      : aimScale = r.dl('aim_scale'),
+        targetScale = r.dl('target_scale');
+
+  List<double> aimScale;
+
+  /// goal, hole or pins zone for the helped seat
+  List<double> targetScale;
+
+  Map<String, Object> toJson() => {
+        'aim_scale': aimScale,
+        'target_scale': targetScale,
+      };
+}
+
+class TuningHandicapRealtime {
+  TuningHandicapRealtime._(_R r)
+      : paddleScale = r.dl('paddle_scale'),
+        speedScale = r.dl('speed_scale');
+
+  /// paddle size of the stronger seat
+  List<double> paddleScale;
+
+  /// paddle or snake speed of the stronger seat
+  List<double> speedScale;
+
+  Map<String, Object> toJson() => {
+        'paddle_scale': paddleScale,
+        'speed_scale': speedScale,
+      };
+}
+
+class TuningHandicapPostreh {
+  TuningHandicapPostreh._(_R r)
+      : delayMs = r.il('delay_ms');
+
+  /// the stronger seat sees each task this much later
+  List<int> delayMs;
+
+  Map<String, Object> toJson() => {
+        'delay_ms': delayMs,
+      };
 }
 
 /// Per-game numbers; GTT games are copied in by `naproti vendor` (6.3).

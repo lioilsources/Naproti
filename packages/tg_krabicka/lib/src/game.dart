@@ -203,6 +203,7 @@ class _KrabickaGameState extends State<KrabickaGame> with TickerProviderStateMix
     _st = _rules.apply(prev, a);
     widget.onState?.call(_st);
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     setState(_clearTurn);
     if (a.op == KrabickaOp.timeout) {
       afterMove();

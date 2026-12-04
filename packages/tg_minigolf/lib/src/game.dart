@@ -281,7 +281,7 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
             ? tr(locale, hintKey(_rules.explain(_st, _hint!.action)))
             : (first ? tr(locale, MessageKey.minigolfAim) : line),
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !_busy ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

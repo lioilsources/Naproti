@@ -181,3 +181,50 @@ func TestTutorialsNeedKnownTexts(t *testing.T) {
 		t.Error("a say key missing from i18n must fail")
 	}
 }
+
+func TestGuidesPoolsAndGameLines(t *testing.T) {
+	root := t.TempDir()
+	for _, d := range []string{"content/games/x", "i18n"} {
+		if err := os.MkdirAll(filepath.Join(root, d), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write := func(p, s string) {
+		if err := os.WriteFile(filepath.Join(root, p), []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("content/games/catalog.yaml", "guides: [sova]\ngames:\n  - {id: x}\n")
+	write("content/guides.yaml", "pools:\n  sova: {won: 1, \"rolled.special\": 1}\n")
+	write("content/games/x/comments.yaml", "won.a: 2\n")
+	write("i18n/en.json", `{"guide_sova_won_1": "a", "guide_sova_rolled_special_1": "b", "x_comment_won_a_1": "c", "x_comment_won_a_2": "d"}`)
+	run := func(o *Output) error {
+		return Guides(o, "content/guides.yaml", "content/games/catalog.yaml", "content/games", "i18n")
+	}
+	o := NewOutput(root)
+	if err := run(o); err != nil {
+		t.Fatal(err)
+	}
+	got := string(o.Files["packages/shared_gen/lib/src/guides.g.dart"])
+	for _, want := range []string{
+		"'rolled.special': [MessageKey.guideSovaRolledSpecial1],",
+		"GameId.x: {\n    'won.a': [MessageKey.xCommentWonA1, MessageKey.xCommentWonA2],",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in\n%s", want, got)
+		}
+	}
+	write("content/games/x/comments.yaml", "won.a: 3\n")
+	if run(NewOutput(root)) == nil {
+		t.Error("a line missing from i18n must fail")
+	}
+	write("content/games/x/comments.yaml", "jumped: 1\n")
+	if run(NewOutput(root)) == nil {
+		t.Error("a label that is no GameEventType must fail")
+	}
+	write("content/games/x/comments.yaml", "won.a: 2\n")
+	write("content/guides.yaml", "pools: {}\n")
+	if run(NewOutput(root)) == nil {
+		t.Error("a guide without a pool must fail")
+	}
+}

@@ -322,7 +322,7 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
                 ),
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && _st.phase == 'keep' ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

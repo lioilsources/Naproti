@@ -2,6 +2,7 @@
 /// only through this library. Regenerate with `naproti gen`.
 library;
 
+export 'src/guides.g.dart';
 export 'src/i18n.g.dart';
 export 'src/ids.g.dart';
 export 'src/reactions.g.dart';

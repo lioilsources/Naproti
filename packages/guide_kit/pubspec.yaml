@@ -1,5 +1,5 @@
 name: guide_kit
-description: Guides (NAPROTI_PLAN 8) - tutorials over the real rules, the guide's speech bubble, comments.
+description: Guides (NAPROTI_PLAN 8) - the five animals, portraits, comments, tutorials over the real rules.
 version: 0.1.0
 publish_to: none
 resolution: workspace
@@ -11,14 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  figure_kit:
-    path: ../figure_kit
   shared_gen:
     path: ../shared_gen
-  sound_kit:
-    path: ../sound_kit
-  table_kit:
-    path: ../table_kit
+  table_api:
+    path: ../table_api
 
 dev_dependencies:
   flutter_test:

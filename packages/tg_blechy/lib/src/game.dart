@@ -121,6 +121,7 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
     }
     _hintTimer?.cancel();
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     setState(() {
       _hint = null;
       _note = null;
@@ -280,7 +281,7 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !isGuide(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

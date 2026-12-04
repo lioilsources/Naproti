@@ -18,6 +18,10 @@ void main() {
     expect(gameCatalog, hasLength(50));
     expect(find.text(tr('cs', MessageKey.gameDama)), findsOneWidget);
     expect(find.text(tr('cs', MessageKey.gamePexeso)), findsOneWidget);
+    // Fér hra per seat and the comments switch (M5, specs/table.md 4.9, specs/guides.md).
+    expect(find.byKey(const ValueKey('fair-a')), findsOneWidget);
+    expect(find.byKey(const ValueKey('fair-b')), findsOneWidget);
+    expect(find.text(tr('cs', MessageKey.galleryComments)), findsOneWidget);
     expect(playableGames.keys.toSet(), {
       GameId.dama,
       GameId.pexeso,

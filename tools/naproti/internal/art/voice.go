@@ -132,6 +132,9 @@ func GuideKeys(root string) ([]string, error) {
 			set["guide_"+g.Line] = true
 		}
 	}
+	if err := commentKeys(root, set); err != nil {
+		return nil, err
+	}
 	out := make([]string, 0, len(set))
 	for k := range set {
 		out = append(out, k)
@@ -252,4 +255,49 @@ func PackVoice(cfg *Config, d *VoiceDelivery, rep *Report, version int, out stri
 		res.Warning = fmt.Sprintf("%.1f MB is over the target of %.0f MB (8.5)", res.MB, res.BudgetMB)
 	}
 	return res, nil
+}
+
+// commentKeys adds the guide comment lines (specs/guides.md): the pools of content/guides.yaml
+// (`guide_<guide>_<label>_<n>`) and each game's content/games/<id>/comments.yaml (`<id>_comment_<label>_<n>`).
+// A repo without guides.yaml adds nothing.
+func commentKeys(root string, set map[string]bool) error {
+	add := func(prefix string, counts map[string]int) {
+		for label, n := range counts {
+			for i := 1; i <= n; i++ {
+				set[fmt.Sprintf("%s_%s_%d", prefix, strings.ReplaceAll(label, ".", "_"), i)] = true
+			}
+		}
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "content", "guides.yaml"))
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	var g struct {
+		Pools map[string]map[string]int `yaml:"pools"`
+	}
+	if err := yaml.Unmarshal(raw, &g); err != nil {
+		return fmt.Errorf("guides.yaml: %w", err)
+	}
+	for guide, counts := range g.Pools {
+		add("guide_"+guide, counts)
+	}
+	files, err := filepath.Glob(filepath.Join(root, "content", "games", "*", "comments.yaml"))
+	if err != nil {
+		return err
+	}
+	for _, f := range files {
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			return err
+		}
+		var counts map[string]int
+		if err := yaml.Unmarshal(raw, &counts); err != nil {
+			return fmt.Errorf("%s: %w", f, err)
+		}
+		add(filepath.Base(filepath.Dir(f))+"_comment", counts)
+	}
+	return nil
 }

@@ -102,6 +102,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
     final prev = _st;
     _st = _rules.apply(prev, a);
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     for (final e in events) {
       if (e.type == GameEventType.matched) _s.sound.play('capture');
       if (e.type == GameEventType.mismatched) _s.sound.play('flip');
@@ -166,8 +167,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
   }
 
   void _askHint(Seat phys) {
-    if (!_canTouch(phys) || (hints[phys] ?? 0) <= 0) return;
-    hints[phys] = hints[phys]! - 1;
+    if (!_canTouch(phys) || !spendHint(phys)) return;
     final action = PostrehAction.tap(rulesOf(phys), _rules.answer(_st, rulesOf(phys)));
     guideSpeak(hintKey(_rules.explain(_st, action)));
     setState(() => _hint[phys] = (middle: _st.middle, symbol: action.symbol));
@@ -225,7 +225,7 @@ class _PostrehGameState extends State<PostrehGame> with TickerProviderStateMixin
             : start
             ? tr(locale, MessageKey.postrehFind)
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: _canTouch(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

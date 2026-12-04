@@ -260,7 +260,7 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !isGuide(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

@@ -180,6 +180,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
       return;
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     _react(events, a);
     final seat = a.by!;
     if (a.op == CloveceOp.roll) {
@@ -346,7 +347,7 @@ class _CloveceGameState extends State<CloveceGame> with TickerProviderStateMixin
                 onTap: () => _roll(p),
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

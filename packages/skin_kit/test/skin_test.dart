@@ -134,6 +134,35 @@ void main() {
     });
   });
 
+  testWidgets('pack-guides gives a guide still; a guide without one stays L0', (tester) async {
+    await tester.runAsync(() async {
+      final skin = await Skin.open(
+        'guides',
+        MemoryPackSource({
+          'world.json': js({
+            'id': 'guides',
+            'version': 1,
+            'density': '1x',
+            'cast': [
+              {'id': 'sova', 'role': 'guide', 'voice': 'velky'},
+            ],
+            'portraits': {'sova': 'L1'},
+          }),
+          'portraits/sova/portrait.json': js({
+            'tier': 'L1',
+            'class': 'A',
+            'size': [16, 22],
+          }),
+          'portraits/sova/still.png': await png(16, 22, const Color(0xFF8A6A4A)),
+        }),
+      );
+      expect(skin.pack.cast, isEmpty); // role `guide` is not a world role
+      expect((await skin.guidePortrait(GuideId.sova))!.width, 16);
+      expect(await skin.guidePortrait(GuideId.bobr), isNull);
+      skin.dispose();
+    });
+  });
+
   testWidgets('a missing atlas page drops to L1, a missing still to L0', (tester) async {
     await tester.runAsync(() async {
       final f = await files();

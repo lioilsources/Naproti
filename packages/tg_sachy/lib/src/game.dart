@@ -192,6 +192,7 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
       return;
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     final moved = events.first.cells;
     setState(() {
       _last = (from: a.from, to: a.to);
@@ -397,7 +398,7 @@ class _SachyGameState extends State<SachyGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

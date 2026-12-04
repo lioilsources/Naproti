@@ -98,7 +98,6 @@ extension _Stage on _ZajicGameState {
           say: tut.done ? MessageKey.tutorialDone : tut.step.say,
           locale: locale,
           sound: _s.sound,
-          voice: _s.tuning.sound.voices.guide,
           buttonDp: _t.buttonDp,
           onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
           onSkip: _endTutorial,
@@ -119,7 +118,7 @@ extension _Stage on _ZajicGameState {
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onUndo: tut == null && phase == TablePhase.play && _game.canUndo && _undoAsk == null && !isGuide(p)
             ? () => _undo(p)

@@ -298,7 +298,7 @@ class _KnoflikyGameState extends State<KnoflikyGame> with TickerProviderStateMix
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !isGuide(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

@@ -231,6 +231,7 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
     _shown[owner] = m.face;
     _s.sound.play('roll');
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     Duration ms(double s) => Duration(milliseconds: (s * 1000).round());
     _timers.add(Timer(ms(rollS), () => mounted ? setState(() => _roll = null) : null));
     _timers.add(
@@ -342,7 +343,7 @@ class _ZebrikyGameState extends State<ZebrikyGame> with TickerProviderStateMixin
                 onTap: _chooseDie,
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

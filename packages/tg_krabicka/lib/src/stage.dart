@@ -123,7 +123,7 @@ extension _Stage on _KrabickaGameState {
         notice: notice,
         guide: isGuide(p),
         hand: hand,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: mine && _st.need > 0 ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

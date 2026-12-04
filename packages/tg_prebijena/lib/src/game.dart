@@ -120,6 +120,7 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
     final prev = _st;
     final next = _rules.apply(prev, a);
     final events = _rules.events(prev, a, next);
+    shellEvents(events);
     final now = _frame.value;
     setState(() {
       if (a.by != null) _slide[a.by!] = (from: _shownCount(a.by!), t0: now);

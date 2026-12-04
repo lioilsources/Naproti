@@ -296,7 +296,7 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
           size: _t.buttonDp * 0.62,
           team: rulesSeat == Seat.a ? 0 : 1,
         ),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

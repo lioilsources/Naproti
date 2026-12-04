@@ -183,7 +183,7 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
 
   void _undo(Seat phys, {bool confirmed = false}) {
     if (!_game.canUndo || _dropping) return;
-    if (_s.mode == SeatMode.naproti && _t.undo.confirm && !confirmed) {
+    if (undoNeedsConfirm(phys) && !confirmed) {
       setState(() => _undoAsk = phys);
       return;
     }
@@ -285,7 +285,7 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
         toMove: toMove,
         notice: notice,
         guide: isGuide(phys),
-        hintsLeft: hints[phys],
+        hintsLeft: hintBadge(phys),
         onHint: toMove ? () => _askHint(phys) : null,
         onUndo: phase == TablePhase.play && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,

@@ -136,6 +136,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
       return;
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     if (a.roll) {
       _s.sound.play('roll');
       setState(() => _roll = _frame.value);
@@ -313,7 +314,7 @@ class _VrhcabyGameState extends State<VrhcabyGame> with TickerProviderStateMixin
                 onTap: _human ? () => _rollNow(p) : null,
               )
             : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: mine && _st.dice.isNotEmpty ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

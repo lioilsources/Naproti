@@ -194,11 +194,10 @@ class _KdodrivGameState extends State<KdodrivGame> with TickerProviderStateMixin
     if (pick != null) _apply(KdodrivAction.tap(rulesOf(p.seat), pick));
   }
 
-  bool _canHint(Seat phys) => _canTouch(phys) && _st.go && _st.kind != 0 && (hints[phys] ?? 0) > 0;
+  bool _canHint(Seat phys) => _canTouch(phys) && _st.go && _st.kind != 0 && hasHint(phys);
 
   void _askHint(Seat phys) {
-    if (!_canHint(phys)) return;
-    hints[phys] = hints[phys]! - 1;
+    if (!_canHint(phys) || !spendHint(phys)) return;
     final action = KdodrivAction.tap(rulesOf(phys), _st.answer);
     guideSpeak(hintKey(_rules.explain(_st, action)));
     setState(() => _hint[phys] = (round: _st.round, pick: action.pick));
@@ -292,7 +291,7 @@ class _KdodrivGameState extends State<KdodrivGame> with TickerProviderStateMixin
         toMove: playing && _st.go,
         guide: isGuide(p),
         notice: _notice(seat),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: _canHint(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

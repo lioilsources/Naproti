@@ -344,7 +344,7 @@ class _TrefaGameState extends State<TrefaGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: _notice(p, toMove),
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

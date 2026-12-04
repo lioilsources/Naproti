@@ -238,7 +238,7 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
         notice: _notice(p, toMove),
         guide: isGuide(p),
         hand: _st.holder == seat && !_st.over ? _cup(p, seat) : null,
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && _st.phase == MachacekPhase.answer ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

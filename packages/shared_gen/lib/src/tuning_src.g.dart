@@ -66,9 +66,40 @@ sound:
   voices: {pawn: maly, runner: pisklavy, heavy: brucoun, sage: velky, queen: bublavy, king: velky, critter: pisklavy, racer: robot, guide: velky}
 skin:
   cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
-# Fair play per seat, levels 0–3 (8.4). Engines fill their numbers when they get handicaps (M5).
+# Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.
+guides:
+  # Babble voice of each guide when no recorded line exists (7.4, 8.5).
+  voices: {sova: velky, lisak: pisklavy, zajic: maly, bobr: brucoun, veverka: bublavy}
+  comment_gap_s: 20.0 # the guide comments at most once in this time (8.3)
+  comment_pct: 45 # chance that an ordinary event (capture, score, miss) gets a comment
+  big_pct: 100 # chance for a big event: won, lost, draw, comeback, nearWin, streak
+  game_line_pct: 50 # when the game has own lines for the event, the chance to pick one of them
+  recent: 4 # lines said lately are not repeated
+  show_ms: 3000 # the comment bubble stays this long
+# Fair play "Fér hra" per seat, levels 0–3 (8.4, specs/table.md "Fér hra"). Lists are indexed by the level.
+# A seat's effective level is its level minus the opponent's (never below 0).
 handicap:
   levels: 3
+  unlimited_hints_from: 1 # every engine with hints: the helped seat has unlimited hints
+  free_undo_from: 1 # every engine with undo: the helped seat undoes without the opponent's confirmation
+  board:
+    fewer_pieces: [0, 0, 1, 2] # opponent pieces left out at the start, where the rules allow
+  cards:
+    highlight_from: 1 # playable cards of the helped seat glow gently
+    highlight_alpha: [0.0, 0.35, 0.5, 0.65]
+  dice:
+    extra_rolls: [0, 1, 1, 2] # extra rolls per round for the helped seat
+  flick:
+    aim_scale: [1.0, 1.3, 1.6, 2.0] # aim line length of the helped seat
+    target_scale: [1.0, 1.15, 1.3, 1.5] # hole, pit or target size for the helped seat
+  sport:
+    aim_scale: [1.0, 1.3, 1.6, 2.0]
+    target_scale: [1.0, 1.15, 1.3, 1.5] # goal, hole or pins zone for the helped seat
+  realtime:
+    paddle_scale: [1.0, 0.85, 0.75, 0.65] # paddle size of the stronger seat
+    speed_scale: [1.0, 0.9, 0.8, 0.7] # paddle or snake speed of the stronger seat
+  postreh:
+    delay_ms: [0, 300, 600, 1000] # the stronger seat sees each task this much later
 # Per-game numbers; GTT games are copied in by `naproti vendor` (6.3).
 games:
   dama:

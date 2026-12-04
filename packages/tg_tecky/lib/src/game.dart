@@ -197,6 +197,7 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
       return;
     }
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     final closed = [
       for (final e in events)
         if (e.type == GameEventType.scored) ...e.cells,
@@ -375,7 +376,7 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

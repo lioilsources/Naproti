@@ -356,7 +356,7 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
         toMove: playing,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: on && !isGuide(p) ? () => _askHint(p) : null,
         onPause: on ? () => setPaused(true) : null,
       ),

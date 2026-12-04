@@ -178,6 +178,7 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
     final prev = _st;
     final next = _rules.apply(prev, a);
     final events = _rules.events(prev, a, next);
+    shellEvents(events);
     setState(() {
       _st = next;
       _hint = null;
@@ -315,7 +316,7 @@ class _PexesoGameState extends State<PexesoGame> with TickerProviderStateMixin, 
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

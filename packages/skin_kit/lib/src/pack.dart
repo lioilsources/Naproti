@@ -58,7 +58,11 @@ class WorldPack {
         for (final e in teams.entries)
           (e.key == 'a' ? 0 : 1): _hex((e.value as Map<String, dynamic>)['color'] as String),
       },
-      cast: [for (final m in j['cast'] as List) CastMember.fromJson(m as Map<String, dynamic>)],
+      // pack-guides casts role `guide`: guides are found by id (`Skin.guidePortrait`), not as a world role.
+      cast: [
+        for (final m in j['cast'] as List)
+          if (_roles.contains((m as Map<String, dynamic>)['role'])) CastMember.fromJson(m),
+      ],
       tiers: {for (final e in (j['tiers'] as Map<String, dynamic>? ?? {}).entries) e.key: tierOf(e.value as String)},
       portraitTiers: {
         for (final e in (j['portraits'] as Map<String, dynamic>? ?? {}).entries) e.key: tierOf(e.value as String),
@@ -68,6 +72,8 @@ class WorldPack {
       babble: {for (final e in (j['babble'] as Map<String, dynamic>? ?? {}).entries) e.key: e.value as int},
     );
   }
+
+  static final _roles = {for (final r in Role.values) r.name};
 
   /// A world with no pack yet: everything is drawn by code (L0).
   factory WorldPack.empty(String id) => WorldPack(

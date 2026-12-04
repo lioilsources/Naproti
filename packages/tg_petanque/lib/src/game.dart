@@ -308,7 +308,7 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
         toMove: toMove,
         notice: _notice(p, rulesSeat, toMove),
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove && !isGuide(p) ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),

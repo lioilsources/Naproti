@@ -112,6 +112,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
     if (_s.tutorial && !_tutorialSeen) {
       // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
       _tut = TutorialRun(tutorials['ovecky']!, OveckyTutorial(_rules, _st.config), _st);
+      tutorialActive = true;
       _st = _tut!.state;
       flip = false;
       phase = TablePhase.play;
@@ -155,6 +156,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
   void _endTutorial() {
     setState(() {
       _tut = null;
+      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });
@@ -244,6 +246,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
     _cues.move(a.from, a.to);
     _s.sound.play('place');
     final events = _rules.events(prev, a, _st);
+    shellEvents(events);
     _cues.apply(
       _director.react(events, _frame.value, (e) {
         final seat = e.seat ?? a.by!;
@@ -463,7 +466,6 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
           say: tut.done ? MessageKey.tutorialDone : tut.step.say,
           locale: locale,
           sound: _s.sound,
-          voice: _s.tuning.sound.voices.guide,
           buttonDp: _t.buttonDp,
           onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
           onSkip: _endTutorial,
@@ -483,7 +485,7 @@ class _OveckyGameState extends State<OveckyGame> with TickerProviderStateMixin, 
         toMove: toMove,
         notice: notice,
         guide: isGuide(p),
-        hintsLeft: hints[p],
+        hintsLeft: hintBadge(p),
         onHint: toMove ? () => _askHint(p) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),
