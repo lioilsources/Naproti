@@ -20,7 +20,8 @@ void main() {
     expect(find.text(tr('cs', MessageKey.gamePexeso)), findsOneWidget);
     expect(playableGames.keys.toSet(), {
       GameId.dama, GameId.pexeso, GameId.kostky, GameId.ovecky, GameId.hokej, //
-      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky,
+      GameId.ctyri, GameId.reversi, GameId.mlyn, GameId.piskvorky, GameId.sirky, //
+      GameId.tecky,
     });
   });
 

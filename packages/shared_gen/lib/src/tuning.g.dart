@@ -475,7 +475,8 @@ class TuningGames {
         piskvorky = TuningGamesPiskvorky._(r.sub('piskvorky')),
         ctyri = TuningGamesCtyri._(r.sub('ctyri')),
         reversi = TuningGamesReversi._(r.sub('reversi')),
-        sirky = TuningGamesSirky._(r.sub('sirky'));
+        sirky = TuningGamesSirky._(r.sub('sirky')),
+        tecky = TuningGamesTecky._(r.sub('tecky'));
 
   final TuningGamesDama dama;
 
@@ -497,6 +498,8 @@ class TuningGames {
 
   final TuningGamesSirky sirky;
 
+  final TuningGamesTecky tecky;
+
   Map<String, Object> toJson() => {
         'dama': dama.toJson(),
         'pexeso': pexeso.toJson(),
@@ -508,6 +511,7 @@ class TuningGames {
         'ctyri': ctyri.toJson(),
         'reversi': reversi.toJson(),
         'sirky': sirky.toJson(),
+        'tecky': tecky.toJson(),
       };
 }
 
@@ -951,5 +955,69 @@ class TuningGamesSirky {
         'aspect': aspect,
         'take_ms': takeMs,
         'round_pause_ms': roundPauseMs,
+      };
+}
+
+class TuningGamesTecky {
+  TuningGamesTecky._(_R r)
+      : sizePhone = r.i('size_phone'),
+        sizeTablet = r.i('size_tablet'),
+        sizeJunior = r.i('size_junior'),
+        tabletDp = r.d('tablet_dp'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiSearchEdges = r.il('ai_search_edges'),
+        aiNodes = r.i('ai_nodes'),
+        star3Margin = r.i('star3_margin'),
+        timeCapS = r.i('time_cap_s'),
+        lineMs = r.i('line_ms'),
+        figureBox = r.d('figure_box'),
+        marginBox = r.d('margin_box');
+
+  /// boxes per side on a phone (specs/games/tecky.md)
+  int sizePhone;
+
+  /// when the shortest side is at least tablet_dp
+  int sizeTablet;
+
+  int sizeJunior;
+
+  double tabletDp;
+
+  /// random line, per AI level 1..5
+  List<int> aiErrorPct;
+
+  /// exact endgame search when this few lines are left
+  List<int> aiSearchEdges;
+
+  /// search budget in new positions per move
+  int aiNodes;
+
+  /// win by this many boxes = 3 stars
+  int star3Margin;
+
+  int timeCapS;
+
+  /// a new line grows, then the figure hops in (UI only)
+  int lineMs;
+
+  /// figure height as a share of a box (UI only)
+  double figureBox;
+
+  /// free border around the dots, in boxes (UI only)
+  double marginBox;
+
+  Map<String, Object> toJson() => {
+        'size_phone': sizePhone,
+        'size_tablet': sizeTablet,
+        'size_junior': sizeJunior,
+        'tablet_dp': tabletDp,
+        'ai_error_pct': aiErrorPct,
+        'ai_search_edges': aiSearchEdges,
+        'ai_nodes': aiNodes,
+        'star3_margin': star3Margin,
+        'time_cap_s': timeCapS,
+        'line_ms': lineMs,
+        'figure_box': figureBox,
+        'margin_box': marginBox,
       };
 }

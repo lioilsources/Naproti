@@ -148,3 +148,16 @@ games:
     aspect: 0.8 # table width / height (UI only)
     take_ms: 450 # taken matches slide to the taker's edge (UI only)
     round_pause_ms: 900 # empty table before the next round is laid out (UI only)
+  tecky:
+    size_phone: 4 # boxes per side on a phone (specs/games/tecky.md)
+    size_tablet: 5 # when the shortest side is at least tablet_dp
+    size_junior: 3
+    tablet_dp: 600.0
+    ai_error_pct: [40, 20, 8, 0, 0] # random line, per AI level 1..5
+    ai_search_edges: [0, 0, 0, 10, 20] # exact endgame search when this few lines are left
+    ai_nodes: 30000 # search budget in new positions per move
+    star3_margin: 4 # win by this many boxes = 3 stars
+    time_cap_s: 420
+    line_ms: 220 # a new line grows, then the figure hops in (UI only)
+    figure_box: 0.7 # figure height as a share of a box (UI only)
+    margin_box: 0.4 # free border around the dots, in boxes (UI only)
