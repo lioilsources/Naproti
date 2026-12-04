@@ -68,6 +68,19 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.damaT5, setup: {'a': [5], 'b': [31], 'turn': 'a'}, expect: {'by': 'a', 'from': 5}, highlight: 'legal'),
     TutorialStep(say: MessageKey.damaT6, setup: {'A': [30], 'b': [3], 'turn': 'a'}, demo: {'by': 'a', 'path': [30, 12]}),
   ]),
+  'desetitisic': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.desetitisicT1, setup: {'dice': 6, 'phase': 'roll', 'rng': 24, 'turnScore': 0}, demo: {'by': 'a', 'op': 'roll'}),
+    TutorialStep(say: MessageKey.desetitisicT2, expect: {'by': 'a', 'op': 'keep', 'values': [1, 5]}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.desetitisicT3, expect: {'by': 'a', 'op': 'bank'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.desetitisicT4, setup: {'dice': 2, 'phase': 'decide', 'rng': 1, 'turnScore': 350}, demo: {'by': 'a', 'op': 'roll'}),
+  ]),
+  'domino': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.dominoT1, setup: {'a': [[1, 3], [2, 5], [0, 0], [4, 4]], 'b': [[4, 6], [2, 2], [1, 5]], 'boneyard': [[0, 1], [5, 6]], 'line': [[3, 4]], 'turn': 'b'}, demo: {'by': 'b', 'end': 'r', 'op': 'play', 'tile': [4, 6]}),
+    TutorialStep(say: MessageKey.dominoT2, expect: {'by': 'a', 'op': 'play'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.dominoT3, setup: {'a': [[0, 0], [1, 1]], 'b': [[3, 3], [5, 6]], 'boneyard': [[2, 4], [5, 5]], 'line': [[3, 4]], 'turn': 'a'}, expect: {'by': 'a', 'op': 'draw'}),
+    TutorialStep(say: MessageKey.dominoT4, expect: {'by': 'a', 'op': 'play', 'tile': [2, 4]}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.dominoT5),
+  ]),
   'had': TutorialScript('veverka', [
     TutorialStep(say: MessageKey.hadT1, setup: {'a': [[7, 5], [7, 4], [7, 3]], 'dir': 0, 'food': [11, 5]}, demo: {'by': 'a', 'dir': 1}),
     TutorialStep(say: MessageKey.hadT2, setup: {'a': [[7, 5], [7, 4], [7, 3]], 'dir': 0, 'food': [3, 5]}, expect: {'by': 'a', 'dir': 3}),
@@ -79,6 +92,11 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.halmaT2, setup: {'a': [56, 49], 'b': [63], 'corner': 4, 'size': 8, 'turn': 'a'}, expect: {'by': 'a', 'from': 56, 'to': 42}, highlight: 'legal'),
     TutorialStep(say: MessageKey.halmaT3, setup: {'a': [56, 49], 'b': [35, 63], 'corner': 4, 'size': 8, 'turn': 'a'}, expect: {'by': 'a', 'from': 56, 'to': 28}, highlight: 'legal'),
     TutorialStep(say: MessageKey.halmaT4, setup: {'a': [4, 5, 6, 7, 13, 14, 15, 22, 23, 38], 'b': [56], 'corner': 4, 'size': 8, 'turn': 'a'}, expect: {'by': 'a', 'from': 38, 'to': 31}, highlight: 'legal'),
+  ]),
+  'hokej': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.hokejT1, setup: {'a': [1500, 1200], 'puck': [3000, 3000, 0, 0], 'ticks': 30}, demo: {'at': 'puck', 'by': 'a'}),
+    TutorialStep(say: MessageKey.hokejT2, setup: {'a': [3000, 1200], 'puck': [1800, 3500, 0, 0], 'ticks': 60}, expect: {'at': 'puck', 'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.hokejT3, setup: {'a': [800, 3000], 'puck': [3000, 4500, 0, -120], 'ticks': 60}, expect: {'at': 'goal', 'by': 'a'}, highlight: 'legal'),
   ]),
   'kdodriv': TutorialScript('veverka', [
     TutorialStep(say: MessageKey.kdodrivT1, setup: {'kind': 'wake'}, demo: {'by': 'a', 'pick': 0}),
@@ -92,6 +110,19 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.knoflikyT2, setup: {'turn': 'a'}, expect: {'by': 'a'}),
     TutorialStep(say: MessageKey.knoflikyT3, setup: {'a': [[30000, 80000], [16000, 34000], [44000, 34000]], 'b': [[12000, 82000], [48000, 82000], [30000, 60000]], 'ball': [30000, 88000], 'turn': 'a'}, demo: {'angle': 900, 'by': 'a', 'piece': 0, 'power': 50}),
     TutorialStep(say: MessageKey.knoflikyT4, setup: {'a': [[30000, 80000], [16000, 34000], [44000, 34000]], 'b': [[12000, 82000], [48000, 82000], [30000, 60000]], 'ball': [30000, 88000], 'turn': 'a'}, expect: {'by': 'a', 'hit': 'ball'}),
+  ]),
+  'kostky': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.kostkyT1, setup: {'seed': 3, 'turn': 'b'}, demo: {'by': 'b', 'keep': [], 'op': 'roll'}),
+    TutorialStep(say: MessageKey.kostkyT2, setup: {'seed': 5, 'turn': 'a'}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kostkyT3, setup: {'dice': [6, 6, 2, 6, 3], 'rolls': 1, 'seed': 7, 'turn': 'a'}, expect: {'by': 'a', 'keep': [0, 1, 3], 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kostkyT4, setup: {'dice': [6, 6, 6, 2, 3], 'rolls': 2, 'seed': 7, 'turn': 'a'}, expect: {'by': 'a', 'cat': 5, 'op': 'score'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.kostkyT5, setup: {'dice': [4, 4, 4, 4, 4], 'rolls': 1, 'seed': 9, 'turn': 'a'}, expect: {'by': 'a', 'cat': 11, 'op': 'score'}, highlight: 'legal'),
+  ]),
+  'krabicka': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.krabickaT1, setup: {'rng': 1}, demo: {'by': 'a', 'op': 'roll'}),
+    TutorialStep(say: MessageKey.krabickaT2, expect: {'by': 'a', 'op': 'shut'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.krabickaT3, setup: {'dice': [3, 3], 'need': 6, 'open': [1, 2, 3]}, expect: {'all': true, 'by': 'a', 'op': 'shut'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.krabickaT4, setup: {'open': [9], 'rng': 2}, demo: {'by': 'a', 'op': 'roll'}),
   ]),
   'krtek': TutorialScript('veverka', [
     TutorialStep(say: MessageKey.krtekT1, setup: {'moles': [4]}, demo: {'by': 'a', 'hole': 4}),
@@ -116,6 +147,13 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.kvartetoT2, expect: {'by': 'a', 'quartet': 0}, highlight: 'legal'),
     TutorialStep(say: MessageKey.kvartetoT3, expect: {'by': 'a'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.kvartetoT4, setup: {'a': [0, 5, 9], 'b': [1, 4, 10], 'quartets': 3, 'stock': [3, 7, 11], 'turn': 'b'}, demo: {'by': 'b', 'card': 2}),
+  ]),
+  'machacek': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.machacekT1, setup: {'holder': 'a', 'phase': 'roll', 'seed': 1}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT2, setup: {'holder': 'a', 'phase': 'claim', 'roll': 42, 'seed': 1}, expect: {'by': 'a', 'op': 'claim'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT3, setup: {'claim': 54, 'holder': 'b', 'phase': 'claim', 'roll': 31, 'seed': 1}, demo: {'by': 'b', 'op': 'claim', 'v': 63}, expect: {'by': 'a', 'op': 'doubt'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT4, setup: {'claim': 43, 'holder': 'b', 'phase': 'answer', 'roll': 55, 'seed': 1}, expect: {'by': 'a', 'op': 'believe'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.machacekT5, setup: {'claim': 21, 'holder': 'b', 'phase': 'answer', 'roll': 21, 'seed': 1}),
   ]),
   'mankala': TutorialScript('sova', [
     TutorialStep(say: MessageKey.mankalaT1, setup: {'turn': 'a'}, demo: {'by': 'a', 'pit': 0}),
@@ -162,12 +200,24 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.pexesoT3, setup: {'cards': [0, 1, 2, 3, 2, 0, 3, 1], 'cols': 4, 'open': [7], 'rows': 2, 'seen': [4, 2, 1, 3, 7], 'taken': ['', '', 'a', '', 'a', '', '', ''], 'turn': 'a'}, expect: {'by': 'a', 'pair': true}, highlight: 'legal'),
     TutorialStep(say: MessageKey.pexesoT4, expect: {'by': 'a'}, highlight: 'legal'),
   ]),
+  'pinkani': TutorialScript('bobr', [
+    TutorialStep(say: MessageKey.pinkaniT1, setup: {'a': 1000, 'ball': [3000, 4000, 0, -90], 'ticks': 60}, demo: {'at': 'ball', 'by': 'a'}),
+    TutorialStep(say: MessageKey.pinkaniT2, setup: {'a': 4500, 'ball': [1500, 4500, 40, -90], 'ticks': 70}, expect: {'at': 'ball', 'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.pinkaniT3, setup: {'a': 1500, 'ball': [4500, 6000, 90, -90], 'ticks': 90}, expect: {'at': 'ball', 'by': 'a'}, highlight: 'legal'),
+  ]),
   'piskvorky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.piskvorkyT1, setup: {'turn': 'a'}, demo: {'at': [4, 4], 'by': 'a'}),
     TutorialStep(say: MessageKey.piskvorkyT2, setup: {'a': [[4, 4]], 'b': [[3, 5]], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.piskvorkyT3, setup: {'a': [[4, 2], [4, 3], [4, 4], [4, 5]], 'b': [[3, 3], [5, 5], [3, 5]], 'turn': 'a'}, demo: {'at': [4, 6], 'by': 'a'}),
     TutorialStep(say: MessageKey.piskvorkyT4, setup: {'a': [[2, 2], [3, 3], [4, 4], [5, 5]], 'b': [[4, 2], [5, 3], [2, 6]], 'turn': 'a'}, expect: {'by': 'a', 'wins': true}, highlight: 'legal'),
     TutorialStep(say: MessageKey.piskvorkyT5, setup: {'a': [[1, 4], [3, 3], [5, 2], [7, 7]], 'b': [[2, 4], [3, 4], [4, 4], [5, 4]], 'turn': 'a'}, expect: {'at': [6, 4], 'by': 'a'}, highlight: 'legal'),
+  ]),
+  'placacka': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.placackaT1, setup: {'a': [2, 5, 1, 3], 'b': [4, 6, 0, 7], 'pile': [], 'turn': 'a'}, expect: {'by': 'a', 'op': 'flip'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.placackaT2, demo: {'by': 'b', 'op': 'flip'}),
+    TutorialStep(say: MessageKey.placackaT3, setup: {'a': [1, 3, 5], 'b': [6, 0, 2], 'pile': [2, 6], 'turn': 'b'}, demo: {'by': 'b', 'op': 'flip'}, expect: {'by': 'a', 'op': 'slap'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.placackaT4, setup: {'a': [1, 3], 'b': [0, 5, 2], 'pile': [3, 5], 'turn': 'a'}, demo: {'by': 'b', 'op': 'slap'}),
+    TutorialStep(say: MessageKey.placackaT5),
   ]),
   'plechovky': TutorialScript('bobr', [
     TutorialStep(say: MessageKey.plechovkyT1, setup: {'turn': 'a'}, demo: {'angle': 0, 'by': 'a', 'power': 60, 'x': 30000}),
@@ -186,6 +236,12 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.posuvneT2, setup: {'tiles': [1, 2, 3, 4, 0, 6, 7, 5, 8]}, expect: {'by': 'a'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.posuvneT3, setup: {'tiles': [1, 2, 3, 4, 5, 6, 7, 0, 8]}, expect: {'by': 'a', 'tile': 8}, highlight: 'legal'),
     TutorialStep(say: MessageKey.posuvneT4),
+  ]),
+  'prase': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.praseT1, setup: {'seed': 1, 'turn': 'a'}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.praseT2, setup: {'die': 5, 'seed': 1, 'turn': 'a', 'turnScore': 9}, expect: {'by': 'a', 'op': 'hold'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.praseT3, setup: {'b': 20, 'die': 6, 'seed': 2, 'turn': 'b', 'turnScore': 12}, demo: {'by': 'b', 'op': 'roll'}),
+    TutorialStep(say: MessageKey.praseT4, setup: {'a': 92, 'b': 60, 'die': 4, 'seed': 1, 'turn': 'a', 'turnScore': 10}, expect: {'by': 'a', 'op': 'hold'}, highlight: 'legal'),
   ]),
   'prebijena': TutorialScript('lisak', [
     TutorialStep(say: MessageKey.prebijenaT1, setup: {'a': [5, 0, 1], 'b': [10, 2, 4]}, demo: {'by': 'b'}),
@@ -221,6 +277,13 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.rybkyT3, setup: {'fish': [{'size': 0, 'x': 250, 'y': 950}, {'size': 2, 'x': 700, 'y': 1100}]}, expect: {'by': 'a', 'size': 2}, highlight: 'legal'),
     TutorialStep(say: MessageKey.rybkyT4, setup: {'fish': [{'size': 1, 'x': 600, 'y': 900}]}),
   ]),
+  'rychlik': TutorialScript('lisak', [
+    TutorialStep(say: MessageKey.rychlikT1, setup: {'a': [4, 8, 2, 9], 'b': [1, 6, 3, 10], 'piles': [5, 1], 'stock': [7, 3]}, demo: {'by': 'a', 'pile': 0, 'slot': 0}),
+    TutorialStep(say: MessageKey.rychlikT2, setup: {'a': [3, 7, 9, 2], 'b': [5, 1, 4, 6], 'piles': [8, 5], 'stock': [6, 2]}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.rychlikT3, setup: {'a': [10, 4, 6, 8], 'b': [3, 5, 7, 4], 'piles': [1, 2], 'stock': [5]}, expect: {'by': 'a', 'pile': 0, 'slot': 0}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.rychlikT4, setup: {'a': [5, 3, 3, 3], 'b': [1, 1, 3, 3], 'piles': [8, 9], 'side': [[6], [7]], 'stock': [2]}, demo: {'by': 'clock'}),
+    TutorialStep(say: MessageKey.rychlikT5, expect: {'by': 'a'}, highlight: 'legal'),
+  ]),
   'sachy': TutorialScript('sova', [
     TutorialStep(say: MessageKey.sachyT1, setup: {'fen': '4k3/8/8/8/8/8/8/R3K3'}, demo: {'by': 'a', 'from': 'a1', 'to': 'a5'}),
     TutorialStep(say: MessageKey.sachyT2, setup: {'fen': '4k3/p7/8/8/8/8/8/2B1K3'}, expect: {'by': 'a', 'piece': 'B'}, highlight: 'legal'),
@@ -241,6 +304,11 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.sirkyT3, setup: {'left': 3, 'turn': 'a'}, expect: {'by': 'a', 'take': 2}, highlight: 'legal'),
     TutorialStep(say: MessageKey.sirkyT4, setup: {'left': 6, 'turn': 'a'}, expect: {'by': 'a', 'take': 1}, highlight: 'legal'),
   ]),
+  'sneci': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.sneciT1, setup: {'owner': '......', 'pos': [0, 1, 0, 1, 0, 0], 'turn': 'a'}, expect: {'by': 'a', 'op': 'pick'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sneciT2, setup: {'owner': 'a.bb.a', 'pos': [2, 1, 3, 1, 2, 0], 'rng': 3, 'turn': 'a'}, expect: {'by': 'a', 'op': 'roll'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sneciT3, setup: {'owner': 'a.bb.a', 'pos': [7, 4, 6, 5, 3, 2], 'rng': 2, 'turn': 'a'}, demo: {'by': 'a', 'op': 'roll'}),
+  ]),
   'soupana': TutorialScript('bobr', [
     TutorialStep(say: MessageKey.soupanaT1, setup: {'starter': 'a'}, demo: {'angle': 0, 'by': 'a', 'power': 57}),
     TutorialStep(say: MessageKey.soupanaT2, setup: {'starter': 'a'}, expect: {'by': 'a'}),
@@ -252,6 +320,12 @@ const tutorials = <String, TutorialScript>{
     TutorialStep(say: MessageKey.teckyT2, setup: {'a': [0], 'b': [22], 'size': 3, 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.teckyT3, setup: {'a': [0, 12], 'b': [3], 'size': 3, 'turn': 'a'}, expect: {'by': 'a', 'edge': 13}, highlight: 'legal'),
     TutorialStep(say: MessageKey.teckyT4, setup: {'a': [0, 12], 'b': [5, 23], 'size': 3, 'turn': 'a'}, expect: {'by': 'a', 'safe': true}, highlight: 'legal'),
+  ]),
+  'trefa': TutorialScript('zajic', [
+    TutorialStep(say: MessageKey.trefaT1, setup: {'rng': 5, 'target': 7, 'turn': 'a'}, demo: {'by': 'a', 'dice': [4, 6]}),
+    TutorialStep(say: MessageKey.trefaT2, setup: {'rng': 7, 'target': 25, 'turn': 'a'}, expect: {'by': 'a', 'reach': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.trefaT3, setup: {'rng': 9, 'target': 3, 'turn': 'a'}, expect: {'by': 'a', 'count': 1, 'reach': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.trefaT4, setup: {'rng': 11, 'rolledA': {'dice': [4, 6], 'faces': [3, 4]}, 'target': 10, 'turn': 'b'}, demo: {'by': 'b', 'dice': [4, 6]}),
   ]),
   'vrhcaby': TutorialScript('sova', [
     TutorialStep(say: MessageKey.vrhcabyT1, setup: {'dice': [3, 1], 'turn': 'a'}, demo: {'by': 'a', 'die': 3, 'from': 12, 'to': 9}),

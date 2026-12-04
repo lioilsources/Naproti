@@ -52,7 +52,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1441438134
+      "rng": 1441438134,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -107,7 +111,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1441438134
+      "rng": 1441438134,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -141,7 +149,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1441438134
+      "rng": 1441438134,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -182,7 +194,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3379058227
+      "rng": 3379058227,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -230,7 +246,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3379058227
+      "rng": 3379058227,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -267,7 +287,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1958019241
+      "rng": 1958019241,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -306,7 +330,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1958019241
+      "rng": 1958019241,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -337,7 +365,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1958019241
+      "rng": 1958019241,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -378,7 +410,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3235419753
+      "rng": 3235419753,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -432,7 +468,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3235419753
+      "rng": 3235419753,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -465,7 +505,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3235419753
+      "rng": 3235419753,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -506,7 +550,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3245049828
+      "rng": 3245049828,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -554,7 +602,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3245049828
+      "rng": 3245049828,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -591,7 +643,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 651120882
+      "rng": 651120882,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -633,7 +689,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 651120882
+      "rng": 651120882,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -664,7 +724,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 651120882
+      "rng": 651120882,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -705,7 +769,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2430388501
+      "rng": 2430388501,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -760,7 +828,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2430388501
+      "rng": 2430388501,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -794,7 +866,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2430388501
+      "rng": 2430388501,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -835,7 +911,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1994141240
+      "rng": 1994141240,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -883,7 +963,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1994141240
+      "rng": 1994141240,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -917,7 +1001,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 1994141240
+      "rng": 1994141240,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -958,7 +1046,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 851556043
+      "rng": 851556043,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1012,7 +1104,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 851556043
+      "rng": 851556043,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1046,7 +1142,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 851556043
+      "rng": 851556043,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1087,7 +1187,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3764477515
+      "rng": 3764477515,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1135,7 +1239,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3764477515
+      "rng": 3764477515,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1166,7 +1274,11 @@
       "round": 5,
       "lastBust": true,
       "over": false,
-      "rng": 730922798
+      "rng": 730922798,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1224,7 +1336,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3768789312
+      "rng": 3768789312,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1276,7 +1392,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3768789312
+      "rng": 3768789312,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1308,7 +1428,11 @@
       "round": 5,
       "lastBust": true,
       "over": false,
-      "rng": 3965442169
+      "rng": 3965442169,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1364,7 +1488,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 918055324
+      "rng": 918055324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1412,7 +1540,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 918055324
+      "rng": 918055324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1446,7 +1578,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 918055324
+      "rng": 918055324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1487,7 +1623,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1259192332
+      "rng": 1259192332,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1541,7 +1681,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1259192332
+      "rng": 1259192332,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1575,7 +1719,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1259192332
+      "rng": 1259192332,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1616,7 +1764,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1777381282
+      "rng": 1777381282,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1664,7 +1816,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1777381282
+      "rng": 1777381282,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1701,7 +1857,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 4000578235
+      "rng": 4000578235,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1743,7 +1903,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 4000578235
+      "rng": 4000578235,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1775,7 +1939,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 4000578235
+      "rng": 4000578235,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1816,7 +1984,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1039658066
+      "rng": 1039658066,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1867,7 +2039,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1039658066
+      "rng": 1039658066,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1904,7 +2080,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1475351418
+      "rng": 1475351418,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1952,7 +2132,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1475351418
+      "rng": 1475351418,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -1988,7 +2172,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 63279223
+      "rng": 63279223,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2033,7 +2221,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 63279223
+      "rng": 63279223,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2068,7 +2260,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2166439349
+      "rng": 2166439349,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2110,7 +2306,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2166439349
+      "rng": 2166439349,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2141,7 +2341,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2166439349
+      "rng": 2166439349,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2182,7 +2386,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 71318026
+      "rng": 71318026,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2230,7 +2438,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 71318026
+      "rng": 71318026,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2267,7 +2479,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 4098250726
+      "rng": 4098250726,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2309,7 +2525,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 4098250726
+      "rng": 4098250726,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2341,7 +2561,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 4098250726
+      "rng": 4098250726,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2382,7 +2606,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1111329038
+      "rng": 1111329038,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2433,7 +2661,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1111329038
+      "rng": 1111329038,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2470,7 +2702,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2326062784
+      "rng": 2326062784,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2519,7 +2755,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2326062784
+      "rng": 2326062784,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2555,7 +2795,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1140579860
+      "rng": 1140579860,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2597,7 +2841,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1140579860
+      "rng": 1140579860,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2628,7 +2876,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1140579860
+      "rng": 1140579860,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2669,7 +2921,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3716526992
+      "rng": 3716526992,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2717,7 +2973,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3716526992
+      "rng": 3716526992,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2754,7 +3014,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2530368046
+      "rng": 2530368046,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2796,7 +3060,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2530368046
+      "rng": 2530368046,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2828,7 +3096,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2530368046
+      "rng": 2530368046,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2869,7 +3141,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2052753070
+      "rng": 2052753070,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2921,7 +3197,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2052753070
+      "rng": 2052753070,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -2953,7 +3233,11 @@
       "round": 9,
       "lastBust": true,
       "over": false,
-      "rng": 3284775713
+      "rng": 3284775713,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3009,7 +3293,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 3307610719
+      "rng": 3307610719,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3057,7 +3345,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 3307610719
+      "rng": 3307610719,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3094,7 +3386,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1045054048
+      "rng": 1045054048,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3136,7 +3432,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1045054048
+      "rng": 1045054048,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3167,7 +3467,11 @@
       "round": 10,
       "lastBust": true,
       "over": false,
-      "rng": 2372796809
+      "rng": 2372796809,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3221,7 +3525,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2931203744
+      "rng": 2931203744,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3272,7 +3580,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2931203744
+      "rng": 2931203744,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3309,7 +3621,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 658560995
+      "rng": 658560995,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3359,7 +3675,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 658560995
+      "rng": 658560995,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3392,7 +3712,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 658560995
+      "rng": 658560995,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3433,7 +3757,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 1056073039
+      "rng": 1056073039,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3481,7 +3809,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 1056073039
+      "rng": 1056073039,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3518,7 +3850,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 3349132563
+      "rng": 3349132563,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3563,7 +3899,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 3349132563
+      "rng": 3349132563,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3599,7 +3939,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 715572381
+      "rng": 715572381,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3641,7 +3985,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 715572381
+      "rng": 715572381,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3676,7 +4024,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 981289163
+      "rng": 981289163,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3715,7 +4067,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 981289163
+      "rng": 981289163,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3746,7 +4102,11 @@
       "round": 11,
       "lastBust": false,
       "over": true,
-      "rng": 981289163
+      "rng": 981289163,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3823,7 +4183,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2098155156
+      "rng": 2098155156,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3877,7 +4241,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2098155156
+      "rng": 2098155156,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3914,7 +4282,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 794540887
+      "rng": 794540887,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3953,7 +4325,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 794540887
+      "rng": 794540887,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -3984,7 +4360,11 @@
       "round": 1,
       "lastBust": true,
       "over": false,
-      "rng": 1579130543
+      "rng": 1579130543,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4034,7 +4414,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1625827909
+      "rng": 1625827909,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4083,7 +4467,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1625827909
+      "rng": 1625827909,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4116,7 +4504,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1625827909
+      "rng": 1625827909,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4157,7 +4549,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 518398768
+      "rng": 518398768,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4209,7 +4605,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 518398768
+      "rng": 518398768,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4246,7 +4646,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 343950236
+      "rng": 343950236,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4293,7 +4697,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 343950236
+      "rng": 343950236,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4326,7 +4734,11 @@
       "round": 2,
       "lastBust": true,
       "over": false,
-      "rng": 2190111045
+      "rng": 2190111045,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4376,7 +4788,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2653447831
+      "rng": 2653447831,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4424,7 +4840,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2653447831
+      "rng": 2653447831,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4458,7 +4878,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2653447831
+      "rng": 2653447831,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4499,7 +4923,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2686943208
+      "rng": 2686943208,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4552,7 +4980,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2686943208
+      "rng": 2686943208,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4589,7 +5021,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2352254310
+      "rng": 2352254310,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4631,7 +5067,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2352254310
+      "rng": 2352254310,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4665,7 +5105,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2716433228
+      "rng": 2716433228,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4704,7 +5148,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2716433228
+      "rng": 2716433228,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4735,7 +5183,11 @@
       "round": 3,
       "lastBust": true,
       "over": false,
-      "rng": 1586969996
+      "rng": 1586969996,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4785,7 +5237,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 877272486
+      "rng": 877272486,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4833,7 +5289,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 877272486
+      "rng": 877272486,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4870,7 +5330,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2329129674
+      "rng": 2329129674,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4909,7 +5373,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2329129674
+      "rng": 2329129674,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4940,7 +5408,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2329129674
+      "rng": 2329129674,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -4981,7 +5453,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 207430911
+      "rng": 207430911,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5032,7 +5508,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 207430911
+      "rng": 207430911,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5063,7 +5543,11 @@
       "round": 4,
       "lastBust": true,
       "over": false,
-      "rng": 1690082157
+      "rng": 1690082157,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5121,7 +5605,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2200050443
+      "rng": 2200050443,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5169,7 +5657,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2200050443
+      "rng": 2200050443,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5206,7 +5698,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 17250152
+      "rng": 17250152,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5251,7 +5747,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 17250152
+      "rng": 17250152,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5294,7 +5794,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3368681534
+      "rng": 3368681534,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5342,7 +5846,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3368681534
+      "rng": 3368681534,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5373,7 +5881,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3368681534
+      "rng": 3368681534,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5414,7 +5926,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3549962685
+      "rng": 3549962685,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5466,7 +5982,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3549962685
+      "rng": 3549962685,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5503,7 +6023,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 1450361958
+      "rng": 1450361958,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5549,7 +6073,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 1450361958
+      "rng": 1450361958,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5581,7 +6109,11 @@
       "round": 5,
       "lastBust": true,
       "over": false,
-      "rng": 3121650181
+      "rng": 3121650181,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5633,7 +6165,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2687103048
+      "rng": 2687103048,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5681,7 +6217,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2687103048
+      "rng": 2687103048,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5716,7 +6256,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2687103048
+      "rng": 2687103048,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5757,7 +6301,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1073225241
+      "rng": 1073225241,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5809,7 +6357,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1073225241
+      "rng": 1073225241,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5846,7 +6398,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2983743066
+      "rng": 2983743066,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5892,7 +6448,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2983743066
+      "rng": 2983743066,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5924,7 +6484,11 @@
       "round": 6,
       "lastBust": true,
       "over": false,
-      "rng": 3063522572
+      "rng": 3063522572,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -5976,7 +6540,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2308859700
+      "rng": 2308859700,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6025,7 +6593,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2308859700
+      "rng": 2308859700,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6060,7 +6632,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2308859700
+      "rng": 2308859700,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6101,7 +6677,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2303923381
+      "rng": 2303923381,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6153,7 +6733,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2303923381
+      "rng": 2303923381,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6190,7 +6774,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 115323541
+      "rng": 115323541,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6235,7 +6823,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 115323541
+      "rng": 115323541,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6266,7 +6858,11 @@
       "round": 7,
       "lastBust": true,
       "over": false,
-      "rng": 1876636883
+      "rng": 1876636883,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6320,7 +6916,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1967207
+      "rng": 1967207,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6368,7 +6968,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1967207
+      "rng": 1967207,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6405,7 +7009,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2049398266
+      "rng": 2049398266,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6450,7 +7058,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2049398266
+      "rng": 2049398266,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6486,7 +7098,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2944549674
+      "rng": 2944549674,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6528,7 +7144,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2944549674
+      "rng": 2944549674,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6560,7 +7180,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2944549674
+      "rng": 2944549674,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6601,7 +7225,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2767039324
+      "rng": 2767039324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6655,7 +7283,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2767039324
+      "rng": 2767039324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6689,7 +7321,11 @@
       "round": 8,
       "lastBust": true,
       "over": false,
-      "rng": 50151161
+      "rng": 50151161,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6741,7 +7377,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1012933680
+      "rng": 1012933680,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6789,7 +7429,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1012933680
+      "rng": 1012933680,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6821,7 +7465,11 @@
       "round": 9,
       "lastBust": true,
       "over": false,
-      "rng": 797305085
+      "rng": 797305085,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6877,7 +7525,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 739810534
+      "rng": 739810534,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6930,7 +7582,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 739810534
+      "rng": 739810534,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -6967,7 +7623,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2511874201
+      "rng": 2511874201,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7009,7 +7669,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2511874201
+      "rng": 2511874201,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7043,7 +7707,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 868182297
+      "rng": 868182297,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7082,7 +7750,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 868182297
+      "rng": 868182297,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7113,7 +7785,11 @@
       "round": 9,
       "lastBust": true,
       "over": false,
-      "rng": 219737271
+      "rng": 219737271,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7163,7 +7839,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1818071449
+      "rng": 1818071449,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7211,7 +7891,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1818071449
+      "rng": 1818071449,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7248,7 +7932,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 542619568
+      "rng": 542619568,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7290,7 +7978,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 542619568
+      "rng": 542619568,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7323,7 +8015,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 542619568
+      "rng": 542619568,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7364,7 +8060,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2340841098
+      "rng": 2340841098,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7418,7 +8118,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2340841098
+      "rng": 2340841098,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7451,7 +8155,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2340841098
+      "rng": 2340841098,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7492,7 +8200,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 3241771930
+      "rng": 3241771930,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7540,7 +8252,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 3241771930
+      "rng": 3241771930,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7574,7 +8290,11 @@
       "round": 11,
       "lastBust": false,
       "over": true,
-      "rng": 3241771930
+      "rng": 3241771930,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7651,7 +8371,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2211002831
+      "rng": 2211002831,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7703,7 +8427,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2211002831
+      "rng": 2211002831,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7735,7 +8463,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2211002831
+      "rng": 2211002831,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7776,7 +8508,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1881012526
+      "rng": 1881012526,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7824,7 +8560,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1881012526
+      "rng": 1881012526,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7858,7 +8598,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1881012526
+      "rng": 1881012526,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7899,7 +8643,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3208525124
+      "rng": 3208525124,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7951,7 +8699,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3208525124
+      "rng": 3208525124,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -7988,7 +8740,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 178757688
+      "rng": 178757688,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8034,7 +8790,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 178757688
+      "rng": 178757688,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8066,7 +8826,11 @@
       "round": 2,
       "lastBust": true,
       "over": false,
-      "rng": 3526661747
+      "rng": 3526661747,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8118,7 +8882,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 4045742989
+      "rng": 4045742989,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8166,7 +8934,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 4045742989
+      "rng": 4045742989,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8203,7 +8975,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 4129960818
+      "rng": 4129960818,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8245,7 +9021,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 4129960818
+      "rng": 4129960818,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8280,7 +9060,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3479689880
+      "rng": 3479689880,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8319,7 +9103,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3479689880
+      "rng": 3479689880,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8350,7 +9138,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3479689880
+      "rng": 3479689880,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8391,7 +9183,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 292572315
+      "rng": 292572315,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8442,7 +9238,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 292572315
+      "rng": 292572315,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8473,7 +9273,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 292572315
+      "rng": 292572315,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8514,7 +9318,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2180363336
+      "rng": 2180363336,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8562,7 +9370,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2180363336
+      "rng": 2180363336,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8593,7 +9405,11 @@
       "round": 4,
       "lastBust": true,
       "over": false,
-      "rng": 926592991
+      "rng": 926592991,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8651,7 +9467,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3459663710
+      "rng": 3459663710,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8702,7 +9522,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3459663710
+      "rng": 3459663710,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8733,7 +9557,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3459663710
+      "rng": 3459663710,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8774,7 +9602,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 1700022631
+      "rng": 1700022631,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8822,7 +9654,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 1700022631
+      "rng": 1700022631,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8859,7 +9695,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3135760731
+      "rng": 3135760731,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8904,7 +9744,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3135760731
+      "rng": 3135760731,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8940,7 +9784,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3661197538
+      "rng": 3661197538,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -8979,7 +9827,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3661197538
+      "rng": 3661197538,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9011,7 +9863,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3661197538
+      "rng": 3661197538,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9052,7 +9908,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 95317464
+      "rng": 95317464,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9104,7 +9964,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 95317464
+      "rng": 95317464,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9141,7 +10005,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4196825725
+      "rng": 4196825725,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9186,7 +10054,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4196825725
+      "rng": 4196825725,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9217,7 +10089,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4196825725
+      "rng": 4196825725,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9258,7 +10134,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 66732342
+      "rng": 66732342,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9307,7 +10187,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 66732342
+      "rng": 66732342,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9351,7 +10235,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4137272391
+      "rng": 4137272391,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9399,7 +10287,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4137272391
+      "rng": 4137272391,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9433,7 +10325,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 4137272391
+      "rng": 4137272391,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9474,7 +10370,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1587597382
+      "rng": 1587597382,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9526,7 +10426,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1587597382
+      "rng": 1587597382,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9563,7 +10467,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3634327204
+      "rng": 3634327204,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9608,7 +10516,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3634327204
+      "rng": 3634327204,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9639,7 +10551,11 @@
       "round": 6,
       "lastBust": true,
       "over": false,
-      "rng": 1655453744
+      "rng": 1655453744,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9693,7 +10609,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2340424085
+      "rng": 2340424085,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9741,7 +10661,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2340424085
+      "rng": 2340424085,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9774,7 +10698,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2340424085
+      "rng": 2340424085,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9815,7 +10743,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 390703940
+      "rng": 390703940,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9866,7 +10798,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 390703940
+      "rng": 390703940,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9903,7 +10839,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1696616326
+      "rng": 1696616326,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9951,7 +10891,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1696616326
+      "rng": 1696616326,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -9987,7 +10931,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 3850987855
+      "rng": 3850987855,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10032,7 +10980,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 3850987855
+      "rng": 3850987855,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10063,7 +11015,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 3850987855
+      "rng": 3850987855,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10104,7 +11060,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1318425471
+      "rng": 1318425471,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10152,7 +11112,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1318425471
+      "rng": 1318425471,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10189,7 +11153,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2770959724
+      "rng": 2770959724,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10231,7 +11199,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 2770959724
+      "rng": 2770959724,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10264,7 +11236,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2770959724
+      "rng": 2770959724,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10305,7 +11281,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 134631824
+      "rng": 134631824,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10356,7 +11336,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 134631824
+      "rng": 134631824,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10387,7 +11371,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 134631824
+      "rng": 134631824,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10428,7 +11416,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1386749170
+      "rng": 1386749170,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10476,7 +11468,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1386749170
+      "rng": 1386749170,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10510,7 +11506,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1386749170
+      "rng": 1386749170,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10551,7 +11551,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2709199625
+      "rng": 2709199625,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10602,7 +11606,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2709199625
+      "rng": 2709199625,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10639,7 +11647,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2334552389
+      "rng": 2334552389,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10690,7 +11702,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2334552389
+      "rng": 2334552389,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10724,7 +11740,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2334552389
+      "rng": 2334552389,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10765,7 +11785,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2401531305
+      "rng": 2401531305,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10814,7 +11838,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2401531305
+      "rng": 2401531305,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10847,7 +11875,11 @@
       "round": 10,
       "lastBust": false,
       "over": true,
-      "rng": 2401531305
+      "rng": 2401531305,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10924,7 +11956,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1408667750
+      "rng": 1408667750,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -10975,7 +12011,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1408667750
+      "rng": 1408667750,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11012,7 +12052,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1612990751
+      "rng": 1612990751,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11060,7 +12104,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1612990751
+      "rng": 1612990751,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11096,7 +12144,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3301806905
+      "rng": 3301806905,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11142,7 +12194,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3301806905
+      "rng": 3301806905,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11174,7 +12230,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3301806905
+      "rng": 3301806905,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11215,7 +12275,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1568747969
+      "rng": 1568747969,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11263,7 +12327,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1568747969
+      "rng": 1568747969,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11300,7 +12368,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2225343612
+      "rng": 2225343612,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11342,7 +12414,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2225343612
+      "rng": 2225343612,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11374,7 +12450,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2225343612
+      "rng": 2225343612,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11415,7 +12495,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3080942367
+      "rng": 3080942367,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11468,7 +12552,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3080942367
+      "rng": 3080942367,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11505,7 +12593,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2529382300
+      "rng": 2529382300,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11547,7 +12639,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2529382300
+      "rng": 2529382300,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11578,7 +12674,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2529382300
+      "rng": 2529382300,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11619,7 +12719,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1973610756
+      "rng": 1973610756,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11667,7 +12771,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1973610756
+      "rng": 1973610756,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11704,7 +12812,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 184988196
+      "rng": 184988196,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11746,7 +12858,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 184988196
+      "rng": 184988196,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11777,7 +12893,11 @@
       "round": 3,
       "lastBust": true,
       "over": false,
-      "rng": 3782039249
+      "rng": 3782039249,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11831,7 +12951,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1855998001
+      "rng": 1855998001,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11885,7 +13009,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1855998001
+      "rng": 1855998001,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11919,7 +13047,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1855998001
+      "rng": 1855998001,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -11960,7 +13092,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 914289143
+      "rng": 914289143,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12008,7 +13144,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 914289143
+      "rng": 914289143,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12045,7 +13185,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1690589784
+      "rng": 1690589784,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12087,7 +13231,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1690589784
+      "rng": 1690589784,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12119,7 +13267,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 1690589784
+      "rng": 1690589784,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12160,7 +13312,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 4157404567
+      "rng": 4157404567,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12212,7 +13368,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 4157404567
+      "rng": 4157404567,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12249,7 +13409,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2566448990
+      "rng": 2566448990,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12294,7 +13458,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2566448990
+      "rng": 2566448990,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12325,7 +13493,11 @@
       "round": 4,
       "lastBust": true,
       "over": false,
-      "rng": 3376453827
+      "rng": 3376453827,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12379,7 +13551,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 936323692
+      "rng": 936323692,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12427,7 +13603,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 936323692
+      "rng": 936323692,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12464,7 +13644,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2630277274
+      "rng": 2630277274,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12506,7 +13690,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2630277274
+      "rng": 2630277274,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12538,7 +13726,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2630277274
+      "rng": 2630277274,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12579,7 +13771,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3801487349
+      "rng": 3801487349,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12631,7 +13827,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3801487349
+      "rng": 3801487349,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12663,7 +13863,11 @@
       "round": 5,
       "lastBust": true,
       "over": false,
-      "rng": 217526828
+      "rng": 217526828,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12719,7 +13923,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4242609871
+      "rng": 4242609871,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12767,7 +13975,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4242609871
+      "rng": 4242609871,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12801,7 +14013,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 4242609871
+      "rng": 4242609871,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12842,7 +14058,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2953802923
+      "rng": 2953802923,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12893,7 +14113,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2953802923
+      "rng": 2953802923,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12930,7 +14154,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1345466121
+      "rng": 1345466121,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -12979,7 +14207,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 1345466121
+      "rng": 1345466121,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13015,7 +14247,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3471560393
+      "rng": 3471560393,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13057,7 +14293,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3471560393
+      "rng": 3471560393,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13088,7 +14328,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3471560393
+      "rng": 3471560393,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13129,7 +14373,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3866445762
+      "rng": 3866445762,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13177,7 +14425,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3866445762
+      "rng": 3866445762,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13212,7 +14464,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 3866445762
+      "rng": 3866445762,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13253,7 +14509,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 3708862393
+      "rng": 3708862393,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13305,7 +14565,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 3708862393
+      "rng": 3708862393,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13342,7 +14606,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1006070888
+      "rng": 1006070888,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13387,7 +14655,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1006070888
+      "rng": 1006070888,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13422,7 +14694,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 54678022
+      "rng": 54678022,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13464,7 +14740,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 54678022
+      "rng": 54678022,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13495,7 +14775,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 54678022
+      "rng": 54678022,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13536,7 +14820,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 896485834
+      "rng": 896485834,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13584,7 +14872,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 896485834
+      "rng": 896485834,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13621,7 +14913,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1006453754
+      "rng": 1006453754,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13663,7 +14959,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 1006453754
+      "rng": 1006453754,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13694,7 +14994,11 @@
       "round": 8,
       "lastBust": true,
       "over": false,
-      "rng": 853244169
+      "rng": 853244169,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13748,7 +15052,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 926002541
+      "rng": 926002541,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13799,7 +15107,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 926002541
+      "rng": 926002541,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13830,7 +15142,11 @@
       "round": 8,
       "lastBust": true,
       "over": false,
-      "rng": 2142113600
+      "rng": 2142113600,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13888,7 +15204,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2889788157
+      "rng": 2889788157,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13936,7 +15256,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2889788157
+      "rng": 2889788157,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -13973,7 +15297,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1137307253
+      "rng": 1137307253,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14015,7 +15343,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 1137307253
+      "rng": 1137307253,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14050,7 +15382,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2355484426
+      "rng": 2355484426,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14089,7 +15425,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 2355484426
+      "rng": 2355484426,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14121,7 +15461,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2355484426
+      "rng": 2355484426,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14162,7 +15506,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 245081835
+      "rng": 245081835,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14214,7 +15562,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 245081835
+      "rng": 245081835,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14251,7 +15603,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 3166757579
+      "rng": 3166757579,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14296,7 +15652,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 3166757579
+      "rng": 3166757579,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14331,7 +15691,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1469474894
+      "rng": 1469474894,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14373,7 +15737,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1469474894
+      "rng": 1469474894,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14404,7 +15772,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 1469474894
+      "rng": 1469474894,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14445,7 +15817,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2911793603
+      "rng": 2911793603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14493,7 +15869,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2911793603
+      "rng": 2911793603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14526,7 +15906,11 @@
       "round": 10,
       "lastBust": true,
       "over": false,
-      "rng": 4232754609
+      "rng": 4232754609,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14580,7 +15964,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 1072182587
+      "rng": 1072182587,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14631,7 +16019,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 1072182587
+      "rng": 1072182587,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14668,7 +16060,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 3353227441
+      "rng": 3353227441,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14717,7 +16113,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 3353227441
+      "rng": 3353227441,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14749,7 +16149,11 @@
       "round": 10,
       "lastBust": true,
       "over": false,
-      "rng": 652707920
+      "rng": 652707920,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14803,7 +16207,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 1789441106
+      "rng": 1789441106,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14851,7 +16259,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 1789441106
+      "rng": 1789441106,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14888,7 +16300,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2624493570
+      "rng": 2624493570,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14927,7 +16343,11 @@
       "round": 10,
       "lastBust": false,
       "over": false,
-      "rng": 2624493570
+      "rng": 2624493570,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -14959,7 +16379,11 @@
       "round": 11,
       "lastBust": false,
       "over": true,
-      "rng": 2624493570
+      "rng": 2624493570,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15036,7 +16460,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 4186559031
+      "rng": 4186559031,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15087,7 +16515,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 4186559031
+      "rng": 4186559031,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15124,7 +16556,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 445164014
+      "rng": 445164014,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15173,7 +16609,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 445164014
+      "rng": 445164014,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15209,7 +16649,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1194283324
+      "rng": 1194283324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15252,7 +16696,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1194283324
+      "rng": 1194283324,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15284,7 +16732,11 @@
       "round": 1,
       "lastBust": true,
       "over": false,
-      "rng": 202928312
+      "rng": 202928312,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15334,7 +16786,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2228505791
+      "rng": 2228505791,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15382,7 +16838,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2228505791
+      "rng": 2228505791,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15419,7 +16879,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 831439433
+      "rng": 831439433,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15464,7 +16928,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 831439433
+      "rng": 831439433,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15497,7 +16965,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 831439433
+      "rng": 831439433,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15538,7 +17010,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2211501978
+      "rng": 2211501978,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15593,7 +17069,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2211501978
+      "rng": 2211501978,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15628,7 +17108,11 @@
       "round": 2,
       "lastBust": true,
       "over": false,
-      "rng": 3176708715
+      "rng": 3176708715,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15678,7 +17162,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3023444142
+      "rng": 3023444142,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15727,7 +17215,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3023444142
+      "rng": 3023444142,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15760,7 +17252,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3023444142
+      "rng": 3023444142,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15801,7 +17297,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3332931190
+      "rng": 3332931190,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15852,7 +17352,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3332931190
+      "rng": 3332931190,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15889,7 +17393,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3550124916
+      "rng": 3550124916,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15937,7 +17445,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3550124916
+      "rng": 3550124916,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -15973,7 +17485,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1228870468
+      "rng": 1228870468,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16019,7 +17535,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1228870468
+      "rng": 1228870468,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16051,7 +17571,11 @@
       "round": 3,
       "lastBust": true,
       "over": false,
-      "rng": 2064885608
+      "rng": 2064885608,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16103,7 +17627,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2671677080
+      "rng": 2671677080,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16152,7 +17680,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2671677080
+      "rng": 2671677080,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16196,7 +17728,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2995077612
+      "rng": 2995077612,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16245,7 +17781,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2995077612
+      "rng": 2995077612,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16279,7 +17819,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2995077612
+      "rng": 2995077612,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16320,7 +17864,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 1746344375
+      "rng": 1746344375,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16372,7 +17920,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 1746344375
+      "rng": 1746344375,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16409,7 +17961,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2864684075
+      "rng": 2864684075,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16454,7 +18010,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2864684075
+      "rng": 2864684075,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16489,7 +18049,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2287260933
+      "rng": 2287260933,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16531,7 +18095,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2287260933
+      "rng": 2287260933,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16562,7 +18130,11 @@
       "round": 4,
       "lastBust": true,
       "over": false,
-      "rng": 1929992699
+      "rng": 1929992699,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16614,7 +18186,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 934081051
+      "rng": 934081051,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16662,7 +18238,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 934081051
+      "rng": 934081051,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16695,7 +18275,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 934081051
+      "rng": 934081051,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16736,7 +18320,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 1951272207
+      "rng": 1951272207,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16788,7 +18376,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 1951272207
+      "rng": 1951272207,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16825,7 +18417,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2566725357
+      "rng": 2566725357,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16870,7 +18466,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2566725357
+      "rng": 2566725357,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16905,7 +18505,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 1584187553
+      "rng": 1584187553,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16947,7 +18551,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 1584187553
+      "rng": 1584187553,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -16981,7 +18589,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3132490306
+      "rng": 3132490306,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17020,7 +18632,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3132490306
+      "rng": 3132490306,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17051,7 +18667,11 @@
       "round": 5,
       "lastBust": true,
       "over": false,
-      "rng": 624007325
+      "rng": 624007325,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17101,7 +18721,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3438786272
+      "rng": 3438786272,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17149,7 +18773,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3438786272
+      "rng": 3438786272,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17180,7 +18808,11 @@
       "round": 6,
       "lastBust": true,
       "over": false,
-      "rng": 1486388600
+      "rng": 1486388600,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17238,7 +18870,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 249647035
+      "rng": 249647035,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17291,7 +18927,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 249647035
+      "rng": 249647035,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17328,7 +18968,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3899669325
+      "rng": 3899669325,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17370,7 +19014,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3899669325
+      "rng": 3899669325,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17401,7 +19049,11 @@
       "round": 6,
       "lastBust": true,
       "over": false,
-      "rng": 3585778205
+      "rng": 3585778205,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17453,7 +19105,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2071084658
+      "rng": 2071084658,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17501,7 +19157,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2071084658
+      "rng": 2071084658,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17538,7 +19198,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 816753606
+      "rng": 816753606,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17581,7 +19245,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 816753606
+      "rng": 816753606,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17614,7 +19282,11 @@
       "round": 7,
       "lastBust": false,
       "over": true,
-      "rng": 816753606
+      "rng": 816753606,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17691,7 +19363,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1548709294
+      "rng": 1548709294,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17745,7 +19421,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1548709294
+      "rng": 1548709294,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17779,7 +19459,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1548709294
+      "rng": 1548709294,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17820,7 +19504,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 417572603
+      "rng": 417572603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17868,7 +19556,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 417572603
+      "rng": 417572603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17903,7 +19595,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 417572603
+      "rng": 417572603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17944,7 +19640,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2033936485
+      "rng": 2033936485,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -17995,7 +19695,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2033936485
+      "rng": 2033936485,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18026,7 +19730,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2033936485
+      "rng": 2033936485,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18067,7 +19775,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2811531819
+      "rng": 2811531819,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18115,7 +19827,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2811531819
+      "rng": 2811531819,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18152,7 +19868,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 213917700
+      "rng": 213917700,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18197,7 +19917,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 213917700
+      "rng": 213917700,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18233,7 +19957,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1369980575
+      "rng": 1369980575,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18275,7 +20003,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1369980575
+      "rng": 1369980575,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18308,7 +20040,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1369980575
+      "rng": 1369980575,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18349,7 +20085,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 4069244408
+      "rng": 4069244408,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18400,7 +20140,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 4069244408
+      "rng": 4069244408,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18437,7 +20181,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3342888856
+      "rng": 3342888856,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18485,7 +20233,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3342888856
+      "rng": 3342888856,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18516,7 +20268,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3342888856
+      "rng": 3342888856,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18557,7 +20313,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2088125609
+      "rng": 2088125609,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18605,7 +20365,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 2088125609
+      "rng": 2088125609,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18637,7 +20401,11 @@
       "round": 4,
       "lastBust": true,
       "over": false,
-      "rng": 1175616933
+      "rng": 1175616933,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18693,7 +20461,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 4202311363
+      "rng": 4202311363,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18741,7 +20513,11 @@
       "round": 4,
       "lastBust": false,
       "over": true,
-      "rng": 4202311363
+      "rng": 4202311363,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18809,7 +20585,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1184816895
+      "rng": 1184816895,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18857,7 +20637,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1184816895
+      "rng": 1184816895,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18894,7 +20678,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3401379233
+      "rng": 3401379233,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18939,7 +20727,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3401379233
+      "rng": 3401379233,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -18975,7 +20767,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 4288467726
+      "rng": 4288467726,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19017,7 +20813,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 4288467726
+      "rng": 4288467726,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19049,7 +20849,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 4288467726
+      "rng": 4288467726,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19090,7 +20894,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 714655532
+      "rng": 714655532,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19138,7 +20946,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 714655532
+      "rng": 714655532,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19175,7 +20987,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2953060184
+      "rng": 2953060184,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19220,7 +21036,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2953060184
+      "rng": 2953060184,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19256,7 +21076,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1592342022
+      "rng": 1592342022,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19295,7 +21119,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1592342022
+      "rng": 1592342022,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19327,7 +21155,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1592342022
+      "rng": 1592342022,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19368,7 +21200,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1863301049
+      "rng": 1863301049,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19416,7 +21252,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 1863301049
+      "rng": 1863301049,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19453,7 +21293,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 233625947
+      "rng": 233625947,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19495,7 +21339,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 233625947
+      "rng": 233625947,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19527,7 +21375,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 233625947
+      "rng": 233625947,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19568,7 +21420,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2446286596
+      "rng": 2446286596,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19616,7 +21472,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2446286596
+      "rng": 2446286596,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19653,7 +21513,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3911284728
+      "rng": 3911284728,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19695,7 +21559,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 3911284728
+      "rng": 3911284728,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19727,7 +21595,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 3911284728
+      "rng": 3911284728,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19768,7 +21640,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 79879156
+      "rng": 79879156,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19816,7 +21692,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 79879156
+      "rng": 79879156,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19853,7 +21733,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1123344154
+      "rng": 1123344154,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19892,7 +21776,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1123344154
+      "rng": 1123344154,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19924,7 +21812,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 1123344154
+      "rng": 1123344154,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -19965,7 +21857,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 159024598
+      "rng": 159024598,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20014,7 +21910,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 159024598
+      "rng": 159024598,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20058,7 +21958,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 381269460
+      "rng": 381269460,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20107,7 +22011,11 @@
       "round": 3,
       "lastBust": false,
       "over": false,
-      "rng": 381269460
+      "rng": 381269460,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20140,7 +22048,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 381269460
+      "rng": 381269460,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20181,7 +22093,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 466580139
+      "rng": 466580139,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20229,7 +22145,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 466580139
+      "rng": 466580139,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20263,7 +22183,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 466580139
+      "rng": 466580139,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20304,7 +22228,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2704712100
+      "rng": 2704712100,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20352,7 +22280,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 2704712100
+      "rng": 2704712100,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20389,7 +22321,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3569570035
+      "rng": 3569570035,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20434,7 +22370,11 @@
       "round": 4,
       "lastBust": false,
       "over": false,
-      "rng": 3569570035
+      "rng": 3569570035,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20468,7 +22408,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 3569570035
+      "rng": 3569570035,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20509,7 +22453,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4164559603
+      "rng": 4164559603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20557,7 +22505,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4164559603
+      "rng": 4164559603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20591,7 +22543,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4164559603
+      "rng": 4164559603,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20632,7 +22588,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2324810408
+      "rng": 2324810408,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20680,7 +22640,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2324810408
+      "rng": 2324810408,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20717,7 +22681,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2792275838
+      "rng": 2792275838,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20759,7 +22727,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 2792275838
+      "rng": 2792275838,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20794,7 +22766,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4051379994
+      "rng": 4051379994,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20833,7 +22809,11 @@
       "round": 5,
       "lastBust": false,
       "over": false,
-      "rng": 4051379994
+      "rng": 4051379994,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20864,7 +22844,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 4051379994
+      "rng": 4051379994,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20905,7 +22889,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3973951744
+      "rng": 3973951744,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20953,7 +22941,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 3973951744
+      "rng": 3973951744,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -20990,7 +22982,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 983297647
+      "rng": 983297647,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21032,7 +23028,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 983297647
+      "rng": 983297647,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21064,7 +23064,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 983297647
+      "rng": 983297647,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21105,7 +23109,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2998040727
+      "rng": 2998040727,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21153,7 +23161,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 2998040727
+      "rng": 2998040727,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21190,7 +23202,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 844602786
+      "rng": 844602786,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21229,7 +23245,11 @@
       "round": 6,
       "lastBust": false,
       "over": false,
-      "rng": 844602786
+      "rng": 844602786,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21260,7 +23280,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 844602786
+      "rng": 844602786,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21301,7 +23325,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 898676294
+      "rng": 898676294,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21350,7 +23378,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 898676294
+      "rng": 898676294,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21383,7 +23415,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 898676294
+      "rng": 898676294,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21424,7 +23460,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 279117390
+      "rng": 279117390,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21472,7 +23512,11 @@
       "round": 7,
       "lastBust": false,
       "over": false,
-      "rng": 279117390
+      "rng": 279117390,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21506,7 +23550,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 279117390
+      "rng": 279117390,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21547,7 +23595,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3716883123
+      "rng": 3716883123,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21595,7 +23647,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3716883123
+      "rng": 3716883123,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21629,7 +23685,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3716883123
+      "rng": 3716883123,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21670,7 +23730,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3893370715
+      "rng": 3893370715,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21718,7 +23782,11 @@
       "round": 8,
       "lastBust": false,
       "over": false,
-      "rng": 3893370715
+      "rng": 3893370715,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21752,7 +23820,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 3893370715
+      "rng": 3893370715,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21793,7 +23865,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2673409961
+      "rng": 2673409961,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21841,7 +23917,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2673409961
+      "rng": 2673409961,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21872,7 +23952,11 @@
       "round": 9,
       "lastBust": true,
       "over": false,
-      "rng": 2867962850
+      "rng": 2867962850,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21930,7 +24014,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 829182718
+      "rng": 829182718,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -21978,7 +24066,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 829182718
+      "rng": 829182718,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22015,7 +24107,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2403920400
+      "rng": 2403920400,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22057,7 +24153,11 @@
       "round": 9,
       "lastBust": false,
       "over": false,
-      "rng": 2403920400
+      "rng": 2403920400,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22089,7 +24189,11 @@
       "round": 10,
       "lastBust": false,
       "over": true,
-      "rng": 2403920400
+      "rng": 2403920400,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22166,7 +24270,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1984867804
+      "rng": 1984867804,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22214,7 +24322,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1984867804
+      "rng": 1984867804,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22251,7 +24363,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3714564753
+      "rng": 3714564753,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22293,7 +24409,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 3714564753
+      "rng": 3714564753,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22328,7 +24448,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1743633486
+      "rng": 1743633486,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22367,7 +24491,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1743633486
+      "rng": 1743633486,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22398,7 +24526,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 1743633486
+      "rng": 1743633486,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22439,7 +24571,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2485531032
+      "rng": 2485531032,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22487,7 +24623,11 @@
       "round": 1,
       "lastBust": false,
       "over": false,
-      "rng": 2485531032
+      "rng": 2485531032,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22522,7 +24662,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2485531032
+      "rng": 2485531032,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22563,7 +24707,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2389390804
+      "rng": 2389390804,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22611,7 +24759,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 2389390804
+      "rng": 2389390804,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22655,7 +24807,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 118776444
+      "rng": 118776444,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22704,7 +24860,11 @@
       "round": 2,
       "lastBust": false,
       "over": false,
-      "rng": 118776444
+      "rng": 118776444,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22741,7 +24901,11 @@
       "round": 2,
       "lastBust": false,
       "over": true,
-      "rng": 118776444
+      "rng": 118776444,
+      "spare": [
+       0,
+       0
+      ]
      },
      "events": [
       {
@@ -22804,605 +24968,3810 @@
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       4,
+       2,
+       2,
+       4,
+       2,
+       1
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 2098155156,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        2,
+        2,
+        4,
+        2,
+        1
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       4,
+       2,
+       2,
+       4,
+       2,
+       1
+      ],
+      "dice": 5,
+      "turnScore": 100,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 2098155156,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       5,
+       2,
+       6,
+       3,
+       6
+      ],
+      "dice": 5,
+      "turnScore": 100,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 3849138941,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5,
+        2,
+        6,
+        3,
+        6
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       5,
+       2,
+       6,
+       3,
+       6
+      ],
+      "dice": 4,
+      "turnScore": 150,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 3849138941,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       1,
+       1,
+       2
+      ],
+      "dice": 4,
+      "turnScore": 150,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 1625827909,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        1,
+        1,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "detail": "special"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 0,
+      "b": 0,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       1,
+       1,
+       2
+      ],
+      "dice": 1,
+      "turnScore": 1150,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 1625827909,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1000
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 0,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 1625827909,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        1150,
+        1150
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 0,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       4,
+       6,
+       5,
+       3,
+       4,
+       5
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 518398768,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6,
+        5,
+        3,
+        4,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 0,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       4,
+       6,
+       5,
+       3,
+       4,
+       5
+      ],
+      "dice": 4,
+      "turnScore": 100,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 518398768,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        2,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 0,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       3,
+       4,
+       3,
+       3
+      ],
+      "dice": 4,
+      "turnScore": 100,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 343950236,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        3,
+        4,
+        3,
+        3
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 0,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       3,
+       4,
+       3,
+       3
+      ],
+      "dice": 1,
+      "turnScore": 400,
+      "round": 1,
+      "lastBust": false,
+      "over": false,
+      "rng": 343950236,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        300
+       ],
+       "cells": [
+        0,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 343950236,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        400,
+        400
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       4,
+       5,
+       6,
+       3,
+       2,
+       2
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 862187317,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        5,
+        6,
+        3,
+        2,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       4,
+       5,
+       6,
+       3,
+       2,
+       2
+      ],
+      "dice": 5,
+      "turnScore": 50,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 862187317,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       2,
+       1,
+       6,
+       6,
+       5
+      ],
+      "dice": 5,
+      "turnScore": 50,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 4107652438,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2,
+        1,
+        6,
+        6,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       2,
+       1,
+       6,
+       6,
+       5
+      ],
+      "dice": 3,
+      "turnScore": 200,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 4107652438,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        150
+       ],
+       "cells": [
+        1,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       2,
+       1,
+       6
+      ],
+      "dice": 3,
+      "turnScore": 200,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 3029424293,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2,
+        1,
+        6
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1150,
+      "b": 400,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       2,
+       1,
+       6
+      ],
+      "dice": 2,
+      "turnScore": 300,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 3029424293,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 400,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 3029424293,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        300,
+        1450
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 400,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       2,
+       1,
+       1,
+       3,
+       3,
+       2
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 2650456831,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2,
+        1,
+        1,
+        3,
+        3,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 400,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       2,
+       1,
+       1,
+       3,
+       3,
+       2
+      ],
+      "dice": 4,
+      "turnScore": 200,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 2650456831,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        200
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 400,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       4,
+       6,
+       5,
+       5
+      ],
+      "dice": 4,
+      "turnScore": 200,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 54294400,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        6,
+        5,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 400,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       4,
+       6,
+       5,
+       5
+      ],
+      "dice": 2,
+      "turnScore": 300,
+      "round": 2,
+      "lastBust": false,
+      "over": false,
+      "rng": 54294400,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 700,
+      "turn": "a",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 3,
+      "lastBust": false,
+      "over": false,
+      "rng": 54294400,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        300,
+        700
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 700,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       4,
+       4,
+       1,
+       4,
+       3
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 3,
+      "lastBust": false,
+      "over": false,
+      "rng": 3232346324,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        4,
+        4,
+        1,
+        4,
+        3
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1450,
+      "b": 700,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       4,
+       4,
+       1,
+       4,
+       3
+      ],
+      "dice": 3,
+      "turnScore": 400,
+      "round": 3,
+      "lastBust": false,
+      "over": false,
+      "rng": 3232346324,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        400
+       ],
+       "cells": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 700,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 3,
+      "lastBust": false,
+      "over": false,
+      "rng": 3232346324,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        400,
+        1850
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 700,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       6,
+       5,
+       6,
+       4,
+       3,
+       6
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 3,
+      "lastBust": false,
+      "over": false,
+      "rng": 3214505795,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6,
+        5,
+        6,
+        4,
+        3,
+        6
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 700,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       6,
+       5,
+       6,
+       4,
+       3,
+       6
+      ],
+      "dice": 2,
+      "turnScore": 650,
+      "round": 3,
+      "lastBust": false,
+      "over": false,
+      "rng": 3214505795,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        650
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 3214505795,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        650,
+        1350
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       6,
+       4,
+       4,
+       2,
+       6,
+       1
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2173120272,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6,
+        4,
+        4,
+        2,
+        6,
+        1
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       6,
+       4,
+       4,
+       2,
+       6,
+       1
+      ],
+      "dice": 5,
+      "turnScore": 100,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2173120272,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       3,
+       2,
+       6,
+       3,
+       5
+      ],
+      "dice": 5,
+      "turnScore": 100,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 977727004,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3,
+        2,
+        6,
+        3,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       3,
+       2,
+       6,
+       3,
+       5
+      ],
+      "dice": 4,
+      "turnScore": 150,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 977727004,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "cells": [
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       3,
+       1,
+       3,
+       6
+      ],
+      "dice": 4,
+      "turnScore": 150,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 446879549,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3,
+        1,
+        3,
+        6
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       3,
+       1,
+       3,
+       6
+      ],
+      "dice": 3,
+      "turnScore": 250,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 446879549,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [],
+      "dice": 3,
+      "turnScore": 250,
+      "round": 4,
+      "lastBust": true,
+      "over": false,
+      "rng": 2627877261,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6,
+        2,
+        4
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "blocked",
+       "seat": "a",
+       "pieces": [
+        250
+       ],
+       "detail": "again"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       3,
+       5
+      ],
+      "dice": 3,
+      "turnScore": 250,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2440892248,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        3,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 1850,
+      "b": 1350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       3,
+       5
+      ],
+      "dice": 1,
+      "turnScore": 400,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2440892248,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        150
+       ],
+       "cells": [
+        0,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2440892248,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        400,
+        2250
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       2,
+       5,
+       4,
+       2,
+       4,
+       5
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 575842090,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2,
+        5,
+        4,
+        2,
+        4,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       2,
+       5,
+       4,
+       2,
+       4,
+       5
+      ],
+      "dice": 4,
+      "turnScore": 100,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 575842090,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        1,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       4,
+       3,
+       1,
+       2
+      ],
+      "dice": 4,
+      "turnScore": 100,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 3510526009,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        3,
+        1,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       4,
+       3,
+       1,
+       2
+      ],
+      "dice": 3,
+      "turnScore": 200,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 3510526009,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       2,
+       2,
+       2
+      ],
+      "dice": 3,
+      "turnScore": 200,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 3015451507,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2,
+        2,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       2,
+       2,
+       2
+      ],
+      "dice": 6,
+      "turnScore": 400,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 3015451507,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        200
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ],
+       "detail": "all"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       1,
+       6,
+       2,
+       1,
+       3,
+       3
+      ],
+      "dice": 6,
+      "turnScore": 400,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2805828806,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1,
+        6,
+        2,
+        1,
+        3,
+        3
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1350,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       1,
+       6,
+       2,
+       1,
+       3,
+       3
+      ],
+      "dice": 4,
+      "turnScore": 600,
+      "round": 4,
+      "lastBust": false,
+      "over": false,
+      "rng": 2805828806,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        200
+       ],
+       "cells": [
+        0,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1950,
+      "turn": "a",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 2805828806,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        600,
+        1950
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1950,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       6,
+       1,
+       4,
+       3,
+       4
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 3065932611,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        6,
+        1,
+        4,
+        3,
+        4
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1950,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       6,
+       1,
+       4,
+       3,
+       4
+      ],
+      "dice": 4,
+      "turnScore": 200,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 3065932611,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        200
+       ],
+       "cells": [
+        0,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1950,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       5,
+       1,
+       2,
+       3
+      ],
+      "dice": 4,
+      "turnScore": 200,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 3063522572,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        5,
+        1,
+        2,
+        3
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2250,
+      "b": 1950,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       5,
+       1,
+       2,
+       3
+      ],
+      "dice": 2,
+      "turnScore": 350,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 3063522572,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        150
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 1950,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 3063522572,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        350,
+        2600
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 1950,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       1,
+       6,
+       1,
+       5,
+       1,
+       1
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 2308859700,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1,
+        6,
+        1,
+        5,
+        1,
+        1
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "detail": "special"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 1950,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       1,
+       6,
+       1,
+       5,
+       1,
+       1
+      ],
+      "dice": 1,
+      "turnScore": 1150,
+      "round": 5,
+      "lastBust": false,
+      "over": false,
+      "rng": 2308859700,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1150
+       ],
+       "cells": [
+        0,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 2308859700,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1150,
+        3100
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       5,
+       6,
+       3,
+       2,
+       2
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 2303923381,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        5,
+        6,
+        3,
+        2,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       5,
+       6,
+       3,
+       2,
+       2
+      ],
+      "dice": 4,
+      "turnScore": 150,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 2303923381,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        150
+       ],
+       "cells": [
+        0,
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       4,
+       1,
+       4,
+       2
+      ],
+      "dice": 4,
+      "turnScore": 150,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 115323541,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        4,
+        1,
+        4,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       4,
+       1,
+       4,
+       2
+      ],
+      "dice": 3,
+      "turnScore": 250,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 115323541,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        1
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [],
+      "dice": 3,
+      "turnScore": 250,
+      "round": 6,
+      "lastBust": true,
+      "over": false,
+      "rng": 1876636883,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2,
+        3,
+        6
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ],
+       "detail": "low"
+      },
+      {
+       "type": "blocked",
+       "seat": "a",
+       "pieces": [
+        250
+       ],
+       "detail": "again"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       2,
+       2,
+       1
+      ],
+      "dice": 3,
+      "turnScore": 250,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 1848234072,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        2,
+        2,
+        1
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2600,
+      "b": 3100,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       2,
+       2,
+       1
+      ],
+      "dice": 2,
+      "turnScore": 350,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 1848234072,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 1848234072,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        350,
+        2950
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       6,
+       4,
+       6,
+       5,
+       2,
+       2
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 3578660413,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6,
+        4,
+        6,
+        5,
+        2,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       6,
+       4,
+       6,
+       5,
+       2,
+       2
+      ],
+      "dice": 5,
+      "turnScore": 50,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 3578660413,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        50
+       ],
+       "cells": [
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       6,
+       5,
+       5,
+       3,
+       2
+      ],
+      "dice": 5,
+      "turnScore": 50,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 2770445971,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        6,
+        5,
+        5,
+        3,
+        2
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       6,
+       5,
+       5,
+       3,
+       2
+      ],
+      "dice": 3,
+      "turnScore": 150,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 2770445971,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       1,
+       6,
+       3
+      ],
+      "dice": 3,
+      "turnScore": 150,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 4173088898,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        1,
+        6,
+        3
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3100,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       1,
+       6,
+       3
+      ],
+      "dice": 2,
+      "turnScore": 250,
+      "round": 6,
+      "lastBust": false,
+      "over": false,
+      "rng": 4173088898,
+      "spare": [
+       1,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 4173088898,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        250,
+        3350
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "a"
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       3,
+       3,
+       4,
+       5,
+       4,
+       6
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 50151161,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        3,
+        3,
+        4,
+        5,
+        4,
+        6
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       3,
+       3,
+       4,
+       5,
+       4,
+       6
+      ],
+      "dice": 5,
+      "turnScore": 50,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 50151161,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "cells": [
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       6,
+       6,
+       5,
+       3
+      ],
+      "dice": 5,
+      "turnScore": 50,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 2511643334,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        6,
+        6,
+        5,
+        3
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       6,
+       6,
+       5,
+       3
+      ],
+      "dice": 4,
+      "turnScore": 100,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 2511643334,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        50
+       ],
+       "cells": [
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       1,
+       6,
+       2,
+       4
+      ],
+      "dice": 4,
+      "turnScore": 100,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 2781702087,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        1,
+        6,
+        2,
+        4
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       1,
+       6,
+       2,
+       4
+      ],
+      "dice": 3,
+      "turnScore": 200,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 2781702087,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        100
+       ],
+       "cells": [
+        0
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "keep",
+      "roll": [
+       6,
+       1,
+       5
+      ],
+      "dice": 3,
+      "turnScore": 200,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 1654845670,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "a",
+       "pieces": [
+        6,
+        1,
+        5
+       ],
+       "cells": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 2950,
+      "b": 3350,
+      "turn": "a",
+      "phase": "decide",
+      "roll": [
+       6,
+       1,
+       5
+      ],
+      "dice": 1,
+      "turnScore": 350,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 1654845670,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        150
+       ],
+       "cells": [
+        1,
+        2
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "a",
       "level": 2
      },
-     "state": {}
+     "state": {
+      "a": 3300,
+      "b": 3350,
+      "turn": "b",
+      "phase": "roll",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 1654845670,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "a",
+       "pieces": [
+        350,
+        3300
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "turnPassed",
+       "seat": "b"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 3300,
+      "b": 3350,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       4,
+       2,
+       6,
+       5,
+       3,
+       1
+      ],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 887671128,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        4,
+        2,
+        6,
+        5,
+        3,
+        1
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "detail": "special"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 3300,
+      "b": 3350,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       4,
+       2,
+       6,
+       5,
+       3,
+       1
+      ],
+      "dice": 6,
+      "turnScore": 1500,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 887671128,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1500
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "detail": "all"
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 3300,
+      "b": 3350,
+      "turn": "b",
+      "phase": "keep",
+      "roll": [
+       2,
+       5,
+       4,
+       4,
+       3,
+       1
+      ],
+      "dice": 6,
+      "turnScore": 1500,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 2416872696,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "rolled",
+       "seat": "b",
+       "pieces": [
+        2,
+        5,
+        4,
+        4,
+        3,
+        1
+       ],
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 3300,
+      "b": 3350,
+      "turn": "b",
+      "phase": "decide",
+      "roll": [
+       2,
+       5,
+       4,
+       4,
+       3,
+       1
+      ],
+      "dice": 4,
+      "turnScore": 1650,
+      "round": 7,
+      "lastBust": false,
+      "over": false,
+      "rng": 2416872696,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        150
+       ],
+       "cells": [
+        1,
+        5
+       ]
+      }
+     ]
     },
     {
      "action": {
       "by": "b",
       "level": 5
      },
-     "state": {}
+     "state": {
+      "a": 3300,
+      "b": 5000,
+      "turn": "a",
+      "phase": "over",
+      "roll": [],
+      "dice": 6,
+      "turnScore": 0,
+      "round": 8,
+      "lastBust": false,
+      "over": true,
+      "rng": 2416872696,
+      "spare": [
+       2,
+       0
+      ]
+     },
+     "events": [
+      {
+       "type": "scored",
+       "seat": "b",
+       "pieces": [
+        1650,
+        5000
+       ],
+       "detail": "bank"
+      },
+      {
+       "type": "won",
+       "seat": "b"
+      }
+     ]
     }
    ],
-   "result": null
+   "result": {
+    "winner": "b",
+    "score": {
+     "a": 3300,
+     "b": 5000
+    },
+    "stars": 0
+   }
   }
  ]
 }

@@ -116,6 +116,20 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'promoted': [MessageKey.damaCommentPromoted1, MessageKey.damaCommentPromoted2],
     'won': [MessageKey.damaCommentWon1],
   },
+  GameId.desetitisic: {
+    'blocked.again': [MessageKey.desetitisicCommentBlockedAgain1, MessageKey.desetitisicCommentBlockedAgain2],
+    'missed': [MessageKey.desetitisicCommentMissed1, MessageKey.desetitisicCommentMissed2],
+    'rolled.special': [MessageKey.desetitisicCommentRolledSpecial1, MessageKey.desetitisicCommentRolledSpecial2],
+    'scored.all': [MessageKey.desetitisicCommentScoredAll1],
+    'scored.bank': [MessageKey.desetitisicCommentScoredBank1, MessageKey.desetitisicCommentScoredBank2],
+  },
+  GameId.domino: {
+    'blocked': [MessageKey.dominoCommentBlocked1],
+    'matched': [MessageKey.dominoCommentMatched1, MessageKey.dominoCommentMatched2],
+    'missed.draw': [MessageKey.dominoCommentMissedDraw1, MessageKey.dominoCommentMissedDraw2],
+    'nearWin': [MessageKey.dominoCommentNearWin1, MessageKey.dominoCommentNearWin2],
+    'won': [MessageKey.dominoCommentWon1],
+  },
   GameId.had: {
     'draw': [MessageKey.hadCommentDraw1],
     'missed.crash': [MessageKey.hadCommentMissedCrash1, MessageKey.hadCommentMissedCrash2, MessageKey.hadCommentMissedCrash3],
@@ -128,6 +142,12 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'scored': [MessageKey.halmaCommentScored1, MessageKey.halmaCommentScored2],
     'streak': [MessageKey.halmaCommentStreak1, MessageKey.halmaCommentStreak2, MessageKey.halmaCommentStreak3],
     'won': [MessageKey.halmaCommentWon1],
+  },
+  GameId.hokej: {
+    'draw': [MessageKey.hokejCommentDraw1],
+    'nearWin': [MessageKey.hokejCommentNearWin1, MessageKey.hokejCommentNearWin2],
+    'scored': [MessageKey.hokejCommentScored1, MessageKey.hokejCommentScored2, MessageKey.hokejCommentScored3],
+    'won': [MessageKey.hokejCommentWon1, MessageKey.hokejCommentWon2],
   },
   GameId.kdodriv: {
     'draw': [MessageKey.kdodrivCommentDraw1],
@@ -144,6 +164,19 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'scored': [MessageKey.knoflikyCommentScored1, MessageKey.knoflikyCommentScored2],
     'scored.own': [MessageKey.knoflikyCommentScoredOwn1],
     'won': [MessageKey.knoflikyCommentWon1],
+  },
+  GameId.kostky: {
+    'rolled.special': [MessageKey.kostkyCommentRolledSpecial1, MessageKey.kostkyCommentRolledSpecial2],
+    'scored': [MessageKey.kostkyCommentScored1, MessageKey.kostkyCommentScored2],
+    'scored.zero': [MessageKey.kostkyCommentScoredZero1, MessageKey.kostkyCommentScoredZero2],
+    'won': [MessageKey.kostkyCommentWon1, MessageKey.kostkyCommentWon2],
+  },
+  GameId.krabicka: {
+    'blocked': [MessageKey.krabickaCommentBlocked1, MessageKey.krabickaCommentBlocked2],
+    'blocked.again': [MessageKey.krabickaCommentBlockedAgain1],
+    'nearWin': [MessageKey.krabickaCommentNearWin1, MessageKey.krabickaCommentNearWin2],
+    'rolled.high': [MessageKey.krabickaCommentRolledHigh1],
+    'scored.shut': [MessageKey.krabickaCommentScoredShut1, MessageKey.krabickaCommentScoredShut2],
   },
   GameId.krtek: {
     'comeback': [MessageKey.krtekCommentComeback1],
@@ -170,6 +203,13 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'nearWin': [MessageKey.kvartetoCommentNearWin1],
     'scored': [MessageKey.kvartetoCommentScored1, MessageKey.kvartetoCommentScored2],
     'streak': [MessageKey.kvartetoCommentStreak1],
+  },
+  GameId.machacek: {
+    'bluffCalled.lie': [MessageKey.machacekCommentBluffCalledLie1, MessageKey.machacekCommentBluffCalledLie2],
+    'bluffCalled.true': [MessageKey.machacekCommentBluffCalledTrue1, MessageKey.machacekCommentBluffCalledTrue2],
+    'missed.gave': [MessageKey.machacekCommentMissedGave1],
+    'rolled.again': [MessageKey.machacekCommentRolledAgain1],
+    'won': [MessageKey.machacekCommentWon1, MessageKey.machacekCommentWon2],
   },
   GameId.mankala: {
     'captured': [MessageKey.mankalaCommentCaptured1, MessageKey.mankalaCommentCaptured2],
@@ -217,11 +257,22 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'nearWin': [MessageKey.pexesoCommentNearWin1],
     'streak': [MessageKey.pexesoCommentStreak1, MessageKey.pexesoCommentStreak2],
   },
+  GameId.pinkani: {
+    'nearWin': [MessageKey.pinkaniCommentNearWin1, MessageKey.pinkaniCommentNearWin2],
+    'scored': [MessageKey.pinkaniCommentScored1, MessageKey.pinkaniCommentScored2],
+    'streak': [MessageKey.pinkaniCommentStreak1, MessageKey.pinkaniCommentStreak2],
+    'won': [MessageKey.pinkaniCommentWon1, MessageKey.pinkaniCommentWon2],
+  },
   GameId.piskvorky: {
     'blocked': [MessageKey.piskvorkyCommentBlocked1, MessageKey.piskvorkyCommentBlocked2, MessageKey.piskvorkyCommentBlocked3],
     'draw': [MessageKey.piskvorkyCommentDraw1],
     'nearWin': [MessageKey.piskvorkyCommentNearWin1, MessageKey.piskvorkyCommentNearWin2],
     'won': [MessageKey.piskvorkyCommentWon1, MessageKey.piskvorkyCommentWon2],
+  },
+  GameId.placacka: {
+    'matched': [MessageKey.placackaCommentMatched1, MessageKey.placackaCommentMatched2, MessageKey.placackaCommentMatched3],
+    'mismatched': [MessageKey.placackaCommentMismatched1, MessageKey.placackaCommentMismatched2, MessageKey.placackaCommentMismatched3],
+    'won': [MessageKey.placackaCommentWon1, MessageKey.placackaCommentWon2],
   },
   GameId.plechovky: {
     'draw': [MessageKey.plechovkyCommentDraw1],
@@ -241,6 +292,13 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'draw': [MessageKey.posuvneCommentDraw1, MessageKey.posuvneCommentDraw2],
     'nearWin': [MessageKey.posuvneCommentNearWin1, MessageKey.posuvneCommentNearWin2, MessageKey.posuvneCommentNearWin3],
     'won': [MessageKey.posuvneCommentWon1, MessageKey.posuvneCommentWon2, MessageKey.posuvneCommentWon3],
+  },
+  GameId.prase: {
+    'nearWin': [MessageKey.praseCommentNearWin1],
+    'rolled.low': [MessageKey.praseCommentRolledLow1, MessageKey.praseCommentRolledLow2],
+    'rolled.saved': [MessageKey.praseCommentRolledSaved1],
+    'scored': [MessageKey.praseCommentScored1, MessageKey.praseCommentScored2],
+    'won': [MessageKey.praseCommentWon1, MessageKey.praseCommentWon2],
   },
   GameId.prebijena: {
     'captured': [MessageKey.prebijenaCommentCaptured1],
@@ -275,6 +333,13 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'scored.l': [MessageKey.rybkyCommentScoredL1, MessageKey.rybkyCommentScoredL2],
     'won': [MessageKey.rybkyCommentWon1],
   },
+  GameId.rychlik: {
+    'blocked': [MessageKey.rychlikCommentBlocked1],
+    'blocked.shuffle': [MessageKey.rychlikCommentBlockedShuffle1],
+    'nearWin': [MessageKey.rychlikCommentNearWin1, MessageKey.rychlikCommentNearWin2],
+    'streak': [MessageKey.rychlikCommentStreak1, MessageKey.rychlikCommentStreak2],
+    'won': [MessageKey.rychlikCommentWon1, MessageKey.rychlikCommentWon2],
+  },
   GameId.sachy: {
     'captured': [MessageKey.sachyCommentCaptured1, MessageKey.sachyCommentCaptured2],
     'draw': [MessageKey.sachyCommentDraw1],
@@ -296,6 +361,13 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'threatened': [MessageKey.sirkyCommentThreatened1, MessageKey.sirkyCommentThreatened2],
     'won': [MessageKey.sirkyCommentWon1, MessageKey.sirkyCommentWon2],
   },
+  GameId.sneci: {
+    'moved': [MessageKey.sneciCommentMoved1, MessageKey.sneciCommentMoved2],
+    'moved.pick': [MessageKey.sneciCommentMovedPick1, MessageKey.sneciCommentMovedPick2],
+    'nearWin': [MessageKey.sneciCommentNearWin1, MessageKey.sneciCommentNearWin2],
+    'rolled.again': [MessageKey.sneciCommentRolledAgain1],
+    'won': [MessageKey.sneciCommentWon1, MessageKey.sneciCommentWon2],
+  },
   GameId.soupana: {
     'captured': [MessageKey.soupanaCommentCaptured1, MessageKey.soupanaCommentCaptured2],
     'draw': [MessageKey.soupanaCommentDraw1],
@@ -308,6 +380,14 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'nearWin': [MessageKey.teckyCommentNearWin1],
     'scored': [MessageKey.teckyCommentScored1, MessageKey.teckyCommentScored2, MessageKey.teckyCommentScored3],
     'won': [MessageKey.teckyCommentWon1, MessageKey.teckyCommentWon2],
+  },
+  GameId.trefa: {
+    'matched.exact': [MessageKey.trefaCommentMatchedExact1, MessageKey.trefaCommentMatchedExact2],
+    'missed.tie': [MessageKey.trefaCommentMissedTie1],
+    'nearWin': [MessageKey.trefaCommentNearWin1],
+    'rolled.high': [MessageKey.trefaCommentRolledHigh1],
+    'rolled.low': [MessageKey.trefaCommentRolledLow1],
+    'scored.closer': [MessageKey.trefaCommentScoredCloser1, MessageKey.trefaCommentScoredCloser2],
   },
   GameId.vrhcaby: {
     'captured': [MessageKey.vrhcabyCommentCaptured1, MessageKey.vrhcabyCommentCaptured2],
