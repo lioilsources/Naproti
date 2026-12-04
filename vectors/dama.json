@@ -13971,6 +13971,153 @@
     "byMaterial": true,
     "plies": 24
    }
+  },
+  {
+   "name": "fewer-b-2-ai-vs-ai",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "quietLimit": 50,
+    "fastPlies": 80,
+    "fewer": {
+     "a": 0,
+     "b": 2
+    }
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": null
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": null
+    }
+   ],
+   "result": null
   }
  ]
 }

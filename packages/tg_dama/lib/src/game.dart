@@ -14,6 +14,7 @@ import 'board_painter.dart';
 import 'rules.dart';
 import 'session.dart';
 import 'table_rules.dart';
+import 'tutorial.dart';
 
 /// Dáma at the table (specs/games/dama.md): two seats, seesaw, figures, hints, undo, solo guide.
 class DamaGame extends StatefulWidget {
@@ -38,7 +39,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   @override
   VoidCallback get onExit => widget.onExit;
   @override
-  TableResult? get rulesResult => _game.result;
+  TableResult? get rulesResult => _tut != null ? null : _game.result;
   TableSetup get _s => widget.setup;
   TuningTable get _t => tableTuning;
   String get _loc => locale;
@@ -56,8 +57,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   final _frame = ValueNotifier<double>(0);
   Seat? _undoAsk; // physical seat waiting for the other's confirmation
   ({List<int> path, String text, Seat seat})? _hint;
-  Timer? _hintTimer, _commentTimer;
-  String? _comment;
+  Timer? _hintTimer;
 
   // Move animation: board before the move, the path and when it started.
   ({String board, List<int> path, double t0})? _anim;
@@ -92,13 +92,85 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   void newGame() => _start(first: false);
 
   void _start({required bool first}) {
-    _game = DamaSession(config: DamaConfig.fromTuning(_s.tuning.games.dama), seed: roundSeed);
-    widget.onSession?.call(_game);
     resetShell(first: first); // the draw decides who starts (4.7); a rematch lets the other seat start
+    _game = DamaSession(
+      config: DamaConfig.fromTuning(_s.tuning.games.dama),
+      seed: roundSeed,
+      fewerA: _fewer(Seat.a),
+      fewerB: _fewer(Seat.b),
+    );
     _undoAsk = null;
     _hint = null;
     _anim = null;
     _cues.clear();
+    if (_s.tutorial && !_tutorialSeen) {
+      // The guide's lesson first (8.1): over the real rules, seat A at the bottom, no draw.
+      final tut = _tut = TutorialRun(tutorials['dama']!, DamaTutorial(_game.rules), _game.state);
+      tutorialActive = true;
+      _game.resetTo(tut.state);
+      _game.accept = (a) {
+        final ok = tut.tryMove(a);
+        if (ok) {
+          _tutorialMoved = true;
+        } else {
+          // A wrong try changes nothing: the piece only shakes its head (8.1).
+          setState(() => _cues.apply(Direction(cues: [Cue(a.path.first, clip: 'sad')]), _frame.value));
+        }
+        return ok;
+      };
+      flip = false;
+      phase = TablePhase.play;
+      _tutorialStep();
+    }
+    widget.onSession?.call(_game);
+  }
+
+  /// Fér hra (specs/table.md 4.9, dama.md "Průvodce"): men the rules seat [rulesSeat] leaves out because the other
+  /// physical seat is helped by 2 or more.
+  int _fewer(Seat rulesSeat) {
+    final helped = phys(rulesSeat).other;
+    return _s.tuning.handicap.board.fewerPieces[handicapEdge(helped)];
+  }
+
+  TutorialRun<DamaV2State, DamaV2Action>? _tut;
+  bool _tutorialSeen = false;
+  bool _tutorialMoved = false;
+
+  /// Plays the guide's demo of the current step, if any.
+  void _tutorialStep() {
+    final tut = _tut;
+    if (tut == null || !tut.hasDemo) return;
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted || _tut != tut || _anim != null) return;
+      final a = tut.adapter.demo(tut.step.demo, tut.state);
+      tut.playDemo();
+      _play(() => _game.play(a));
+    });
+  }
+
+  void _tutorialNext() {
+    final tut = _tut;
+    if (tut == null) return;
+    if (tut.done) {
+      _endTutorial();
+      return;
+    }
+    setState(() {
+      tut.next();
+      if (!tut.done) _game.resetTo(tut.state);
+    });
+    widget.onSession?.call(_game);
+    _tutorialStep();
+  }
+
+  void _endTutorial() {
+    setState(() {
+      _tut = null;
+      tutorialActive = false;
+      _tutorialSeen = true;
+      _tutorialMoved = false;
+      _start(first: true);
+    });
   }
 
   static int? _teamOn(String? board, int sq) => switch (board?[sq]) {
@@ -162,7 +234,6 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   void dispose() {
     disposeShell();
     _hintTimer?.cancel();
-    _commentTimer?.cancel();
     _ticker.dispose();
     _sprites.dispose();
     _frame.dispose();
@@ -173,9 +244,18 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
 
   @override
   void afterMove() {
-    if (!mounted || finishIfOver(_game.result != null)) return;
+    if (!mounted) return;
+    if (_tut != null) {
+      // The player did what the step asked: praise, then the next step.
+      if (_tutorialMoved) {
+        _tutorialMoved = false;
+        Future.delayed(const Duration(milliseconds: 600), _tutorialNext);
+      }
+      return;
+    }
+    if (finishIfOver(_game.result != null)) return;
     if (clock.elapsed.inSeconds >= _s.tuning.games.dama.timeCapS) {
-      setState(_game.timeout);
+      setState(() => shellEvents(_game.timeout()));
       afterMove();
       return;
     }
@@ -202,14 +282,10 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     for (final sfx in d.sfx) {
       _s.sound.play(sfx);
     }
+    // The guide comments (8.3) under one limit: the game's events, then the Director's line.
+    shellEvents(events);
     final key = d.guideLine == null ? null : guideLineKey(d.guideLine!);
-    if (key != null) {
-      // The guide comments (8.3): both aprons show it for a moment.
-      _commentTimer?.cancel();
-      _comment = tr(_loc, key);
-      guideSpeak(key);
-      _commentTimer = Timer(const Duration(seconds: 3), () => mounted ? setState(() => _comment = null) : null);
-    }
+    if (key != null) guideCommentLine(key);
     final ms = (math.max(1, path.length - 1) * _segS * 1000).round() + 120;
     Future.delayed(Duration(milliseconds: ms), () {
       if (!mounted) return;
@@ -280,7 +356,9 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
             apron: _apron,
             router: SeatPointerRouter(
               layout: layout,
-              touch: () => touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
+              touch: () => _tut != null
+                  ? TurnTouch(_tut!.waitsForPlayer && _anim == null && !_tutorialMoved ? Seat.a : null)
+                  : touchFor(_physToMove, busy: _anim != null || seesaw.swinging),
               onTable: (p) => _onTable(p, _view(side)),
             ),
           );
@@ -398,6 +476,20 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
   }
 
   Widget _apron(Seat phys) {
+    final tut = _tut;
+    if (tut != null && phys == Seat.b) {
+      return ColoredBox(
+        color: const Color(Tokens.colorUiApron),
+        child: GuideSay(
+          say: tut.done ? MessageKey.tutorialDone : tut.step.say,
+          locale: locale,
+          sound: _s.sound,
+          buttonDp: _t.buttonDp,
+          onNext: _anim == null && !tut.waitsForPlayer ? _tutorialNext : null,
+          onSkip: _endTutorial,
+        ),
+      );
+    }
     final rulesSeat = rulesOf(phys);
     final toMove = phase == TablePhase.play && _physToMove == phys;
     final pieces = countPieces(boardToGtt(_game.state.board), rulesSeat == Seat.a ? 'player' : 'ai');
@@ -405,8 +497,6 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
     String? notice;
     if (_hint != null && _hint!.seat == phys) {
       notice = _hint!.text;
-    } else if (_comment != null) {
-      notice = _comment;
     } else if (toMove && _game.rules.mustCaptureNow(_game.state)) {
       notice = tr(_loc, MessageKey.damaMustCapture);
     } else if (toMove) {
@@ -425,7 +515,7 @@ class _DamaGameState extends State<DamaGame> with TickerProviderStateMixin, Tabl
         guide: isGuide(phys),
         hintsLeft: hintBadge(phys),
         onHint: toMove ? () => _askHint(phys) : null,
-        onUndo: phase == TablePhase.play && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
+        onUndo: phase == TablePhase.play && _tut == null && _game.canUndo && _undoAsk == null ? () => _undo(phys) : null,
         onPause: phase == TablePhase.play ? () => setPaused(true) : null,
       ),
       overlay: asked

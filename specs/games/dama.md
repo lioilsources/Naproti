@@ -1,9 +1,10 @@
 # Dáma
 
-**version: 2** · engine `board` · tahy `turns` · vektory `vectors/dama.json` (v2), `vectors/gtt/dama.json` (v1 z GTT)
+**version: 3** · engine `board` · tahy `turns` · vektory `vectors/dama.json` (v3), `vectors/gtt/dama.json` (v1 z GTT)
 
 Pravidla jsou převzatá z GTT beze změny (`specs/games/dama.gtt.md`, `packages/tg_dama/lib/src/rules.dart`).
 Verze 2 je jen kontrakt v2 (`specs/README.md`): sedadla místo hráče a AI, události, pohled, důvod nápovědy.
+Verze 3 přidává Fér hru: volitelný klíč `fewer` v configu (méně kamenů na začátku, viz Config a Průvodce).
 
 ## Účel
 
@@ -12,7 +13,10 @@ věk 6+.
 
 ## Config
 
-`content/tuning.yaml` → `games.dama` (převzato z GTT `minigames.dama`); ve vektoru `{aiDepth, aiErrorPct, quietLimit, fastPlies}`.
+`content/tuning.yaml` → `games.dama` (převzato z GTT `minigames.dama`); ve vektoru `{aiDepth, aiErrorPct, quietLimit, fastPlies}`
+a volitelně `fewer: {a, b}` (v3): kolik kamenů sedadlo na začátku nemá, 0–4 (`maxFewer`). Sedadlo přijde o kameny ze své
+zadní řady zleva, jak ji samo vidí: B o pole 0, 1, 2, 3, A o pole 31, 30, 29, 28 (`boardWithout`). Bez klíče jako v2.
+Stav pak má navíc `fewer: {a, b}` (jen když není nulový).
 Časový strop `time_cap_s` (480) měří UI a pak pošle `timeout`. Junior 6×6 (5.2) zatím není: pravidla GTT mají pevnou desku 8×8;
 přijde jako verze 3 v M2.
 
@@ -39,7 +43,8 @@ Pravidla v1 beze změny (`dama.gtt.md`): `a` ↔ `player`, `b` ↔ `ai`. Pravidl
 
 ## Konec a výsledek
 
-`{winner, score: {a, b}, stars, byMaterial, plies}`. `score.a = 100 × (12 − kusů B na desce)`, `score.b` obráceně.
+`{winner, score: {a, b}, stars, byMaterial, plies}`. `score.a = 100 × (12 − fewer.b − kusů B na desce)`, `score.b`
+obráceně (vynechané kameny se nepočítají jako sebrané).
 `stars` (0–3) počítá v1 pro sedadlo A; UI je ukáže jen v `solo`, když člověk sedí na sedadle A.
 Vzdání (pauza → vlajka) zná jen UI; pravidla ho nevidí.
 
@@ -75,6 +80,15 @@ Pořadí v jednom tahu:
 
 ## Průvodce
 
-Sova. Tutoriál (M5): tah kamenem, povinné braní, vícenásobný skok, proměna. Důvody nápovědy: `capture` (tah bere),
-`risk` (soupeř může kus hned sebrat), `develop` (proměna), `safe`, `generic`. Handicap (M5): nápovědy bez limitu,
-vrácení tahu bez potvrzení.
+Sova (`specs/guides.md`).
+
+- **Tutoriál** (`content/games/dama/tutorial.yaml`, `DamaTutorial`): 6 kroků nad skutečnými pravidly. 1 ukázka tahu
+  kamenem, 2 hráč táhne, 3 ukázka povinného braní, 4 hráč skočí dvakrát za sebou, 5 hráč dojde na poslední řadu
+  (proměna), 6 ukázka dálkové dámy. `setup {a, A, b, B, turn}`, `demo {by, path}`, `expect {by, from, to, capture}`.
+  V tutoriálu `DamaSession.accept` pustí jen tah, který krok čeká.
+- **Nápověda**: důvody `capture` (tah bere), `risk` (soupeř může kus hned sebrat), `develop` (proměna), `safe`, `generic`.
+- **Komentáře** (`content/games/dama/comments.yaml`): `captured`, `promoted`, `nearWin`, `won`, `draw`; věty Režiséra jdou
+  přes `guideCommentLine`.
+- **Fér hra** (`specs/table.md` 4.9): nápovědy bez limitu a vrácení bez potvrzení dělá shell. Od rozdílu 2 začne
+  silnější sedadlo bez `handicap.board.fewer_pieces[e]` kamenů (`fewer` v configu, v3). Dáma to snese: hraje se dál
+  podle stejných pravidel, jen s menší armádou.
