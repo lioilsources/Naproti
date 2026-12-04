@@ -41,6 +41,8 @@ dependencies:
     path: ../packages/tg_ctyri
   tg_reversi:
     path: ../packages/tg_reversi
+  tg_mlyn:
+    path: ../packages/tg_mlyn
 
 dev_dependencies:
   flutter_test:
