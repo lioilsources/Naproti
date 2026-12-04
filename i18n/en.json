@@ -228,5 +228,9 @@
   "dominoEnd": "The tile fits both ends. Tap the table where it goes.",
   "dominoDraw": "Nowhere to play. You draw.",
   "dominoPass": "Nowhere to play and the pile is empty.",
-  "dominoNoFit": "This tile fits nowhere."
+  "dominoNoFit": "This tile fits nowhere.",
+  "caraAim": "Drag from your edge towards the line and let go.",
+  "caraLine": "Line! The coin lies right on the line.",
+  "caraBurnt": "Over the line, that one does not count.",
+  "caraRound": "Round {n} of {m}"
 }

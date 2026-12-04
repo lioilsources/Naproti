@@ -47,5 +47,7 @@ workspace:
   - packages/tg_kvarteto
   - packages/tg_machacek
   - packages/tg_domino
+  - packages/tg_kulicky
+  - packages/tg_cara
 dev_dependencies:
   flutter_lints: ^6.0.0

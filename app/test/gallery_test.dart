@@ -51,6 +51,7 @@ void main() {
       GameId.kvarteto,
       GameId.machacek,
       GameId.domino,
+      GameId.cara,
     });
   });
 

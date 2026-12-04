@@ -91,6 +91,8 @@ dependencies:
     path: ../packages/tg_machacek
   tg_domino:
     path: ../packages/tg_domino
+  tg_cara:
+    path: ../packages/tg_cara
 
 dev_dependencies:
   flutter_test:

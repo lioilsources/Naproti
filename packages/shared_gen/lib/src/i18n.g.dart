@@ -235,6 +235,10 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  caraAim('caraAim'),
+  caraLine('caraLine'),
+  caraBurnt('caraBurnt'),
+  caraRound('caraRound'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +479,10 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'caraAim': 'Táhni prstem od své hrany k čáře a pusť.',
+    'caraLine': 'Čára! Mince leží přesně na čáře.',
+    'caraBurnt': 'Přes čáru, ta se nepočítá.',
+    'caraRound': 'Kolo {n} z {m}',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +715,10 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'caraAim': 'Drag from your edge towards the line and let go.',
+    'caraLine': 'Line! The coin lies right on the line.',
+    'caraBurnt': 'Over the line, that one does not count.',
+    'caraRound': 'Round {n} of {m}',
   },
 };
 
