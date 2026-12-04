@@ -88,6 +88,12 @@ const gameComments = <GameId, Map<String, List<MessageKey>>>{
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
   },
+  GameId.tecky: {
+    'draw': [MessageKey.teckyCommentDraw1, MessageKey.teckyCommentDraw2],
+    'nearWin': [MessageKey.teckyCommentNearWin1],
+    'scored': [MessageKey.teckyCommentScored1, MessageKey.teckyCommentScored2, MessageKey.teckyCommentScored3],
+    'won': [MessageKey.teckyCommentWon1, MessageKey.teckyCommentWon2],
+  },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],
     'nearWin.a': [MessageKey.zajicCommentNearWinA1],

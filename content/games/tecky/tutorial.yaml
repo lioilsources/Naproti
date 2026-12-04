@@ -1,0 +1,20 @@
+# Tečky a čtverečky tutorial (NAPROTI_PLAN 8.1, specs/games/tecky.md "Průvodce"). A 3 × 3 board: horizontal
+# edges 0–11 (row by row from seat B's side), vertical 12–23; box 0 (top left) has sides 0, 3, 12, 13.
+# setup: size, a, b (edges drawn by that seat), turn; demo/expect: by, edge, safe. `say` is an i18n key and a voice file.
+guide: sova
+steps:
+  - say: tecky_t1                 # Take turns drawing a line between two dots.
+    setup: {size: 3, turn: a}
+    demo: {by: a, edge: 0}
+  - say: tecky_t2                 # Your turn: tap between two dots.
+    setup: {size: 3, a: [0], b: [22], turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: tecky_t3                 # The fourth line closes the box: it is yours and you play again.
+    setup: {size: 3, a: [0, 12], b: [3], turn: a}
+    expect: {by: a, edge: 13}
+    highlight: legal
+  - say: tecky_t4                 # Never draw a box's third line: the other player would close it. Find a safe line.
+    setup: {size: 3, a: [0, 12], b: [5, 23], turn: a}
+    expect: {by: a, safe: true}
+    highlight: legal
