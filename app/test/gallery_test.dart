@@ -37,6 +37,7 @@ void main() {
       GameId.tecky,
       GameId.zebriky,
       GameId.zajic,
+      GameId.prebijena,
     });
   });
 
