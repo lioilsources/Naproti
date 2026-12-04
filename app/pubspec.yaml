@@ -33,6 +33,8 @@ dependencies:
     path: ../packages/tg_pexeso
   tg_prebijena:
     path: ../packages/tg_prebijena
+  tg_petr:
+    path: ../packages/tg_petr
   tg_kostky:
     path: ../packages/tg_kostky
   tg_ovecky:

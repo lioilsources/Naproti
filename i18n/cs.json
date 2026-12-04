@@ -207,5 +207,7 @@
   "rychlikStall": "Nikdo nemůže. Otáčím!",
   "rychlikGo": "Přilož kartu o jedna vyšší nebo nižší",
   "rychlikNothing": "Teď ti nic nesedí, počkej.",
-  "rychlikLeft": "Karty: {n}"
+  "rychlikLeft": "Karty: {n}",
+  "petrDraw": "Vytáhni si kartu od soupeře.",
+  "petrWait": "Soupeř tahá. Můžeš zamíchat."
 }

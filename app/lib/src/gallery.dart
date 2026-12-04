@@ -15,6 +15,7 @@ import 'package:tg_mankala/tg_mankala.dart' show MankalaGame;
 import 'package:tg_mlyn/tg_mlyn.dart' show MlynGame;
 import 'package:tg_ovecky/tg_ovecky.dart';
 import 'package:tg_pexeso/tg_pexeso.dart';
+import 'package:tg_petr/tg_petr.dart' show PetrGame;
 import 'package:tg_piskvorky/tg_piskvorky.dart';
 import 'package:tg_placacka/tg_placacka.dart' show PlacackaGame;
 import 'package:tg_postreh/tg_postreh.dart' show PostrehGame;
@@ -64,6 +65,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.trefa: (setup, onExit, skin) => TrefaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.krabicka: (setup, onExit, skin) => KrabickaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.rychlik: (setup, onExit, skin) => RychlikGame(setup: setup, onExit: onExit),
+  GameId.petr: (setup, onExit, skin) => PetrGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.

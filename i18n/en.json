@@ -207,5 +207,7 @@
   "rychlikStall": "Nobody can play. Flipping!",
   "rychlikGo": "Play a card one higher or lower",
   "rychlikNothing": "Nothing fits now, wait.",
-  "rychlikLeft": "Cards: {n}"
+  "rychlikLeft": "Cards: {n}",
+  "petrDraw": "Draw a card from your friend.",
+  "petrWait": "Your friend is drawing. You may shuffle."
 }

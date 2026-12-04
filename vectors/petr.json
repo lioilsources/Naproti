@@ -1,0 +1,257 @@
+{
+ "module": "petr",
+ "specVersion": 1,
+ "$comment": "specs/games/petr.md v1. AI steps are {by: a|b, level} (to move: draw; not to move: shuffle); states, events and results recorded by `naproti vectors record --module petr`.",
+ "cases": [
+  {
+   "name": "shuffle-draw-timeout",
+   "config": {
+    "pairs": 12,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "b",
+      "op": "shuffle"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "draw",
+      "card": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "shuffle"
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "draw",
+      "card": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "shuffle"
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "draw",
+      "card": 2
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "levels-3-vs-5-to-the-end",
+   "config": {
+    "pairs": 12,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "levels-1-vs-2-small-deck",
+   "config": {
+    "pairs": 3,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "peter-known-reshuffled",
+   "config": {
+    "pairs": 12,
+    "aiAvoidPct": [
+     0,
+     0,
+     60,
+     85,
+     100
+    ],
+    "aiShuffleLevel": 2
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    }
+   ]
+  }
+ ]
+}
