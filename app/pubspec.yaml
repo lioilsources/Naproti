@@ -91,6 +91,8 @@ dependencies:
     path: ../packages/tg_machacek
   tg_domino:
     path: ../packages/tg_domino
+  tg_sipky:
+    path: ../packages/tg_sipky
 
 dev_dependencies:
   flutter_test:

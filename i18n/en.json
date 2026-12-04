@@ -228,5 +228,9 @@
   "dominoEnd": "The tile fits both ends. Tap the table where it goes.",
   "dominoDraw": "Nowhere to play. You draw.",
   "dominoPass": "Nowhere to play and the pile is empty.",
-  "dominoNoFit": "This tile fits nowhere."
+  "dominoNoFit": "This tile fits nowhere.",
+  "sipkyFlick": "Drag up from your edge and let go.",
+  "sipkySum": "{darts} = {sum}. {left} to go.",
+  "sipkyBust": "Bust! Back to {left}.",
+  "sipkyFinish": "Exactly {left} and you win!"
 }

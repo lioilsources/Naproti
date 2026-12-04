@@ -160,6 +160,16 @@ abstract final class Tokens {
   static const int colorTrefaTray = 0xFF3F6680;
   static const int colorTrefaTrayEdge = 0xFF2A4A5E;
   static const int colorTrefaSlot = 0xFF6B97B3;
+  static const int colorSipkyWall = 0xFF3A5A40;
+  static const int colorSipkyRim = 0xFF1F1C1A;
+  static const int colorSipkyDark = 0xFF26231F;
+  static const int colorSipkyLight = 0xFFF2E6C9;
+  static const int colorSipkyRed = 0xFFC8372D;
+  static const int colorSipkyGreen = 0xFF2F8A4A;
+  static const int colorSipkyWire = 0xFFB9B2A3;
+  static const int colorSipkyZone = 0xFF2E4A34;
+  static const int colorSipkyAim = 0xFFF4C430;
+  static const int colorSipkyGhost = 0x99F4C430;
   static const int colorKrabickaFelt = 0xFF2F6B4F;
   static const int colorKrabickaBox = 0xFF8A5A34;
   static const int colorKrabickaBoxInner = 0xFF3E7A5C;

@@ -491,6 +491,13 @@ games:
     wobble_hz: 0.9
     time_cap_s: 360
     ai_think_s: 0.7
+    table_start: 101 # Naproti plays 101, not GTT's 301 (specs/games/sipky.md v2)
+    table_star_darts: [6, 12] # solo win within this many darts of seat A = 3★, 2★
+    flick_reach_pct: 110 # a straight flick this long (percent of the board radius) aims at the bull
+    flick_min_pct: 25 # shorter upward flicks (percent of the board radius) do not throw
+    throw_zone: 0.3 # share of the court at the thrower's edge where a flick starts
+    flight_ms: 320
+    sum_ms: 1600 # the guide shows the turn's sum this long before the board turns
   krtek:
     holes: 9
     game_ticks: 3600

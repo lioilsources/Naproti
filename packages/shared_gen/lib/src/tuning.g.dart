@@ -2697,7 +2697,14 @@ class TuningGamesSipky {
         playerWobble = r.i('player_wobble'),
         wobbleHz = r.d('wobble_hz'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        tableStart = r.i('table_start'),
+        tableStarDarts = r.il('table_star_darts'),
+        flickReachPct = r.i('flick_reach_pct'),
+        flickMinPct = r.i('flick_min_pct'),
+        throwZone = r.d('throw_zone'),
+        flightMs = r.i('flight_ms'),
+        sumMs = r.i('sum_ms');
 
   int start;
 
@@ -2719,6 +2726,26 @@ class TuningGamesSipky {
 
   double aiThinkS;
 
+  /// Naproti plays 101, not GTT's 301 (specs/games/sipky.md v2)
+  int tableStart;
+
+  /// solo win within this many darts of seat A = 3★, 2★
+  List<int> tableStarDarts;
+
+  /// a straight flick this long (percent of the board radius) aims at the bull
+  int flickReachPct;
+
+  /// shorter upward flicks (percent of the board radius) do not throw
+  int flickMinPct;
+
+  /// share of the court at the thrower's edge where a flick starts
+  double throwZone;
+
+  int flightMs;
+
+  /// the guide shows the turn's sum this long before the board turns
+  int sumMs;
+
   Map<String, Object> toJson() => {
         'start': start,
         'max_rounds': maxRounds,
@@ -2729,6 +2756,13 @@ class TuningGamesSipky {
         'wobble_hz': wobbleHz,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'table_start': tableStart,
+        'table_star_darts': tableStarDarts,
+        'flick_reach_pct': flickReachPct,
+        'flick_min_pct': flickMinPct,
+        'throw_zone': throwZone,
+        'flight_ms': flightMs,
+        'sum_ms': sumMs,
       };
 }
 

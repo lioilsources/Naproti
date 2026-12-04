@@ -235,6 +235,10 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  sipkyFlick('sipkyFlick'),
+  sipkySum('sipkySum'),
+  sipkyBust('sipkyBust'),
+  sipkyFinish('sipkyFinish'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +479,10 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'sipkyFlick': 'Táhni prstem od své hrany nahoru a pusť.',
+    'sipkySum': '{darts} = {sum}. Zbývá {left}.',
+    'sipkyBust': 'Přehozeno! Zpátky na {left}.',
+    'sipkyFinish': 'Přesně {left} a máš vyhráno!',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +715,10 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'sipkyFlick': 'Drag up from your edge and let go.',
+    'sipkySum': '{darts} = {sum}. {left} to go.',
+    'sipkyBust': 'Bust! Back to {left}.',
+    'sipkyFinish': 'Exactly {left} and you win!',
   },
 };
 

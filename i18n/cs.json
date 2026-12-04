@@ -228,5 +228,9 @@
   "dominoEnd": "Kámen se hodí na oba konce. Ťukni na stole, kam ho dáš.",
   "dominoDraw": "Nemáš kam hrát. Lížeš si.",
   "dominoPass": "Nemáš kam hrát a hromádka je prázdná.",
-  "dominoNoFit": "Tenhle kámen se nikam nehodí."
+  "dominoNoFit": "Tenhle kámen se nikam nehodí.",
+  "sipkyFlick": "Táhni prstem od své hrany nahoru a pusť.",
+  "sipkySum": "{darts} = {sum}. Zbývá {left}.",
+  "sipkyBust": "Přehozeno! Zpátky na {left}.",
+  "sipkyFinish": "Přesně {left} a máš vyhráno!"
 }

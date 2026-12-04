@@ -23,6 +23,7 @@ import 'package:tg_prase/tg_prase.dart' show PraseTable;
 import 'package:tg_prsi/tg_prsi.dart' show PrsiTable;
 import 'package:tg_reversi/tg_reversi.dart';
 import 'package:tg_sachy/tg_sachy.dart' show SachyRules;
+import 'package:tg_sipky/tg_sipky.dart' show SipkyTable;
 import 'package:tg_sirky/tg_sirky.dart';
 import 'package:tg_sneci/tg_sneci.dart' show SneciRules;
 import 'package:tg_tecky/tg_tecky.dart' show TeckyRules;
@@ -60,6 +61,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   PetrRules(),
   MachacekRules(),
   DominoRules(),
+  SipkyTable(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).
