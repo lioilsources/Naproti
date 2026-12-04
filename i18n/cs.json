@@ -183,6 +183,8 @@
   "placackaOut": "Došly ti karty. Plácni, dokud můžeš!",
   "postrehFind": "Najdi stejný obrázek na své kartě!",
   "postrehWait": "Ups! Chvilku počkej.",
+  "posuvneGoal": "Slož obrázek dřív než soupeř!",
+  "posuvneDone": "Hotovo! Obrázek je složený.",
   "trefaPick": "Cíl {target}: vyber 1 až 3 různé kostky",
   "trefaRoll": "Cíl {target}: ťukni do tácku a hoď!",
   "trefaBeat": "Cíl {target}, soupeř má {theirs}: vyber kostky a hoď!",

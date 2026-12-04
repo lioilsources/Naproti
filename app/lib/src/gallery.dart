@@ -22,6 +22,7 @@ import 'package:tg_pexeso/tg_pexeso.dart';
 import 'package:tg_piskvorky/tg_piskvorky.dart';
 import 'package:tg_placacka/tg_placacka.dart' show PlacackaGame;
 import 'package:tg_postreh/tg_postreh.dart' show PostrehGame;
+import 'package:tg_posuvne/tg_posuvne.dart' show PosuvneGame;
 import 'package:tg_prase/tg_prase.dart' show PraseGame;
 import 'package:tg_prebijena/tg_prebijena.dart' show PrebijenaGame;
 import 'package:tg_prsi/tg_prsi.dart' show PrsiGame;
@@ -66,6 +67,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.prase: (setup, onExit, skin) => PraseGame(setup: setup, onExit: onExit, skin: skin),
   GameId.placacka: (setup, onExit, skin) => PlacackaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.postreh: (setup, onExit, skin) => PostrehGame(setup: setup, onExit: onExit),
+  GameId.posuvne: (setup, onExit, skin) => PosuvneGame(setup: setup, onExit: onExit),
   GameId.trefa: (setup, onExit, skin) => TrefaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.krabicka: (setup, onExit, skin) => KrabickaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.rychlik: (setup, onExit, skin) => RychlikGame(setup: setup, onExit: onExit),

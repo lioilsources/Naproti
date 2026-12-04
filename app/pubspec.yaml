@@ -77,6 +77,8 @@ dependencies:
     path: ../packages/tg_placacka
   tg_postreh:
     path: ../packages/tg_postreh
+  tg_posuvne:
+    path: ../packages/tg_posuvne
   tg_trefa:
     path: ../packages/tg_trefa
   tg_krabicka:

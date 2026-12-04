@@ -1,0 +1,466 @@
+{
+ "module": "posuvne",
+ "specVersion": 2,
+ "$comment": "specs/games/posuvne.md v2 (3 x 3 race). AI steps are {by: a|b, level}. States, events and results recorded by `naproti vectors record --module posuvne`.",
+ "cases": [
+  {
+   "name": "race-b-solves-first",
+   "config": {
+    "size": 3,
+    "shuffle": 8,
+    "aiErrorPct": [
+     45,
+     30,
+     18,
+     8,
+     0
+    ],
+    "aiBudget": 200000,
+    "nearDist": 3
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "tile": 2
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "tile": 2
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "a-solves-under-par-b-level-3",
+   "config": {
+    "size": 3,
+    "shuffle": 18,
+    "aiErrorPct": [
+     45,
+     30,
+     18,
+     8,
+     0
+    ],
+    "aiBudget": 200000,
+    "nearDist": 3
+   },
+   "seed": 23,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     },
+     "state": {},
+     "events": []
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "level-1-both-then-timeout-draw",
+   "config": {
+    "size": 3,
+    "shuffle": 12,
+    "aiErrorPct": [
+     45,
+     30,
+     18,
+     8,
+     0
+    ],
+    "aiBudget": 200000,
+    "nearDist": 3
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     },
+     "state": {},
+     "events": []
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {},
+     "events": []
+    }
+   ],
+   "result": null
+  }
+ ]
+}
