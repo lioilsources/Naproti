@@ -1,0 +1,1018 @@
+{
+ "module": "ctyri",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/ctyri.md v2): seats a/b, events per step. AI steps are {by: a|b, level}, decided with the seat's own stream. Converted from vectors/gtt/ctyri.json plus an AI-vs-AI case and a threat/block case; states, events and results recorded by `naproti vectors record --module ctyri`.",
+ "cases": [
+  {
+   "name": "strong-player-wins-vs-level-1",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "strong-player-slow-win-vs-level-3",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "random-player-loses-to-level-5",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "full-board-draw",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 86,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "timeout-draw",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "table: host and guest moves written out",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 4000000002,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-a-level-3-vs-ai-b-level-2",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 77,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "threat-block-threat",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "fastMoves": 12
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 6
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "col": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "col": 6
+     }
+    }
+   ]
+  }
+ ]
+}

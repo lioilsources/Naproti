@@ -813,7 +813,8 @@ class TuningGamesCtyri {
         aiErrorPct = r.il('ai_error_pct'),
         fastMoves = r.i('fast_moves'),
         timeCapS = r.i('time_cap_s'),
-        aiThinkS = r.d('ai_think_s');
+        aiThinkS = r.d('ai_think_s'),
+        slideS = r.d('slide_s');
 
   /// negamax plies per AI level 1..5
   List<int> aiDepth;
@@ -826,12 +827,16 @@ class TuningGamesCtyri {
 
   double aiThinkS;
 
+  /// a dropped disc slides across the grid (UI)
+  double slideS;
+
   Map<String, Object> toJson() => {
         'ai_depth': aiDepth,
         'ai_error_pct': aiErrorPct,
         'fast_moves': fastMoves,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+        'slide_s': slideS,
       };
 }
 
