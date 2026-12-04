@@ -2527,7 +2527,17 @@ class TuningGamesBowling {
         scatter = r.il('scatter'),
         starScores = r.il('star_scores'),
         stepsPerFrame = r.i('steps_per_frame'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        frames = r.i('frames'),
+        humanLevel = r.i('human_level'),
+        aiTries = r.il('ai_tries'),
+        aiPowers = r.il('ai_powers'),
+        roundStarScores = r.il('round_star_scores'),
+        courtAspect = r.d('court_aspect'),
+        laneShare = r.d('lane_share'),
+        nearShare = r.d('near_share'),
+        dragFull = r.d('drag_full'),
+        settleMs = r.i('settle_ms');
 
   /// u = 0.01 mm
   int laneW;
@@ -2572,6 +2582,37 @@ class TuningGamesBowling {
 
   int timeCapS;
 
+  /// Naproti v2 (specs/games/bowling.md): two seats take turns by frames.
+  /// rounds (frames) per seat
+  int frames;
+
+  /// scatter level 1-5 of a person's roll
+  int humanLevel;
+
+  /// AI budget per level: simulated rolls
+  List<int> aiTries;
+
+  /// roll powers the AI and legalActions try
+  List<int> aiPowers;
+
+  /// 3/2/1 stars for seat A after `frames` rounds
+  List<int> roundStarScores;
+
+  /// table width / height
+  double courtAspect;
+
+  /// lane width / table width
+  double laneShare;
+
+  /// least screen share of the approach (foul line to the deck)
+  double nearShare;
+
+  /// drag length for power 100, share of the table height
+  double dragFull;
+
+  /// pause on the pins after a roll
+  int settleMs;
+
   Map<String, Object> toJson() => {
         'lane_w': laneW,
         'head_y': headY,
@@ -2594,6 +2635,16 @@ class TuningGamesBowling {
         'star_scores': starScores,
         'steps_per_frame': stepsPerFrame,
         'time_cap_s': timeCapS,
+        'frames': frames,
+        'human_level': humanLevel,
+        'ai_tries': aiTries,
+        'ai_powers': aiPowers,
+        'round_star_scores': roundStarScores,
+        'court_aspect': courtAspect,
+        'lane_share': laneShare,
+        'near_share': nearShare,
+        'drag_full': dragFull,
+        'settle_ms': settleMs,
       };
 }
 

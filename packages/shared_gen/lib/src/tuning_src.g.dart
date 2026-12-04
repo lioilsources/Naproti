@@ -465,6 +465,17 @@ games:
     star_scores: [170, 130, 90]
     steps_per_frame: 4
     time_cap_s: 480
+    # Naproti v2 (specs/games/bowling.md): two seats take turns by frames.
+    frames: 5 # rounds (frames) per seat
+    human_level: 2 # scatter level 1-5 of a person's roll
+    ai_tries: [3, 6, 12, 30, 200] # AI budget per level: simulated rolls
+    ai_powers: [55, 80, 100] # roll powers the AI and legalActions try
+    round_star_scores: [85, 65, 45] # 3/2/1 stars for seat A after `frames` rounds
+    court_aspect: 0.62 # table width / height
+    lane_share: 0.5 # lane width / table width
+    near_share: 0.3 # least screen share of the approach (foul line to the deck)
+    drag_full: 0.4 # drag length for power 100, share of the table height
+    settle_ms: 700 # pause on the pins after a roll
   minigolf:
     # holes in mm: [w, h, par, sx, sy, cx, cy, nRect, rects.., nCirc, circles.., nSand, rects.., nWater, rects..]
     h1: [1000, 3000, 2, 500, 300, 500, 2600, 0, 0, 0, 0]

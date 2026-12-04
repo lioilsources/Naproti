@@ -235,6 +235,11 @@ enum MessageKey {
   dominoDraw('dominoDraw'),
   dominoPass('dominoPass'),
   dominoNoFit('dominoNoFit'),
+  bowlingStrike('bowlingStrike'),
+  bowlingSpare('bowlingSpare'),
+  bowlingRound('bowlingRound'),
+  bowlingSwipe('bowlingSwipe'),
+  bowlingGutter('bowlingGutter'),
   ;
 
   const MessageKey(this.key);
@@ -475,6 +480,11 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nemáš kam hrát. Lížeš si.',
     'dominoPass': 'Nemáš kam hrát a hromádka je prázdná.',
     'dominoNoFit': 'Tenhle kámen se nikam nehodí.',
+    'bowlingStrike': 'Všech deset naráz!',
+    'bowlingSpare': 'Dorazil jsi je!',
+    'bowlingRound': 'Kolo {n} z {of}',
+    'bowlingSwipe': 'Táhni prstem ke kuželkám.',
+    'bowlingGutter': 'Ve žlábku.',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -707,6 +717,11 @@ const Map<String, Map<String, String>> _messages = {
     'dominoDraw': 'Nowhere to play. You draw.',
     'dominoPass': 'Nowhere to play and the pile is empty.',
     'dominoNoFit': 'This tile fits nowhere.',
+    'bowlingStrike': 'Strike! All ten at once!',
+    'bowlingSpare': 'Spare! You got the rest!',
+    'bowlingRound': 'Frame {n} of {of}',
+    'bowlingSwipe': 'Swipe towards the pins.',
+    'bowlingGutter': 'In the gutter.',
   },
 };
 

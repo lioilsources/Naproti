@@ -1,0 +1,28 @@
+name: tg_bowling
+description: Kuželky (specs/games/bowling.md v2). Vendored GTT rules in lib/src/rules.dart, two-seat rules in lib/src/table_rules.dart, UI in lib/src/game.dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mg_physics:
+    path: ../mg_physics
+  rules_core:
+    path: ../rules_core
+  shared_gen:
+    path: ../shared_gen
+  table_api:
+    path: ../table_api
+  table_kit:
+    path: ../table_kit
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

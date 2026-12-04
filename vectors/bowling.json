@@ -1,0 +1,455 @@
+{
+ "module": "bowling",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/bowling.md v2): seats a/b take turns by frames, each on its own lane and rng. AI steps are {by: a|b, level}. States, events and results are recorded by `naproti vectors record --module bowling`.",
+ "cases": [
+  {
+   "name": "ai-a3-vs-b5",
+   "config": {
+    "laneW": 106600,
+    "headY": 1829000,
+    "pinDx": 15240,
+    "pinDy": 26396,
+    "ballR": 10900,
+    "ballM": 70,
+    "pinR": 6050,
+    "pinM": 15,
+    "minSpeed": 2000,
+    "maxSpeed": 3600,
+    "pinDec": 12,
+    "ePin": 700,
+    "eWall": 500,
+    "deckY0": 1799000,
+    "deckY1": 1950000,
+    "knock": 1500,
+    "maxSteps": 1500,
+    "scatter": [
+     600,
+     900,
+     1200,
+     1500,
+     1800
+    ],
+    "starScores": [
+     85,
+     65,
+     45
+    ],
+    "levelA": 2,
+    "levelB": 2,
+    "frames": 5,
+    "aiTries": [
+     3,
+     6,
+     12,
+     30,
+     200
+    ],
+    "aiPowers": [
+     55,
+     80,
+     100
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "people-3-frames-bonus-roll",
+   "config": {
+    "laneW": 106600,
+    "headY": 1829000,
+    "pinDx": 15240,
+    "pinDy": 26396,
+    "ballR": 10900,
+    "ballM": 70,
+    "pinR": 6050,
+    "pinM": 15,
+    "minSpeed": 2000,
+    "maxSpeed": 3600,
+    "pinDec": 12,
+    "ePin": 700,
+    "eWall": 500,
+    "deckY0": 1799000,
+    "deckY1": 1950000,
+    "knock": 1500,
+    "maxSteps": 1500,
+    "scatter": [
+     600,
+     900,
+     1200,
+     1500,
+     1800
+    ],
+    "starScores": [
+     85,
+     65,
+     45
+    ],
+    "levelA": 1,
+    "levelB": 4,
+    "frames": 3,
+    "aiTries": [
+     3,
+     6,
+     12,
+     30,
+     200
+    ],
+    "aiPowers": [
+     55,
+     80,
+     100
+    ]
+   },
+   "seed": 6,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 85
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 80
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 75
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 85
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 80
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 53300,
+      "aim": 99020,
+      "power": 75
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 85
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 80
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 75
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 53300,
+      "aim": 53300,
+      "power": 85
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 53300,
+      "aim": 38060,
+      "power": 80
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "gutters-then-timeout-draw",
+   "config": {
+    "laneW": 106600,
+    "headY": 1829000,
+    "pinDx": 15240,
+    "pinDy": 26396,
+    "ballR": 10900,
+    "ballM": 70,
+    "pinR": 6050,
+    "pinM": 15,
+    "minSpeed": 2000,
+    "maxSpeed": 3600,
+    "pinDec": 12,
+    "ePin": 700,
+    "eWall": 500,
+    "deckY0": 1799000,
+    "deckY1": 1950000,
+    "knock": 1500,
+    "maxSteps": 1500,
+    "scatter": [
+     600,
+     900,
+     1200,
+     1500,
+     1800
+    ],
+    "starScores": [
+     85,
+     65,
+     45
+    ],
+    "levelA": 1,
+    "levelB": 1,
+    "frames": 5,
+    "aiTries": [
+     3,
+     6,
+     12,
+     30,
+     200
+    ],
+    "aiPowers": [
+     55,
+     80,
+     100
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 10900,
+      "aim": -2000000,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "roll",
+      "x": 10900,
+      "aim": -2000000,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 95700,
+      "aim": 2000000,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "roll",
+      "x": 95700,
+      "aim": 2000000,
+      "power": 100
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  }
+ ]
+}
