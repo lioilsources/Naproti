@@ -61,6 +61,7 @@ void main() {
       GameId.minigolf,
       GameId.had,
       GameId.bowling,
+      GameId.pinkani,
     });
   });
 

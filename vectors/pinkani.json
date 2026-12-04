@@ -1,0 +1,2329 @@
+{
+ "module": "pinkani",
+ "specVersion": 1,
+ "$comment": "specs/games/pinkani.md v1: realtime; AI steps {by: a|b, level} are aiAction moves, time advances with clock ticks. States, events and results recorded by `naproti vectors record --module pinkani`.",
+ "cases": [
+  {
+   "name": "serve-moves-ticks-timeout",
+   "config": {
+    "w": 6000,
+    "h": 10000,
+    "ballR": 150,
+    "paddleHalf": 700,
+    "paddleY": 700,
+    "speedStart": 70,
+    "speedStep": 6,
+    "speedMax": 180,
+    "bend": 800,
+    "serveBend": 400,
+    "aiError": [
+     1500,
+     1100,
+     800,
+     500,
+     300
+    ],
+    "aiAttack": [
+     0,
+     150,
+     300,
+     450,
+     600
+    ],
+    "points": 7,
+    "pointPause": 60,
+    "rallyStreak": 10,
+    "starMargins": [
+     5,
+     3
+    ],
+    "speedA": 500,
+    "speedB": 120
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 30
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "x": 2000
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "op": "move",
+      "x": 4000
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 30
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 40
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 60
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "x": 99999
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 20
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "miss-to-one-point",
+   "config": {
+    "w": 6000,
+    "h": 10000,
+    "ballR": 150,
+    "paddleHalf": 700,
+    "paddleY": 700,
+    "speedStart": 70,
+    "speedStep": 6,
+    "speedMax": 180,
+    "bend": 800,
+    "serveBend": 400,
+    "aiError": [
+     1500,
+     1100,
+     800,
+     500,
+     300
+    ],
+    "aiAttack": [
+     0,
+     150,
+     300,
+     450,
+     600
+    ],
+    "points": 1,
+    "pointPause": 60,
+    "rallyStreak": 10,
+    "starMargins": [
+     5,
+     3
+    ],
+    "speedA": 500,
+    "speedB": 500
+   },
+   "seed": 8,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "x": 700
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 60
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "op": "move",
+      "x": 5300
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 200
+     }
+    }
+   ]
+  },
+  {
+   "name": "guide-duel-timeout",
+   "config": {
+    "w": 6000,
+    "h": 10000,
+    "ballR": 150,
+    "paddleHalf": 700,
+    "paddleY": 700,
+    "speedStart": 70,
+    "speedStep": 6,
+    "speedMax": 180,
+    "bend": 800,
+    "serveBend": 400,
+    "aiError": [
+     1500,
+     1100,
+     800,
+     500,
+     300
+    ],
+    "aiAttack": [
+     0,
+     150,
+     300,
+     450,
+     600
+    ],
+    "points": 7,
+    "pointPause": 60,
+    "rallyStreak": 10,
+    "starMargins": [
+     5,
+     3
+    ],
+    "speedA": 40,
+    "speedB": 100
+   },
+   "seed": 21,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "clock",
+      "op": "tick",
+      "n": 10
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}
