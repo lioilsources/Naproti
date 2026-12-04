@@ -64,6 +64,7 @@ void main() {
       GameId.pinkani,
       GameId.soupana,
       GameId.blechy,
+      GameId.knofliky,
     });
   });
 

@@ -270,5 +270,9 @@
   "soupanaEnd": "End {n} of {of}",
   "soupanaExtra": "Deciding end!",
   "soupanaPoint": "Points this end: {n}",
-  "soupanaBlank": "No points this end."
+  "soupanaBlank": "No points this end.",
+  "knoflikyAim": "Pick your button, pull back and let go.",
+  "knoflikyGoal": "Goal!",
+  "knoflikyOwnGoal": "Own goal!",
+  "knoflikyTo": "First to {n} goals"
 }

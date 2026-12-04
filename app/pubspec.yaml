@@ -55,6 +55,8 @@ dependencies:
     path: ../packages/tg_pinkani
   tg_soupana:
     path: ../packages/tg_soupana
+  tg_knofliky:
+    path: ../packages/tg_knofliky
   tg_ctyri:
     path: ../packages/tg_ctyri
   tg_reversi:

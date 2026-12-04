@@ -270,5 +270,9 @@
   "soupanaEnd": "Kolo {n} z {of}",
   "soupanaExtra": "Rozhodující kolo!",
   "soupanaPoint": "Body za kolo: {n}",
-  "soupanaBlank": "Kolo bez bodu."
+  "soupanaBlank": "Kolo bez bodu.",
+  "knoflikyAim": "Vyber svůj knoflík, táhni prstem dozadu a pusť.",
+  "knoflikyGoal": "Gól!",
+  "knoflikyOwnGoal": "Vlastní gól!",
+  "knoflikyTo": "Hraje se do {n} gólů"
 }
