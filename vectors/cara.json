@@ -1,0 +1,627 @@
+{
+ "module": "cara",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/cara.md v2): seats a/b, one scatter per seat in the config, events per step. AI steps are {by: a|b, level}. States recorded by `naproti vectors record --module cara`.",
+ "cases": [
+  {
+   "name": "people-short-throws",
+   "config": {
+    "rounds": 7,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 28,
+    "scatterB": 28,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "y": -20
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -30
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -40
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -20
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -45
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -30
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -25
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -25
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -60
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -35
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -15
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -12
+     }
+    }
+   ]
+  },
+  {
+   "name": "people-uneven-scatter",
+   "config": {
+    "rounds": 7,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 20,
+    "scatterB": 52,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 13,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "y": -20
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -30
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -15
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -35
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -40
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -20
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -20
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -10
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -25
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -50
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -30
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -5
+     }
+    }
+   ]
+  },
+  {
+   "name": "exact-line-and-burnt",
+   "config": {
+    "rounds": 4,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 0,
+    "scatterB": 0,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 2024,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": 10
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": 0
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -30
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "level-1-vs-level-5",
+   "config": {
+    "rounds": 7,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 28,
+    "scatterB": 28,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 42,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-3-vs-ai-3",
+   "config": {
+    "rounds": 7,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 36,
+    "scatterB": 55,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 77,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "edges-of-the-aim",
+   "config": {
+    "rounds": 2,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 28,
+    "scatterB": 28,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "y": -240
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": 60
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": 60
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -240
+     }
+    }
+   ]
+  },
+  {
+   "name": "timeout-mid-round",
+   "config": {
+    "rounds": 7,
+    "linePoints": 3,
+    "roundPoints": 1,
+    "scatterA": 28,
+    "scatterB": 28,
+    "aiAim": [
+     90,
+     70,
+     55,
+     40,
+     28
+    ],
+    "aimMin": -240,
+    "aimMax": 60,
+    "starMargins": [
+     5,
+     3,
+     1
+    ]
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "y": -20
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "y": -25
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "y": -15
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}

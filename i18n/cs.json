@@ -232,5 +232,9 @@
   "dominoPass": "Nemáš kam hrát a hromádka je prázdná.",
   "dominoNoFit": "Tenhle kámen se nikam nehodí.",
   "kulickyAim": "Táhni prstem od své hrany k důlku a pusť.",
-  "kulickyHole": "Kulička je v důlku!"
+  "kulickyHole": "Kulička je v důlku!",
+  "caraAim": "Táhni prstem od své hrany k čáře a pusť.",
+  "caraLine": "Čára! Mince leží přesně na čáře.",
+  "caraBurnt": "Přes čáru, ta se nepočítá.",
+  "caraRound": "Kolo {n} z {m}"
 }

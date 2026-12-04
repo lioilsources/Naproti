@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:table_api/soak_support.dart';
 import 'package:table_api/table_api.dart';
+import 'package:tg_cara/tg_cara.dart' show CaraTable;
 import 'package:tg_clovece/tg_clovece.dart' show CloveceRules;
 import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
@@ -62,6 +63,7 @@ final List<TableRules<Object?, Object?, TableResult>> soaked = [
   MachacekRules(),
   DominoRules(),
   KulickyTable(),
+  CaraTable(),
 ].cast();
 
 /// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).

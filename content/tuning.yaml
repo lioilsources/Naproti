@@ -423,6 +423,15 @@ games:
     star_margins: [5, 3, 1]
     flick_mm_per_px: 1.4
     time_cap_s: 240
+    seat_scatter: 28 # mm, both people at the table (naproti, loutky); solo uses scatter and ai_scatter by level
+    half_mm: 250 # mm from a thrower's edge to the line; the field is symmetric, 2 × half_mm long
+    width_mm: 300
+    aim_min: -240 # mm, the shortest legal aim (just off the thrower's edge)
+    aim_max: 60 # mm, the longest legal aim over the line
+    coin_mm: 26
+    throw_ms: 900 # the coin slides to rest with constant deceleration
+    rest_ms: 500 # coins lie still this long before the table swings (NAPROTI_PLAN 5.3)
+    min_drag_dp: 14.0 # a shorter drag does not throw
   kulecnik:
     table_w: 99000 # u = 0.01 mm, portrait table, the player breaks from the bottom
     table_h: 198000

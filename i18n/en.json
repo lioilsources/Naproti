@@ -232,5 +232,9 @@
   "dominoPass": "Nowhere to play and the pile is empty.",
   "dominoNoFit": "This tile fits nowhere.",
   "kulickyAim": "Drag from your edge towards the hole and let go.",
-  "kulickyHole": "The marble is in the hole!"
+  "kulickyHole": "The marble is in the hole!",
+  "caraAim": "Drag from your edge towards the line and let go.",
+  "caraLine": "Line! The coin lies right on the line.",
+  "caraBurnt": "Over the line, that one does not count.",
+  "caraRound": "Round {n} of {m}"
 }

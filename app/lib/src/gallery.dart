@@ -3,6 +3,7 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
+import 'package:tg_cara/tg_cara.dart' show CaraGame;
 import 'package:tg_clovece/tg_clovece.dart' show CloveceGame;
 import 'package:tg_ctyri/tg_ctyri.dart';
 import 'package:tg_dama/tg_dama.dart';
@@ -78,6 +79,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.machacek: (setup, onExit, skin) => MachacekGame(setup: setup, onExit: onExit, skin: skin),
   GameId.domino: (setup, onExit, skin) => DominoGame(setup: setup, onExit: onExit),
   GameId.kulicky: (setup, onExit, skin) => KulickyGame(setup: setup, onExit: onExit),
+  GameId.cara: (setup, onExit, skin) => CaraGame(setup: setup, onExit: onExit),
 };
 
 /// A world's pack bundled with the app (`assets/packs/<world>/`, specs/pack.md); a world without one is L0.

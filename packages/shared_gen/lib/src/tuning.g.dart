@@ -2414,7 +2414,16 @@ class TuningGamesCara {
         aiAim = r.il('ai_aim'),
         starMargins = r.il('star_margins'),
         flickMmPerPx = r.d('flick_mm_per_px'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        seatScatter = r.i('seat_scatter'),
+        halfMm = r.i('half_mm'),
+        widthMm = r.i('width_mm'),
+        aimMin = r.i('aim_min'),
+        aimMax = r.i('aim_max'),
+        coinMm = r.i('coin_mm'),
+        throwMs = r.i('throw_ms'),
+        restMs = r.i('rest_ms'),
+        minDragDp = r.d('min_drag_dp');
 
   int rounds;
 
@@ -2435,6 +2444,31 @@ class TuningGamesCara {
 
   int timeCapS;
 
+  /// mm, both people at the table (naproti, loutky); solo uses scatter and ai_scatter by level
+  int seatScatter;
+
+  /// mm from a thrower's edge to the line; the field is symmetric, 2 × half_mm long
+  int halfMm;
+
+  int widthMm;
+
+  /// mm, the shortest legal aim (just off the thrower's edge)
+  int aimMin;
+
+  /// mm, the longest legal aim over the line
+  int aimMax;
+
+  int coinMm;
+
+  /// the coin slides to rest with constant deceleration
+  int throwMs;
+
+  /// coins lie still this long before the table swings (NAPROTI_PLAN 5.3)
+  int restMs;
+
+  /// a shorter drag does not throw
+  double minDragDp;
+
   Map<String, Object> toJson() => {
         'rounds': rounds,
         'line_points': linePoints,
@@ -2445,6 +2479,15 @@ class TuningGamesCara {
         'star_margins': starMargins,
         'flick_mm_per_px': flickMmPerPx,
         'time_cap_s': timeCapS,
+        'seat_scatter': seatScatter,
+        'half_mm': halfMm,
+        'width_mm': widthMm,
+        'aim_min': aimMin,
+        'aim_max': aimMax,
+        'coin_mm': coinMm,
+        'throw_ms': throwMs,
+        'rest_ms': restMs,
+        'min_drag_dp': minDragDp,
       };
 }
 

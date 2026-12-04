@@ -53,6 +53,7 @@ void main() {
       GameId.machacek,
       GameId.domino,
       GameId.kulicky,
+      GameId.cara,
     });
   });
 
