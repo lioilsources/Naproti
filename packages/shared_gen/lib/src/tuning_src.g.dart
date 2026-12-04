@@ -203,6 +203,12 @@ games:
     step_ms: 170 # the figure hops one field (UI only)
     jump_ms: 750 # climbing a ladder or sliding down a snake (UI only)
     turns: 3.0 # spiral turns of the path (UI only)
+  sneci:
+    length: 8 # steps from the start to the finish (specs/games/sneci.md)
+    head: 1 # snails start 0..head fields ahead, drawn per game; 0 = all on the start
+    time_cap_s: 300 # then the seat whose snails are further wins
+    step_ms: 420 # a snail crawls one field (UI only)
+    pick_ms: 450 # a picked snail waves before the turn passes (UI only)
   tecky:
     size_phone: 4 # boxes per side on a phone (specs/games/tecky.md)
     size_tablet: 5 # when the shortest side is at least tablet_dp

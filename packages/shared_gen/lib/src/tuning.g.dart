@@ -482,6 +482,7 @@ class TuningGames {
         halma = TuningGamesHalma._(r.sub('halma')),
         clovece = TuningGamesClovece._(r.sub('clovece')),
         zebriky = TuningGamesZebriky._(r.sub('zebriky')),
+        sneci = TuningGamesSneci._(r.sub('sneci')),
         tecky = TuningGamesTecky._(r.sub('tecky')),
         vrhcaby = TuningGamesVrhcaby._(r.sub('vrhcaby')),
         prsi = TuningGamesPrsi._(r.sub('prsi')),
@@ -520,6 +521,8 @@ class TuningGames {
 
   final TuningGamesZebriky zebriky;
 
+  final TuningGamesSneci sneci;
+
   final TuningGamesTecky tecky;
 
   final TuningGamesVrhcaby vrhcaby;
@@ -547,6 +550,7 @@ class TuningGames {
         'halma': halma.toJson(),
         'clovece': clovece.toJson(),
         'zebriky': zebriky.toJson(),
+        'sneci': sneci.toJson(),
         'tecky': tecky.toJson(),
         'vrhcaby': vrhcaby.toJson(),
         'prsi': prsi.toJson(),
@@ -1236,6 +1240,50 @@ class TuningGamesZebriky {
         'jump_ms': jumpMs,
         'turns': turns,
       };
+}
+
+class TuningGamesSneci {
+  TuningGamesSneci._(_R r)
+      : length = r.i('length'),
+        head = r.i('head'),
+        timeCapS = r.i('time_cap_s'),
+        stepMs = r.i('step_ms'),
+        pickMs = r.i('pick_ms');
+
+  /// steps from the start to the finish (specs/games/sneci.md)
+  int length;
+
+  /// snails start 0..head fields ahead, drawn per game; 0 = all on the start
+  int head;
+
+  /// then the seat whose snails are further wins
+  int timeCapS;
+
+  /// a snail crawls one field (UI only)
+  int stepMs;
+
+  /// a picked snail waves before the turn passes (UI only)
+  int pickMs;
+
+  Map<String, Object> toJson() => {
+        'length': length,
+        'head': head,
+        'time_cap_s': timeCapS,
+        'step_ms': stepMs,
+        'pick_ms': pickMs,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'length' => length,
+        'head' => head,
+        'time_cap_s' => timeCapS,
+        'step_ms' => stepMs,
+        'pick_ms' => pickMs,
+        _ => null,
+      };
+
+  static const keys = ['length', 'head', 'time_cap_s', 'step_ms', 'pick_ms'];
 }
 
 class TuningGamesTecky {

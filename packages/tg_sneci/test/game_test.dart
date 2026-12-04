@@ -1,0 +1,119 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart';
+import 'package:table_kit/table_kit.dart';
+import 'package:tg_sneci/tg_sneci.dart';
+
+const screen = Size(400, 860);
+
+int seedWhereAStarts() {
+  for (var s = 1; ; s++) {
+    if (Prng(s).nextInt(2) == 0) return s;
+  }
+}
+
+Future<SneciState Function()> start(WidgetTester tester, SeatMode mode) async {
+  tester.view.physicalSize = screen;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  late SneciState state;
+  final setup = TableSetup(tuning: defaultTuning, locale: 'cs', mode: mode, seed: seedWhereAStarts(), aiLevel: 2);
+  await tester.pumpWidget(
+    MediaQuery(
+      data: const MediaQueryData(size: screen),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: SneciGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+      ),
+    ),
+  );
+  await settle(tester);
+  return () => state;
+}
+
+/// Lets the draw, a pick or a roll with its crawl, the swing and (in solo) the guide's answers play out.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 60; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+const side = 400.0;
+final board = SneciBoard(side, defaultTuning.games.sneci.length);
+
+/// The projection while the table tilts towards physical seat [p] (no flip: rules = physical).
+TableProjection tiltedTo(Seat p) {
+  final t = defaultTuning.table;
+  final deg = TableProjection.safeDeg(
+    const Size.square(side),
+    board.cell,
+    deg: t.tilt.deg,
+    camera: t.tilt.camera,
+    minDp: t.cellMinTiltedDp * 0.75,
+  );
+  return TableProjection(const Size.square(side), deg: p == Seat.a ? deg : -deg, camera: t.tilt.camera);
+}
+
+Offset get top => Offset(0, (screen.height - side) / 2);
+
+/// Screen point of physical seat [p]'s die while the table tilts towards [p].
+Offset dieOnScreen(Seat p) => tiltedTo(p).toScreen(board.die(p)) + top;
+
+/// Screen point in the middle of lane [i] while the table tilts towards [p].
+Offset laneOnScreen(int i, Seat p) => tiltedTo(p).toScreen(board.at(i, board.length / 2)) + top;
+
+Future<void> tapAndSettle(WidgetTester tester, Offset at) async {
+  await tester.tapAt(at);
+  await tester.pump();
+}
+
+void main() {
+  testWidgets('naproti: the draft by tapping lanes, then each seat rolls its own die', (tester) async {
+    final st = await start(tester, SeatMode.naproti);
+    expect(st().drafting, isTrue);
+    await tapAndSettle(tester, laneOnScreen(1, Seat.b)); // not B's turn: nothing happens
+    expect(st().plies, 0);
+    await tapAndSettle(tester, laneOnScreen(1, Seat.a));
+    expect(st().owner[1], Seat.a);
+    await settle(tester);
+    await tapAndSettle(tester, laneOnScreen(1, Seat.b)); // taken: nothing happens
+    expect(st().plies, 1);
+    await tapAndSettle(tester, laneOnScreen(4, Seat.b));
+    expect(st().owner[4], Seat.b);
+    await settle(tester);
+    await tapAndSettle(tester, laneOnScreen(0, Seat.b));
+    await settle(tester);
+    await tapAndSettle(tester, laneOnScreen(5, Seat.a));
+    expect(st().snailsOf(Seat.a), [1, 5]);
+    expect(st().snailsOf(Seat.b), [0, 4]);
+    expect(st().drafting, isFalse);
+    await settle(tester);
+    await tapAndSettle(tester, dieOnScreen(Seat.b)); // A rolls first
+    expect(st().plies, 4);
+    await tapAndSettle(tester, dieOnScreen(Seat.a));
+    expect(st().plies, 5);
+    expect(st().last, inInclusiveRange(1, 6));
+    expect(st().turn, Seat.b);
+    await settle(tester);
+    await tapAndSettle(tester, dieOnScreen(Seat.b));
+    expect(st().plies, 6);
+    await settle(tester);
+  });
+
+  testWidgets('solo: the guide picks its two snails, then rolls for B', (tester) async {
+    final st = await start(tester, SeatMode.solo);
+    await tapAndSettle(tester, laneOnScreen(2, Seat.a));
+    expect(st().owner[2], Seat.a);
+    await settle(tester);
+    expect(st().plies, 3);
+    expect(st().snailsOf(Seat.b).length, 2);
+    final free = st().free.first;
+    await tapAndSettle(tester, laneOnScreen(free, Seat.a));
+    expect(st().drafting, isFalse);
+    await settle(tester);
+    await tapAndSettle(tester, dieOnScreen(Seat.a));
+    expect(st().plies, 5);
+    await settle(tester);
+  });
+}

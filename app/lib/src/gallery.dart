@@ -17,6 +17,7 @@ import 'package:tg_piskvorky/tg_piskvorky.dart';
 import 'package:tg_reversi/tg_reversi.dart';
 import 'package:tg_sachy/tg_sachy.dart' show SachyGame;
 import 'package:tg_sirky/tg_sirky.dart';
+import 'package:tg_sneci/tg_sneci.dart' show SneciGame;
 import 'package:tg_tecky/tg_tecky.dart' show TeckyGame;
 import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyGame;
 import 'package:tg_zajic/tg_zajic.dart' show ZajicGame;
@@ -42,6 +43,7 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.halma: (setup, onExit, skin) => HalmaGame(setup: setup, onExit: onExit, skin: skin),
   GameId.clovece: (setup, onExit, skin) => CloveceGame(setup: setup, onExit: onExit, skin: skin),
   GameId.zebriky: (setup, onExit, skin) => ZebrikyGame(setup: setup, onExit: onExit, skin: skin),
+  GameId.sneci: (setup, onExit, skin) => SneciGame(setup: setup, onExit: onExit),
   GameId.sachy: (setup, onExit, skin) => SachyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.tecky: (setup, onExit, skin) => TeckyGame(setup: setup, onExit: onExit, skin: skin),
   GameId.vrhcaby: (setup, onExit, skin) => VrhcabyGame(setup: setup, onExit: onExit, skin: skin),

@@ -59,6 +59,8 @@ dependencies:
     path: ../packages/tg_clovece
   tg_zebriky:
     path: ../packages/tg_zebriky
+  tg_sneci:
+    path: ../packages/tg_sneci
   tg_tecky:
     path: ../packages/tg_tecky
   tg_zajic:
