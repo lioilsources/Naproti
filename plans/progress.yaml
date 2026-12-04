@@ -87,7 +87,8 @@ items:
   - {id: M2-S12, milestone: M2, name: "halma: Halma (nová)", size: M, status: todo}
   - {id: M2-S13, milestone: M2, name: "tecky: Tečky a čtverečky (nová)", size: M, status: todo}
   - {id: M2-S14, milestone: M2, name: "zebriky: Hadi a žebříky (nová)", size: M, status: todo}
-  - {id: M2-S15, milestone: M2, name: "naproti soak: náhodné partie všech her", size: M, status: todo}
+  - {id: M2-S15, milestone: M2, name: "naproti soak: náhodné partie všech her", size: M, status: hotovo,
+     started: 2026-12-04T04:00, done: 2026-12-04T04:09, evidence: "table_api/soak_support.dart, app/test/soak_test.dart (5 seedů v gate), naproti soak --seeds N; 100 seedů na 9 hrách bez chyby"}
   # ---------- M2 – Deskovky (acceptance)
   - {id: M2-A1, milestone: M2, name: "všech 15 deskovek naproti, solo i loutky", size: M, status: todo}
   - {id: M2-A2, milestone: M2, name: "vektory všech 15 her projdou", size: S, status: todo}

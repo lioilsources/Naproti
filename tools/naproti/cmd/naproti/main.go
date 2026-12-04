@@ -6,6 +6,7 @@
 //	naproti vectors record --module M              re-record vectors/<M>.json with the Dart rules
 //	naproti vendor --from DIR --commit C --ids a,b copy GTT rules, specs, vectors and tuning (6.3)
 //	naproti progress [--tests|--check]             write plans/PROGRESS.md (--check: fail if stale)
+//	naproti soak [--seeds N]                       random and AI games of every turn-based game (app/test/soak_test.dart)
 //	naproti art qa --content DIR --world W         check DIR/delivery/W (specs/art-delivery.md), write DIR/qa/W/report.json
 //	naproti art pack --content DIR --world W --version N [--format webp|png] [--out DIR]
 //	                                               QA, then write pack-W-N-1x|2x (specs/pack.md) and their zips
@@ -19,6 +20,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -102,6 +104,11 @@ func main() {
 		check := fs.Bool("check", false, "fail when plans/PROGRESS.md is stale (writes nothing)")
 		_ = fs.Parse(args)
 		fail(runProgress(root, *tests, *check))
+	case "soak":
+		fs := flag.NewFlagSet("soak", flag.ExitOnError)
+		seeds := fs.Int("seeds", 200, "games per vector config")
+		_ = fs.Parse(args)
+		fail(runSoak(root, *seeds))
 	default:
 		usage()
 	}
@@ -297,7 +304,7 @@ func runGen(root string, check bool) error {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: naproti gen [--check] | validate | vectors check | vectors record --module M | vendor --from DIR --commit C --ids a,b | progress [--tests|--check] | art qa|pack --content DIR (--world W | --voice L) [--version N]")
+	fmt.Fprintln(os.Stderr, "usage: naproti gen [--check] | validate | vectors check | vectors record --module M | vendor --from DIR --commit C --ids a,b | progress [--tests|--check] | soak [--seeds N] | art qa|pack --content DIR (--world W | --voice L) [--version N]")
 	os.Exit(2)
 }
 
@@ -312,4 +319,20 @@ func failAll(errs []error) {
 	if len(errs) > 0 {
 		fail(errors.Join(errs...))
 	}
+}
+
+// runSoak plays seeded games of every turn-based game through the rules (plans/M2_DESKOVKY.md, M2-S15).
+func runSoak(root string, seeds int) error {
+	if seeds < 1 {
+		return errors.New("soak: --seeds must be at least 1")
+	}
+	cmd := exec.Command("flutter", "test", "test/soak_test.dart")
+	cmd.Dir = filepath.Join(root, "app")
+	cmd.Env = append(os.Environ(), fmt.Sprintf("NAPROTI_SOAK_SEEDS=%d", seeds))
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("soak: %w", err)
+	}
+	slog.Info("soak ok", "seeds", seeds)
+	return nil
 }

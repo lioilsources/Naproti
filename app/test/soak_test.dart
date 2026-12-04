@@ -1,0 +1,38 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:table_api/soak_support.dart';
+import 'package:table_api/table_api.dart';
+import 'package:tg_ctyri/tg_ctyri.dart';
+import 'package:tg_dama/tg_dama.dart';
+import 'package:tg_kostky/tg_kostky.dart';
+import 'package:tg_mlyn/tg_mlyn.dart' show MlynTable;
+import 'package:tg_ovecky/tg_ovecky.dart';
+import 'package:tg_pexeso/tg_pexeso.dart';
+import 'package:tg_piskvorky/tg_piskvorky.dart';
+import 'package:tg_reversi/tg_reversi.dart';
+import 'package:tg_sirky/tg_sirky.dart';
+
+/// The turn-based rules of every playable game (plans/M2_DESKOVKY.md, M2-S15).
+final List<TableRules<Object?, Object?, TableResult>> soaked = [
+  DamaTable(),
+  PexesoRules(),
+  KostkyTable(),
+  OveckyRules(),
+  CtyriTable(),
+  ReversiTable(),
+  MlynTable(),
+  PiskvorkyTable(),
+  SirkyTable(),
+].cast();
+
+/// Seeds per config: `NAPROTI_SOAK_SEEDS` (the gate uses the default, `naproti soak` raises it).
+final int seeds = int.tryParse(Platform.environment['NAPROTI_SOAK_SEEDS'] ?? '') ?? 5;
+
+void main() {
+  for (final rules in soaked) {
+    test('soak ${rules.id}', () {
+      expect(soakTable(rules, configs: vectorConfigs(rules.id, root: '..'), seeds: seeds), isEmpty);
+    }, timeout: const Timeout(Duration(minutes: 10)));
+  }
+}
