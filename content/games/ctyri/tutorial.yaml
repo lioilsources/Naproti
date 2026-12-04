@@ -1,0 +1,22 @@
+# Čtyři v řadě tutorial (NAPROTI_PLAN 8.1, specs/games/ctyri.md "Průvodce"). Columns 0–6 as in the spec.
+# setup: cols (seven strings, a column's discs from its bottom: a|b), turn; demo: by, col; expect: by, col, wins.
+guide: sova
+steps:
+  - say: ctyri_t1                 # Drop a disc into a lane: it slides all the way to the end.
+    setup: {cols: ['', '', '', '', '', '', ''], turn: a}
+    demo: {by: a, col: 3}
+  - say: ctyri_t2                 # Your turn: pick a lane.
+    setup: {cols: ['', '', '', 'ab', '', '', ''], turn: a}
+    expect: {by: a}
+    highlight: legal
+  - say: ctyri_t3                 # Four in a row wins: straight or slanted.
+    setup: {cols: ['', 'aaa', 'bb', '', 'b', '', ''], turn: a}
+    demo: {by: a, col: 1}
+  - say: ctyri_t4                 # Finish your four!
+    setup: {cols: ['', 'b', 'a', 'a', 'a', '', 'bb'], turn: a}
+    expect: {by: a, wins: true}
+    highlight: legal
+  - say: ctyri_t5                 # The other has three: block them!
+    setup: {cols: ['a', '', 'a', '', 'bbb', '', 'a'], turn: a}
+    expect: {by: a, col: 4}
+    highlight: legal

@@ -74,12 +74,50 @@ const guidePools = <GuideId, Map<String, List<MessageKey>>>{
 
 /// A game's own comment lines on top of its guide's pool (content/games/<id>/comments.yaml).
 const gameComments = <GameId, Map<String, List<MessageKey>>>{
+  GameId.ctyri: {
+    'blocked': [MessageKey.ctyriCommentBlocked1, MessageKey.ctyriCommentBlocked2, MessageKey.ctyriCommentBlocked3],
+    'draw': [MessageKey.ctyriCommentDraw1],
+    'threatened': [MessageKey.ctyriCommentThreatened1, MessageKey.ctyriCommentThreatened2],
+    'won': [MessageKey.ctyriCommentWon1, MessageKey.ctyriCommentWon2],
+  },
+  GameId.dama: {
+    'captured': [MessageKey.damaCommentCaptured1, MessageKey.damaCommentCaptured2],
+    'draw': [MessageKey.damaCommentDraw1],
+    'nearWin': [MessageKey.damaCommentNearWin1, MessageKey.damaCommentNearWin2],
+    'promoted': [MessageKey.damaCommentPromoted1, MessageKey.damaCommentPromoted2],
+    'won': [MessageKey.damaCommentWon1],
+  },
+  GameId.mlyn: {
+    'captured': [MessageKey.mlynCommentCaptured1, MessageKey.mlynCommentCaptured2],
+    'draw': [MessageKey.mlynCommentDraw1],
+    'nearWin': [MessageKey.mlynCommentNearWin1, MessageKey.mlynCommentNearWin2],
+    'scored.mill': [MessageKey.mlynCommentScoredMill1, MessageKey.mlynCommentScoredMill2, MessageKey.mlynCommentScoredMill3],
+  },
   GameId.ovecky: {
     'blocked': [MessageKey.oveckyCommentBlocked1, MessageKey.oveckyCommentBlocked2, MessageKey.oveckyCommentBlocked3],
     'nearWin.a': [MessageKey.oveckyCommentNearWinA1],
     'nearWin.b': [MessageKey.oveckyCommentNearWinB1],
     'won.a': [MessageKey.oveckyCommentWonA1, MessageKey.oveckyCommentWonA2],
     'won.b': [MessageKey.oveckyCommentWonB1, MessageKey.oveckyCommentWonB2],
+  },
+  GameId.piskvorky: {
+    'blocked': [MessageKey.piskvorkyCommentBlocked1, MessageKey.piskvorkyCommentBlocked2, MessageKey.piskvorkyCommentBlocked3],
+    'draw': [MessageKey.piskvorkyCommentDraw1],
+    'nearWin': [MessageKey.piskvorkyCommentNearWin1, MessageKey.piskvorkyCommentNearWin2],
+    'won': [MessageKey.piskvorkyCommentWon1, MessageKey.piskvorkyCommentWon2],
+  },
+  GameId.reversi: {
+    'captured': [MessageKey.reversiCommentCaptured1, MessageKey.reversiCommentCaptured2, MessageKey.reversiCommentCaptured3],
+    'draw': [MessageKey.reversiCommentDraw1],
+    'turnPassed.pass': [MessageKey.reversiCommentTurnPassedPass1, MessageKey.reversiCommentTurnPassedPass2],
+    'won': [MessageKey.reversiCommentWon1, MessageKey.reversiCommentWon2],
+  },
+  GameId.sachy: {
+    'captured': [MessageKey.sachyCommentCaptured1, MessageKey.sachyCommentCaptured2],
+    'draw': [MessageKey.sachyCommentDraw1],
+    'promoted': [MessageKey.sachyCommentPromoted1],
+    'threatened': [MessageKey.sachyCommentThreatened1, MessageKey.sachyCommentThreatened2],
+    'won': [MessageKey.sachyCommentWon1, MessageKey.sachyCommentWon2],
   },
   GameId.zajic: {
     'blocked': [MessageKey.zajicCommentBlocked1, MessageKey.zajicCommentBlocked2, MessageKey.zajicCommentBlocked3],

@@ -27,11 +27,55 @@ class TutorialScript {
 
 /// Tutorials by game id.
 const tutorials = <String, TutorialScript>{
+  'ctyri': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.ctyriT1, setup: {'cols': ['', '', '', '', '', '', ''], 'turn': 'a'}, demo: {'by': 'a', 'col': 3}),
+    TutorialStep(say: MessageKey.ctyriT2, setup: {'cols': ['', '', '', 'ab', '', '', ''], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.ctyriT3, setup: {'cols': ['', 'aaa', 'bb', '', 'b', '', ''], 'turn': 'a'}, demo: {'by': 'a', 'col': 1}),
+    TutorialStep(say: MessageKey.ctyriT4, setup: {'cols': ['', 'b', 'a', 'a', 'a', '', 'bb'], 'turn': 'a'}, expect: {'by': 'a', 'wins': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.ctyriT5, setup: {'cols': ['a', '', 'a', '', 'bbb', '', 'a'], 'turn': 'a'}, expect: {'by': 'a', 'col': 4}, highlight: 'legal'),
+  ]),
+  'dama': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.damaT1, setup: {'a': [22], 'b': [1], 'turn': 'a'}, demo: {'by': 'a', 'path': [22, 18]}),
+    TutorialStep(say: MessageKey.damaT2, setup: {'a': [22], 'b': [1], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.damaT3, setup: {'a': [22], 'b': [18, 0], 'turn': 'a'}, demo: {'by': 'a', 'path': [22, 15]}),
+    TutorialStep(say: MessageKey.damaT4, setup: {'a': [29], 'b': [25, 18, 0], 'turn': 'a'}, expect: {'by': 'a', 'capture': true, 'from': 29, 'to': 15}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.damaT5, setup: {'a': [5], 'b': [31], 'turn': 'a'}, expect: {'by': 'a', 'from': 5}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.damaT6, setup: {'A': [30], 'b': [3], 'turn': 'a'}, demo: {'by': 'a', 'path': [30, 12]}),
+  ]),
+  'mlyn': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.mlynT1, setup: {'handA': 9, 'handB': 9, 'turn': 'a'}, demo: {'by': 'a', 'to': 19}),
+    TutorialStep(say: MessageKey.mlynT2, setup: {'a': [19], 'b': [4], 'handA': 8, 'handB': 8, 'turn': 'a'}, expect: {'by': 'a', 'place': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.mlynT3, setup: {'a': [21, 22], 'b': [0, 1], 'handA': 7, 'handB': 7, 'turn': 'a'}, demo: {'by': 'a', 'remove': 0, 'to': 23}),
+    TutorialStep(say: MessageKey.mlynT4, setup: {'a': [16, 22], 'b': [0, 4], 'handA': 7, 'handB': 7, 'turn': 'a'}, expect: {'by': 'a', 'mill': true, 'to': 19}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.mlynT5, setup: {'a': [9, 14, 21, 22], 'b': [0, 2, 4, 6], 'turn': 'a'}, demo: {'by': 'a', 'from': 22, 'to': 19}),
+    TutorialStep(say: MessageKey.mlynT6, setup: {'a': [9, 21, 22], 'b': [0, 2, 4, 6, 8], 'turn': 'a'}, expect: {'by': 'a', 'from': 9, 'to': 23}, highlight: 'legal'),
+  ]),
   'ovecky': TutorialScript('sova', [
     TutorialStep(say: MessageKey.oveckyT1, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, demo: {'by': 'a', 'from': 58, 'to': 49}),
     TutorialStep(say: MessageKey.oveckyT2, setup: {'sheep': [56, 58, 60, 62], 'turn': 'a', 'wolf': 3}, expect: {'by': 'a', 'piece': 'sheep'}, highlight: 'legal'),
     TutorialStep(say: MessageKey.oveckyT3, setup: {'sheep': [42, 44, 58, 62], 'turn': 'b', 'wolf': 35}, demo: {'by': 'b', 'from': 35, 'to': 26}),
     TutorialStep(say: MessageKey.oveckyT4, setup: {'sheep': [21, 23, 40, 46], 'turn': 'a', 'wolf': 7}, expect: {'by': 'a', 'to': 14}, highlight: 'legal'),
+  ]),
+  'piskvorky': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.piskvorkyT1, setup: {'turn': 'a'}, demo: {'at': [4, 4], 'by': 'a'}),
+    TutorialStep(say: MessageKey.piskvorkyT2, setup: {'a': [[4, 4]], 'b': [[3, 5]], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.piskvorkyT3, setup: {'a': [[4, 2], [4, 3], [4, 4], [4, 5]], 'b': [[3, 3], [5, 5], [3, 5]], 'turn': 'a'}, demo: {'at': [4, 6], 'by': 'a'}),
+    TutorialStep(say: MessageKey.piskvorkyT4, setup: {'a': [[2, 2], [3, 3], [4, 4], [5, 5]], 'b': [[4, 2], [5, 3], [2, 6]], 'turn': 'a'}, expect: {'by': 'a', 'wins': true}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.piskvorkyT5, setup: {'a': [[1, 4], [3, 3], [5, 2], [7, 7]], 'b': [[2, 4], [3, 4], [4, 4], [5, 4]], 'turn': 'a'}, expect: {'at': [6, 4], 'by': 'a'}, highlight: 'legal'),
+  ]),
+  'reversi': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.reversiT1, setup: {'a': [28, 35], 'b': [27, 36], 'turn': 'a'}, demo: {'at': 19, 'by': 'a'}),
+    TutorialStep(say: MessageKey.reversiT2, setup: {'a': [28, 35], 'b': [27, 36], 'turn': 'a'}, expect: {'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.reversiT3, setup: {'a': [24], 'b': [25, 26, 27, 63], 'turn': 'a'}, demo: {'at': 28, 'by': 'a'}),
+    TutorialStep(say: MessageKey.reversiT4, setup: {'a': [11, 25], 'b': [19, 26, 63], 'turn': 'a'}, expect: {'at': 27, 'by': 'a'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.reversiT5, setup: {'a': [18, 19], 'b': [9, 10, 63], 'turn': 'a'}, expect: {'at': 0, 'by': 'a'}, highlight: 'legal'),
+  ]),
+  'sachy': TutorialScript('sova', [
+    TutorialStep(say: MessageKey.sachyT1, setup: {'fen': '4k3/8/8/8/8/8/8/R3K3'}, demo: {'by': 'a', 'from': 'a1', 'to': 'a5'}),
+    TutorialStep(say: MessageKey.sachyT2, setup: {'fen': '4k3/p7/8/8/8/8/8/2B1K3'}, expect: {'by': 'a', 'piece': 'B'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sachyT3, setup: {'fen': 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'}, demo: {'by': 'a', 'from': 'g1', 'to': 'f3'}),
+    TutorialStep(say: MessageKey.sachyT4, setup: {'fen': '4k3/8/8/3p4/4P3/8/8/4K3'}, expect: {'by': 'a', 'from': 'e4', 'to': 'd5'}, highlight: 'legal'),
+    TutorialStep(say: MessageKey.sachyT5, setup: {'fen': '6k1/5ppp/8/8/8/8/8/R5K1'}, expect: {'by': 'a', 'from': 'a1', 'to': 'a8'}, highlight: 'legal'),
   ]),
   'zajic': TutorialScript('sova', [
     TutorialStep(say: MessageKey.zajicT1, setup: {'hare': 0, 'hounds': [7, 9, 10], 'turn': 'a'}, demo: {'by': 'a', 'from': 10, 'to': 8}),

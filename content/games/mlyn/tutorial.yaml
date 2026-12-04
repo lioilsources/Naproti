@@ -1,0 +1,26 @@
+# Mlýn tutorial (NAPROTI_PLAN 8.1, specs/games/mlyn.md "Průvodce"). Points 0–23 as in the spec (21–23 = outer row
+# at seat A). setup: a, b (stones on the board), handA, handB, turn; demo: by, from, to, remove (default −1);
+# expect: by, from, to, place, mill.
+guide: sova
+steps:
+  - say: mlyn_t1                  # Put stones on the empty points, one each turn.
+    setup: {handA: 9, handB: 9, turn: a}
+    demo: {by: a, to: 19}
+  - say: mlyn_t2                  # Your turn: put down a stone.
+    setup: {a: [19], b: [4], handA: 8, handB: 8, turn: a}
+    expect: {by: a, place: true}
+    highlight: legal
+  - say: mlyn_t3                  # Three in a line is a mill: you may take one of the other's stones.
+    setup: {a: [21, 22], b: [0, 1], handA: 7, handB: 7, turn: a}
+    demo: {by: a, to: 23, remove: 0}
+  - say: mlyn_t4                  # Make a mill yourself!
+    setup: {a: [16, 22], b: [0, 4], handA: 7, handB: 7, turn: a}
+    expect: {by: a, to: 19, mill: true}
+    highlight: legal
+  - say: mlyn_t5                  # With all stones down, slide them along the lines.
+    setup: {a: [9, 14, 21, 22], b: [0, 2, 4, 6], turn: a}
+    demo: {by: a, from: 22, to: 19}
+  - say: mlyn_t6                  # With only three stones you may jump anywhere. Jump into a mill!
+    setup: {a: [9, 21, 22], b: [0, 2, 4, 6, 8], turn: a}
+    expect: {by: a, from: 9, to: 23}
+    highlight: legal
