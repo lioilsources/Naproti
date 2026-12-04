@@ -228,5 +228,7 @@
   "dominoEnd": "Kámen se hodí na oba konce. Ťukni na stole, kam ho dáš.",
   "dominoDraw": "Nemáš kam hrát. Lížeš si.",
   "dominoPass": "Nemáš kam hrát a hromádka je prázdná.",
-  "dominoNoFit": "Tenhle kámen se nikam nehodí."
+  "dominoNoFit": "Tenhle kámen se nikam nehodí.",
+  "kulickyAim": "Táhni prstem od své hrany k důlku a pusť.",
+  "kulickyHole": "Kulička je v důlku!"
 }

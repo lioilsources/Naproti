@@ -412,6 +412,13 @@ games:
     star_margins: [6, 3, 1]
     flick_mm_per_px: 1.6 # swipe length to aim distance (UI only)
     time_cap_s: 300
+    field_w: 360 # mm, play area around the hole at (0, 0) (UI only)
+    field_h: 600 # mm
+    start_y: 250 # mm from the hole to a seat's marble before the flick (UI only)
+    marble_r: 9 # mm (UI only)
+    roll_ms: 900 # roll of a flicked marble to its landing point (UI only)
+    min_flick_px: 14 # shorter drags are no shot
+    naproti_level: 2 # scatter row of the two people at the table (naproti, loutky)
   cara:
     rounds: 7
     line_points: 3

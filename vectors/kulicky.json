@@ -1,0 +1,580 @@
+{
+ "module": "kulicky",
+ "specVersion": 2,
+ "$comment": "Contract v2 (specs/games/kulicky.md v2): seats a/b with their own scatter rows, events per step. AI steps are {by: a|b, level}. States recorded by `naproti vectors record --module kulicky`.",
+ "cases": [
+  {
+   "name": "solo-guide-b-level-1",
+   "config": {
+    "rounds": 5,
+    "holeR": 25,
+    "holePoints": 3,
+    "closerPoints": 1,
+    "scatterA": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "scatterB": [
+     110,
+     90,
+     70,
+     55,
+     40
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "naproti-same-row-level-2",
+   "config": {
+    "rounds": 5,
+    "holeR": 25,
+    "holePoints": 3,
+    "closerPoints": 1,
+    "scatterA": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "scatterB": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 20,
+      "y": -10,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -15,
+      "y": 30,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": -40,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 60,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 5,
+      "y": 5,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": -30,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 25,
+      "level": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "ai-both-seats-level-4",
+   "config": {
+    "rounds": 5,
+    "holeR": 25,
+    "holePoints": 3,
+    "closerPoints": 1,
+    "scatterA": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "scatterB": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 2024,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 4
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "wide-aims-closer-points",
+   "config": {
+    "rounds": 5,
+    "holeR": 25,
+    "holePoints": 3,
+    "closerPoints": 1,
+    "scatterA": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "scatterB": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 31,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 180,
+      "y": -120,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -150,
+      "y": 200,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 180,
+      "y": -120,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -150,
+      "y": 200,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 180,
+      "y": -120,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -150,
+      "y": 200,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 180,
+      "y": -120,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -150,
+      "y": 200,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 180,
+      "y": -120,
+      "level": 1
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": -150,
+      "y": 200,
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "solo-guide-a-swapped",
+   "config": {
+    "rounds": 5,
+    "holeR": 25,
+    "holePoints": 3,
+    "closerPoints": 1,
+    "scatterA": [
+     110,
+     90,
+     70,
+     55,
+     40
+    ],
+    "scatterB": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 12,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "level": 3
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "x": 0,
+      "y": 0,
+      "level": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "timeout-mid-round",
+   "config": {
+    "rounds": 5,
+    "holeR": 25,
+    "holePoints": 3,
+    "closerPoints": 1,
+    "scatterA": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "scatterB": [
+     110,
+     90,
+     70,
+     55,
+     40
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 99,
+   "steps": [
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "b",
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "a",
+      "x": 0,
+      "y": 0,
+      "level": 2
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     }
+    }
+   ]
+  }
+ ]
+}

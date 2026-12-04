@@ -2333,7 +2333,14 @@ class TuningGamesKulicky {
         aiScatter = r.il('ai_scatter'),
         starMargins = r.il('star_margins'),
         flickMmPerPx = r.d('flick_mm_per_px'),
-        timeCapS = r.i('time_cap_s');
+        timeCapS = r.i('time_cap_s'),
+        fieldW = r.i('field_w'),
+        fieldH = r.i('field_h'),
+        startY = r.i('start_y'),
+        marbleR = r.i('marble_r'),
+        rollMs = r.i('roll_ms'),
+        minFlickPx = r.i('min_flick_px'),
+        naprotiLevel = r.i('naproti_level');
 
   int rounds;
 
@@ -2356,6 +2363,27 @@ class TuningGamesKulicky {
 
   int timeCapS;
 
+  /// mm, play area around the hole at (0, 0) (UI only)
+  int fieldW;
+
+  /// mm
+  int fieldH;
+
+  /// mm from the hole to a seat's marble before the flick (UI only)
+  int startY;
+
+  /// mm (UI only)
+  int marbleR;
+
+  /// roll of a flicked marble to its landing point (UI only)
+  int rollMs;
+
+  /// shorter drags are no shot
+  int minFlickPx;
+
+  /// scatter row of the two people at the table (naproti, loutky)
+  int naprotiLevel;
+
   Map<String, Object> toJson() => {
         'rounds': rounds,
         'hole_r': holeR,
@@ -2366,6 +2394,13 @@ class TuningGamesKulicky {
         'star_margins': starMargins,
         'flick_mm_per_px': flickMmPerPx,
         'time_cap_s': timeCapS,
+        'field_w': fieldW,
+        'field_h': fieldH,
+        'start_y': startY,
+        'marble_r': marbleR,
+        'roll_ms': rollMs,
+        'min_flick_px': minFlickPx,
+        'naproti_level': naprotiLevel,
       };
 }
 
