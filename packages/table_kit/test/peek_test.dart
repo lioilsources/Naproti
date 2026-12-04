@@ -71,6 +71,7 @@ void main() {
     expect(p.faces, {0, 1, 2});
 
     await g.up();
+    await tester.pump(); // the hide animation starts on this frame
     await tester.pump(ms(peek.revealMs + 20));
     expect(p.peeks, [true, false]);
     p.faces.clear();
@@ -196,6 +197,7 @@ void main() {
     expect(p.peeks, [true]);
     expect(p.dice, {0, 1});
     await g.up();
+    await tester.pump(); // the hide animation starts on this frame
     await tester.pump(ms(peek.revealMs + 20));
     expect(p.peeks, [true, false]);
   });
