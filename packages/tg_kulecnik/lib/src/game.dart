@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -17,7 +19,14 @@ part 'table_painter.dart';
 /// A's edge), the seat to move drags on it to aim and set the power, the shot plays out step by step and only
 /// then the table tilts to the next seat.
 class KulecnikGame extends StatefulWidget {
-  const KulecnikGame({super.key, required this.setup, required this.onExit, this.onState, this.junior = false});
+  const KulecnikGame({
+    super.key,
+    required this.setup,
+    required this.onExit,
+    this.onState,
+    this.junior = false,
+    this.skin,
+  });
 
   final TableSetup setup;
   final VoidCallback onExit;
@@ -25,6 +34,9 @@ class KulecnikGame extends StatefulWidget {
 
   /// Junior variant: four balls per group (`junior_removed`, spec "Config").
   final bool junior;
+
+  /// The world's art (felt, rail, pockets, balls, cue); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<KulecnikGame> createState() => _KulecnikGameState();
@@ -61,6 +73,37 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _felt, _railArt, _pocketArt, _cueArt;
+
+  /// Ball pictures by number (0 = the cue ball); null draws the ball by code.
+  final List<ui.Image?> _ballArt = List.filled(16, null);
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_felt, _railArt, _pocketArt, _cueArt, ..._ballArt].whereType<ui.Image>().length;
+
+  /// Felt, rail, pockets, the balls (`props.pool_cue_ball`, `props.pool_1` … `props.pool_15`) and the cue
+  /// (`props.pool_cue`, drawn horizontally with its tip on the right), decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final felt = await skin.image('board.table');
+    final rail = await skin.image('board.edge');
+    final pocket = await skin.image('board.pit');
+    final cue = await skin.image('props.pool_cue');
+    final balls = [for (var n = 0; n < 16; n++) await skin.image(n == 0 ? 'props.pool_cue_ball' : 'props.pool_$n')];
+    if (!mounted) return;
+    setState(() {
+      _felt = felt;
+      _railArt = rail;
+      _pocketArt = pocket;
+      _cueArt = cue;
+      _ballArt.setAll(0, balls);
+    });
   }
 
   @override

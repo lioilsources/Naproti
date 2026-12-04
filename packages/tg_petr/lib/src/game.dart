@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:card_kit/card_kit.dart';
 import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -18,10 +20,13 @@ part 'table_view.dart';
 /// Černý Petr at the table (specs/games/petr.md): each hand lies face down in a strip at its owner's edge
 /// (hold to peek, shuffle button), the hand being drawn from lies face down in the middle for a blind pick.
 class PetrGame extends StatefulWidget {
-  const PetrGame({super.key, required this.setup, required this.onExit, this.onState});
+  const PetrGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, the characters on the cards, Black Peter); null draws everything by code (L0).
+  final Skin? skin;
 
   /// Called after every state change (tests and the Gallery).
   final void Function(PetrState state)? onState;
@@ -55,6 +60,21 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  PetrArt _art = PetrArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  PetrArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadPetrArt(skin);
+    if (mounted) setState(() => _art = art);
   }
 
   @override
@@ -307,7 +327,7 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
               mode: _s.mode,
               tuning: _t.peek,
               count: mine.length,
-              paintFace: (c, r, i) => paintPetrCard(_tiles, c, r, mine[i]),
+              paintFace: (c, r, i) => paintPetrCard(_tiles, c, r, mine[i], art: _art),
               paintBack: (c, r, _) => _tiles.back(c, r),
               enabled: phase == TablePhase.play && !paused,
             ),
@@ -367,18 +387,27 @@ class _PetrGameState extends State<PetrGame> with TickerProviderStateMixin, Tabl
 }
 
 /// A card face: a pair picture (card_kit tile), or Black Peter in a dark frame (Sloty: `heavy` of team B).
-void paintPetrCard(TilePainter tiles, Canvas canvas, Rect r, int card) {
+/// With [art] the pictures come from the world pack (character portraits, Black Peter's figure).
+void paintPetrCard(TilePainter tiles, Canvas canvas, Rect r, int card, {PetrArt? art}) {
   if (card != petrPeter) {
-    tiles.face(canvas, r, tilePicture(card));
+    tiles.face(canvas, r, tilePicture(card), sheet: art?.pictures[card]);
     return;
   }
   final rr = RRect.fromRectAndRadius(r, Radius.circular(r.width * 0.12));
   canvas.drawRRect(rr, Paint()..color = const Color(Tokens.colorPetrPeter));
   final cell = math.min(r.width, r.height) * 0.9;
-  canvas.save();
-  canvas.translate(r.center.dx - cell / 2, r.bottom - cell - r.height * 0.06);
-  paintL0(canvas, cell, 1, Role.heavy);
-  canvas.restore();
+  final peter = art?.peter;
+  if (peter != null) {
+    // The figure stands on the bottom of the card, scaled to fit inside the frame.
+    final h = math.min(r.height * 0.86, r.width * 0.84 * peter.height / peter.width);
+    final w = h * peter.width / peter.height;
+    paintCover(canvas, peter, Rect.fromLTWH(r.center.dx - w / 2, r.bottom - h - r.height * 0.06, w, h), keepTop: true);
+  } else {
+    canvas.save();
+    canvas.translate(r.center.dx - cell / 2, r.bottom - cell - r.height * 0.06);
+    paintL0(canvas, cell, 1, Role.heavy);
+    canvas.restore();
+  }
   canvas.drawRRect(
     rr,
     Paint()
@@ -386,4 +415,32 @@ void paintPetrCard(TilePainter tiles, Canvas canvas, Rect r, int card) {
       ..style = PaintingStyle.stroke
       ..strokeWidth = r.width * 0.06,
   );
+}
+
+/// The world art Černý Petr uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class PetrArt {
+  ui.Image? table;
+
+  /// Live pictures of the pair cards by picture id (`tilePicture`): the characters' portraits.
+  final Map<int, SpriteSheet> pictures = {};
+
+  /// Black Peter: the figure of team B's `heavy` (Sloty).
+  ui.Image? peter;
+
+  /// How many pack images are in use.
+  int get count => [table, peter].whereType<ui.Image>().length + pictures.length;
+}
+
+/// Loads Černý Petr's art from [skin]; images are decoded once here, never per frame.
+Future<PetrArt> loadPetrArt(Skin skin) async {
+  final art = PetrArt()..table = await skin.image('board.table');
+  for (var id = 0; id < 18; id++) {
+    if (id == petrPeter) continue;
+    final pic = tilePicture(id);
+    if (pic is! CharacterPicture) continue;
+    final sheet = await skin.portrait(pic.team, pic.role);
+    if (sheet != null) art.pictures[id] = sheet;
+  }
+  art.peter = (await skin.figure(1, Role.heavy))?.still;
+  return art;
 }

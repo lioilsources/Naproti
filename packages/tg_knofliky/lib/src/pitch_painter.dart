@@ -20,10 +20,13 @@ class _PitchPainter extends CustomPainter {
     }
     final rail = g._rail;
     final outer = Rect.fromPoints(view.p(-rail, -rail), view.p(c.w + rail, c.h + rail));
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(outer, Radius.circular(view.k * rail)),
-      Paint()..color = const Color(Tokens.colorKnoflikyEdge),
-    );
+    final rim = RRect.fromRectAndRadius(outer, Radius.circular(view.k * rail));
+    final edgeImg = g._edgeImg;
+    if (edgeImg != null) {
+      paintTexture(canvas, edgeImg, outer, tile: outer.width / 2, rrect: rim);
+    } else {
+      canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorKnoflikyEdge));
+    }
     _goals(canvas, view);
     _grass(canvas, view);
     _lines(canvas, view);
@@ -33,7 +36,7 @@ class _PitchPainter extends CustomPainter {
       final seat = i < 3 ? Seat.a : Seat.b;
       final ring = seat == mover && !g.isGuide(g.phys(seat));
       final held = ring && g._drag?.piece == i % 3;
-      _button(canvas, view.p(bodies[i].x, bodies[i].y), view.k * c.buttonR, seat, ring: ring, held: held);
+      _button(canvas, view.p(bodies[i].x, bodies[i].y), view.k * c.buttonR, seat, i % 3, ring: ring, held: held);
     }
     _ball(canvas, view.p(bodies[ballIndex].x, bodies[ballIndex].y), view.k * c.ballR);
     _aim(canvas, view);
@@ -90,7 +93,7 @@ class _PitchPainter extends CustomPainter {
   }
 
   /// A coat button: rim, face and four holes; [ring] marks the mover's buttons, [held] the pulled one.
-  void _button(Canvas canvas, Offset o, double r, Seat seat, {required bool ring, required bool held}) {
+  void _button(Canvas canvas, Offset o, double r, Seat seat, int piece, {required bool ring, required bool held}) {
     final face = seat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB;
     final rim = seat == Seat.a ? Tokens.colorTeamADark : Tokens.colorTeamBDark;
     canvas.drawCircle(o.translate(r * 0.12, r * 0.12), r, Paint()..color = const Color(Tokens.colorFigureShadow));
@@ -105,7 +108,25 @@ class _PitchPainter extends CustomPainter {
       );
     }
     canvas.drawCircle(o, r, Paint()..color = Color(rim));
-    canvas.drawCircle(o, r * 0.8, Paint()..color = Color(face));
+    final team = seat == Seat.a ? 0 : 1;
+    final buttonImg = g._buttonImg;
+    final player = g._players[(team, _KnoflikyGameState._roles[piece])];
+    if (buttonImg != null) {
+      paintProp(canvas, buttonImg, Rect.fromCircle(center: o, radius: r * 0.82));
+    } else {
+      canvas.drawCircle(o, r * 0.8, Paint()..color = Color(face));
+    }
+    if (player != null) {
+      // The team's player stands on its button, upright for its own seat.
+      paintFigureIn(
+        canvas,
+        player,
+        Rect.fromCircle(center: o, radius: r * 0.85),
+        angle: team == 0 ? 0 : math.pi,
+      );
+      return;
+    }
+    if (buttonImg != null) return;
     final hole = Paint()..color = const Color(Tokens.colorKnoflikyHole);
     for (final (dx, dy) in const [(-1, -1), (1, -1), (-1, 1), (1, 1)]) {
       canvas.drawCircle(o.translate(dx * r * 0.22, dy * r * 0.22), r * 0.1, hole);
@@ -114,6 +135,11 @@ class _PitchPainter extends CustomPainter {
 
   void _ball(Canvas canvas, Offset o, double r) {
     canvas.drawCircle(o.translate(r * 0.15, r * 0.15), r, Paint()..color = const Color(Tokens.colorFigureShadow));
+    final ballImg = g._ballImg;
+    if (ballImg != null) {
+      paintProp(canvas, ballImg, Rect.fromCircle(center: o, radius: r * 1.05));
+      return;
+    }
     canvas.drawCircle(o, r, Paint()..color = const Color(Tokens.colorKnoflikyBallEdge));
     canvas.drawCircle(o, r * 0.85, Paint()..color = const Color(Tokens.colorKnoflikyBall));
     canvas.drawCircle(o, r * 0.3, Paint()..color = const Color(Tokens.colorKnoflikyBallEdge));

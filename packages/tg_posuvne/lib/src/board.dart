@@ -1,7 +1,9 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -84,8 +86,13 @@ void paintPosuvnePicture(Canvas canvas, Rect r) {
   }
 }
 
+/// The common picture in [r]: the world's [art] when it has one, else the code's landscape.
+void _picture(Canvas canvas, Rect r, ui.Image? art) =>
+    art == null ? paintPosuvnePicture(canvas, r) : paintCover(canvas, art, r);
+
 /// One puzzle: frame, empty slot, tiles each showing its part of the picture and a small number.
-/// [hint] lights that tile; a solved board shows the whole picture.
+/// [hint] lights that tile; a solved board shows the whole picture. [picture] and [frame] are world art
+/// (`puzzle.picture`, `board.edge`); null draws them by code.
 void paintPosuvneBoard(
   Canvas canvas,
   Rect board,
@@ -94,21 +101,25 @@ void paintPosuvneBoard(
   required double gapShare,
   int? hint,
   bool dim = false,
+  ui.Image? picture,
+  ui.Image? frame,
 }) {
   final cell = board.width / n;
   final pad = cell * gapShare;
   final radius = Radius.circular(cell * 0.08);
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(board.inflate(pad * 2), Radius.circular(cell * 0.12)),
-    Paint()..color = const Color(Tokens.colorPosuvneFrame),
-  );
+  final rim = RRect.fromRectAndRadius(board.inflate(pad * 2), Radius.circular(cell * 0.12));
+  if (frame != null) {
+    paintTexture(canvas, frame, rim.outerRect, rrect: rim, tile: cell);
+  } else {
+    canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorPosuvneFrame));
+  }
   canvas.drawRect(board, Paint()..color = const Color(Tokens.colorPosuvneSlot));
   var solved = tiles.last == 0;
   for (var i = 0; i < tiles.length - 1 && solved; i++) {
     solved = tiles[i] == i + 1;
   }
   if (solved) {
-    paintPosuvnePicture(canvas, board);
+    _picture(canvas, board, picture);
     canvas.drawRect(
       board.inflate(pad),
       Paint()
@@ -127,7 +138,7 @@ void paintPosuvneBoard(
     canvas.save();
     canvas.clipRRect(rect);
     canvas.translate(at.dx - home.dx, at.dy - home.dy);
-    paintPosuvnePicture(canvas, board);
+    _picture(canvas, board, picture);
     canvas.restore();
     canvas.drawRRect(
       rect,

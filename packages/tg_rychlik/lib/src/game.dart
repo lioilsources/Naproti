@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -16,10 +19,13 @@ import 'tutorial.dart';
 /// The table flips the side cards after `stall_ms` of nobody being able to play; in solo the guide acts
 /// `ai_react_ms` after the last change.
 class RychlikGame extends StatefulWidget {
-  const RychlikGame({super.key, required this.setup, required this.onExit, this.onState});
+  const RychlikGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, rim, each team's king in its apron); null draws everything by code (L0).
+  final Skin? skin;
 
   /// Called after every state change (tests and the Gallery).
   final void Function(RychlikState state)? onState;
@@ -82,6 +88,28 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
     initShell();
     _ticker = createTicker(_onFrame)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  RychlikArt _art = RychlikArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  RychlikArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadRychlikArt(skin);
+    if (mounted) setState(() => _art = art);
+  }
+
+  /// Who plays this seat: its team's king from the world pack, or nothing (the apron's L0 avatar suffices).
+  Widget? _who(Seat p) {
+    final team = rulesOf(p) == Seat.a ? 0 : 1;
+    final img = _art.kings[team];
+    return img == null ? null : SeatPortrait(image: img, team: team, size: tableTuning.buttonDp);
   }
 
   @override
@@ -433,6 +461,8 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
     hint: _hint,
     now: _ms,
     bounceMs: _g.bounceMs,
+    table: _art.table,
+    edge: _art.edge,
   );
 
   Widget _apron(Seat p) {
@@ -470,6 +500,7 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
         team: rulesSeat == Seat.a ? 0 : 1,
         score: '${_st.left(rulesSeat)}',
         toMove: playing,
+        hand: _who(p),
         notice: notice,
         guide: isGuide(p),
         hintsLeft: hintBadge(p),
@@ -478,4 +509,27 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
       ),
     );
   }
+}
+
+/// The world art Rychlík uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class RychlikArt {
+  ui.Image? table, edge;
+
+  /// The teams' kings (0 = seat A's team) in the aprons: who plays.
+  final Map<int, ui.Image> kings = {};
+
+  /// How many pack images are in use.
+  int get count => [table, edge].whereType<ui.Image>().length + kings.length;
+}
+
+/// Loads Rychlík's art from [skin]; images are decoded once here, never per frame.
+Future<RychlikArt> loadRychlikArt(Skin skin) async {
+  final art = RychlikArt()
+    ..table = await skin.image('board.table')
+    ..edge = await skin.image('board.edge');
+  for (final team in const [0, 1]) {
+    final king = await skin.portrait(team, Role.king);
+    if (king != null) art.kings[team] = king.still;
+  }
+  return art;
 }

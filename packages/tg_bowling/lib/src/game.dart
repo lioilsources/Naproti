@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -16,10 +19,13 @@ part 'lane.dart';
 /// Kuželky at the table (specs/games/bowling.md v3): the lane turns to the seat to move, which rolls by
 /// swiping from its own end towards the pins; the roll plays back from the integer simulation.
 class BowlingGame extends StatefulWidget {
-  const BowlingGame({super.key, required this.setup, required this.onExit, this.onState});
+  const BowlingGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, gutters, ball, pins, the bowler); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(BowlingV2State state)? onState;
 
   @override
@@ -54,6 +60,17 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
   ({int pointer, Offset from, Offset to})? _drag;
   ({int x, int aim, int power})? _dragRoll;
 
+  /// World art (specs/pack.md): the table, the gutters, ball and pins, and each team's bowler beside the foul line.
+  ui.Image? _tableImg, _edgeImg, _ballImg, _pinImg;
+  final Map<int, SpriteSheet> _bowlers = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_tableImg, _edgeImg, _ballImg, _pinImg].nonNulls.length + _bowlers.length;
+
+  /// The bowler's role in the world's cast.
+  static const _bowlerRole = Role.heavy;
+
   @override
   void initState() {
     super.initState();
@@ -63,6 +80,30 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
       duration: Duration(milliseconds: tableTuning.rotateCourtMs),
     );
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final table = await skin.image('board.table');
+    final edge = await skin.image('board.edge');
+    final ball = await skin.image('props.ball');
+    final pin = await skin.image('props.pin');
+    final bowlers = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, _bowlerRole);
+      if (sheet != null) bowlers[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _tableImg = table;
+      _edgeImg = edge;
+      _ballImg = ball;
+      _pinImg = pin;
+      _bowlers.addAll(bowlers);
+    });
   }
 
   @override

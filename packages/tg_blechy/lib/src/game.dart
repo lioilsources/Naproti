@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -19,10 +22,13 @@ part 'field.dart';
 /// edge or from where they lie by dragging from a counter to the aim. The counter hops, nudged ones slide aside,
 /// and only when everything rests does the table swing to the next player.
 class BlechyGame extends StatefulWidget {
-  const BlechyGame({super.key, required this.setup, required this.onExit, this.onState});
+  const BlechyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (field, rim, bowl, the fleas); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(BlechyState state)? onState;
 
   @override
@@ -58,12 +64,45 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
   ({Seat phys, String text})? _note;
   Timer? _hopTimer, _hintTimer;
 
+  /// World art (specs/pack.md): the field, its rim, the bowl as the world's pit and each team's figure on its fleas.
+  ui.Image? _lightImg, _edgeImg, _pitImg;
+  final Map<int, SpriteSheet> _fleas = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_lightImg, _edgeImg, _pitImg].nonNulls.length + _fleas.length;
+
+  /// The flea's role in the world's cast.
+  static const _fleaRole = Role.pawn;
+
   @override
   void initState() {
     super.initState();
     initShell();
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final light = await skin.image('board.light');
+    final edge = await skin.image('board.edge');
+    final pit = await skin.image('board.pit');
+    final fleas = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, _fleaRole);
+      if (sheet != null) fleas[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _lightImg = light;
+      _edgeImg = edge;
+      _pitImg = pit;
+      _fleas.addAll(fleas);
+    });
   }
 
   @override
@@ -74,8 +113,7 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
     // In solo the guide sits at physical B; its rules seat depends on the draw.
     final solo = _s.mode == SeatMode.solo;
     final lv = _s.aiLevel - 1;
-    int base(Seat rulesSeat) =>
-        solo ? (phys(rulesSeat) == Seat.b ? _g.aiScatter[lv] : _g.scatter[lv]) : _g.seatScatter;
+    int base(Seat rulesSeat) => solo ? (phys(rulesSeat) == Seat.b ? _g.aiScatter[lv] : _g.scatter[lv]) : _g.seatScatter;
     // Fér hra (8.4, flick): the helped seat scatters less, as if the bowl were `target_scale` times bigger.
     int scatter(Seat rulesSeat) =>
         (base(rulesSeat) / _s.tuning.handicap.flick.targetScale[handicapEdge(phys(rulesSeat))]).round();

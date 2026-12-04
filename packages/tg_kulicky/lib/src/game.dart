@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -17,11 +20,14 @@ part 'field.dart';
 /// each seat flicks from its own edge by dragging towards the hole. The table tilts to the next shooter only after
 /// the marble has stopped.
 class KulickyGame extends StatefulWidget {
-  const KulickyGame({super.key, required this.setup, required this.onExit, this.onState});
+  const KulickyGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
   final void Function(KulickyV2State state)? onState;
+
+  /// The world's art (ground, hole, marbles, the two shooters); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<KulickyGame> createState() => _KulickyGameState();
@@ -63,6 +69,36 @@ class _KulickyGameState extends State<KulickyGame> with TickerProviderStateMixin
           if (s == AnimationStatus.completed) _stopped();
         });
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _ground, _pit, _marbleImage;
+  final Map<int, SpriteSheet> _shooters = {};
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_ground, _pit, _marbleImage].whereType<ui.Image>().length + _shooters.length;
+
+  /// The ground, the hole, the marble and each team's shooter at its edge, decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final ground = await skin.image('board.table');
+    final pit = await skin.image('board.pit');
+    final marble = await skin.image('props.marble');
+    final shooters = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, Role.pawn);
+      if (sheet != null) shooters[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _ground = ground;
+      _pit = pit;
+      _marbleImage = marble;
+      _shooters.addAll(shooters);
+    });
   }
 
   @override

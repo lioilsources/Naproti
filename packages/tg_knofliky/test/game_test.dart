@@ -1,7 +1,12 @@
+import 'dart:io';
+
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_knofliky/tg_knofliky.dart';
 
@@ -14,7 +19,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<KnoflikyState Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<KnoflikyState Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -32,7 +37,7 @@ Future<KnoflikyState Function()> start(WidgetTester tester, SeatMode mode) async
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: KnoflikyGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: KnoflikyGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -77,7 +82,46 @@ Future<void> pumpFrames(WidgetTester tester, int n) async {
   }
 }
 
+/// The Farma pack from the repo with its art decoded up front (real I/O), so the game's own loads answer from the
+/// skin's cache inside the test's fake time.
+Future<Skin> farma(WidgetTester tester) async => (await tester.runAsync(() async {
+  final skin = await Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')));
+  for (final slot in skin.pack.slots.keys) {
+    if (slot.startsWith('board.') || slot.startsWith('props.')) await skin.image(slot);
+  }
+  for (final team in [0, 1]) {
+    for (final role in Role.values) {
+      await skin.figure(team, role);
+    }
+  }
+  return skin;
+}))!;
+
+/// World images the game draws (its @visibleForTesting `worldArt`).
+int worldArt(WidgetTester tester) => (tester.state(find.byType(KnoflikyGame)) as dynamic).worldArt as int;
+
 void main() {
+  testWidgets('world pack: A pulls its button back and flicks, then B flicks from the top', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(worldArt(tester), greaterThan(0));
+    expect(st().flicks, 0);
+    // B's button cannot be pulled while A is to move.
+    await pull(tester, onScreen(st().bodies[4]), -60);
+    expect(st().flicks, 0);
+    // A pulls its left button down: it flicks up the pitch.
+    final before = st().bodies[1];
+    await pull(tester, onScreen(before), 60);
+    expect(st().flicks, 1);
+    expect(st().bodies[1].y, greaterThan(before.y));
+    expect(st().turn, Seat.b);
+    await pumpFrames(tester, 200);
+    // B pulls its button up (towards its own edge): it flicks towards A.
+    await pull(tester, onScreen(st().bodies[4]), -60);
+    expect(st().flicks, 2);
+    await pumpFrames(tester, 200);
+  });
+
   testWidgets('naproti: A pulls its button back and flicks, then B flicks from the top', (tester) async {
     final st = await start(tester, SeatMode.naproti);
     expect(st().flicks, 0);

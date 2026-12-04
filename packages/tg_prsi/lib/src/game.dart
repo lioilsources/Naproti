@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -17,10 +20,13 @@ part 'table_view.dart';
 /// Prší at the table (specs/games/prsi.md v2): each hand lies face down in a strip at its owner's edge and is
 /// peeked at by holding it (PeekHand, 4.4); the draw pile, the discard pile and the suit in force lie in the middle.
 class PrsiGame extends StatefulWidget {
-  const PrsiGame({super.key, required this.setup, required this.onExit, this.onState});
+  const PrsiGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (table, rim, characters on the figure cards); null draws everything by code (L0).
+  final Skin? skin;
 
   /// Called after every state change (tests and the Gallery).
   final void Function(PrsiV2State state)? onState;
@@ -61,6 +67,22 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  PrsiArt _art = PrsiArt();
+
+  /// The art loaded from the world pack (tests check it).
+  @visibleForTesting
+  PrsiArt get art => _art;
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final art = await loadPrsiArt(skin);
+    _cards.pictures.addAll(art.pictures);
+    if (mounted) setState(() => _art = art);
   }
 
   @override
@@ -487,4 +509,29 @@ class _SuitButtonPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SuitButtonPainter old) => old.suit != suit;
+}
+
+/// The world art Prší uses (specs/pack.md slots); whatever is missing stays drawn by code.
+class PrsiArt {
+  ui.Image? table, edge;
+
+  /// Figure card pictures by (team, rank), see [PrsiCardPainter.pictures].
+  final Map<(int, int), ui.Image> pictures = {};
+
+  /// How many pack images are in use.
+  int get count => [table, edge].whereType<ui.Image>().length + pictures.length;
+}
+
+/// Loads Prší's art from [skin]; images are decoded once here, never per frame.
+Future<PrsiArt> loadPrsiArt(Skin skin) async {
+  final art = PrsiArt()
+    ..table = await skin.image('board.table')
+    ..edge = await skin.image('board.edge');
+  for (final team in const [0, 1]) {
+    for (final (rank, role) in const [(4, Role.pawn), (prsiQueen, Role.queen), (6, Role.king)]) {
+      final sheet = await skin.portrait(team, role);
+      if (sheet != null) art.pictures[(team, rank)] = sheet.still;
+    }
+  }
+  return art;
 }

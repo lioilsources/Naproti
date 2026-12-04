@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_domino/tg_domino.dart';
 
@@ -14,7 +18,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<DominoState Function()> start(WidgetTester tester, SeatMode mode, {bool junior = false}) async {
+Future<DominoState Function()> start(WidgetTester tester, SeatMode mode, {bool junior = false, Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -25,7 +29,7 @@ Future<DominoState Function()> start(WidgetTester tester, SeatMode mode, {bool j
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: DominoGame(setup: setup, onExit: () {}, junior: junior, onState: (s) => state = s),
+        child: DominoGame(setup: setup, onExit: () {}, junior: junior, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -53,6 +57,21 @@ Future<void> peekAndPlay(WidgetTester tester, int i) async {
   await tester.pump();
   await hold.up();
   await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// The real Farma pack from the app's assets.
+Future<Skin> farma(WidgetTester tester) async =>
+    (await tester.runAsync(() => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')))))!;
+
+/// Lets the game decode its pack images (real IO) and answers how many it took from the pack.
+Future<int> artLoaded(WidgetTester tester, Finder game) async {
+  for (var i = 0; i < 200; i++) {
+    final n = (tester.state(game) as dynamic).skinImages as int;
+    if (n > 0) return n;
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+  }
+  return 0;
 }
 
 void main() {
@@ -92,5 +111,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(st().line, hasLength(1));
     expect(st().turn, Seat.b);
+  });
+
+  testWidgets('world pack: Farma felt, kings and character tiles; a tap still plays', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, junior: true, skin: skin);
+    expect(await artLoaded(tester, find.byType(DominoGame)), greaterThan(0));
+    final box = handBoxA();
+    await tester.tapAt(box.topLeft + OpenHand.slot(box.size, 7, 0).center);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(st().line, hasLength(1));
+    await tester.pumpWidget(const SizedBox());
+    skin.dispose();
   });
 }

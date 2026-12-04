@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -16,11 +19,14 @@ part 'field.dart';
 /// Čára at the table (specs/games/cara.md v3): a line across the middle, each seat throws a coin from its own edge
 /// by dragging towards the line. The coin slides to rest; only then does the table swing to the next thrower.
 class CaraGame extends StatefulWidget {
-  const CaraGame({super.key, required this.setup, required this.onExit, this.onState});
+  const CaraGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
   final void Function(CaraV2State state)? onState;
+
+  /// The world's art (field, rim, line, coins, the two throwers); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<CaraGame> createState() => _CaraGameState();
@@ -62,6 +68,38 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
     initShell();
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  ui.Image? _fieldArt, _edgeArt, _lineArt, _coinArt;
+  final Map<int, SpriteSheet> _throwers = {};
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages => [_fieldArt, _edgeArt, _lineArt, _coinArt].whereType<ui.Image>().length + _throwers.length;
+
+  /// The field, its rim and line, the coin (`props.coin`) and each team's thrower, decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final field = await skin.image('board.table');
+    final edge = await skin.image('board.edge');
+    final line = await skin.image('board.line');
+    final coin = await skin.image('props.coin');
+    final throwers = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, Role.pawn);
+      if (sheet != null) throwers[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _fieldArt = field;
+      _edgeArt = edge;
+      _lineArt = line;
+      _coinArt = coin;
+      _throwers.addAll(throwers);
+    });
   }
 
   @override

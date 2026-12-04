@@ -35,15 +35,23 @@ class _CoursePainter extends CustomPainter {
     final v = c.view, h = c.hole;
     canvas.save();
     canvas.transform(c.projection.matrix);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03)),
-      _fill(Tokens.colorBoardLight),
-    );
+    final table = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
+    final tableImg = g._tableImg;
+    if (tableImg != null) {
+      paintTexture(canvas, tableImg, Offset.zero & size, tile: size.width / 2, rrect: table);
+    } else {
+      canvas.drawRRect(table, _fill(Tokens.colorBoardLight));
+    }
     canvas.translate(size.width / 2, size.height / 2);
     canvas.rotate(c.angle);
     canvas.translate(-size.width / 2, -size.height / 2);
     final lane = Rect.fromPoints(v.p(0, 0), v.p(h.w, h.h));
-    canvas.drawRect(lane.inflate(v.k * 6000), _fill(Tokens.colorMinigolfEdge));
+    final edgeImg = g._edgeImg;
+    if (edgeImg != null) {
+      paintTexture(canvas, edgeImg, lane.inflate(v.k * 6000), tile: size.width / 3);
+    } else {
+      canvas.drawRect(lane.inflate(v.k * 6000), _fill(Tokens.colorMinigolfEdge));
+    }
     canvas.drawRect(lane, _fill(Tokens.colorMinigolfGrass));
     final stripe = _fill(Tokens.colorMinigolfGrassStripe);
     for (var y = 0; y < h.h; y += 40000) {
@@ -101,7 +109,12 @@ class _CoursePainter extends CustomPainter {
       final team = g.phys(seat) == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB;
       canvas.drawCircle(at + Offset(r * 0.2, r * 0.25), r, _fill(Tokens.colorFigureShadow));
       canvas.drawCircle(at, r, _fill(team));
-      canvas.drawCircle(at, r * 0.72, _fill(Tokens.colorMinigolfBall));
+      final img = g._ballImg;
+      if (img != null) {
+        paintProp(canvas, img, Rect.fromCircle(center: at, radius: r * 0.78));
+      } else {
+        canvas.drawCircle(at, r * 0.72, _fill(Tokens.colorMinigolfBall));
+      }
     }
   }
 

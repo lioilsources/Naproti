@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:dice_kit/dice_kit.dart';
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -17,11 +20,14 @@ import 'tutorial.dart';
 /// Závod šneků at the table (specs/games/sneci.md): six lanes across the seesaw; first each seat picks two snails
 /// by tapping their lanes, then each taps its own colour die and the rolled colour's snail crawls one field.
 class SneciGame extends StatefulWidget {
-  const SneciGame({super.key, required this.setup, required this.onExit, this.onState});
+  const SneciGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
   final void Function(SneciState state)? onState;
+
+  /// The world's art (ground, rim, fields, the snails); null or missing slots draw L0.
+  final Skin? skin;
 
   @override
   State<SneciGame> createState() => _SneciGameState();
@@ -62,6 +68,33 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
     initShell();
     _ticker = createTicker((d) => _frame.value = d.inMicroseconds / 1e6)..start();
     _start(first: true);
+    _loadSkin();
+  }
+
+  SneciArt? _art;
+
+  /// Pack images this game drew from the world (tests).
+  @visibleForTesting
+  int get skinImages {
+    final a = _art;
+    if (a == null) return 0;
+    return [a.table, a.edge, a.light, a.dark, a.snail?.still].whereType<ui.Image>().length;
+  }
+
+  /// The ground, rim and field shades and the world's racer for all six snails, decoded once.
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final SneciArt art = (
+      table: await skin.image('board.table'),
+      edge: await skin.image('board.edge'),
+      light: await skin.image('board.light'),
+      dark: await skin.image('board.dark'),
+      snail: await skin.figure(null, Role.racer),
+    );
+    if (!mounted) return;
+    setState(() => _art = art);
   }
 
   Map<String, Object?> get _config => {
@@ -347,6 +380,7 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
         ownerTeam: [for (final o in _st.owner) o?.index],
         dice: {for (final p in Seat.values) p: _dieLook(p)},
         highlight: _hint?.snail,
+        art: _art,
       ),
     ),
   );

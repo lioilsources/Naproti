@@ -43,14 +43,18 @@ class _BoardPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.transform(b.projection.matrix);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03)),
-      Paint()..color = const Color(Tokens.colorSipkyWall),
-    );
+    final wall = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
+    final wallArt = g._wall;
+    if (wallArt != null) {
+      paintTexture(canvas, wallArt, wall.outerRect, rrect: wall);
+    } else {
+      canvas.drawRRect(wall, Paint()..color = const Color(Tokens.colorSipkyWall));
+    }
     canvas.translate(size.width / 2, size.height / 2);
     canvas.rotate(b.angle);
     canvas.translate(-size.width / 2, -size.height / 2);
     _zone(canvas, size);
+    _thrower(canvas, size);
     _dartboard(canvas);
     final mover = g._st.turn;
     for (final h in g._shown) {
@@ -102,6 +106,13 @@ class _BoardPainter extends CustomPainter {
     );
   }
 
+  /// The team figure of the seat to throw, standing in its throw zone beside the chevron (world art only).
+  void _thrower(Canvas canvas, Size size) {
+    final sheet = g._throwers[g._st.turn == Seat.a ? 0 : 1];
+    if (sheet == null) return;
+    paintFigure(canvas, sheet, Offset(size.width * 0.15, size.height * 0.97), size.height * g._g.throwZone * 0.7, shadow: true);
+  }
+
   /// Wedge of sector k (k = 0 at the top, clockwise) out to radius [r] board units.
   void _wedge(Canvas canvas, int k, int r, int color) {
     final rr = r * b.k;
@@ -137,6 +148,13 @@ class _BoardPainter extends CustomPainter {
   void _dart(Canvas canvas, Offset at, Seat seat, double scale) {
     final r = math.max(5.0, b.radius * 0.055) * scale;
     canvas.drawCircle(at + Offset(r * 0.25, r * 0.35), r, Paint()..color = const Color(Tokens.colorFigureShadow));
+    final art = g._dartImage;
+    if (art != null) {
+      // The world's dart inside a ring in the team colour, so whose dart it is stays readable.
+      canvas.drawCircle(at, r, Paint()..color = Color(seat == Seat.a ? Tokens.colorTeamADark : Tokens.colorTeamBDark));
+      paintDisc(canvas, art, at, r * 0.8);
+      return;
+    }
     canvas.drawCircle(at, r, Paint()..color = Color(seat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB));
     canvas.drawCircle(
       at,

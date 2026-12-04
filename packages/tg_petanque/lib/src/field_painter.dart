@@ -25,7 +25,12 @@ class _FieldPainter extends CustomPainter {
       RRect.fromRectAndRadius(outer.inflate(2), round),
       Paint()..color = const Color(Tokens.colorPetanqueBoardEdge),
     );
-    canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorPetanqueBoard));
+    final edgeImg = g._edgeImg;
+    if (edgeImg != null) {
+      paintTexture(canvas, edgeImg, outer, tile: outer.width / 2, rrect: RRect.fromRectAndRadius(outer, round));
+    } else {
+      canvas.drawRRect(RRect.fromRectAndRadius(outer, round), Paint()..color = const Color(Tokens.colorPetanqueBoard));
+    }
     canvas.drawRect(sand, Paint()..color = const Color(Tokens.colorPetanqueSand));
     _grain(canvas, view);
     final line = Paint()
@@ -38,8 +43,11 @@ class _FieldPainter extends CustomPainter {
       canvas.drawCircle(view.p(st.x, st.y), view.k * c.ballR * 1.6, line);
     }
     final shown = g._shown ?? (jack: g._st.jack, balls: g._st.balls);
+    _thrower(canvas, view);
     _lines(canvas, view);
-    final point = g._shown == null || g._roundEnd != null ? pointBalls(g._st.config, shown.balls, shown.jack) : const <int>[];
+    final point = g._shown == null || g._roundEnd != null
+        ? pointBalls(g._st.config, shown.balls, shown.jack)
+        : const <int>[];
     for (var i = 0; i < shown.balls.length; i++) {
       final b = shown.balls[i];
       _ball(canvas, view.p(b.x, b.y), view.k * c.ballR, b.by, point.contains(i));
@@ -58,9 +66,33 @@ class _FieldPainter extends CustomPainter {
           ..strokeWidth = math.max(1.5, view.k * c.jackR * 0.2),
       );
     }
-    canvas.drawCircle(j, view.k * c.jackR * 1.15, Paint()..color = const Color(Tokens.colorPetanqueJackEdge));
-    canvas.drawCircle(j, view.k * c.jackR, Paint()..color = const Color(Tokens.colorPetanqueJack));
+    final jackImg = g._jackImg;
+    if (jackImg != null) {
+      paintProp(canvas, jackImg, Rect.fromCircle(center: j, radius: view.k * c.jackR * 1.2));
+    } else {
+      canvas.drawCircle(j, view.k * c.jackR * 1.15, Paint()..color = const Color(Tokens.colorPetanqueJackEdge));
+      canvas.drawCircle(j, view.k * c.jackR, Paint()..color = const Color(Tokens.colorPetanqueJack));
+    }
     canvas.restore();
+  }
+
+  /// The team to throw: its figure stands at its own edge behind the start circle, facing its seat.
+  void _thrower(Canvas canvas, WorldView view) {
+    if (g._shown != null || g._st.over || !g.playing) return;
+    final seat = g._st.turn;
+    final sheet = g._throwers[seat == Seat.a ? 0 : 1];
+    if (sheet == null) return;
+    final c = g._g;
+    final rail = g._rail;
+    final st = g._st.config.start(seat);
+    final a = seat == Seat.a;
+    paintFigure(
+      canvas,
+      sheet,
+      view.p(st.x, a ? -rail : c.fieldH + rail),
+      view.k * (c.startInset + rail) * 1.3,
+      angle: a ? 0 : math.pi,
+    );
   }
 
   /// A few fixed sand grains so the field does not look flat.
@@ -127,6 +159,11 @@ class _FieldPainter extends CustomPainter {
     }
     canvas.drawCircle(o.translate(r * 0.12, r * 0.12), r, Paint()..color = const Color(Tokens.colorPetanqueBallEdge));
     canvas.drawCircle(o, r, Paint()..color = Color(by == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB));
+    final stoneImg = g._stoneImg;
+    if (stoneImg != null) {
+      paintProp(canvas, stoneImg, Rect.fromCircle(center: o, radius: r * 0.78));
+      return;
+    }
     canvas.drawCircle(
       o.translate(-r * 0.3, -r * 0.3),
       r * 0.3,

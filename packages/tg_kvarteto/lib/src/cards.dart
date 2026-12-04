@@ -1,7 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/painting.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 
 /// Quartet colours `color.kvarteto.q1…q8` (specs/games/kvarteto.md, Sloty).
 const kvartetoColors = [
@@ -17,8 +20,14 @@ const kvartetoColors = [
 
 /// Draws Kvarteto card faces by code (L0): the quartet is a colour and a shape, the member is how many shapes
 /// (1–4) and which of four dots at the bottom is filled. Upright in [Rect]; callers rotate the canvas.
+///
+/// With a world pack each quartet is a family: one character of the world ([pictures], see [kvartetoCharacter])
+/// fills the upper part, the member's 1–4 shapes sit in a row under it.
 class KvartetoCardPainter {
   final Paint _p = Paint()..isAntiAlias = true;
+
+  /// The family picture of each quartet from the world pack; a quartet without one is drawn by code.
+  final Map<int, ui.Image> pictures = {};
 
   void face(Canvas canvas, Rect r, int card) {
     final q = card ~/ 4, m = card % 4;
@@ -28,11 +37,41 @@ class KvartetoCardPainter {
     final inner = r.deflate(r.width * 0.08);
     final band = RRect.fromRectAndRadius(inner, Radius.circular(r.width * 0.07));
     canvas.drawRRect(band, _p..color = Color.lerp(color, const Color(Tokens.colorKvartetoPaper), 0.7)!);
-    // Members: 1–4 shapes in the upper part.
-    final area = Rect.fromLTRB(inner.left, inner.top, inner.right, inner.bottom - inner.height * 0.2);
-    final s = math.min(area.width, area.height) * (m == 0 ? 0.36 : 0.22);
-    for (final c in _spots(area, m + 1)) {
-      _shape(canvas, q, c, s, color);
+    final art = pictures[q];
+    if (art != null) {
+      // The family's character, framed in the quartet colour, then the member's shapes in a row.
+      final pic = RRect.fromRectAndRadius(
+        Rect.fromLTRB(
+          inner.left,
+          inner.top,
+          inner.right,
+          inner.bottom - inner.height * 0.36,
+        ).deflate(inner.width * 0.06),
+        Radius.circular(r.width * 0.06),
+      );
+      canvas.save();
+      canvas.clipRRect(pic);
+      paintCover(canvas, art, pic.outerRect, keepTop: true);
+      canvas.restore();
+      canvas.drawRRect(
+        pic,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = inner.width * 0.05,
+      );
+      final s = inner.width * 0.085;
+      final y = inner.bottom - inner.height * 0.25;
+      for (var i = 0; i <= m; i++) {
+        _shape(canvas, q, Offset(inner.center.dx + (i - m / 2) * s * 2.4, y), s, color);
+      }
+    } else {
+      // Members: 1–4 shapes in the upper part.
+      final area = Rect.fromLTRB(inner.left, inner.top, inner.right, inner.bottom - inner.height * 0.2);
+      final s = math.min(area.width, area.height) * (m == 0 ? 0.36 : 0.22);
+      for (final c in _spots(area, m + 1)) {
+        _shape(canvas, q, c, s, color);
+      }
     }
     // Four dots: the member's is filled.
     final dotR = inner.width * 0.07;
@@ -133,3 +172,8 @@ class KvartetoCardPainter {
     ..cubicTo(c.dx + s * 0.8, c.dy - s * 1.1, c.dx + s * 1.4, c.dy, c.dx, c.dy + s)
     ..close();
 }
+
+const _familyRoles = [Role.pawn, Role.runner, Role.heavy, Role.sage, Role.queen, Role.king];
+
+/// The world character of quartet [q] (a family): teams alternate, roles go pawn, runner, heavy, sage, …
+(int, Role) kvartetoCharacter(int q) => (q % 2, _familyRoles[(q ~/ 2) % _familyRoles.length]);

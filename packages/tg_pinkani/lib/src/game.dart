@@ -1,8 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -38,10 +41,13 @@ PinkaniConfig pinkaniConfig(TuningGamesPinkani g, {required int speedA, required
 /// Pinkání at the table (specs/games/pinkani.md v1): each seat leads its paddle along its own edge with any finger
 /// in its half, both at once; in solo the guide sends the same move actions every `aiReact` ticks.
 class PinkaniGame extends StatefulWidget {
-  const PinkaniGame({super.key, required this.setup, required this.onExit, this.onState});
+  const PinkaniGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (court, rim, middle line, ball, the players); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(PinkaniState state)? onState;
 
   @override
@@ -65,6 +71,17 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
   int _aiClock = 0;
   late Prng _ai;
 
+  /// World art (specs/pack.md): court, rim, middle line, ball and each team's player behind its paddle.
+  ui.Image? _lightImg, _edgeImg, _lineImg, _ballImg;
+  final Map<int, SpriteSheet> _players = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_lightImg, _edgeImg, _lineImg, _ballImg].nonNulls.length + _players.length;
+
+  /// The player's role in the world's cast.
+  static const _playerRole = Role.runner;
+
   @override
   void initState() {
     super.initState();
@@ -78,6 +95,30 @@ class _PinkaniGameState extends State<PinkaniGame> with TickerProviderStateMixin
       frame: () => _frame.value++,
     );
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final light = await skin.image('board.light');
+    final edge = await skin.image('board.edge');
+    final line = await skin.image('board.line');
+    final ball = await skin.image('props.ball');
+    final players = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, _playerRole);
+      if (sheet != null) players[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _lightImg = light;
+      _edgeImg = edge;
+      _lineImg = line;
+      _ballImg = ball;
+      _players.addAll(players);
+    });
   }
 
   @override
@@ -343,18 +384,40 @@ class _CourtPainter extends CustomPainter {
     }
     final court = Rect.fromPoints(view.p(0, 0), view.p(c.w, c.h));
     final r = view.k * c.ballR;
-    canvas.drawRect(court.inflate(r / 2), Paint()..color = const Color(Tokens.colorBoardEdge));
-    canvas.drawRect(court, Paint()..color = const Color(Tokens.colorBoardLight));
-    final line = Paint()
-      ..color = const Color(Tokens.colorBoardDark)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = math.max(2, r / 3);
-    // Dashed middle line.
-    for (var x = 0; x < c.w; x += 2 * c.ballR * 2) {
-      canvas.drawLine(view.p(x, c.h / 2), view.p(math.min(c.w, x + 2 * c.ballR), c.h / 2), line);
+    final edge = g._edgeImg, light = g._lightImg, lineImg = g._lineImg;
+    if (edge != null) {
+      paintTexture(canvas, edge, court.inflate(r / 2), tile: court.width / 2);
+    } else {
+      canvas.drawRect(court.inflate(r / 2), Paint()..color = const Color(Tokens.colorBoardEdge));
+    }
+    if (light != null) {
+      paintTexture(canvas, light, court, tile: court.width / 3);
+    } else {
+      canvas.drawRect(court, Paint()..color = const Color(Tokens.colorBoardLight));
+    }
+    if (lineImg != null) {
+      // The line tile carries its line across the middle: one row of tiles centred on the middle line.
+      final tile = court.width / 6;
+      final mid = view.p(0, c.h / 2).dy;
+      paintTexture(canvas, lineImg, Rect.fromLTWH(court.left, mid - tile / 2, court.width, tile), tile: tile);
+    } else {
+      final line = Paint()
+        ..color = const Color(Tokens.colorBoardDark)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(2, r / 3);
+      // Dashed middle line.
+      for (var x = 0; x < c.w; x += 2 * c.ballR * 2) {
+        canvas.drawLine(view.p(x, c.h / 2), view.p(math.min(c.w, x + 2 * c.ballR), c.h / 2), line);
+      }
     }
     void paddle(Seat seat, int color, int dark) {
       final p = s.paddle(seat);
+      final player = g._players[seat == Seat.a ? 0 : 1];
+      if (player != null) {
+        // The team's player stands at its own edge behind the paddle, facing its seat.
+        final edgeY = seat == Seat.a ? 0 : c.h;
+        paintFigure(canvas, player, view.p(p.x, edgeY), view.k * c.paddleY * 1.15, angle: seat == Seat.a ? 0 : math.pi);
+      }
       final front = seat == Seat.a ? c.paddleY : c.h - c.paddleY;
       final back = seat == Seat.a ? front - 2 * c.ballR : front + 2 * c.ballR;
       final half = c.halfOf(seat);
@@ -365,7 +428,12 @@ class _CourtPainter extends CustomPainter {
 
     paddle(Seat.a, Tokens.colorTeamA, Tokens.colorTeamADark);
     paddle(Seat.b, Tokens.colorTeamB, Tokens.colorTeamBDark);
-    canvas.drawCircle(view.p(s.ball.x, s.ball.y), r, Paint()..color = const Color(Tokens.colorCardBall));
+    final ballImg = g._ballImg;
+    if (ballImg != null) {
+      paintProp(canvas, ballImg, Rect.fromCircle(center: view.p(s.ball.x, s.ball.y), radius: r * 1.1));
+    } else {
+      canvas.drawCircle(view.p(s.ball.x, s.ball.y), r, Paint()..color = const Color(Tokens.colorCardBall));
+    }
   }
 
   @override

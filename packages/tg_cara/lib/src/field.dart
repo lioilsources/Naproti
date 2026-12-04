@@ -52,11 +52,18 @@ class _FieldPainter extends CustomPainter {
     }
     final w = c.widthMm.toDouble(), h = 2.0 * c.halfMm;
     final field = Rect.fromPoints(v.p(0, 0), v.p(w, h));
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(field.inflate(v.k * 6), Radius.circular(v.k * 14)),
-      Paint()..color = const Color(Tokens.colorBoardEdge),
-    );
-    canvas.drawRect(field, Paint()..color = const Color(Tokens.colorBoardLight));
+    final rim = RRect.fromRectAndRadius(field.inflate(v.k * 6), Radius.circular(v.k * 14));
+    final edgeArt = g._edgeArt, fieldArt = g._fieldArt;
+    if (edgeArt != null) {
+      paintTexture(canvas, edgeArt, rim.outerRect, rrect: rim, tile: field.shortestSide / 3);
+    } else {
+      canvas.drawRRect(rim, Paint()..color = const Color(Tokens.colorBoardEdge));
+    }
+    if (fieldArt != null) {
+      paintTexture(canvas, fieldArt, field);
+    } else {
+      canvas.drawRect(field, Paint()..color = const Color(Tokens.colorBoardLight));
+    }
     // Each thrower's edge in the team colour, the line across the middle.
     final band = v.k * c.coinMm * 0.35;
     canvas.drawRect(
@@ -64,13 +71,25 @@ class _FieldPainter extends CustomPainter {
       _fill(Tokens.colorTeamA),
     );
     canvas.drawRect(Rect.fromLTRB(field.left, field.top, field.right, field.top + band), _fill(Tokens.colorTeamB));
-    canvas.drawLine(
-      v.p(0, f.half),
-      v.p(w, f.half),
-      Paint()
-        ..color = const Color(Tokens.colorBoardDark)
-        ..strokeWidth = math.max(2, v.k * c.coinMm * 0.18),
-    );
+    final lineW = math.max(2.0, v.k * c.coinMm * 0.18);
+    final lineArt = g._lineArt;
+    if (lineArt != null) {
+      final strip = Rect.fromCenter(center: v.p(w / 2, f.half), width: field.width, height: lineW * 1.6);
+      paintTexture(canvas, lineArt, strip, tile: strip.height * 2);
+    } else {
+      canvas.drawLine(
+        v.p(0, f.half),
+        v.p(w, f.half),
+        Paint()
+          ..color = const Color(Tokens.colorBoardDark)
+          ..strokeWidth = lineW,
+      );
+    }
+    // Each team's thrower stands in a corner of its edge, facing its own seat (rules A = team 0 at the bottom).
+    for (final (team, x, y, facing) in [(0, w * 0.1, 18.0, 0.0), (1, w * 0.9, h - 18, math.pi)]) {
+      final sheet = g._throwers[team];
+      if (sheet != null) paintFigure(canvas, sheet, v.p(x, y), v.k * 60, angle: facing, shadow: true);
+    }
 
     final st = g._st;
     final thr = g._throw;
@@ -119,7 +138,18 @@ class _FieldPainter extends CustomPainter {
     final a = burnt ? 0.4 : 1.0;
     if (glow) canvas.drawCircle(o, r * 1.45, _fill(Tokens.colorBoardHighlight, 0.85));
     canvas.drawCircle(o, r, _fill(seat == Seat.a ? Tokens.colorTeamADark : Tokens.colorTeamBDark, a));
-    canvas.drawCircle(o, r * 0.78, _fill(seat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB, a));
+    final art = g._coinArt;
+    if (art != null) {
+      // The world's coin inside a ring in the team colour, so whose coin it is stays readable.
+      canvas.saveLayer(
+        Rect.fromCircle(center: o, radius: r),
+        _fill(Tokens.colorBoardEdge, a),
+      ); // only its alpha counts: a burnt coin fades
+      paintDisc(canvas, art, o, r * 0.78);
+      canvas.restore();
+    } else {
+      canvas.drawCircle(o, r * 0.78, _fill(seat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB, a));
+    }
   }
 
   /// Aim line from the thrower's edge and a ring where the coin is meant to stop.

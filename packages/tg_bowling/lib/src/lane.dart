@@ -81,19 +81,25 @@ class _LanePainter extends CustomPainter {
     final c = l.c;
     canvas.save();
     canvas.transform(l.projection.matrix);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03)),
-      Paint()..color = const Color(Tokens.colorBoardEdge),
-    );
+    final table = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03));
+    final tableImg = g._tableImg;
+    if (tableImg != null) {
+      paintTexture(canvas, tableImg, Offset.zero & size, tile: size.width / 2, rrect: table);
+    } else {
+      canvas.drawRRect(table, Paint()..color = const Color(Tokens.colorBoardEdge));
+    }
     canvas.translate(size.width / 2, size.height / 2);
     canvas.rotate(l.angle);
     canvas.translate(-size.width / 2, -size.height / 2);
     final gutter = c.ballR * 1.4;
     final top = l.pad, bottom = size.height - l.pad * 0.5;
-    canvas.drawRect(
-      Rect.fromLTRB(l.sx(-gutter), top, l.sx(c.laneW + gutter), bottom),
-      Paint()..color = const Color(Tokens.colorBowlingGutter),
-    );
+    final gutters = Rect.fromLTRB(l.sx(-gutter), top, l.sx(c.laneW + gutter), bottom);
+    final edgeImg = g._edgeImg;
+    if (edgeImg != null) {
+      paintTexture(canvas, edgeImg, gutters, tile: size.width / 3);
+    } else {
+      canvas.drawRect(gutters, Paint()..color = const Color(Tokens.colorBowlingGutter));
+    }
     canvas.drawRect(
       Rect.fromLTRB(l.sx(0), l.sy(c.deckY1), l.sx(c.laneW), bottom),
       Paint()..color = const Color(Tokens.colorBowlingLane),
@@ -120,6 +126,7 @@ class _LanePainter extends CustomPainter {
         ..color = const Color(Tokens.colorBowlingFoul)
         ..strokeWidth = math.max(2, c.ballR * l.k * 0.25),
     );
+    _bowler(canvas, size);
     final anim = g._anim;
     final lane = g._st.lane(g._shownSeat);
     // Pins: the bodies while a roll plays, else the standing pins on their spots.
@@ -162,8 +169,23 @@ class _LanePainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// The rolling team's figure stands beside the lane at the foul line, facing its seat (the lane is turned to it).
+  void _bowler(Canvas canvas, Size size) {
+    final sheet = g._bowlers[g._shownSeat == Seat.a ? 0 : 1];
+    if (sheet == null) return;
+    final margin = l.sx(-l.c.ballR * 1.4);
+    if (margin < 16) return;
+    final height = math.min(margin * 1.6, size.height * 0.16);
+    paintFigure(canvas, sheet, Offset(margin / 2, l.foul + l.pad * 0.5), height);
+  }
+
   void _pin(Canvas canvas, Offset o) {
     final r = l.c.pinR * l.k;
+    final img = g._pinImg;
+    if (img != null) {
+      paintProp(canvas, img, Rect.fromCircle(center: o, radius: r * 1.15));
+      return;
+    }
     canvas.drawCircle(o, r, Paint()..color = const Color(Tokens.colorBowlingPinEdge));
     canvas.drawCircle(o, r * 0.85, Paint()..color = const Color(Tokens.colorBowlingPin));
     canvas.drawCircle(
@@ -181,6 +203,11 @@ class _LanePainter extends CustomPainter {
     final r = g._st.config.of(g._shownSeat).ballR * l.k;
     final team = g._shownSeat == Seat.a ? Tokens.colorTeamA : Tokens.colorTeamB;
     canvas.drawCircle(o, r, Paint()..color = Color(team));
+    final img = g._ballImg;
+    if (img != null) {
+      paintProp(canvas, img, Rect.fromCircle(center: o, radius: r * 0.86));
+      return;
+    }
     canvas.drawCircle(o, r * 0.82, Paint()..color = const Color(Tokens.colorBowlingBall));
     canvas.drawCircle(
       o - Offset(r * 0.3, r * 0.3),

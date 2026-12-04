@@ -55,7 +55,12 @@ class _FieldPainter extends CustomPainter {
     }
     final field = Rect.fromPoints(f.p(Offset(-f.halfW, f.halfH)), f.p(Offset(f.halfW, -f.halfH)));
     final rr = RRect.fromRectAndRadius(field, Radius.circular(k * 30));
-    canvas.drawRRect(rr, Paint()..color = const Color(Tokens.colorKulickyGround));
+    final ground = s._ground;
+    if (ground != null) {
+      paintTexture(canvas, ground, rr.outerRect, rrect: rr);
+    } else {
+      canvas.drawRRect(rr, Paint()..color = const Color(Tokens.colorKulickyGround));
+    }
     canvas.drawRRect(
       rr,
       Paint()
@@ -78,8 +83,17 @@ class _FieldPainter extends CustomPainter {
     final hole = f.p(Offset.zero);
     final holeR = s._holeR(s._rolling?.seat ?? s._st.turn);
     canvas.drawCircle(hole, k * holeR, Paint()..color = const Color(Tokens.colorKulickyHoleRim));
-    canvas.drawCircle(hole, k * holeR * 0.8, Paint()..color = const Color(Tokens.colorKulickyHole));
+    final pit = s._pit;
+    if (pit != null) {
+      canvas.save();
+      canvas.clipPath(Path()..addOval(Rect.fromCircle(center: hole, radius: k * holeR * 0.8)));
+      paintCover(canvas, pit, Rect.fromCircle(center: hole, radius: k * holeR * 0.8));
+      canvas.restore();
+    } else {
+      canvas.drawCircle(hole, k * holeR * 0.8, Paint()..color = const Color(Tokens.colorKulickyHole));
+    }
     _pips(canvas, k);
+    _shooters(canvas, k);
     if (s._hintLine) {
       _line(canvas, f.start(s._st.turn), Offset.zero, Tokens.colorKulickyHint, k);
     }
@@ -103,6 +117,17 @@ class _FieldPainter extends CustomPainter {
       if (m != null) _marble(canvas, m.at, seat, m.inHole, k);
     }
     canvas.restore();
+  }
+
+  /// Each team's figure beside its edge mark, facing its own seat (world art only; rules A = team 0 at the bottom).
+  void _shooters(Canvas canvas, double k) {
+    for (final (team, at, facing) in [
+      (0, Offset(f.halfW * 0.6, -f.halfH + 16), 0.0),
+      (1, Offset(-f.halfW * 0.6, f.halfH - 16), math.pi),
+    ]) {
+      final sheet = s._shooters[team];
+      if (sheet != null) paintFigure(canvas, sheet, f.p(at), k * 70, angle: facing, shadow: true);
+    }
   }
 
   /// Played rounds as pips along the side of the hole: filled for played, hollow for the rest.
@@ -145,6 +170,12 @@ class _FieldPainter extends CustomPainter {
     final r = math.max(6.0, k * g.marbleR) * (inHole ? 0.75 : 1);
     final a = seat == Seat.a;
     canvas.drawCircle(at, r, Paint()..color = Color(a ? Tokens.colorTeamADark : Tokens.colorTeamBDark));
+    final art = s._marbleImage;
+    if (art != null) {
+      // The world's marble inside a ring in the team colour, so whose marble it is stays readable.
+      paintDisc(canvas, art, at, r * 0.8);
+      return;
+    }
     canvas.drawCircle(at, r * 0.8, Paint()..color = Color(a ? Tokens.colorTeamA : Tokens.colorTeamB));
     canvas.drawCircle(at - Offset(r * 0.3, r * 0.3), r * 0.22, Paint()..color = const Color(Tokens.colorKulickyAim));
   }

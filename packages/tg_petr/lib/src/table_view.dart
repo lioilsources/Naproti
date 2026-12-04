@@ -13,9 +13,10 @@ class _MiddlePainter extends CustomPainter {
     final st = g._st;
     canvas.save();
     canvas.transform(projection.matrix);
+    final cloth = g._art.table;
     canvas.drawRRect(
       RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.width * 0.03)),
-      Paint()..color = const Color(Tokens.colorBoardLight),
+      cloth != null ? texturePaint(cloth, size.width * 0.5) : (Paint()..color = const Color(Tokens.colorBoardLight)),
     );
     if (!st.over) {
       final n = st.hand(st.holder).length;
@@ -55,8 +56,8 @@ class _MiddlePainter extends CustomPainter {
         canvas.translate(-r.center.dx, -r.center.dy);
       }
       final cw = r.height * lay.cardAspect;
-      paintPetrCard(g._tiles, canvas, Rect.fromLTWH(r.left, r.top, cw, r.height), d.last);
-      paintPetrCard(g._tiles, canvas, Rect.fromLTWH(r.right - cw, r.top, cw, r.height), d.last);
+      paintPetrCard(g._tiles, canvas, Rect.fromLTWH(r.left, r.top, cw, r.height), d.last, art: g._art);
+      paintPetrCard(g._tiles, canvas, Rect.fromLTWH(r.right - cw, r.top, cw, r.height), d.last, art: g._art);
       canvas.restore();
     }
     canvas.restore();

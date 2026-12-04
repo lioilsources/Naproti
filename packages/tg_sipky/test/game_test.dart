@@ -1,9 +1,12 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart';
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_sipky/tg_sipky.dart';
 
@@ -15,7 +18,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<SipkyV2State Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<SipkyV2State Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -34,7 +37,7 @@ Future<SipkyV2State Function()> start(WidgetTester tester, SeatMode mode) async 
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: SipkyGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: SipkyGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -74,6 +77,21 @@ Future<void> flick(WidgetTester tester, {bool top = false, double length = 1}) a
   await tester.pump(const Duration(milliseconds: 16));
 }
 
+/// The real Farma pack from the app's assets.
+Future<Skin> farma(WidgetTester tester) async =>
+    (await tester.runAsync(() => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma')))))!;
+
+/// Lets the game decode its pack images (real IO) and answers how many it took from the pack.
+Future<int> artLoaded(WidgetTester tester, Finder game) async {
+  for (var i = 0; i < 200; i++) {
+    final n = (tester.state(game) as dynamic).skinImages as int;
+    if (n > 0) return n;
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+  }
+  return 0;
+}
+
 void main() {
   testWidgets('naproti: A flicks three darts, the board turns, B flicks from the top', (tester) async {
     final st = await start(tester, SeatMode.naproti);
@@ -105,5 +123,16 @@ void main() {
     expect(st().dartsA, 3);
     await settle(tester, 80);
     expect(st().dartsB, greaterThan(0));
+  });
+
+  testWidgets('world pack: Farma wall and thrower; a flick still throws a dart', (tester) async {
+    final skin = await farma(tester);
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    expect(await artLoaded(tester, find.byType(SipkyGame)), greaterThan(0));
+    await flick(tester);
+    await settle(tester, 6);
+    expect(st().dartsA, 1);
+    await tester.pumpWidget(const SizedBox());
+    skin.dispose();
   });
 }

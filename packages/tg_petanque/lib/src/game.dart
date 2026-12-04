@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:figure_kit/figure_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -17,10 +20,13 @@ part 'field_painter.dart';
 /// the seat to throw drags from its own edge towards the jack (direction and power), the throw plays out step by
 /// step and only when everything rests does the table tilt to the next thrower.
 class PetanqueGame extends StatefulWidget {
-  const PetanqueGame({super.key, required this.setup, required this.onExit, this.onState});
+  const PetanqueGame({super.key, required this.setup, required this.onExit, this.onState, this.skin});
 
   final TableSetup setup;
   final VoidCallback onExit;
+
+  /// The world's art (board frame, balls, jack, the thrower); null or a missing slot draws by code (L0).
+  final Skin? skin;
   final void Function(PetanqueState state)? onState;
 
   @override
@@ -57,11 +63,44 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
   ({int angle, Seat seat, String text})? _hint;
   Timer? _hintTimer, _roundTimer;
 
+  /// World art (specs/pack.md): the board frame, the balls (stones), the jack (marble) and each team's thrower.
+  ui.Image? _edgeImg, _stoneImg, _jackImg;
+  final Map<int, SpriteSheet> _throwers = {};
+
+  /// How many world images the game draws (tests).
+  @visibleForTesting
+  int get worldArt => [_edgeImg, _stoneImg, _jackImg].nonNulls.length + _throwers.length;
+
+  /// The thrower's role in the world's cast.
+  static const _throwerRole = Role.sage;
+
   @override
   void initState() {
     super.initState();
     initShell();
     _start(first: true);
+    _loadSkin();
+  }
+
+  Future<void> _loadSkin() async {
+    final skin = widget.skin;
+    if (skin == null) return;
+    skin.beginScene();
+    final edge = await skin.image('board.edge');
+    final stone = await skin.image('props.stone');
+    final jack = await skin.image('props.marble');
+    final throwers = <int, SpriteSheet>{};
+    for (final team in [0, 1]) {
+      final sheet = await skin.figure(team, _throwerRole);
+      if (sheet != null) throwers[team] = sheet;
+    }
+    if (!mounted) return;
+    setState(() {
+      _edgeImg = edge;
+      _stoneImg = stone;
+      _jackImg = jack;
+      _throwers.addAll(throwers);
+    });
   }
 
   @override

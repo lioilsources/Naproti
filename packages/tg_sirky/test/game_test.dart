@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:skin_kit/skin_kit.dart';
 import 'package:table_api/table_api.dart';
+import 'package:table_api/vector_test_support.dart' show repoRoot;
 import 'package:table_kit/table_kit.dart';
 import 'package:tg_sirky/tg_sirky.dart';
 
@@ -13,7 +17,7 @@ int seedWhereAStarts() {
   }
 }
 
-Future<SirkyV2State Function()> start(WidgetTester tester, SeatMode mode) async {
+Future<SirkyV2State Function()> start(WidgetTester tester, SeatMode mode, {Skin? skin}) async {
   tester.view.physicalSize = screen;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -32,7 +36,7 @@ Future<SirkyV2State Function()> start(WidgetTester tester, SeatMode mode) async 
       data: const MediaQueryData(size: screen),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: SirkyGame(setup: setup, onExit: () {}, onState: (s) => state = s),
+        child: SirkyGame(setup: setup, onExit: () {}, onState: (s) => state = s, skin: skin),
       ),
     ),
   );
@@ -107,5 +111,24 @@ void main() {
     expect(st().turn, Seat.a);
     expect(st().left, lessThan(14));
     expect(st().left, greaterThanOrEqualTo(11));
+  });
+
+  testWidgets('world pack: Farma table and kings load, a take still plays', (tester) async {
+    final skin = (await tester.runAsync(
+      () => Skin.open('farma', FilePackSource(Directory('$repoRoot/app/assets/packs/farma'))),
+    ))!;
+    // Decode once outside the fake clock; the game then reads the skin's cache.
+    final warm = (await tester.runAsync(() => loadSirkyArt(skin)))!;
+    expect(warm.count, greaterThan(0));
+    final st = await start(tester, SeatMode.naproti, skin: skin);
+    final art = (tester.state(find.byType(SirkyGame)) as dynamic).art as SirkyArt;
+    expect(art.table, isNotNull);
+    expect(art.kings, hasLength(2));
+    await tester.tapAt(matchOnScreen(14));
+    await tester.pump();
+    await tester.tap(takeButton(1));
+    await settle(tester);
+    expect(st().left, 14);
+    expect(st().turn, Seat.b);
   });
 }
