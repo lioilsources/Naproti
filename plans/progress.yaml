@@ -215,6 +215,27 @@ items:
      started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "handicap u všech enginů: nápovědy a zpět u deskovek přes TableShell, vlastní pomoc u 37 her (tuning.handicap)"}
   - {id: M5-A3, milestone: M5, name: "průvodce mluví v cs i en", size: S, status: todo}
 
+  # ---------- M6 – Světy 2–10 (scope), plans/M6_SVETY.md
+  - {id: M6-S1, milestone: M6, name: "stahování balíčků: spec, skin_kit (sha256, rozbalení), výběr světa", size: L, status: todo}
+  - {id: M6-S2, milestone: M6, name: "dzungle: Džungle z balíčku", size: M, status: todo}
+  - {id: M6-S3, milestone: M6, name: "ocean: Oceán z balíčku", size: M, status: todo}
+  - {id: M6-S4, milestone: M6, name: "vesmir: Vesmír z balíčku", size: M, status: todo}
+  - {id: M6-S5, milestone: M6, name: "dino: Dinosauři z balíčku", size: M, status: todo}
+  - {id: M6-S6, milestone: M6, name: "hrad: Hrad z balíčku", size: M, status: todo}
+  - {id: M6-S7, milestone: M6, name: "cukrarna: Cukrárna z balíčku", size: M, status: todo}
+  - {id: M6-S8, milestone: M6, name: "led: Led a sníh z balíčku", size: M, status: todo}
+  - {id: M6-S9, milestone: M6, name: "zahrada: Zahrada z balíčku", size: M, status: todo}
+  - {id: M6-S10, milestone: M6, name: "hrackarna: Hračkárna z balíčku", size: M, status: todo}
+  - {id: M6-S11, milestone: M6, name: "test 500 kombinací: 50 her × 10 světů a bez balíčku", size: M, status: hotovo,
+     started: 2026-12-05T14:40, done: 2026-12-05T15:03, evidence: "app/test/worlds_matrix_test.dart (Farma reálný balíček, světy 2–10 syntetický z skin_kit/testing.dart, varianta bez balíčku); flutter analyze; běh v gate po vlně"}
+  - {id: M6-S12, milestone: M6, name: "kontrola rozpočtu: velikost balíčku a paměť listů", size: S, status: todo}
+  # ---------- M6 – Světy 2–10 (acceptance)
+  - {id: M6-A1, milestone: M6, name: "10 světů jde stáhnout, přepnout, smazat; offline hraje dál", size: M, status: todo}
+  - {id: M6-A2, milestone: M6, name: "500 kombinací her a světů bez výjimky", size: S, status: todo}
+  - {id: M6-A3, milestone: M6, name: "balíček do 45 MB, základ appky do 150 MB", size: S, status: todo}
+  - {id: M6-A4, milestone: M6, name: "paměť: přepnutí světa uvolní listy; pexeso 6×6 na 60 fps", size: S, status: todo}
+  - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: todo}
+
 counters:
   tests: {total: 940, passing: 940, measured: 2026-12-04T06:48}
   fps:
