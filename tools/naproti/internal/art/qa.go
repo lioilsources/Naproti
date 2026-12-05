@@ -90,6 +90,9 @@ func QA(cfg *Config, d *Delivery, cast *Cast) *Report {
 	for _, p := range d.Board {
 		q.flat(p, "board", 512, true)
 	}
+	for _, p := range d.Puzzle {
+		q.flat(p, "puzzle", 1024, true)
+	}
 	for _, t := range sortedKeys(d.Dice) {
 		q.die(d.Dice[t])
 	}
@@ -177,7 +180,7 @@ func (q *qa) allFiles() []string {
 			add(p)
 		}
 	}
-	for _, list := range [][]string{q.d.Props, q.d.Board, q.d.Audio} {
+	for _, list := range [][]string{q.d.Props, q.d.Board, q.d.Puzzle, q.d.Audio} {
 		for _, p := range list {
 			add(p)
 		}
