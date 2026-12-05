@@ -1280,6 +1280,10 @@ enum MessageKey {
   hadRule1('had_rule_1'),
   hadRule2('had_rule_2'),
   hadRule3('had_rule_3'),
+  galleryDownload('galleryDownload'),
+  galleryDownloading('galleryDownloading'),
+  galleryDownloadFailed('galleryDownloadFailed'),
+  galleryRemoveWorld('galleryRemoveWorld'),
   ;
 
   const MessageKey(this.key);
@@ -2565,6 +2569,10 @@ const Map<String, Map<String, String>> _messages = {
     'had_rule_1': 'Dva hadi na jednom poli. Sbírej jídlo, had roste a zrychluje.',
     'had_rule_2': 'Táhni prstem tam, kam má had zatočit. Nenaraz do kraje, do sebe ani do druhého hada.',
     'had_rule_3': 'Vyhrává, kdo první sní 10 jídel, nebo když soupeř narazí. Narazíte-li oba naráz, rozhodne, kdo snědl víc.',
+    'galleryDownload': 'Stáhnout svět',
+    'galleryDownloading': 'Stahuji {n} %',
+    'galleryDownloadFailed': 'Stažení se nepovedlo, svět zůstane kreslený',
+    'galleryRemoveWorld': 'Smazat svět',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -3842,6 +3850,10 @@ const Map<String, Map<String, String>> _messages = {
     'had_rule_1': 'Two snakes share one field. Eat the food, and your snake grows longer and faster.',
     'had_rule_2': 'Swipe the way your snake should turn. Don\'t crash into the edge, yourself or the other snake.',
     'had_rule_3': 'Eat 10 pieces of food first, or make the other snake crash, and you win. If you both crash at once, whoever ate more wins.',
+    'galleryDownload': 'Download world',
+    'galleryDownloading': 'Downloading {n} %',
+    'galleryDownloadFailed': 'Download failed, the world stays drawn',
+    'galleryRemoveWorld': 'Remove world',
   },
 };
 
