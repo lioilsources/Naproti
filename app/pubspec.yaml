@@ -139,6 +139,8 @@ flutter:
     - assets/packs/farma/
     - assets/packs/farma/audio/
     - assets/packs/farma/board/
+    - assets/packs/farma/dice/
+    - assets/packs/farma/dice/d6/
     - assets/packs/farma/figures/
     - assets/packs/farma/figures/byk/
     - assets/packs/farma/figures/jezevec/
