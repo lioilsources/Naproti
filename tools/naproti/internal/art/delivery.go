@@ -201,6 +201,7 @@ type Delivery struct {
 	Portraits map[string]*Item
 	Props     []string            // absolute paths
 	Board     []string            // absolute paths
+	Puzzle    []string            // absolute paths
 	Dice      map[string]*Item    // type → roll and face_<n> clips
 	Audio     []string            // absolute paths
 	Babble    map[string][]string // voice → syllables 01.ogg … (guides delivery, NAPROTI_PLAN 7.4)
@@ -239,6 +240,11 @@ func Scan(root, world string) (*Delivery, error) {
 			ok = len(parts) == 2 && strings.HasSuffix(rel, ".png")
 			if ok {
 				d.Board = append(d.Board, path)
+			}
+		case "puzzle":
+			ok = len(parts) == 2 && strings.HasSuffix(rel, ".png")
+			if ok {
+				d.Puzzle = append(d.Puzzle, path)
 			}
 		case "babble":
 			ok = len(parts) == 3 && idPattern.MatchString(parts[1]) && syllablePattern.MatchString(parts[2])
