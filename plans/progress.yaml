@@ -237,6 +237,6 @@ items:
   - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: todo}
 
 counters:
-  tests: {total: 940, passing: 940, measured: 2026-12-04T06:48}
+  tests: {total: 1244, passing: 1244, measured: 2026-12-05T15:22}
   fps:
     referenční telefon: {}
