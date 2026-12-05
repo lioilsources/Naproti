@@ -5,6 +5,7 @@ library;
 export 'src/guides.g.dart';
 export 'src/i18n.g.dart';
 export 'src/ids.g.dart';
+export 'src/packs.g.dart';
 export 'src/reactions.g.dart';
 export 'src/tokens.g.dart';
 export 'src/tuning.g.dart';

@@ -1,6 +1,6 @@
 # Balíček světa pro appku
 
-**version: 3** · plán: NAPROTI_PLAN 11.6, 7.1, 9.2, 7.4, 8.5 · vyrábí `naproti art pack` · čte `skin_kit`
+**version: 4** · plán: NAPROTI_PLAN 11.6, 7.1, 9.2, 7.4, 8.5, 9.1 · vyrábí `naproti art pack` · čte `skin_kit` (`Skin`, `PackStore`)
 
 Balíček vzniká z dodávky (`specs/art-delivery.md`) a je jediná podoba grafiky, kterou appka zná. Vydává ho @L40S do
 GitHub Releases; sha256 jde do `packs.lock` přes PR do `Naproti`.
@@ -91,12 +91,38 @@ Balíček hlasu nemá hustotu; cíl `content/qa.yaml` → `audio.voice_max_mb`.
 ## `packs.lock` (v repu Naproti)
 
 ```yaml
+url: https://github.com/lioilsources/Naproti-content/releases/download/{tag}/{name}.zip
 packs:
   pack-farma-1-1x: {sha256: …, bytes: 21300000}
 ```
 
+- `url`: šablona adresy ke stažení (oddíl Stahování); `{name}` = jméno balíčku, `{tag}` = vydání GitHubu
+  (`pack-<world>-<ver>` pro svět, celé jméno pro ostatní).
+
 `naproti art pack` vypíše řádky; zip je reprodukovatelný (seřazené soubory, pevný čas), takže stejná dodávka dá
 stejný sha256.
+
+## Stahování (M6)
+
+Farma je v základu appky (`app/assets/packs/farma/`); světy 2–10 si appka stáhne. Kód: `skin_kit` → `PackStore`.
+
+- **Zdroj:** GitHub Release repa `Naproti-content`, asset `<name>.zip`. Adresa jen ze šablony `url` v `packs.lock`,
+  v Dartu natvrdo není. `naproti gen` přenese `url` a všechny řádky `packs` do `shared_gen` (`packsUrl`, `packsLock`).
+- **Kdy:** jen mimo hru, ve výběru světa, po ťuknutí rodiče. Během partie appka síť nepoužije (R10); síťový kód
+  žije jen ve vrstvě appky (`fetch` předaný do `PackStore`), nikdy v `rules.dart`.
+- **Co:** pro svět a hustotu zařízení nejvyšší `<ver>` z `packs.lock`; chybí-li ta hustota, vezme druhou.
+  Ve výběru světa má svět bez balíčku glyf `Glyph.download` (`table_kit`); ťuknutí ukáže průběh v procentech.
+  Svět bez řádku v `packs.lock` stáhnout nejde (glyf se neukáže).
+- **Hustota:** `2x`, když kratší strana displeje v pixelech ≥ `tuning.yaml` → `skin.pack_2x_min_px`, jinak `1x`.
+- **Kontrola:** počet bajtů a sha256 staženého zipu se musí shodovat s `packs.lock`, jinak se balíček zahodí.
+  Položka zipu s absolutní cestou nebo `..` = vadný balíček.
+- **Instalace atomicky:** stáhnout do `<app support>/packs/.tmp-<world>/`, ověřit, rozbalit (bez kořenové složky
+  `pack-…/` ze zipu), zapsat `.pack` se jménem balíčku, pak přejmenovat na `<app support>/packs/<world>/`.
+  Starý balíček téhož světa se odsune na `.old-<world>` a smaže až po přejmenování. Zbytky `.tmp-*` a `.old-*`
+  uklidí další otevření úložiště. Do `<world>/` se nikdy nepíše po kouscích.
+- **Průběh:** `install(world)` vrací proud 0–1 podle přijatých bajtů / `bytes`; chyba = chyba proudu, nic nezůstane.
+- **Odebrání:** `remove(world)` smaže `<world>/`; svět je pak opět L0. Farmu (v základu) odebrat nejde.
+- **Pořadí zdrojů:** balíček v základu appky > stažený > žádný (L0). Bez sítě nebo po chybě stahování svět hraje L0.
 
 ## Rozpočty (11.5)
 
@@ -110,3 +136,5 @@ Změna formátu = vyšší `version` na obou stranách (`naproti art pack` i `sk
 - 2: atlas po stránkách `atlas_<n>` (150 snímků figurky třídy A se do jedné stránky 2048² nevejde), ořez na postavu,
   `tiers` a `portraits` ve `world.json`, `dice.json`, tvar `packs.lock`.
 - 3: `babble` ve `world.json` a `babble/` v pack-guides, balíček hlasu `pack-voice-<lang>-<ver>` s `voice.json`.
+- 4: stahování světů 2–10 (`PackStore`), `url` v `packs.lock`, `packsLock` v `shared_gen`, `skin.pack_2x_min_px`.
+  Formát balíčku beze změny.

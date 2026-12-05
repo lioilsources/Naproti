@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// Icons drawn by code, so the table needs no reading and no icon font (NAPROTI_PLAN 1).
-enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no, peek, fair, talk }
+enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no, peek, fair, talk, download }
 
 class GlyphPainter extends CustomPainter {
   const GlyphPainter(this.glyph, this.color);
@@ -95,6 +95,11 @@ class GlyphPainter extends CustomPainter {
           fill,
         );
         canvas.drawPath(Path()..addPolygon([p(.3, .6), p(.5, .62), p(.26, .84)], true), fill);
+      case Glyph.download:
+        // An arrow into a tray: fetch a world pack (specs/pack.md, Stahování).
+        canvas.drawLine(p(.5, .14), p(.5, .58), stroke);
+        canvas.drawPath(Path()..addPolygon([p(.3, .46), p(.7, .46), p(.5, .7)], true), fill);
+        canvas.drawPath(Path()..addPolygon([p(.18, .66), p(.18, .84), p(.82, .84), p(.82, .66)], false), stroke);
     }
   }
 
