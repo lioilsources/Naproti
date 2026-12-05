@@ -35,7 +35,7 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - `packages/skin_kit/` – svět z balíčku (`specs/pack.md`): `Skin`, náhrady rolí a stupňů, rozpočet paměti.
 - `packages/tg_<id>/` – jedna hra: `rules.dart` (čistý), `table_rules.dart` (adaptér v2 u převzatých), `game.dart` (UI).
 - `packages/rules_core/`, `packages/mg_physics/` – převzato z GTT beze změn (`VENDORED.md`).
-- Všech 50 her: `plans/M0_KOSTRA.md` až `plans/M4_FYZIKA.md`; rozhodnutí o pravidlech k potvrzení v sekcích „Rozhodnutí“.
+- Všech 50 her: `plans/M0_KOSTRA.md` až `plans/M4_FYZIKA.md`; potvrzená rozhodnutí o pravidlech v sekcích „Rozhodnutí“.
 - `packages/shared_gen/` – generuje `naproti gen`, needitovat.
 - `tools/naproti/` – Go: `gen`, `validate`, `vectors check|record`, `vendor`, `progress`, `soak` (náhodné partie všech tahových her,
   `app/test/soak_test.dart`), `art qa|pack` (svět i `--voice`, prahy `content/qa.yaml`).

@@ -45,9 +45,9 @@ dlaždice v Galerii; tahové a TF hry i v soaku.
 1. Převzetí (S1) a devět převzatých her (S2–S10).
 2. Devět nových her (S11–S19) nad `mg_physics` a vzory převzatých.
 
-## Rozhodnutí v specifikacích (k potvrzení Ol1nem)
+## Rozhodnutí v specifikacích (potvrdil Ol1n 2026-12-05)
 
-Default platí, dokud Ol1n nerozhodne jinak; podrobnosti v `specs/games/<id>.md`.
+Defaulty níže Ol1n potvrdil; změna jen jeho rozhodnutím. Podrobnosti v `specs/games/<id>.md`.
 
 - **Rozptyl podle sedadla:** u Kuliček, Čáry, Šipek, Minigolfu, Kuželek a Blech mají oba lidé stejný rozptyl,
   v solo má průvodce rozptyl podle úrovně. Handicap (M5) jen nastaví `scatterA`/`scatterB`.

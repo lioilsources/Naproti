@@ -48,9 +48,9 @@ naproti i solo a dlaždici v Galerii.
 2. Nové hry (S7–S14), jednodušší dřív: `sirky` → `zajic` → `mankala` → `tecky` → `zebriky` → `clovece` → `vrhcaby` → `halma` → `sachy`.
 3. Soak (S15) nad všemi hrami.
 
-## Rozhodnutí v specifikacích (k potvrzení Ol1nem)
+## Rozhodnutí v specifikacích (potvrdil Ol1n 2026-12-05)
 
-Default platí, dokud Ol1n nerozhodne jinak; podrobnosti v `specs/games/<id>.md`.
+Defaulty níže Ol1n potvrdil; změna jen jeho rozhodnutím. Podrobnosti v `specs/games/<id>.md`.
 
 - **Šachy:** pěšec se mění vždy na dámu; remízy (trojí opakování, 50 tahů, nedostatek materiálu, pat) končí samy;
   po časovém stropu rozhoduje materiál. Junior = Gardnerovy minišachy 5×6 bez dvojkroku a rošády.
