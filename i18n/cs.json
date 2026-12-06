@@ -1273,5 +1273,9 @@
   "pinkani_rule_3": "Když soupeř míček nevrátí, máš bod. Kdo první získá 7 bodů, vyhrál.",
   "had_rule_1": "Dva hadi na jednom poli. Sbírej jídlo, had roste a zrychluje.",
   "had_rule_2": "Táhni prstem tam, kam má had zatočit. Nenaraz do kraje, do sebe ani do druhého hada.",
-  "had_rule_3": "Vyhrává, kdo první sní 10 jídel, nebo když soupeř narazí. Narazíte-li oba naráz, rozhodne, kdo snědl víc."
+  "had_rule_3": "Vyhrává, kdo první sní 10 jídel, nebo když soupeř narazí. Narazíte-li oba naráz, rozhodne, kdo snědl víc.",
+  "galleryDownload": "Stáhnout svět",
+  "galleryDownloading": "Stahuji {n} %",
+  "galleryDownloadFailed": "Stažení se nepovedlo, svět zůstane kreslený",
+  "galleryRemoveWorld": "Smazat svět"
 }

@@ -281,6 +281,8 @@ func runGen(root string, check bool) error {
 		func() error { return gen.Tutorials(o, "content/games", repo.I18n) },
 		func() error { return gen.Guides(o, repo.Guides, repo.Catalog, "content/games", repo.I18n) },
 		func() error { return voiceLines(o, root) },
+		func() error { return gen.Packs(o, repo.PacksLock) },
+		func() error { gen.Barrel(o); return nil },
 	}
 	for _, s := range steps {
 		if err := s(); err != nil {

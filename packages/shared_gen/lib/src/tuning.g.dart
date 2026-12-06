@@ -504,22 +504,28 @@ class TuningSoundVoices {
 
 class TuningSkin {
   TuningSkin._(_R r)
-      : cacheMb = r.i('cache_mb');
+      : cacheMb = r.i('cache_mb'),
+        pack2xMinPx = r.i('pack_2x_min_px');
 
   /// decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
   int cacheMb;
 
+  /// download the 2x pack when the display's shorter side has at least this many pixels (specs/pack.md)
+  int pack2xMinPx;
+
   Map<String, Object> toJson() => {
         'cache_mb': cacheMb,
+        'pack_2x_min_px': pack2xMinPx,
       };
 
   /// Value by YAML key, null when the key is unknown.
   int? operator [](String key) => switch (key) {
         'cache_mb' => cacheMb,
+        'pack_2x_min_px' => pack2xMinPx,
         _ => null,
       };
 
-  static const keys = ['cache_mb'];
+  static const keys = ['cache_mb', 'pack_2x_min_px'];
 }
 
 /// Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.

@@ -1273,5 +1273,9 @@
   "pinkani_rule_3": "If the other player misses the ball, you score a point. The first to 7 points wins.",
   "had_rule_1": "Two snakes share one field. Eat the food, and your snake grows longer and faster.",
   "had_rule_2": "Swipe the way your snake should turn. Don't crash into the edge, yourself or the other snake.",
-  "had_rule_3": "Eat 10 pieces of food first, or make the other snake crash, and you win. If you both crash at once, whoever ate more wins."
+  "had_rule_3": "Eat 10 pieces of food first, or make the other snake crash, and you win. If you both crash at once, whoever ate more wins.",
+  "galleryDownload": "Download world",
+  "galleryDownloading": "Downloading {n} %",
+  "galleryDownloadFailed": "Download failed, the world stays drawn",
+  "galleryRemoveWorld": "Remove world"
 }

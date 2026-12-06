@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  archive: ^4.0.0
+  crypto: ^3.0.6
   figure_kit:
     path: ../figure_kit
   shared_gen:
