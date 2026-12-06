@@ -5,6 +5,8 @@ const String packsUrl = 'https://github.com/lioilsources/Naproti-content/release
 
 /// Released packs (packs.lock): name → sha256 and size of the zip in bytes.
 const Map<String, ({String sha256, int bytes})> packsLock = {
+  'pack-cukrarna-1-1x': (sha256: '9b21735ce2831a10af655a492284340225cbed7a2ca9222c50edcee125f7b7e2', bytes: 1901192),
+  'pack-cukrarna-1-2x': (sha256: '20ef8b3828503e5b5650f7991a7bb823265063537aa15faa6d773abba6cd19b5', bytes: 3237499),
   'pack-dino-1-1x': (sha256: 'f1e4387f52d601905fc73f18ed4f44ac38eededcd9d703dea01a5e3bdfb86b50', bytes: 1916921),
   'pack-dino-1-2x': (sha256: 'e89b3ad2353c6a588ca6980b034303cd6e85acd05a61b161b0e4389465d288de', bytes: 3362299),
   'pack-dzungle-1-1x': (sha256: '2d2e1784d08453b393808c7452485f9a1a53d172140b12687a169056ecc7dc65', bytes: 1997996),
@@ -15,12 +17,18 @@ const Map<String, ({String sha256, int bytes})> packsLock = {
   'pack-farma-2-2x': (sha256: '541322723d66cdac96afde8a607ed81ccd9dde2a55a0e130677268f1fd1d50f6', bytes: 3111888),
   'pack-farma-3-1x': (sha256: '67bf41141a51c3980bcb4d9596ea0b2f59337a272d9c6ff7d208d3c8f3031561', bytes: 1945898),
   'pack-farma-3-2x': (sha256: '69187d8d6996477601eb0321acd9e638e51f64702beb8ec1a023035fe76ace49', bytes: 3357292),
+  'pack-hrackarna-1-1x': (sha256: 'd6210f8d123e65f9f7eac30971d011651f693f2881afdd5fc2d7a44cfe2ed669', bytes: 1896886),
+  'pack-hrackarna-1-2x': (sha256: '39b6fbc044ceabbaefdd8a4d54434fc7fdb941eef2567fa45744c5ffe3e92d52', bytes: 3345703),
   'pack-hrad-1-1x': (sha256: 'f0c81c026a3d28860d5746f94d3f7464a16f68b468cbc909f91d8ff22a1161ad', bytes: 2026807),
   'pack-hrad-1-2x': (sha256: '1e89b816279c88efad56fbc153a4bf89e00904ce2b5fa6547e425d821cdf4361', bytes: 3532833),
+  'pack-led-1-1x': (sha256: 'f438e73e68c61ff9e107751cbf2fb9157383d722412a4e724c42727f8b6e3620', bytes: 1887845),
+  'pack-led-1-2x': (sha256: 'e56833c6e3a8b84695172abe88f496beb06db362b97784ae34ae237a0489fa0a', bytes: 3198580),
   'pack-ocean-1-1x': (sha256: '4f50f66bb73ed502ddb5a62e756883a4c5e27568a6268499ff441b4775a0697f', bytes: 2022803),
   'pack-ocean-1-2x': (sha256: 'c5ef9cb61f4cee990079b7612fd2f04a9a7ff9df8d1c78b4152f87d728df8295', bytes: 3576496),
   'pack-vesmir-1-1x': (sha256: 'f02faf7d1a8db15cc903e94cdfbd463c972c28afce1c4630d733cc92363f84bc', bytes: 1848001),
   'pack-vesmir-1-2x': (sha256: '358d1c7c45de8af83991299ab8443af1bfbf1efb9e4bcf4addf38d7a129bbab3', bytes: 3179219),
   'pack-voice-cs-1': (sha256: '7d1792e36b016e5ca12fbb627161e162d395d756ebbcfb93ec5e7eaaa04c8881', bytes: 155225),
   'pack-voice-en-1': (sha256: 'f7ab6c36a2d6d61375474a81b5a2adef8b27bb0cd77ae467fbcada7b2b8c4cc9', bytes: 142108),
+  'pack-zahrada-1-1x': (sha256: '270b9ae05c58696bbe179bb8c0e4f92eb0655311af65e0c887524fb955ba87cf', bytes: 1890693),
+  'pack-zahrada-1-2x': (sha256: 'fe362881d31dc70378bd06e009e7a2b7ccf0b89e230a169efa574f549982521c', bytes: 3295344),
 };
