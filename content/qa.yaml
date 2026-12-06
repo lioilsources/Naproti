@@ -31,8 +31,8 @@ portrait_clip_seconds:
 loops: [idle, talk, sleep, blink]
 
 density:
-  "1x": {figure: 256, portrait: [160, 220], board: 256, prop: 128, die: 128}
-  "2x": {figure: 384, portrait: [240, 330], board: 512, prop: 256, die: 192}
+  "1x": {figure: 256, portrait: [160, 220], board: 256, prop: 128, die: 128, puzzle: 512}
+  "2x": {figure: 384, portrait: [240, 330], board: 512, prop: 256, die: 192, puzzle: 1024}
 
 atlas_max: 2048
 

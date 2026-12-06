@@ -179,7 +179,7 @@ func (p *packer) write(den string) error {
 		kind  string
 		files []string
 		size  int
-	}{{"board", p.d.Board, p.den.Board}, {"props", p.d.Props, p.den.Prop}} {
+	}{{"board", p.d.Board, p.den.Board}, {"props", p.d.Props, p.den.Prop}, {"puzzle", p.d.Puzzle, p.den.Puzzle}} {
 		for _, f := range list.files {
 			img, err := loadPNG(f)
 			if err != nil {

@@ -1,6 +1,6 @@
 # Dodávka grafiky od @L40S
 
-**version: 3** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7, 7.4, 8.5 · kontroluje `naproti art qa` · prahy `content/qa.yaml` · objednávka `docs/art-requests.md`
+**version: 4** · plán: NAPROTI_PLAN 11.6, 11.4, 11.7, 7.4, 8.5 · kontroluje `naproti art qa` · prahy `content/qa.yaml` · objednávka `docs/art-requests.md`
 
 Dodávka je vstup pro `naproti art qa` a `naproti art pack`. Vyrábí ji session @L40S v repu `Naproti-content`;
 appka ji nikdy nečte přímo, jen balíček (`specs/pack.md`).
@@ -15,6 +15,7 @@ delivery/<world>/
   portraits/<id>/<clip>/0001.png …   snímky bez alfy, aspoň 16 fps, 800 × 1100
   props/<name>.png                   RGBA, 512 × 512 (míč, puk, pálka, kulička, kámen, plechovka, ryba_s|m|l)
   board/<name>.png                   RGB, světlé pole, tmavé pole, čára, důlek, pozadí stolu, bok desky; 512 × 512
+  puzzle/picture.png                 RGB, 1024 × 1024, obrázek světa pro posuvné puzzle (slot `puzzle.picture`)
   dice/<type>/roll/0001.png …        16 snímků smyčky kutálení, pohled shora, RGBA 256 × 256
   dice/<type>/face_<n>/0001.png …    4–6 snímků dojezdu na stěnu n, RGBA 256 × 256
   audio/<name>.ogg                   hudba (smyčka), zvuky (položení, braní, hod, výhra, houpačka)
@@ -127,3 +128,5 @@ Změna formátu = vyšší `version` tady i v `Naproti-content` a nová objedná
 
 - 2: formát `cast.yaml` a `SOURCES.yaml` (adresářové klíče, `fps`), příkazy a cesta k reportu.
 - 3: zvuk: `babble/` v `delivery/guides/`, dodávka hlasu `delivery/voice/<lang>/`, kontrola Ogg a délek.
+- 4: `puzzle/picture.png` (slot `puzzle.picture`, v balíčku 512 px 1x a 1024 px 2x); kostky a kulečníkové koule
+  jdou do každého světa zvlášť.

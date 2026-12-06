@@ -20,6 +20,7 @@ type Density struct {
 	Board    int    `yaml:"board"`
 	Prop     int    `yaml:"prop"`
 	Die      int    `yaml:"die"`
+	Puzzle   int    `yaml:"puzzle"`
 }
 
 // Config mirrors content/qa.yaml.

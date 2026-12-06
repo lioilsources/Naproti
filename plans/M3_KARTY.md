@@ -42,9 +42,9 @@ dlaždice v Galerii, zápis do soaku (`app/test/soak_test.dart`, jen tahové hry
 1. Převzetí (S1) a `PeekHand`/`PeekCup` (S2) souběžně s hrami bez kukátka (S3, S4, S8, S9, S12–S16).
 2. Hry s kukátkem (S5–S7, S10, S11) nad hotovým `PeekHand`/`PeekCup`.
 
-## Rozhodnutí v specifikacích (k potvrzení Ol1nem)
+## Rozhodnutí v specifikacích (potvrdil Ol1n 2026-12-05)
 
-Default platí, dokud Ol1n nerozhodne jinak; podrobnosti v `specs/games/<id>.md`.
+Defaulty níže Ol1n potvrdil; změna jen jeho rozhodnutím. Podrobnosti v `specs/games/<id>.md`.
 
 - **Ruce s kukátkem** (Prší, Kvarteto, Domino, Černý Petr) leží v pásu u hrany stolu, ne v řádku zástěry: tam by
   na telefonu zbylo asi 45 dp. Nabídky (Kvarteto, Macháček) a výběr kostek (Trefa) jsou na stole u hráče.

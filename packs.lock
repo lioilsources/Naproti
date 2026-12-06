@@ -1,4 +1,6 @@
 # Released art packs (specs/pack.md): name → sha256. Updated by @L40S via PR.
+# Download URL template (specs/pack.md, Stahování): {tag} = pack-<world>-<ver> for worlds, else the name.
+url: https://github.com/lioilsources/Naproti-content/releases/download/{tag}/{name}.zip
 packs:
   pack-farma-1-1x: {sha256: 50dca6e9beb4508ed7b6957248591b4654e15355da80409c1046ee23523509c7, bytes: 1237909}
   pack-farma-1-2x: {sha256: 786abe784b0f4613b35846039a0d27f263a5c5c7a8b93a2b4ff01bcbfa9e97c5, bytes: 2532416}

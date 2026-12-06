@@ -30,6 +30,7 @@ files:
   figures/: {model: m, workflow: figure, seed: 1, license: ok-model, fps: 16}
   portraits/: {model: m, workflow: flat, seed: 2, license: ok-model, fps: 16}
   board/: {model: m, workflow: board, seed: 3, license: ok-model}
+  puzzle/: {model: m, workflow: board, seed: 4, license: ok-model}
 `
 
 func testConfig(t *testing.T) *Config {
@@ -157,6 +158,11 @@ func makeDelivery(t *testing.T, base string) (string, *Cast) {
 		board.Pix[i], board.Pix[i+1], board.Pix[i+2], board.Pix[i+3] = 232, 210, 166, 255
 	}
 	writePNG(t, filepath.Join(root, "board/light.png"), board)
+	picture := image.NewNRGBA(image.Rect(0, 0, 1024, 1024))
+	for i := 0; i < len(picture.Pix); i += 4 {
+		picture.Pix[i], picture.Pix[i+1], picture.Pix[i+2], picture.Pix[i+3] = 90, 160, 220, 255
+	}
+	writePNG(t, filepath.Join(root, "puzzle/picture.png"), picture)
 	return root, cast
 }
 
@@ -282,7 +288,7 @@ func TestPackWritesReproduciblePacks(t *testing.T) {
 	}
 	var w worldJSON
 	readJSON(t, filepath.Join(out, "pack-farma-1-2x/world.json"), &w)
-	if w.Tiers["kohout"] != "L1" || w.Tiers["liska"] != "L0" || w.Slots["board.light"] != "board/light.png" || w.Density != "2x" {
+	if w.Tiers["kohout"] != "L1" || w.Tiers["liska"] != "L0" || w.Slots["board.light"] != "board/light.png" || w.Slots["puzzle.picture"] != "puzzle/picture.png" || w.Density != "2x" {
 		t.Errorf("world.json %+v", w)
 	}
 	again, err := Pack(cfg, d, cast, r, PackOptions{Version: 1, Out: t.TempDir(), Format: "png"})
