@@ -16,3 +16,5 @@ packs:
   pack-vesmir-1-2x: {sha256: 358d1c7c45de8af83991299ab8443af1bfbf1efb9e4bcf4addf38d7a129bbab3, bytes: 3179219}
   pack-dino-1-1x: {sha256: f1e4387f52d601905fc73f18ed4f44ac38eededcd9d703dea01a5e3bdfb86b50, bytes: 1916921}
   pack-dino-1-2x: {sha256: e89b3ad2353c6a588ca6980b034303cd6e85acd05a61b161b0e4389465d288de, bytes: 3362299}
+  pack-hrad-1-1x: {sha256: f0c81c026a3d28860d5746f94d3f7464a16f68b468cbc909f91d8ff22a1161ad, bytes: 2026807}
+  pack-hrad-1-2x: {sha256: 1e89b816279c88efad56fbc153a4bf89e00904ce2b5fa6547e425d821cdf4361, bytes: 3532833}
