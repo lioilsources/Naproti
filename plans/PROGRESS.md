@@ -44,9 +44,9 @@ Stav k 2026-12-07 21:56.
 | M2-A1 všech 15 deskovek naproti, solo i loutky | 4 dní | Galerie: 15 deskovek; widget testy naproti i solo u každé hry; chybí partie na zařízení |
 | M3-A1 16 her č. 16–31 naproti, solo i loutky | 4 dní | Galerie: 16 her č. 16–31; widget testy naproti i solo; chybí partie na zařízení |
 | M4-A1 18 her č. 32–50 naproti, solo i loutky | 4 dní | Galerie: všech 50 her; widget testy naproti i solo; chybí partie na zařízení |
-| M6-A1 10 světů jde stáhnout, přepnout, smazat; offline hraje dál | -3 min | skin_kit store_test (stažení, sha256, smazání, offline = stažený balíček); Galerie: čip světa stáhnout/smazat; chybí zkouška na zařízení s vypnutou sítí |
-| M6-A4 paměť: přepnutí světa uvolní listy; pexeso 6×6 na 60 fps | -3 min | skin_kit: WorldSkins uvolní listy předchozího světa; chybí pexeso 6×6 s živými obrázky v profile buildu na referenčním telefonu |
-| M6-A5 brána: Ol1n schválí vzhled každého světa | -3 min | Galerie: přepínač světa, všech 10 balíčků v packs.lock; schválení vzhledu je na Ol1novi |
+| M6-A1 10 světů jde stáhnout, přepnout, smazat; offline hraje dál | 0 min | skin_kit store_test (stažení, sha256, smazání, offline = stažený balíček); Galerie: čip světa stáhnout/smazat; chybí zkouška na zařízení s vypnutou sítí |
+| M6-A4 paměť: přepnutí světa uvolní listy; pexeso 6×6 na 60 fps | 0 min | skin_kit: WorldSkins uvolní listy předchozího světa; chybí pexeso 6×6 s živými obrázky v profile buildu na referenčním telefonu |
+| M6-A5 brána: Ol1n schválí vzhled každého světa | 0 min | Galerie: přepínač světa, všech 10 balíčků v packs.lock; schválení vzhledu je na Ol1novi |
 
 ## Tempo
 
