@@ -127,6 +127,11 @@ Farma je v základu appky (`app/assets/packs/farma/`); světy 2–10 si appka st
 ## Rozpočty (11.5)
 
 Základ appky do 150 MB, balíček světa do 45 MB (cíl 23 MB 1x, 40 MB 2x). Atlas nejvýš 2048 × 2048.
+
+- **Velikost:** `naproti art pack` balíček nad `content/qa.yaml` → `budget_mb.max` odmítne, nad cílem 1x/2x varuje.
+  `naproti gen` odmítne `packs.lock`, ve kterém má některý balíček víc bajtů než `budget_mb.max` (MB = 10⁶ B).
+- **Paměť:** dekódované listy jednoho světa drží `Skin` do `tuning.yaml` → `skin.cache_mb` (mimo listy právě
+  hrané scény). Appka drží otevřený jen jeden svět (`WorldSkins`): otevření jiného světa uvolní listy předchozího.
 WebP: **OVĚŘ** v M1 rychlost dekódování na referenčním telefonu; když nevyhoví, `naproti art pack --format png` (změna = version 3).
 
 ## Změny

@@ -238,10 +238,12 @@ items:
      started: 2026-12-05T19:00, done: 2026-12-06T14:10, evidence: "naproti art qa 0 chyb; pack-hrackarna-1 (1x, 2x) v Releases Naproti-content, sha256 v packs.lock; běh v worlds_matrix_test"}
   - {id: M6-S11, milestone: M6, name: "test 500 kombinací: 50 her × 10 světů a bez balíčku", size: M, status: hotovo,
      started: 2026-12-05T14:40, done: 2026-12-05T15:03, evidence: "app/test/worlds_matrix_test.dart (Farma reálný balíček, světy 2–10 syntetický z skin_kit/testing.dart, varianta bez balíčku); flutter analyze; běh v gate po vlně"}
-  - {id: M6-S12, milestone: M6, name: "kontrola rozpočtu: velikost balíčku a paměť listů", size: S, status: todo}
+  - {id: M6-S12, milestone: M6, name: "kontrola rozpočtu: velikost balíčku a paměť listů", size: S, status: hotovo,
+     started: 2026-12-07T16:20, done: 2026-12-07T17:00, evidence: "go test: art TestPackBudget, gen TestPacksRefusesPackOverBudget (gen hlídá packs.lock proti budget_mb.max); skin_kit: WorldSkins uvolní svět při přepnutí, cache v rozpočtu; Galerie přes WorldSkins"}
   # ---------- M6 – Světy 2–10 (acceptance)
   - {id: M6-A1, milestone: M6, name: "10 světů jde stáhnout, přepnout, smazat; offline hraje dál", size: M, status: todo}
-  - {id: M6-A2, milestone: M6, name: "500 kombinací her a světů bez výjimky", size: S, status: todo}
+  - {id: M6-A2, milestone: M6, name: "500 kombinací her a světů bez výjimky", size: S, status: hotovo,
+     started: 2026-12-07T17:00, done: 2026-12-07T17:00, evidence: "app/test/worlds_matrix_test.dart v gate (50 her × 10 světů + bez balíčku)"}
   - {id: M6-A3, milestone: M6, name: "balíček do 45 MB, základ appky do 150 MB", size: S, status: todo}
   - {id: M6-A4, milestone: M6, name: "paměť: přepnutí světa uvolní listy; pexeso 6×6 na 60 fps", size: S, status: todo}
   - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: todo}
