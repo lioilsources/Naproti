@@ -1,6 +1,6 @@
 {
   "id": "farma",
-  "version": 4,
+  "version": 5,
   "density": "2x",
   "teams": {
     "a": {
@@ -143,7 +143,13 @@
     "board.line": "board/line.webp",
     "board.pit": "board/pit.webp",
     "board.table": "board/table.webp",
+    "dice.color": "dice/color/dice.json",
+    "dice.d10": "dice/d10/dice.json",
+    "dice.d12": "dice/d12/dice.json",
+    "dice.d20": "dice/d20/dice.json",
+    "dice.d4": "dice/d4/dice.json",
     "dice.d6": "dice/d6/dice.json",
+    "dice.d8": "dice/d8/dice.json",
     "props.ball": "props/ball.webp",
     "props.bat": "props/bat.webp",
     "props.button": "props/button.webp",
