@@ -244,7 +244,8 @@ items:
   - {id: M6-A1, milestone: M6, name: "10 světů jde stáhnout, přepnout, smazat; offline hraje dál", size: M, status: todo}
   - {id: M6-A2, milestone: M6, name: "500 kombinací her a světů bez výjimky", size: S, status: hotovo,
      started: 2026-12-07T17:00, done: 2026-12-07T17:00, evidence: "app/test/worlds_matrix_test.dart v gate (50 her × 10 světů + bez balíčku)"}
-  - {id: M6-A3, milestone: M6, name: "balíček do 45 MB, základ appky do 150 MB", size: S, status: todo}
+  - {id: M6-A3, milestone: M6, name: "balíček do 45 MB, základ appky do 150 MB", size: S, status: hotovo,
+     started: 2026-12-07T21:48, done: 2026-12-07T21:56, evidence: "packs.lock: největší balíček 3,6 MB, gen hlídá budget_mb.max; flutter build apk --release arm64 = 28,9 MB (iOS build neměřen)"}
   - {id: M6-A4, milestone: M6, name: "paměť: přepnutí světa uvolní listy; pexeso 6×6 na 60 fps", size: S, status: todo}
   - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: todo}
 
