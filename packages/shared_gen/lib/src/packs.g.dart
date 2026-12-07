@@ -17,6 +17,8 @@ const Map<String, ({String sha256, int bytes})> packsLock = {
   'pack-farma-2-2x': (sha256: '541322723d66cdac96afde8a607ed81ccd9dde2a55a0e130677268f1fd1d50f6', bytes: 3111888),
   'pack-farma-3-1x': (sha256: '67bf41141a51c3980bcb4d9596ea0b2f59337a272d9c6ff7d208d3c8f3031561', bytes: 1945898),
   'pack-farma-3-2x': (sha256: '69187d8d6996477601eb0321acd9e638e51f64702beb8ec1a023035fe76ace49', bytes: 3357292),
+  'pack-farma-4-1x': (sha256: 'b9ffe4105083759a35ef05ab7c438b97dab9abedf785d6ab1bf8b5e1a3b89b3a', bytes: 17022937),
+  'pack-farma-4-2x': (sha256: '3499bd6eca34b2668c49a45186b5200a2f89ee9ebce3aca19d294cff98691cd8', bytes: 29528115),
   'pack-hrackarna-1-1x': (sha256: 'd6210f8d123e65f9f7eac30971d011651f693f2881afdd5fc2d7a44cfe2ed669', bytes: 1896886),
   'pack-hrackarna-1-2x': (sha256: '39b6fbc044ceabbaefdd8a4d54434fc7fdb941eef2567fa45744c5ffe3e92d52', bytes: 3345703),
   'pack-hrad-1-1x': (sha256: 'f0c81c026a3d28860d5746f94d3f7464a16f68b468cbc909f91d8ff22a1161ad', bytes: 2026807),

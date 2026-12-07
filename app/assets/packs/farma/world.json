@@ -1,6 +1,6 @@
 {
   "id": "farma",
-  "version": 3,
+  "version": 4,
   "density": "2x",
   "teams": {
     "a": {
@@ -97,20 +97,20 @@
     }
   ],
   "tiers": {
-    "byk": "L1",
-    "jezevec": "L1",
-    "kohout": "L1",
-    "kravicka": "L1",
-    "krtecek": "L1",
-    "kuzlatko": "L1",
-    "lasicka": "L1",
-    "lis": "L1",
-    "lisak_malo": "L1",
-    "liska": "L1",
-    "ovecka": "L1",
-    "pes": "L1",
-    "snek": "L1",
-    "vrana": "L1"
+    "byk": "L2",
+    "jezevec": "L2",
+    "kohout": "L2",
+    "kravicka": "L2",
+    "krtecek": "L2",
+    "kuzlatko": "L2",
+    "lasicka": "L2",
+    "lis": "L2",
+    "lisak_malo": "L2",
+    "liska": "L2",
+    "ovecka": "L2",
+    "pes": "L2",
+    "snek": "L2",
+    "vrana": "L2"
   },
   "portraits": {
     "byk": "L1",

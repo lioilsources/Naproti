@@ -28,3 +28,5 @@ packs:
   pack-zahrada-1-2x: {sha256: fe362881d31dc70378bd06e009e7a2b7ccf0b89e230a169efa574f549982521c, bytes: 3295344}
   pack-hrackarna-1-1x: {sha256: d6210f8d123e65f9f7eac30971d011651f693f2881afdd5fc2d7a44cfe2ed669, bytes: 1896886}
   pack-hrackarna-1-2x: {sha256: 39b6fbc044ceabbaefdd8a4d54434fc7fdb941eef2567fa45744c5ffe3e92d52, bytes: 3345703}
+  pack-farma-4-1x: {sha256: b9ffe4105083759a35ef05ab7c438b97dab9abedf785d6ab1bf8b5e1a3b89b3a, bytes: 17022937}
+  pack-farma-4-2x: {sha256: 3499bd6eca34b2668c49a45186b5200a2f89ee9ebce3aca19d294cff98691cd8, bytes: 29528115}
