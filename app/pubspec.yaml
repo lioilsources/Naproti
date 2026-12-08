@@ -143,6 +143,12 @@ flutter:
     - assets/packs/farma/board/
     - assets/packs/farma/dice/
     - assets/packs/farma/dice/d6/
+    - assets/packs/farma/dice/color/
+    - assets/packs/farma/dice/d10/
+    - assets/packs/farma/dice/d12/
+    - assets/packs/farma/dice/d20/
+    - assets/packs/farma/dice/d4/
+    - assets/packs/farma/dice/d8/
     - assets/packs/farma/figures/
     - assets/packs/farma/figures/byk/
     - assets/packs/farma/figures/jezevec/
@@ -174,6 +180,26 @@ flutter:
     - assets/packs/farma/portraits/snek/
     - assets/packs/farma/portraits/vrana/
     - assets/packs/farma/props/
+    - assets/packs/guides/
+    - assets/packs/guides/babble/
+    - assets/packs/guides/babble/brucoun/
+    - assets/packs/guides/babble/bublavy/
+    - assets/packs/guides/babble/maly/
+    - assets/packs/guides/babble/pisklavy/
+    - assets/packs/guides/babble/robot/
+    - assets/packs/guides/babble/velky/
+    - assets/packs/guides/figures/
+    - assets/packs/guides/figures/bobr/
+    - assets/packs/guides/figures/lisak/
+    - assets/packs/guides/figures/sova/
+    - assets/packs/guides/figures/veverka/
+    - assets/packs/guides/figures/zajic/
+    - assets/packs/guides/portraits/
+    - assets/packs/guides/portraits/bobr/
+    - assets/packs/guides/portraits/lisak/
+    - assets/packs/guides/portraits/sova/
+    - assets/packs/guides/portraits/veverka/
+    - assets/packs/guides/portraits/zajic/
     - assets/packs/voice-cs/
     - assets/packs/voice-cs/lines/
     - assets/packs/voice-en/

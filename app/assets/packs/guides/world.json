@@ -1,0 +1,62 @@
+{
+  "id": "guides",
+  "version": 1,
+  "density": "2x",
+  "teams": {},
+  "cast": [
+    {
+      "id": "sova",
+      "team": "",
+      "role": "guide",
+      "voice": "velky"
+    },
+    {
+      "id": "lisak",
+      "team": "",
+      "role": "guide",
+      "voice": "pisklavy"
+    },
+    {
+      "id": "zajic",
+      "team": "",
+      "role": "guide",
+      "voice": "maly"
+    },
+    {
+      "id": "bobr",
+      "team": "",
+      "role": "guide",
+      "voice": "brucoun"
+    },
+    {
+      "id": "veverka",
+      "team": "",
+      "role": "guide",
+      "voice": "bublavy"
+    }
+  ],
+  "tiers": {
+    "bobr": "L2",
+    "lisak": "L2",
+    "sova": "L2",
+    "veverka": "L2",
+    "zajic": "L2"
+  },
+  "portraits": {
+    "bobr": "L1",
+    "lisak": "L1",
+    "sova": "L1",
+    "veverka": "L1",
+    "zajic": "L1"
+  },
+  "slots": {},
+  "materials": {},
+  "babble": {
+    "brucoun": 12,
+    "bublavy": 12,
+    "maly": 12,
+    "pisklavy": 12,
+    "robot": 12,
+    "velky": 12
+  }
+}

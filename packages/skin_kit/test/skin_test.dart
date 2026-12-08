@@ -193,6 +193,50 @@ void main() {
     });
   });
 
+  testWidgets('switching worlds releases the previous world\'s sheets (M6-A4)', (tester) async {
+    await tester.runAsync(() async {
+      final pack = await files();
+      final opened = <String>[];
+      final skins = WorldSkins((id) {
+        opened.add(id);
+        return Skin.open(id, MemoryPackSource(pack));
+      });
+      final farma = await skins.of('farma');
+      final still = (await farma.figure(0, Role.king))!.still;
+      expect(farma.cachedCount, 1);
+      expect(await skins.of('farma'), same(farma));
+      expect(opened, ['farma']);
+
+      final ocean = await skins.of('ocean');
+      expect(ocean, isNot(same(farma)));
+      expect(skins.world, 'ocean');
+      expect(farma.cachedCount, 0);
+      expect(still.debugDisposed, isTrue);
+
+      await ocean.figure(0, Role.king);
+      skins.forget('farma'); // another world: nothing happens
+      expect(ocean.cachedCount, 1);
+      skins.forget('ocean'); // its pack was removed
+      expect(ocean.cachedCount, 0);
+      expect(skins.world, isNull);
+      await skins.of('ocean');
+      expect(opened, ['farma', 'ocean', 'ocean']);
+      skins.dispose();
+    });
+  });
+
+  testWidgets('the cache never keeps more than its budget across scenes', (tester) async {
+    await tester.runAsync(() async {
+      final skin = await Skin.open('farma', MemoryPackSource(await files()), cacheBytes: 40 * 48 * 4 + 100);
+      for (var i = 0; i < 6; i++) {
+        skin.beginScene();
+        await skin.figure(i % 2, Role.king);
+        expect(skin.cachedBytes, lessThanOrEqualTo(skin.cacheBytes));
+      }
+      skin.dispose();
+    });
+  });
+
   group('sound', () {
     test('world sounds, babble and voices', () async {
       final w = world()..['slots'] = {'audio.place': 'audio/place.ogg', 'board.light': 'board/light.png'};

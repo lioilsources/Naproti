@@ -330,6 +330,42 @@ func TestPackWebp(t *testing.T) {
 	}
 }
 
+func TestPackBudget(t *testing.T) {
+	root, cast := sharedDelivery(t)
+	d, err := Scan(root, "farma")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := testConfig(t)
+	r := QA(cfg, d, cast)
+	if res, err := Pack(cfg, d, cast, r, PackOptions{Version: 1, Out: t.TempDir(), Format: "png"}); err != nil {
+		t.Fatal(err)
+	} else {
+		for _, p := range res {
+			if p.Warning != "" || p.BudgetMB != cfg.BudgetMB[strings.TrimPrefix(p.Name, "pack-farma-1-")] {
+				t.Errorf("%s within budget: %+v", p.Name, p)
+			}
+		}
+	}
+	// Over the 1x/2x target: packed with a warning.
+	tight := *cfg
+	tight.BudgetMB = map[string]float64{"1x": 0, "2x": 0, "max": 45}
+	res, err := Pack(&tight, d, cast, r, PackOptions{Version: 1, Out: t.TempDir(), Format: "png"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range res {
+		if !strings.Contains(p.Warning, "over the target") {
+			t.Errorf("%s over target needs a warning: %+v", p.Name, p)
+		}
+	}
+	// Over the hard limit: refused.
+	tight.BudgetMB = map[string]float64{"1x": 0, "2x": 0, "max": 0}
+	if _, err := Pack(&tight, d, cast, r, PackOptions{Version: 1, Out: t.TempDir(), Format: "png"}); err == nil || !strings.Contains(err.Error(), "hard limit") {
+		t.Errorf("pack over the hard limit must fail, got %v", err)
+	}
+}
+
 func TestPackRefusesFailedQA(t *testing.T) {
 	if _, err := Pack(testConfig(t), &Delivery{}, &Cast{}, &Report{Errors: 1}, PackOptions{Version: 1}); err == nil {
 		t.Fatal("pack must refuse a delivery with QA errors")
