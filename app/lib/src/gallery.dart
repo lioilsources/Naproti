@@ -150,7 +150,9 @@ class _GalleryState extends State<Gallery> {
   bool _comments = true;
   bool _rules = false;
   Handicap _handicap = Handicap.none;
-  final Map<WorldId, Skin> _skins = {};
+  late final WorldSkins _skins = WorldSkins(
+    (id) => openSkin(WorldId.values.firstWhere((w) => w.id == id), widget.tuning, _store),
+  );
   Skin? _guides;
   Map<GuideId, ui.Image> _guideArt = const {};
 
@@ -196,7 +198,7 @@ class _GalleryState extends State<Gallery> {
       await for (final p in store.install(world.id)) {
         if (mounted) setState(() => _progress = p);
       }
-      _skins.remove(world)?.dispose();
+      _skins.forget(world.id);
       _installed = (await store.installed()).keys.toSet();
     } on Object {
       _failed = world;
@@ -207,7 +209,7 @@ class _GalleryState extends State<Gallery> {
   Future<void> _remove(WorldId world) async {
     final store = _store;
     if (store == null || _busy != null) return;
-    _skins.remove(world)?.dispose();
+    _skins.forget(world.id);
     await store.remove(world.id);
     final installed = (await store.installed()).keys.toSet();
     if (mounted) setState(() => _installed = installed);
@@ -234,9 +236,7 @@ class _GalleryState extends State<Gallery> {
 
   @override
   void dispose() {
-    for (final s in _skins.values) {
-      s.dispose();
-    }
+    _skins.dispose();
     _guides?.dispose();
     super.dispose();
   }
@@ -381,7 +381,7 @@ class _GalleryState extends State<Gallery> {
                               }
                               if (!mounted) return;
                               final setup = _setup.copyWith(game: g.id);
-                              final skin = _skins[_world] ??= await openSkin(_world, widget.tuning, _store);
+                              final skin = await _skins.of(_world.id);
                               await useWorldSounds(widget.sound, skin);
                               if (!mounted) return;
                               _open((ctx) => playableGames[g.id]!(setup, () => Navigator.of(ctx).pop(), skin));

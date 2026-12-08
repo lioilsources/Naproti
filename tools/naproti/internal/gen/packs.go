@@ -36,6 +36,10 @@ func Packs(o *Output, path string) error {
 	if !strings.HasPrefix(lock.URL, "https://") || !strings.Contains(lock.URL, "{name}") {
 		return fmt.Errorf("%s: url must be an https template with {name}", path)
 	}
+	maxBytes, err := packMaxBytes(o.Root)
+	if err != nil {
+		return err
+	}
 	names := make([]string, 0, len(lock.Packs))
 	for n, p := range lock.Packs {
 		if !packName.MatchString(n) {
@@ -43,6 +47,9 @@ func Packs(o *Output, path string) error {
 		}
 		if !sha256Re.MatchString(p.Sha256) || p.Bytes <= 0 {
 			return fmt.Errorf("%s: %s needs a hex sha256 and bytes > 0", path, n)
+		}
+		if p.Bytes > maxBytes {
+			return fmt.Errorf("%s: %s has %d bytes, over the pack limit of %d (content/qa.yaml budget_mb.max, 11.5)", path, n, p.Bytes, maxBytes)
 		}
 		names = append(names, n)
 	}
@@ -79,4 +86,24 @@ func Barrel(o *Output) {
 		fmt.Fprintf(&d, "export '%s';\n", f)
 	}
 	o.Add("packages/shared_gen/lib/shared_gen.dart", []byte(d.String()))
+}
+
+// packMaxBytes is the hard size limit of one released pack: content/qa.yaml → budget_mb.max (11.5),
+// in the same MB (10^6 bytes) that `naproti art pack` reports.
+func packMaxBytes(root string) (int64, error) {
+	raw, err := os.ReadFile(filepath.Join(root, "content", "qa.yaml"))
+	if err != nil {
+		return 0, err
+	}
+	var qa struct {
+		Budget map[string]float64 `yaml:"budget_mb"`
+	}
+	if err := yaml.Unmarshal(raw, &qa); err != nil {
+		return 0, fmt.Errorf("content/qa.yaml: %w", err)
+	}
+	mb, ok := qa.Budget["max"]
+	if !ok || mb <= 0 {
+		return 0, fmt.Errorf("content/qa.yaml: budget_mb.max must be set")
+	}
+	return int64(mb * 1e6), nil
 }
