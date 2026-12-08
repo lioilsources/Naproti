@@ -143,6 +143,12 @@ flutter:
     - assets/packs/farma/board/
     - assets/packs/farma/dice/
     - assets/packs/farma/dice/d6/
+    - assets/packs/farma/dice/color/
+    - assets/packs/farma/dice/d10/
+    - assets/packs/farma/dice/d12/
+    - assets/packs/farma/dice/d20/
+    - assets/packs/farma/dice/d4/
+    - assets/packs/farma/dice/d8/
     - assets/packs/farma/figures/
     - assets/packs/farma/figures/byk/
     - assets/packs/farma/figures/jezevec/
