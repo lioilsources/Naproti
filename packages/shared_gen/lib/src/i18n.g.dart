@@ -1305,6 +1305,10 @@ enum MessageKey {
   enginePuzzle('engine_puzzle'),
   homeAlbum('home_album'),
   albumMedals('album_medals'),
+  homeTournament('home_tournament'),
+  tournamentLength('tournament_length'),
+  tournamentNext('tournament_next'),
+  tournamentHome('tournament_home'),
   ;
 
   const MessageKey(this.key);
@@ -2615,6 +2619,10 @@ const Map<String, Map<String, String>> _messages = {
     'engine_puzzle': 'Hlavolamy',
     'home_album': 'Album nálepek',
     'album_medals': 'Medaile od průvodců',
+    'home_tournament': 'Turnaj',
+    'tournament_length': 'Počet her',
+    'tournament_next': 'Další hra',
+    'tournament_home': 'Konec turnaje',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -3917,6 +3925,10 @@ const Map<String, Map<String, String>> _messages = {
     'engine_puzzle': 'Puzzles',
     'home_album': 'Sticker album',
     'album_medals': 'Medals from the guides',
+    'home_tournament': 'Tournament',
+    'tournament_length': 'Number of games',
+    'tournament_next': 'Next game',
+    'tournament_home': 'End of the tournament',
   },
 };
 

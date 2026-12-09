@@ -1298,5 +1298,9 @@
   "engine_arcade": "Quick eyes",
   "engine_puzzle": "Puzzles",
   "home_album": "Sticker album",
-  "album_medals": "Medals from the guides"
+  "album_medals": "Medals from the guides",
+  "home_tournament": "Tournament",
+  "tournament_length": "Number of games",
+  "tournament_next": "Next game",
+  "tournament_home": "End of the tournament"
 }

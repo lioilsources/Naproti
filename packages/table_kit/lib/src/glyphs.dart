@@ -23,6 +23,7 @@ enum Glyph {
   robot,
   guest,
   star,
+  cup,
 }
 
 class GlyphPainter extends CustomPainter {
@@ -150,6 +151,21 @@ class GlyphPainter extends CustomPainter {
           }
         }
         canvas.drawPath(star..close(), fill);
+      case Glyph.cup:
+        // The tournament and its ceremony (specs/meta.md, Turnaj).
+        canvas.drawPath(
+          Path()
+            ..moveTo(.24 * s, .16 * s)
+            ..lineTo(.76 * s, .16 * s)
+            ..quadraticBezierTo(.76 * s, .58 * s, .5 * s, .6 * s)
+            ..quadraticBezierTo(.24 * s, .58 * s, .24 * s, .16 * s)
+            ..close(),
+          fill,
+        );
+        canvas.drawArc(Rect.fromLTRB(.1 * s, .2 * s, .34 * s, .44 * s), math.pi / 2, math.pi, false, stroke);
+        canvas.drawArc(Rect.fromLTRB(.66 * s, .2 * s, .9 * s, .44 * s), -math.pi / 2, math.pi, false, stroke);
+        canvas.drawLine(p(.5, .6), p(.5, .78), stroke);
+        canvas.drawLine(p(.3, .84), p(.7, .84), stroke);
       case Glyph.guest:
         // A person without a profile.
         canvas.drawCircle(p(.5, .32), .16 * s, stroke);

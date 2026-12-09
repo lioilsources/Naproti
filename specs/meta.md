@@ -50,6 +50,9 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
 - Body: výhra `meta.points_win`, remíza `meta.points_draw`, prohra 0. Na konci společné vyhlášení: oba dostanou
   pohár, vítěz série větší. Rozehraný turnaj se neukládá; body platí jen do vyhlášení.
 - Dohrané partie turnaje se počítají do statistik a alba jako každé jiné.
+- Turnaj je dlaždice s pohárem mezi druhy her. Výběr: druhy her (obrázky průvodců, aspoň jeden) a délka jako
+  řada teček. Hry se hrají ve světě `lastWorld` (jinak Farma). Mezi hrami je pořadí s body a vítězem každé hry;
+  odveta už odehrané hry se nepočítá. Šipka zpět turnaj zruší. Losování a body: `meta_kit` `Tournament`.
 
 ## Odemčení
 

@@ -3,3 +3,4 @@ library;
 
 export 'src/meta_state.dart';
 export 'src/meta_store.dart';
+export 'src/tournament.dart';

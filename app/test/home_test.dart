@@ -9,7 +9,7 @@ import 'package:naproti/src/home/home.dart';
 import 'package:naproti/src/launcher.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart' show Seat;
-import 'package:table_kit/table_kit.dart' show SeatMode;
+import 'package:table_kit/table_kit.dart' show GlyphButton, SeatMode, TableSetup;
 import 'package:tg_dama/tg_dama.dart';
 
 void main() {
@@ -211,5 +211,45 @@ void main() {
     expect(find.byKey(const ValueKey('sticker-dama@led')), findsOneWidget);
     await tap(tester, 'album-1');
     expect(find.byKey(const ValueKey('medal-dama')), findsOneWidget);
+  });
+
+  testWidgets('a tournament of 3 runs to the shared ceremony', (tester) async {
+    await tester.runAsync(
+      () => meta.update((s) {
+        s.addProfile('ovecka', 0);
+        s.addProfile('liska', 1);
+      }),
+    );
+    await pumpHome(tester);
+    for (final k in ['profile-1', 'profile-2', 'next', 'tournament']) {
+      await tap(tester, k);
+    }
+    expect(tester.widget<GlyphButton>(find.byKey(const ValueKey('tour-start'))).onTap, isNull);
+    await tap(tester, 'kind-board');
+    await tap(tester, 'length-3');
+    await tap(tester, 'tour-start');
+    for (final winner in [Seat.b, null, Seat.b]) {
+      await tester.tap(find.byKey(const ValueKey('tour-next')));
+      await settle(tester);
+      final game = tester.widget(find.byWidgetPredicate((w) => w.runtimeType.toString().endsWith('Game'))) as dynamic;
+      final setup = game.setup as TableSetup;
+      expect(gameCatalog[setup.game]!.engine, EngineId.board);
+      await tester.runAsync(() async {
+        setup.onFinished!(winner);
+        setup.onFinished!(Seat.a); // a rematch is not counted
+      });
+      (game.onExit as VoidCallback)();
+      await settle(tester);
+    }
+    final pw = defaultTuning.meta.pointsWin, pd = defaultTuning.meta.pointsDraw;
+    expect(tester.widget<Text>(find.byKey(const ValueKey('points-a'))).data, '$pd');
+    expect(tester.widget<Text>(find.byKey(const ValueKey('points-b'))).data, '${2 * pw + pd}');
+    expect(
+      tester.getSize(find.byKey(const ValueKey('cup-b'))).width,
+      greaterThan(tester.getSize(find.byKey(const ValueKey('cup-a'))).width),
+    );
+    await tap(tester, 'tour-done');
+    expect(find.byKey(const ValueKey('tournament')), findsOneWidget);
+    await leave(tester);
   });
 }
