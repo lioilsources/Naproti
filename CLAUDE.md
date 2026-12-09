@@ -20,7 +20,7 @@ run/bin/naproti progress --tests   # po každé dokončené položce plans/progr
 Gate před pushem: všechny řádky výše kromě `flutter run`.
 
 ## Mapa
-- `app/` – shell: Galerie (ladicí seznam her), měření 40 figurek, iOS `TableViewController` (gesta od hran).
+- `app/` – shell: domov (`src/home/`, `specs/meta.md`), `GameLauncher`, Galerie (ladicí seznam her, podržením rohu domova), měření 40 figurek, iOS `TableViewController` (gesta od hran).
 - `packages/table_api/` – kontrakt v2 (`specs/README.md`): `Seat`, `TableRules`, `GameEvent`, `HintReason`, přehrávání vektorů.
 - `packages/table_kit/` – stůl (`specs/table.md`): `TableLayout`, `SeatTransform`, `TableProjection` (houpačka),
   `SeesawController`, `SeatPointerRouter`, zástěry, pauza, výsledek, rozlosování, `TickLoop`,

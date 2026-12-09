@@ -23,6 +23,10 @@ dependencies:
     path: ../packages/table_api
   skin_kit:
     path: ../packages/skin_kit
+  meta_kit:
+    path: ../packages/meta_kit
+  guide_kit:
+    path: ../packages/guide_kit
   sound_kit:
     path: ../packages/sound_kit
   table_kit:

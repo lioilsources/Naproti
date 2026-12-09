@@ -4,7 +4,25 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// Icons drawn by code, so the table needs no reading and no icon font (NAPROTI_PLAN 1).
-enum Glyph { pause, play, undo, hint, flag, replay, shelf, yes, no, peek, fair, talk, download }
+enum Glyph {
+  pause,
+  play,
+  undo,
+  hint,
+  flag,
+  replay,
+  shelf,
+  yes,
+  no,
+  peek,
+  fair,
+  talk,
+  download,
+  plus,
+  back,
+  robot,
+  guest,
+}
 
 class GlyphPainter extends CustomPainter {
   const GlyphPainter(this.glyph, this.color);
@@ -100,6 +118,27 @@ class GlyphPainter extends CustomPainter {
         canvas.drawLine(p(.5, .14), p(.5, .58), stroke);
         canvas.drawPath(Path()..addPolygon([p(.3, .46), p(.7, .46), p(.5, .7)], true), fill);
         canvas.drawPath(Path()..addPolygon([p(.18, .66), p(.18, .84), p(.82, .84), p(.82, .66)], false), stroke);
+      case Glyph.plus:
+        // Add a player (specs/meta.md, Profily).
+        canvas.drawLine(p(.5, .18), p(.5, .82), stroke);
+        canvas.drawLine(p(.18, .5), p(.82, .5), stroke);
+      case Glyph.back:
+        canvas.drawLine(p(.8, .5), p(.24, .5), stroke);
+        canvas.drawPath(Path()..addPolygon([p(.2, .5), p(.46, .26), p(.46, .74)], true), fill);
+      case Glyph.robot:
+        // The guide (AI) as the other player: a round head with an antenna.
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTRB(.2 * s, .32 * s, .8 * s, .82 * s), Radius.circular(s * .14)),
+          stroke,
+        );
+        canvas.drawLine(p(.5, .32), p(.5, .16), stroke);
+        canvas.drawCircle(p(.5, .13), .06 * s, fill);
+        canvas.drawCircle(p(.38, .54), .07 * s, fill);
+        canvas.drawCircle(p(.62, .54), .07 * s, fill);
+      case Glyph.guest:
+        // A person without a profile.
+        canvas.drawCircle(p(.5, .32), .16 * s, stroke);
+        canvas.drawArc(Rect.fromLTRB(.18 * s, .56 * s, .82 * s, 1.1 * s), math.pi, math.pi, false, stroke);
     }
   }
 

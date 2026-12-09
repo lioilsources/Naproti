@@ -129,6 +129,10 @@ void main() {
       // lisak_malo is L0 in world.json: no request reaches the source
       expect(await skin.figure(1, Role.pawn), isNull);
       expect(await skin.portrait(0, Role.pawn), isNotNull);
+      // profile avatars read portraits by cast id
+      expect((await skin.castPortrait('ovecka'))!.width, 16);
+      expect(await skin.castPortrait('kohout'), isNull);
+      expect(await skin.castPortrait('nikdo'), isNull);
       expect((await skin.image('board.light'))!.width, 8);
       skin.dispose();
     });

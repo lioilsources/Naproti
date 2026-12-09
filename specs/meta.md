@@ -7,15 +7,23 @@ Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepot
 ## Domov
 
 Domov je první obrazovka appky v release buildu (Galerie zůstává v ladicím). Ovládá se bez čtení: obrázky her,
-glyfy (`Glyph`), barvy a avatary. Kroky: kdo hraje (dva profily, profil a AI, nebo bez profilu) → kategorie
-(engine z katalogu, obrázek průvodce) → hra → svět → stůl. Volba světa se pamatuje (`lastWorld`).
+glyfy (`Glyph`), barvy a avatary. Kroky: kdo hraje → kategorie (engine z katalogu, obrázek průvodce) → hra → svět
+→ stůl. Šipka zpět vrací o krok. Volba světa se pamatuje (`lastWorld`).
+
+- **Kdo hraje:** první ťuknutí obsadí sedadlo A, druhé B. Profil nesedí dvakrát, host ano. Průvodce (AI, `solo`)
+  může jen na B, úroveň `tuning.yaml` → `meta.ai_level`. Ťuknutí na obsazené sedadlo nahoře ho uvolní.
+- **Svět:** stažený nebo v základu hraje hned; svět se zveřejněným balíčkem ukáže glyf stažení a ťuknutí ho stáhne;
+  svět bez balíčku hraje L0 (9.2). Během stahování se hra nespouští (R10).
+- **Galerie** (ladicí seznam) se otevře podržením pravého horního rohu po `meta.gallery_hold_ms`.
+- Hry a světy zatím mají na dlaždici jen název; obrázky her a světů jsou objednané (`docs/art-requests.md` krok 8).
 
 ## Profily
 
 - Nejvýš `tuning.yaml` → `meta.max_profiles` (6) místních hráčů.
 - Profil = `id` (kladné celé číslo, nikdy se znovu nepoužije), `avatar` a `color`. **Bez jména**, nic se nepíše.
-- `avatar` je id postavy z obsazení Farmy nebo id průvodce (seznam a výběr v M7-S4); neznámé id kreslí L0.
-- `color` je index do palety profilů v `design/tokens.json` (M7-S4).
+- `avatar` je id postavy z obsazení Farmy (obrázek z balíčku v základu, `Skin.castPortrait`); neznámé id = barevný kruh.
+- `color` je index do palety `design/tokens.json` → `color.profile` (6 barev).
+- Nový profil: dlaždice s plusem; úprava: dlouhý stisk profilu. Smazání se potvrzuje ještě jednou (brána v M7-S7).
 - Smazání profilu smaže i jeho statistiky, nálepky a medaile.
 - Ke stolu sedají nejvýš dva profily (sedadla A a B); sedadlo bez profilu je host nebo AI a nic nesbírá.
 

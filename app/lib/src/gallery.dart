@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
@@ -57,12 +55,11 @@ import 'package:tg_vrhcaby/tg_vrhcaby.dart' show VrhcabyGame;
 import 'package:tg_zajic/tg_zajic.dart' show ZajicGame;
 import 'package:tg_zebriky/tg_zebriky.dart' show ZebrikyGame;
 
-import 'audio.dart';
 import 'bench.dart';
 import 'credits.dart';
 import 'rules.dart';
 import 'fair_chip.dart';
-import 'packs.dart';
+import 'launcher.dart';
 
 /// Games the app can launch; the rest of the catalog shows grey in the Gallery (NAPROTI_PLAN 12).
 final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin skin)> playableGames = {
@@ -118,23 +115,22 @@ final Map<GameId, Widget Function(TableSetup setup, VoidCallback onExit, Skin sk
   GameId.petanque: (setup, onExit, skin) => PetanqueGame(setup: setup, onExit: onExit, skin: skin),
 };
 
-/// A world's pack: bundled with the app (`assets/packs/<world>/`), else downloaded into [store] (specs/pack.md);
-/// a world without one is L0.
-Future<Skin> openSkin(WorldId world, Tuning tuning, [PackStore? store]) async =>
-    Skin.open(world.id, store != null ? await store.sourceFor(world.id) : bundledPacks[world.id], tuning: tuning);
-
-/// The guides' stills from pack-guides when it is bundled (`assets/packs/guides/`, specs/pack.md); empty = L0.
-Future<Map<GuideId, ui.Image>> loadGuideArt(Skin guides) async => {
-  for (final g in GuideId.values) g: ?await guides.guidePortrait(g),
-};
-
 /// Debug list of every catalog game with world, seat mode, seed, AI level and seesaw variant.
 class Gallery extends StatefulWidget {
-  const Gallery({super.key, required this.tuning, required this.locale, this.sound = const SilentSound()});
+  const Gallery({
+    super.key,
+    required this.tuning,
+    required this.locale,
+    this.sound = const SilentSound(),
+    this.launcher,
+  });
 
   final Tuning tuning;
   final String locale;
   final TableSound sound;
+
+  /// Shared with home; without one the Galerie opens its own.
+  final GameLauncher? launcher;
 
   @override
   State<Gallery> createState() => _GalleryState();
@@ -150,94 +146,40 @@ class _GalleryState extends State<Gallery> {
   bool _comments = true;
   bool _rules = false;
   Handicap _handicap = Handicap.none;
-  late final WorldSkins _skins = WorldSkins(
-    (id) => openSkin(WorldId.values.firstWhere((w) => w.id == id), widget.tuning, _store),
-  );
-  Skin? _guides;
-  Map<GuideId, ui.Image> _guideArt = const {};
-
-  /// Downloaded worlds (specs/pack.md → Stahování); null until opened or when the app support dir is unavailable.
-  PackStore? _store;
-  Set<String> _installed = const {};
-
-  /// The world being downloaded and its progress 0–1; games do not start meanwhile (R10).
-  WorldId? _busy;
-  double _progress = 0;
-  WorldId? _failed;
+  late final GameLauncher _launcher = widget.launcher ?? GameLauncher(tuning: widget.tuning, sound: widget.sound);
 
   @override
   void initState() {
     super.initState();
-    _openStore();
+    _launcher.addListener(_changed);
   }
 
-  Future<void> _openStore() async {
-    try {
-      final store = await openPackStore(widget.tuning);
-      final installed = (await store.installed()).keys.toSet();
-      if (mounted) {
-        setState(() {
-          _store = store;
-          _installed = installed;
-        });
-      }
-    } on Object {
-      // no app support dir (e.g. tests): bundled worlds only, the rest is L0
-    }
-  }
-
-  Future<void> _download(WorldId world) async {
-    final store = _store;
-    if (store == null || _busy != null) return;
-    setState(() {
-      _busy = world;
-      _progress = 0;
-      _failed = null;
-    });
-    try {
-      await for (final p in store.install(world.id)) {
-        if (mounted) setState(() => _progress = p);
-      }
-      _skins.forget(world.id);
-      _installed = (await store.installed()).keys.toSet();
-    } on Object {
-      _failed = world;
-    }
-    if (mounted) setState(() => _busy = null);
-  }
-
-  Future<void> _remove(WorldId world) async {
-    final store = _store;
-    if (store == null || _busy != null) return;
-    _skins.forget(world.id);
-    await store.remove(world.id);
-    final installed = (await store.installed()).keys.toSet();
-    if (mounted) setState(() => _installed = installed);
-  }
+  void _changed() => setState(() {});
 
   /// The download or remove chip of the chosen world; none for bundled worlds and worlds without a release.
   Widget? _packChip() {
-    final store = _store;
+    final l = _launcher;
+    final store = l.store;
     if (store == null || store.isBundled(_world.id)) return null;
-    if (_installed.contains(_world.id)) {
-      return _Chip(label: t(MessageKey.galleryRemoveWorld), on: false, onTap: () => _remove(_world));
+    if (l.installed.contains(_world.id)) {
+      return _Chip(label: t(MessageKey.galleryRemoveWorld), on: false, onTap: () => l.remove(_world));
     }
     if (!store.canDownload(_world.id)) return null;
-    final busy = _busy == _world;
+    final busy = l.busy == _world;
     return _Chip(
       label: busy
-          ? t(MessageKey.galleryDownloading, {'n': (_progress * 100).floor()})
-          : t(_failed == _world ? MessageKey.galleryDownloadFailed : MessageKey.galleryDownload),
+          ? t(MessageKey.galleryDownloading, {'n': (l.progress * 100).floor()})
+          : t(l.failed == _world ? MessageKey.galleryDownloadFailed : MessageKey.galleryDownload),
       glyph: Glyph.download,
       on: busy,
-      onTap: () => _download(_world),
+      onTap: () => l.download(_world),
     );
   }
 
   @override
   void dispose() {
-    _skins.dispose();
-    _guides?.dispose();
+    _launcher.removeListener(_changed);
+    if (widget.launcher == null) _launcher.dispose();
     super.dispose();
   }
 
@@ -256,7 +198,7 @@ class _GalleryState extends State<Gallery> {
     sound: widget.sound,
     handicap: _handicap,
     comments: _comments,
-    guideArt: _guideArt,
+    guideArt: _launcher.guideArt,
   );
 
   void _open(Widget Function(BuildContext) page) =>
@@ -370,20 +312,10 @@ class _GalleryState extends State<Gallery> {
                             )
                           : playableGames.containsKey(g.id)
                           ? () async {
-                              if (_busy != null) return;
-                              if (_guides == null) {
-                                _guides = await Skin.open(
-                                  'guides',
-                                  AssetPackSource('assets/packs/guides'),
-                                  tuning: widget.tuning,
-                                );
-                                _guideArt = await loadGuideArt(_guides!);
-                              }
+                              if (_launcher.busy != null) return;
+                              final skin = await _launcher.prepare(_world);
                               if (!mounted) return;
                               final setup = _setup.copyWith(game: g.id);
-                              final skin = await _skins.of(_world.id);
-                              await useWorldSounds(widget.sound, skin);
-                              if (!mounted) return;
                               _open((ctx) => playableGames[g.id]!(setup, () => Navigator.of(ctx).pop(), skin));
                             }
                           : null,
