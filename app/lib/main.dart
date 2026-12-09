@@ -15,6 +15,8 @@ import 'src/audio.dart';
 import 'src/gallery.dart';
 import 'src/home/home.dart';
 import 'src/launcher.dart';
+import 'src/shop/shop.dart';
+import 'src/shop/unlock_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,10 +26,14 @@ Future<void> main() async {
   await loadVoices(sound, deviceLocale());
   final support = await getApplicationSupportDirectory();
   final meta = await MetaStore.open(Directory('${support.path}/meta'), tuning: defaultTuning);
+  // Purchases the store finishes later (also after a restart) unlock the app; the unlock lives in meta.json.
+  final shop = Shop(StoreBackend(), owned: meta.state.unlocked, onOwned: () => meta.update((s) => s.unlocked = true))
+    ..listen();
   runApp(
     NaprotiApp(
       meta: meta,
       launcher: GameLauncher(tuning: defaultTuning, sound: sound),
+      shop: shop,
     ),
   );
 }
@@ -39,10 +45,11 @@ String deviceLocale() {
 }
 
 class NaprotiApp extends StatelessWidget {
-  const NaprotiApp({super.key, required this.meta, required this.launcher});
+  const NaprotiApp({super.key, required this.meta, required this.launcher, required this.shop});
 
   final MetaStore meta;
   final GameLauncher launcher;
+  final Shop shop;
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +72,12 @@ class NaprotiApp extends StatelessWidget {
           locale: locale,
           meta: meta,
           launcher: launcher,
+          onUnlock: (ctx) => Navigator.of(ctx).push(
+            PageRouteBuilder<void>(
+              pageBuilder: (c, _, _) =>
+                  UnlockScreen(tuning: defaultTuning, locale: locale, shop: shop, onBack: () => Navigator.of(c).pop()),
+            ),
+          ),
           onGallery: () => Navigator.of(context).push(
             PageRouteBuilder<void>(
               pageBuilder: (_, _, _) =>

@@ -1312,5 +1312,13 @@
   "num_6": "six",
   "num_7": "seven",
   "num_8": "eight",
-  "num_9": "nine"
+  "num_9": "nine",
+  "shop_title": "All games and worlds",
+  "shop_body": "One purchase unlocks all 50 games and 10 worlds for good. No subscription, no ads.",
+  "shop_buy": "Buy for {price}",
+  "shop_restore": "Restore purchase",
+  "shop_unavailable": "The store is not available now. Please try later.",
+  "shop_failed": "The purchase did not go through.",
+  "shop_pending": "The purchase is waiting for approval.",
+  "shop_owned": "Unlocked. Thank you!"
 }

@@ -1312,5 +1312,13 @@
   "num_6": "šest",
   "num_7": "sedm",
   "num_8": "osm",
-  "num_9": "devět"
+  "num_9": "devět",
+  "shop_title": "Všechny hry a světy",
+  "shop_body": "Jeden nákup odemkne všech 50 her a 10 světů navždy. Bez předplatného a bez reklam.",
+  "shop_buy": "Koupit za {price}",
+  "shop_restore": "Obnovit nákup",
+  "shop_unavailable": "Obchod teď není dostupný. Zkuste to později.",
+  "shop_failed": "Nákup se nepovedl.",
+  "shop_pending": "Nákup čeká na schválení.",
+  "shop_owned": "Odemčeno. Děkujeme!"
 }

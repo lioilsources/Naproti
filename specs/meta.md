@@ -60,7 +60,10 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   Default z otázky 5, dokud Ol1n nerozhodne: Dáma, Pexeso, Kostky, Ovečky, Hokej, Piškvorky, Čtyři v řadě, Prší,
   Postřeh, Minigolf; světy Farma a Džungle.
 - Jeden nekonzumovatelný nákup v obchodě odemkne všechno. Stav se ukládá do `meta.json` (`unlock`), aby appka
-  hrála i offline; při startu s obchodem se ověří znovu a obnovení nákupu ho přepíše.
+  hrála i offline. Při startu appka jen poslouchá frontu nákupů (dokončí čekající, i po restartu); obchod se ptá
+  na cenu až na stránce nákupu za bránou. Obnovení je tlačítko tamtéž (na iOS si může říct o přihlášení).
+- Stránka nákupu: co nákup dá, cena z obchodu, Koupit, Obnovit nákup; stavy nedostupný obchod, čeká na
+  schválení (Ask to Buy), nepovedlo se, děkujeme. Kód `app/lib/src/shop/` (`Shop`, `StoreBackend`, `UnlockScreen`).
 - Zamčená hra nebo svět se v domově ukáže se zámkem (`Glyph.lock`); ťuknutí vede přes bránu k nákupu a hra se
   nespustí. Turnaj losuje jen z odemčených her. Galerie hraje všechno, proto je i ona za bránou.
 - Produkt `com.ol1n.naproti.pack.all`, nekonzumovatelný, $0,99 (cenová hladina USD 0.99, ostatní měny přepočte

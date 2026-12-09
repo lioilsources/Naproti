@@ -1319,6 +1319,14 @@ enum MessageKey {
   num7('num_7'),
   num8('num_8'),
   num9('num_9'),
+  shopTitle('shop_title'),
+  shopBody('shop_body'),
+  shopBuy('shop_buy'),
+  shopRestore('shop_restore'),
+  shopUnavailable('shop_unavailable'),
+  shopFailed('shop_failed'),
+  shopPending('shop_pending'),
+  shopOwned('shop_owned'),
   ;
 
   const MessageKey(this.key);
@@ -2643,6 +2651,14 @@ const Map<String, Map<String, String>> _messages = {
     'num_7': 'sedm',
     'num_8': 'osm',
     'num_9': 'devět',
+    'shop_title': 'Všechny hry a světy',
+    'shop_body': 'Jeden nákup odemkne všech 50 her a 10 světů navždy. Bez předplatného a bez reklam.',
+    'shop_buy': 'Koupit za {price}',
+    'shop_restore': 'Obnovit nákup',
+    'shop_unavailable': 'Obchod teď není dostupný. Zkuste to později.',
+    'shop_failed': 'Nákup se nepovedl.',
+    'shop_pending': 'Nákup čeká na schválení.',
+    'shop_owned': 'Odemčeno. Děkujeme!',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -3959,6 +3975,14 @@ const Map<String, Map<String, String>> _messages = {
     'num_7': 'seven',
     'num_8': 'eight',
     'num_9': 'nine',
+    'shop_title': 'All games and worlds',
+    'shop_body': 'One purchase unlocks all 50 games and 10 worlds for good. No subscription, no ads.',
+    'shop_buy': 'Buy for {price}',
+    'shop_restore': 'Restore purchase',
+    'shop_unavailable': 'The store is not available now. Please try later.',
+    'shop_failed': 'The purchase did not go through.',
+    'shop_pending': 'The purchase is waiting for approval.',
+    'shop_owned': 'Unlocked. Thank you!',
   },
 };
 
