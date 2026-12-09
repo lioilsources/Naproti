@@ -20,4 +20,4 @@ Body označené v `Prompts/00-NAPROTI_PLAN.md` jako **OVĚŘ**. Stav k 2026-12-0
 | 12 | `flutter_soloud` | zapojeno (`sound_kit`, 5.4.3): zástupné zvuky z kódu, iOS build projde; latenci a hlasitost ověřit na zařízení | čeká na Ol1na |
 | 5.4 | varianty nových her ve dvou zdrojích | u každé nové hry ve specifikaci | průběžně |
 | 5.5 | známky (Pexeso, Člověče…) | před vydáním | todo (L) |
-| 13 | pravidla storů pro dětskou cílovku | před M7 | todo (M7) |
+| 13 | pravidla storů pro dětskou cílovku | 2026-12-09: Apple (Kids Category, 1.3) chce za rodičovskou bránou odkazy ven a nákupy, jako příklad brány uvádí matematický úkol (developer.apple.com/app-store/parental-gates/); bránu má Naproti před nákupem, odkazy i mazáním profilu. Google Play Families: neutrální dotaz na věk a certifikovaná reklamní SDK jen u appek s reklamou (Naproti nemá reklamu). Zbývá: kategorie, věk, Data safety a privacy manifest (M7-S10) | částečně (M7) |

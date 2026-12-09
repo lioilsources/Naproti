@@ -265,7 +265,8 @@ items:
      started: 2026-12-09T08:02, done: 2026-12-09T08:16, evidence: "TableSetup.onFinished/onTutorialDone, tutorialEnded ve všech 50 hrách (specs/table.md v5, shell_test); domov zapisuje statistiky, nálepky a medaile; AlbumScreen; home_test: konec hry a tutoriálu se zapíše a ukáže v albu"}
   - {id: M7-S6, milestone: M7, name: "turnaj: 3 nebo 5 her, body, vyhlášení", size: M, status: hotovo,
      started: 2026-12-09T08:18, done: 2026-12-09T08:28, evidence: "meta_kit Tournament (PRNG specs/prng.md, bez opakování, body z tuning.yaml) + tournament_test; TournamentSetupView, StandingsView s vyhlášením; home_test: turnaj 3 her do vyhlášení, odveta se nepočítá"}
-  - {id: M7-S7, milestone: M7, name: "rodičovská brána", size: S, status: todo}
+  - {id: M7-S7, milestone: M7, name: "rodičovská brána", size: S, status: hotovo,
+     started: 2026-12-09T08:30, done: 2026-12-09T08:41, evidence: "meta_kit ParentalGate + gate_test; askParent (násobení slovy, číselník, meta.gate v tuning.yaml) před mazáním profilu; home_test: odchod nic nesmaže, čekání po špatných odpovědích; druh brány podle Apple 1.3 v docs/overeni.md"}
   - {id: M7-S8, milestone: M7, name: "odemčení: free hry a světy, zámky", size: S, status: todo}
   - {id: M7-S9, milestone: M7, name: "nákup: jeden produkt, obnovení, offline stav", size: L, status: todo}
   - {id: M7-S10, milestone: M7, name: "soukromí a pravidla storů pro dětskou cílovku", size: S, status: todo}

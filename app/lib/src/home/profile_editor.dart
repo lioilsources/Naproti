@@ -35,7 +35,6 @@ class ProfileEditor extends StatefulWidget {
 class _ProfileEditorState extends State<ProfileEditor> {
   late String _avatar = widget.profile?.avatar ?? (widget.avatars.ids.isEmpty ? '' : widget.avatars.ids.first);
   late int _color = widget.profile?.color ?? 0;
-  bool _confirmDelete = false;
 
   @override
   Widget build(BuildContext context) {
@@ -98,47 +97,33 @@ class _ProfileEditorState extends State<ProfileEditor> {
             const SizedBox(height: Tokens.spaceMd),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: _confirmDelete
-                  ? [
-                      // Deleting drops the album too: ask once more. M7-S7 puts the parental gate here.
-                      Semantics(
-                        label: t(MessageKey.homeDelete),
-                        child: GlyphButton(
-                          key: const ValueKey('delete-yes'),
-                          glyph: Glyph.yes,
-                          size: button,
-                          strong: true,
-                          onTap: widget.onDelete,
-                        ),
-                      ),
-                      GlyphButton(glyph: Glyph.no, size: button, onTap: () => setState(() => _confirmDelete = false)),
-                    ]
-                  : [
-                      Semantics(
-                        label: t(MessageKey.homeBack),
-                        child: GlyphButton(glyph: Glyph.back, size: button, onTap: widget.onCancel),
-                      ),
-                      if (widget.onDelete != null)
-                        Semantics(
-                          label: t(MessageKey.homeDelete),
-                          child: GlyphButton(
-                            key: const ValueKey('delete'),
-                            glyph: Glyph.no,
-                            size: button,
-                            onTap: () => setState(() => _confirmDelete = true),
-                          ),
-                        ),
-                      Semantics(
-                        label: t(widget.profile == null ? MessageKey.homeAdd : MessageKey.homeEdit),
-                        child: GlyphButton(
-                          key: const ValueKey('save'),
-                          glyph: Glyph.yes,
-                          size: button,
-                          strong: true,
-                          onTap: () => widget.onSave(_avatar, _color),
-                        ),
-                      ),
-                    ],
+              children: [
+                Semantics(
+                  label: t(MessageKey.homeBack),
+                  child: GlyphButton(glyph: Glyph.back, size: button, onTap: widget.onCancel),
+                ),
+                if (widget.onDelete != null)
+                  Semantics(
+                    label: t(MessageKey.homeDelete),
+                    child: GlyphButton(
+                      key: const ValueKey('delete'),
+                      glyph: Glyph.no,
+                      size: button,
+                      // Deleting drops the album too: the parental gate asks first (home).
+                      onTap: widget.onDelete,
+                    ),
+                  ),
+                Semantics(
+                  label: t(widget.profile == null ? MessageKey.homeAdd : MessageKey.homeEdit),
+                  child: GlyphButton(
+                    key: const ValueKey('save'),
+                    glyph: Glyph.yes,
+                    size: button,
+                    strong: true,
+                    onTap: () => widget.onSave(_avatar, _color),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

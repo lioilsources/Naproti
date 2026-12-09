@@ -1302,5 +1302,15 @@
   "home_tournament": "Tournament",
   "tournament_length": "Number of games",
   "tournament_next": "Next game",
-  "tournament_home": "End of the tournament"
+  "tournament_home": "End of the tournament",
+  "gate_title": "For grown-ups only",
+  "gate_question": "What is {a} times {b}?",
+  "gate_wait": "Try again in a moment.",
+  "num_3": "three",
+  "num_4": "four",
+  "num_5": "five",
+  "num_6": "six",
+  "num_7": "seven",
+  "num_8": "eight",
+  "num_9": "nine"
 }

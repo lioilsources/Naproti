@@ -11,6 +11,7 @@ import '../gallery.dart' show playableGames;
 import '../launcher.dart';
 import 'album.dart';
 import 'avatar.dart';
+import 'parental_gate.dart';
 import 'profile_editor.dart';
 import 'tournament_view.dart';
 
@@ -147,6 +148,9 @@ class HomeScreenState extends State<HomeScreen> {
       onDelete: profile == null
           ? null
           : () async {
+              if (!await askParent(ctx, tuning: widget.tuning, locale: widget.locale, seed: _random.nextInt(1 << 31))) {
+                return;
+              }
               await widget.meta.update((s) => s.removeProfile(profile.id));
               if (_a == ProfilePlayer(profile.id)) _a = null;
               if (_b == ProfilePlayer(profile.id)) _b = null;
