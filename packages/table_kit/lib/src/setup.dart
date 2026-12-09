@@ -42,6 +42,8 @@ class TableSetup {
     this.handicap = Handicap.none,
     this.comments = true,
     this.guideArt = const {},
+    this.onFinished,
+    this.onTutorialDone,
   });
 
   final Tuning tuning;
@@ -76,6 +78,13 @@ class TableSetup {
   /// Guide stills from pack-guides (`Skin.guidePortrait`); a guide without one is drawn by code (L0).
   final Map<GuideId, ui.Image> guideArt;
 
+  /// Called once per finished game (rules over or someone gave up) with the winning physical seat, null for a
+  /// draw. Home records stats and stickers from it (specs/meta.md); a game left unfinished never calls it.
+  final void Function(Seat? winner)? onFinished;
+
+  /// Called when the tutorial ran to its end (not when it was skipped): the guide's medal (specs/meta.md).
+  final void Function()? onTutorialDone;
+
   TableSetup copyWith({int? seed, GameId? game, Handicap? handicap, bool? comments}) => TableSetup(
     tuning: tuning,
     locale: locale,
@@ -91,6 +100,8 @@ class TableSetup {
     handicap: handicap ?? this.handicap,
     comments: comments ?? this.comments,
     guideArt: guideArt,
+    onFinished: onFinished,
+    onTutorialDone: onTutorialDone,
   );
 }
 

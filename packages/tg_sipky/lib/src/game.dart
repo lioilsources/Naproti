@@ -197,8 +197,8 @@ class _SipkyGameState extends State<SipkyGame> with TickerProviderStateMixin, Ta
   void _endTutorial() {
     _flightTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

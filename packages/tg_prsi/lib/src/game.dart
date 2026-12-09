@@ -148,8 +148,8 @@ class _PrsiGameState extends State<PrsiGame> with TickerProviderStateMixin, Tabl
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

@@ -172,8 +172,8 @@ class _MinigolfGameState extends State<MinigolfGame> with TickerProviderStateMix
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

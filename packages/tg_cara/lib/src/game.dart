@@ -192,9 +192,9 @@ class _CaraGameState extends State<CaraGame> with TickerProviderStateMixin, Tabl
   void _endTutorial() {
     _throwTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
       _tutTry = false;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

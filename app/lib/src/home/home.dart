@@ -9,6 +9,7 @@ import 'package:table_kit/table_kit.dart';
 
 import '../gallery.dart' show playableGames;
 import '../launcher.dart';
+import 'album.dart';
 import 'avatar.dart';
 import 'profile_editor.dart';
 
@@ -205,17 +206,25 @@ class HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        Center(
-          child: Semantics(
-            label: t(MessageKey.homePlay),
-            child: GlyphButton(
-              key: const ValueKey('next'),
-              glyph: Glyph.play,
-              size: _button * 1.4,
-              strong: true,
-              onTap: _a != null && _b != null ? () => setState(() => _step = _Step.category) : null,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            if (_meta.profiles.isNotEmpty)
+              Semantics(
+                label: t(MessageKey.homeAlbum),
+                child: GlyphButton(key: const ValueKey('album'), glyph: Glyph.star, size: _button, onTap: _openAlbum),
+              ),
+            Semantics(
+              label: t(MessageKey.homePlay),
+              child: GlyphButton(
+                key: const ValueKey('next'),
+                glyph: Glyph.play,
+                size: _button * 1.4,
+                strong: true,
+                onTap: _a != null && _b != null ? () => setState(() => _step = _Step.category) : null,
+              ),
             ),
-          ),
+          ],
         ),
       ],
     );
@@ -283,6 +292,8 @@ class HomeScreenState extends State<HomeScreen> {
     await widget.meta.update((s) => s.lastWorld = world);
     final skin = await widget.launcher.prepare(world);
     if (!mounted) return;
+    final seats = {'a': _profileOf(_a), 'b': _profileOf(_b)};
+    final learners = [for (final id in seats.values) ?id];
     final setup = TableSetup(
       tuning: widget.tuning,
       locale: widget.locale,
@@ -294,9 +305,33 @@ class HomeScreenState extends State<HomeScreen> {
       sound: widget.launcher.sound,
       noSwing: MediaQuery.of(context).disableAnimations,
       guideArt: widget.launcher.guideArt,
+      // The guide teaches a game until every profile at the table has its medal (guests always learn).
+      tutorial: learners.isEmpty || learners.any((id) => !_meta.medals(id).contains(game)),
+      onFinished: (winner) => widget.meta.update(
+        (s) => s.recordGame(game: game, world: world, seats: seats, winner: winner?.name ?? 'draw'),
+      ),
+      onTutorialDone: () => widget.meta.update((s) {
+        for (final id in learners) {
+          s.recordTutorial(id, game);
+        }
+      }),
     );
     _push((ctx) => playableGames[game]!(setup, () => Navigator.of(ctx).pop(), skin));
   }
+
+  static int? _profileOf(Player? p) => p is ProfilePlayer ? p.id : null;
+
+  void _openAlbum() => _push(
+    (ctx) => AlbumScreen(
+      tuning: widget.tuning,
+      locale: widget.locale,
+      meta: _meta,
+      avatars: _avatars,
+      guideArt: widget.launcher.guideArt,
+      profile: _profileOf(_a),
+      onBack: () => Navigator.of(ctx).pop(),
+    ),
+  );
 
   void _free(int seat) => setState(() {
     if (seat == 0) _a = _b is GuidePlayer ? null : _b;

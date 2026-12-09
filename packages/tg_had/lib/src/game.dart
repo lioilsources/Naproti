@@ -161,8 +161,8 @@ class _HadGameState extends State<HadGame> with TickerProviderStateMixin, TableS
   }
 
   void _endTutorial() => setState(() {
+    tutorialEnded(completed: _tut?.done ?? false);
     _tut = null;
-    tutorialActive = false;
     _tutorialSeen = true;
     _start(first: true);
   });

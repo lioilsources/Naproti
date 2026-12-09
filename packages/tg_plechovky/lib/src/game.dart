@@ -159,9 +159,9 @@ class _PlechovkyGameState extends State<PlechovkyGame> with TickerProviderStateM
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
       _tutorialThen = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

@@ -22,6 +22,7 @@ enum Glyph {
   back,
   robot,
   guest,
+  star,
 }
 
 class GlyphPainter extends CustomPainter {
@@ -135,6 +136,20 @@ class GlyphPainter extends CustomPainter {
         canvas.drawCircle(p(.5, .13), .06 * s, fill);
         canvas.drawCircle(p(.38, .54), .07 * s, fill);
         canvas.drawCircle(p(.62, .54), .07 * s, fill);
+      case Glyph.star:
+        // A sticker in the album (specs/meta.md, Album).
+        final star = Path();
+        for (var i = 0; i < 10; i++) {
+          final r = (i.isEven ? .42 : .18) * s;
+          final a = -math.pi / 2 + i * math.pi / 5;
+          final pt = Offset(.5 * s + r * math.cos(a), .54 * s + r * math.sin(a));
+          if (i == 0) {
+            star.moveTo(pt.dx, pt.dy);
+          } else {
+            star.lineTo(pt.dx, pt.dy);
+          }
+        }
+        canvas.drawPath(star..close(), fill);
       case Glyph.guest:
         // A person without a profile.
         canvas.drawCircle(p(.5, .32), .16 * s, stroke);

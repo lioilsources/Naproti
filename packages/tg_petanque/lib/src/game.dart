@@ -169,8 +169,8 @@ class _PetanqueGameState extends State<PetanqueGame> with TickerProviderStateMix
   void _endTutorial() {
     _playback.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

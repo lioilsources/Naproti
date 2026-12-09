@@ -164,8 +164,8 @@ class _PrebijenaGameState extends State<PrebijenaGame> with TickerProviderStateM
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

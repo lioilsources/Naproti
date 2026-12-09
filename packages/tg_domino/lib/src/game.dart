@@ -218,8 +218,8 @@ class _DominoGameState extends State<DominoGame> with TickerProviderStateMixin, 
   void _endTutorial() {
     _autoTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

@@ -38,6 +38,10 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   podmínka). 50 her × 10 světů = 500 nálepek na profil. Opakovaná partie nic nepřidá.
 - **Medaile** od průvodce za dokončený tutoriál hry (`TutorialRun` doběhne do konce), jedna na hru a profil.
 - Žádná měna, nic se nedá koupit, vyměnit ani ztratit (R11). Album jen ukazuje, co je sesbírané.
+- Hra hlásí konec přes `TableSetup.onFinished` a dokončený tutoriál přes `onTutorialDone` (`specs/table.md` v5).
+- Tutoriál hry se spustí, dokud ho nemá každý profil u stolu (medaile); sami hosté ho dostanou vždy, jde přeskočit.
+- Album se otevře hvězdou na stránce Kdo hraje; nahoře se přepíná profil, pod medailemi je pro každý svět
+  50 políček a počet sesbíraných nálepek.
 
 ## Turnaj
 

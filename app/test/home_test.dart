@@ -8,6 +8,7 @@ import 'package:naproti/src/home/avatar.dart';
 import 'package:naproti/src/home/home.dart';
 import 'package:naproti/src/launcher.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart' show Seat;
 import 'package:table_kit/table_kit.dart' show SeatMode;
 import 'package:tg_dama/tg_dama.dart';
 
@@ -63,6 +64,14 @@ void main() {
     }
   }
 
+  /// Drops the table so no game timer outlives the test.
+  Future<void> leave(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+  }
+
   testWidgets('a child makes a profile without typing and it survives a restart', (tester) async {
     await pumpHome(tester);
     expect(avatars!.ids, hasLength(14), reason: 'Farma cast as avatars');
@@ -97,6 +106,7 @@ void main() {
     expect(game.setup.world, WorldId.ocean);
     expect(game.setup.aiLevel, defaultTuning.meta.aiLevel);
     expect(meta.state.lastWorld, WorldId.ocean);
+    await leave(tester);
   });
 
   testWidgets('two players naproti; back goes one step; a seat can be freed', (tester) async {
@@ -154,5 +164,52 @@ void main() {
     await tester.pump(Duration(milliseconds: defaultTuning.meta.galleryHoldMs + 100));
     await g.up();
     expect(opened, 1);
+  });
+
+  testWidgets('a finished game fills stats and the album; a finished tutorial gives the medal', (tester) async {
+    await tester.runAsync(
+      () => meta.update((s) {
+        s.addProfile('ovecka', 0);
+        s.addProfile('liska', 1);
+      }),
+    );
+    await pumpHome(tester);
+    Future<DamaGame> launch() async {
+      for (final k in ['profile-1', 'profile-2', 'next', 'engine-board', 'game-dama']) {
+        await tap(tester, k);
+      }
+      await tester.tap(find.byKey(const ValueKey('world-led')));
+      await settle(tester);
+      return tester.widget<DamaGame>(find.byType(DamaGame));
+    }
+
+    var game = await launch();
+    expect(game.setup.mode, SeatMode.naproti);
+    expect(game.setup.tutorial, isTrue, reason: 'nobody has the medal yet');
+    await tester.runAsync(() async {
+      game.setup.onTutorialDone!();
+      game.setup.onFinished!(Seat.b);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    expect(meta.state.medals(1), {GameId.dama});
+    expect(meta.state.medals(2), {GameId.dama});
+    expect(meta.state.stats(1, GameId.dama), const GameStats(played: 1, lost: 1));
+    expect(meta.state.stats(2, GameId.dama), const GameStats(played: 1, won: 1));
+    expect(meta.state.hasSticker(1, GameId.dama, WorldId.led), isTrue);
+
+    // back home: the next dama starts without the tutorial; the album shows the sticker
+    await leave(tester);
+    await pumpHome(tester);
+    game = await launch();
+    expect(game.setup.tutorial, isFalse);
+    await leave(tester);
+    await pumpHome(tester);
+    await tap(tester, 'profile-2');
+    await tap(tester, 'album');
+    await settle(tester);
+    expect(find.byKey(const ValueKey('medal-dama')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sticker-dama@led')), findsOneWidget);
+    await tap(tester, 'album-1');
+    expect(find.byKey(const ValueKey('medal-dama')), findsOneWidget);
   });
 }

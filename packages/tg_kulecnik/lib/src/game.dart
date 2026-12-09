@@ -180,8 +180,8 @@ class _KulecnikGameState extends State<KulecnikGame> with TickerProviderStateMix
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

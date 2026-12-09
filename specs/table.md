@@ -1,6 +1,6 @@
 # Stůl a pohled hráče
 
-**version: 4** · plán: NAPROTI_PLAN kap. 4, 8.4 · kód `packages/table_kit` · čísla `content/tuning.yaml` → `table`,
+**version: 5** · plán: NAPROTI_PLAN kap. 4, 8.4 · kód `packages/table_kit` · čísla `content/tuning.yaml` → `table`,
 `handicap` · průvodci a komentáře `specs/guides.md`
 
 ## 4.1 Rozložení (`TableLayout`)
@@ -173,4 +173,7 @@ náklon k A; matice = `toScreen`; 8×8 na 360 dp drží 36 dp; zástěra B otoč
   `guideCommentLine(key)`, `tutorialActive`, bublina u hrany stolu; nastavení `TableSetup.comments`.
   **Fér hra** (4.9) – `TableSetup.handicap`, `handicapEdge`, `handicapKind`, `hintBadge`, `spendHint`, `hasHint`,
   `undoNeedsConfirm`; `Glyph.fair`, `Glyph.talk`.
-- 4: glyfy domova (`specs/meta.md`): `Glyph.plus`, `Glyph.back`, `Glyph.robot`, `Glyph.guest`.
+- 4: glyfy domova (`specs/meta.md`): `Glyph.plus`, `Glyph.back`, `Glyph.robot`, `Glyph.guest`, `Glyph.star`.
+- 5: hlášení ven (`specs/meta.md`): `TableSetup.onFinished(winner)` jednou za dohranou partii (fyzické sedadlo,
+  null = remíza, vzdání se počítá), `TableSetup.onTutorialDone` jen za dokončený tutoriál; hry volají
+  `tutorialEnded(completed:)` místo `tutorialActive = false`.

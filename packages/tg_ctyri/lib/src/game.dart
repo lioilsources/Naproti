@@ -118,8 +118,8 @@ class _CtyriGameState extends State<CtyriGame> with TickerProviderStateMixin, Ta
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _tutorialMoved = false;
       _start(first: true);

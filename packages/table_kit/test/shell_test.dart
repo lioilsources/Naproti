@@ -109,6 +109,8 @@ TableSetup _setup({
   SeatMode mode = SeatMode.naproti,
   bool comments = true,
   TableSound sound = const SilentSound(),
+  void Function(Seat?)? onFinished,
+  void Function()? onTutorialDone,
 }) => TableSetup(
   tuning: defaultTuning,
   locale: 'cs',
@@ -117,6 +119,8 @@ TableSetup _setup({
   mode: mode,
   comments: comments,
   sound: sound,
+  onFinished: onFinished,
+  onTutorialDone: onTutorialDone,
 );
 
 const _won = [GameEvent(GameEventType.won, seat: Seat.a)];
@@ -238,6 +242,37 @@ void main() {
     await _pump(tester, _setup(game: GameId.prsi, mode: SeatMode.solo));
     final avatar = tester.widget<GuideAvatar>(find.byType(GuideAvatar));
     expect(avatar.guide, GuideId.lisak);
+    await _settle(tester);
+  });
+
+  testWidgets('a finished game is reported once with the physical winner; a resign too', (tester) async {
+    final won = <Seat?>[];
+    final s = await _pump(tester, _setup(onFinished: won.add));
+    s.startPlay();
+    expect(s.finishIfOver(false), isFalse);
+    expect(won, isEmpty);
+    s.resignedWinner = Seat.b;
+    expect(s.finishIfOver(false), isTrue);
+    expect(s.finishIfOver(true), isTrue); // still over: no second report
+    expect(won, [Seat.b]);
+    s.newGame();
+    s.startPlay();
+    s.finishIfOver(true); // rules over without a result: a draw
+    expect(won, [Seat.b, null]);
+    expect(s.setup.copyWith(seed: 2).onFinished, isNotNull);
+    await _settle(tester);
+  });
+
+  testWidgets('only a completed tutorial earns the medal', (tester) async {
+    var medals = 0;
+    final s = await _pump(tester, _setup(game: GameId.dama, onTutorialDone: () => medals++));
+    s.tutorialActive = true;
+    s.tutorialEnded(completed: false);
+    expect(s.tutorialActive, isFalse);
+    expect(medals, 0);
+    s.tutorialActive = true;
+    s.tutorialEnded(completed: true);
+    expect(medals, 1);
     await _settle(tester);
   });
 }
