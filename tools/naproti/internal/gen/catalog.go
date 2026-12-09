@@ -17,7 +17,9 @@ type Catalog struct {
 	} `yaml:"engines"`
 	Guides []string `yaml:"guides"`
 	Worlds []string `yaml:"worlds"`
-	Games  []Game   `yaml:"games"`
+	// FreeWorlds are playable without the purchase (specs/meta.md, Odemčení).
+	FreeWorlds []string `yaml:"free_worlds"`
+	Games      []Game   `yaml:"games"`
 }
 
 // Game is one row of the catalog.
@@ -29,6 +31,7 @@ type Game struct {
 	Source  string   `yaml:"source"` // gtt | new
 	MinAge  int      `yaml:"min_age"`
 	Minutes int      `yaml:"minutes"`
+	Free    bool     `yaml:"free"`
 }
 
 var turnModels = map[string]string{"T": "turns", "TF": "turns", "S": "simultaneous", "R": "realtime"}
@@ -77,6 +80,15 @@ func LoadCatalog(root, path string) (*Catalog, error) {
 		}
 		seen[g.ID] = true
 	}
+	worlds := map[string]bool{}
+	for _, w := range c.Worlds {
+		worlds[w] = true
+	}
+	for _, w := range c.FreeWorlds {
+		if !worlds[w] {
+			return nil, fmt.Errorf("%s: free_worlds has unknown world %s", path, w)
+		}
+	}
 	return &c, nil
 }
 
@@ -122,6 +134,7 @@ class GameMeta {
     required this.fromGtt,
     required this.minAge,
     required this.minutes,
+    this.free = false,
   });
 
   final GameId id;
@@ -137,6 +150,9 @@ class GameMeta {
 
   /// Target length of one game.
   final int minutes;
+
+  /// Playable without the purchase (specs/meta.md, Odemčení).
+  final bool free;
 
   /// The table tilts towards the seat to move (NAPROTI_PLAN 4.8).
   bool get tilts => turns == TurnKind.t || turns == TurnKind.tf;
@@ -154,8 +170,19 @@ const Map<EngineId, GuideId> engineGuide = {
 		for i, x := range g.Hidden {
 			h[i] = "'" + x + "'"
 		}
-		fmt.Fprintf(&d, "  GameId.%s: GameMeta(id: GameId.%s, engine: EngineId.%s, turns: TurnKind.%s, hidden: [%s], fromGtt: %t, minAge: %d, minutes: %d),\n",
-			Field(g.ID), Field(g.ID), Field(g.Engine), strings.ToLower(g.Turns), strings.Join(h, ", "), g.Source == "gtt", g.MinAge, g.Minutes)
+		free := ""
+		if g.Free {
+			free = ", free: true"
+		}
+		fmt.Fprintf(&d, "  GameId.%s: GameMeta(id: GameId.%s, engine: EngineId.%s, turns: TurnKind.%s, hidden: [%s], fromGtt: %t, minAge: %d, minutes: %d%s),\n",
+			Field(g.ID), Field(g.ID), Field(g.Engine), strings.ToLower(g.Turns), strings.Join(h, ", "), g.Source == "gtt", g.MinAge, g.Minutes, free)
+	}
+	d.WriteString("};\n\n/// Worlds playable without the purchase (specs/meta.md, Odemčení).\nconst Set<WorldId> freeWorlds = {")
+	for i, w := range c.FreeWorlds {
+		if i > 0 {
+			d.WriteString(", ")
+		}
+		fmt.Fprintf(&d, "WorldId.%s", Field(w))
 	}
 	d.WriteString("};\n")
 	o.Add("packages/shared_gen/lib/src/ids.g.dart", []byte(d.String()))

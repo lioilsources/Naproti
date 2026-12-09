@@ -153,6 +153,7 @@ class GameMeta {
     required this.fromGtt,
     required this.minAge,
     required this.minutes,
+    this.free = false,
   });
 
   final GameId id;
@@ -168,6 +169,9 @@ class GameMeta {
 
   /// Target length of one game.
   final int minutes;
+
+  /// Playable without the purchase (specs/meta.md, Odemčení).
+  final bool free;
 
   /// The table tilts towards the seat to move (NAPROTI_PLAN 4.8).
   bool get tilts => turns == TurnKind.t || turns == TurnKind.tf;
@@ -186,12 +190,12 @@ const Map<EngineId, GuideId> engineGuide = {
 
 /// Every game of content/games/catalog.yaml.
 const Map<GameId, GameMeta> gameCatalog = {
-  GameId.dama: GameMeta(id: GameId.dama, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 6, minutes: 8),
+  GameId.dama: GameMeta(id: GameId.dama, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 6, minutes: 8, free: true),
   GameId.mlyn: GameMeta(id: GameId.mlyn, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 6, minutes: 6),
-  GameId.piskvorky: GameMeta(id: GameId.piskvorky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 5, minutes: 5),
-  GameId.ctyri: GameMeta(id: GameId.ctyri, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 5, minutes: 4),
+  GameId.piskvorky: GameMeta(id: GameId.piskvorky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 5, minutes: 5, free: true),
+  GameId.ctyri: GameMeta(id: GameId.ctyri, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 5, minutes: 4, free: true),
   GameId.reversi: GameMeta(id: GameId.reversi, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 7, minutes: 6),
-  GameId.ovecky: GameMeta(id: GameId.ovecky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 5),
+  GameId.ovecky: GameMeta(id: GameId.ovecky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 5, free: true),
   GameId.sachy: GameMeta(id: GameId.sachy, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 7, minutes: 8),
   GameId.vrhcaby: GameMeta(id: GameId.vrhcaby, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 8, minutes: 8),
   GameId.clovece: GameMeta(id: GameId.clovece, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 8),
@@ -201,28 +205,28 @@ const Map<GameId, GameMeta> gameCatalog = {
   GameId.tecky: GameMeta(id: GameId.tecky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 6, minutes: 5),
   GameId.zebriky: GameMeta(id: GameId.zebriky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 4),
   GameId.sirky: GameMeta(id: GameId.sirky, engine: EngineId.board, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 6, minutes: 2),
-  GameId.pexeso: GameMeta(id: GameId.pexeso, engine: EngineId.cards, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 5),
-  GameId.postreh: GameMeta(id: GameId.postreh, engine: EngineId.cards, turns: TurnKind.s, hidden: [], fromGtt: false, minAge: 5, minutes: 4),
+  GameId.pexeso: GameMeta(id: GameId.pexeso, engine: EngineId.cards, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 5, free: true),
+  GameId.postreh: GameMeta(id: GameId.postreh, engine: EngineId.cards, turns: TurnKind.s, hidden: [], fromGtt: false, minAge: 5, minutes: 4, free: true),
   GameId.prebijena: GameMeta(id: GameId.prebijena, engine: EngineId.cards, turns: TurnKind.s, hidden: [], fromGtt: false, minAge: 5, minutes: 5),
-  GameId.prsi: GameMeta(id: GameId.prsi, engine: EngineId.cards, turns: TurnKind.t, hidden: ['peek'], fromGtt: true, minAge: 6, minutes: 5),
+  GameId.prsi: GameMeta(id: GameId.prsi, engine: EngineId.cards, turns: TurnKind.t, hidden: ['peek'], fromGtt: true, minAge: 6, minutes: 5, free: true),
   GameId.petr: GameMeta(id: GameId.petr, engine: EngineId.cards, turns: TurnKind.t, hidden: ['peek', 'blind'], fromGtt: false, minAge: 5, minutes: 4),
   GameId.kvarteto: GameMeta(id: GameId.kvarteto, engine: EngineId.cards, turns: TurnKind.t, hidden: ['peek'], fromGtt: false, minAge: 6, minutes: 6),
   GameId.rychlik: GameMeta(id: GameId.rychlik, engine: EngineId.cards, turns: TurnKind.s, hidden: ['open'], fromGtt: false, minAge: 7, minutes: 4),
   GameId.placacka: GameMeta(id: GameId.placacka, engine: EngineId.cards, turns: TurnKind.s, hidden: [], fromGtt: false, minAge: 5, minutes: 4),
   GameId.domino: GameMeta(id: GameId.domino, engine: EngineId.cards, turns: TurnKind.t, hidden: ['peek', 'open'], fromGtt: false, minAge: 6, minutes: 6),
-  GameId.kostky: GameMeta(id: GameId.kostky, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 7, minutes: 8),
+  GameId.kostky: GameMeta(id: GameId.kostky, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 7, minutes: 8, free: true),
   GameId.machacek: GameMeta(id: GameId.machacek, engine: EngineId.dice, turns: TurnKind.t, hidden: ['peek'], fromGtt: false, minAge: 7, minutes: 6),
   GameId.prase: GameMeta(id: GameId.prase, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 6, minutes: 4),
   GameId.desetitisic: GameMeta(id: GameId.desetitisic, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: true, minAge: 8, minutes: 8),
   GameId.trefa: GameMeta(id: GameId.trefa, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 6, minutes: 5),
   GameId.sneci: GameMeta(id: GameId.sneci, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 5, minutes: 4),
   GameId.krabicka: GameMeta(id: GameId.krabicka, engine: EngineId.dice, turns: TurnKind.t, hidden: [], fromGtt: false, minAge: 6, minutes: 5),
-  GameId.hokej: GameMeta(id: GameId.hokej, engine: EngineId.sport, turns: TurnKind.r, hidden: [], fromGtt: true, minAge: 5, minutes: 4),
+  GameId.hokej: GameMeta(id: GameId.hokej, engine: EngineId.sport, turns: TurnKind.r, hidden: [], fromGtt: true, minAge: 5, minutes: 4, free: true),
   GameId.kulicky: GameMeta(id: GameId.kulicky, engine: EngineId.flick, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 5, minutes: 4),
   GameId.cara: GameMeta(id: GameId.cara, engine: EngineId.flick, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 5, minutes: 4),
   GameId.kulecnik: GameMeta(id: GameId.kulecnik, engine: EngineId.flick, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 8, minutes: 8),
   GameId.bowling: GameMeta(id: GameId.bowling, engine: EngineId.sport, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 5, minutes: 6),
-  GameId.minigolf: GameMeta(id: GameId.minigolf, engine: EngineId.sport, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 6, minutes: 7),
+  GameId.minigolf: GameMeta(id: GameId.minigolf, engine: EngineId.sport, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 6, minutes: 7, free: true),
   GameId.sipky: GameMeta(id: GameId.sipky, engine: EngineId.sport, turns: TurnKind.tf, hidden: [], fromGtt: true, minAge: 7, minutes: 6),
   GameId.soupana: GameMeta(id: GameId.soupana, engine: EngineId.flick, turns: TurnKind.tf, hidden: [], fromGtt: false, minAge: 6, minutes: 5),
   GameId.knofliky: GameMeta(id: GameId.knofliky, engine: EngineId.flick, turns: TurnKind.tf, hidden: [], fromGtt: false, minAge: 6, minutes: 6),
@@ -237,3 +241,6 @@ const Map<GameId, GameMeta> gameCatalog = {
   GameId.pretahovana: GameMeta(id: GameId.pretahovana, engine: EngineId.arcade, turns: TurnKind.s, hidden: [], fromGtt: false, minAge: 5, minutes: 2),
   GameId.rybky: GameMeta(id: GameId.rybky, engine: EngineId.arcade, turns: TurnKind.s, hidden: [], fromGtt: false, minAge: 5, minutes: 2),
 };
+
+/// Worlds playable without the purchase (specs/meta.md, Odemčení).
+const Set<WorldId> freeWorlds = {WorldId.farma, WorldId.dzungle};

@@ -99,14 +99,14 @@ void main() {
     await tap(tester, 'engine-board');
     await tap(tester, 'game-dama');
     expect(find.byKey(const ValueKey('world-farma')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('world-ocean')));
+    await tester.tap(find.byKey(const ValueKey('world-dzungle')));
     await settle(tester);
     expect(find.byType(DamaGame), findsOneWidget);
     final game = tester.widget<DamaGame>(find.byType(DamaGame));
     expect(game.setup.mode, SeatMode.solo);
-    expect(game.setup.world, WorldId.ocean);
+    expect(game.setup.world, WorldId.dzungle);
     expect(game.setup.aiLevel, defaultTuning.meta.aiLevel);
-    expect(meta.state.lastWorld, WorldId.ocean);
+    expect(meta.state.lastWorld, WorldId.dzungle);
     await leave(tester);
   });
 
@@ -194,7 +194,7 @@ void main() {
     expect(find.byKey(const ValueKey('add')), findsNothing);
   });
 
-  testWidgets('the Galerie opens only after a long hold', (tester) async {
+  testWidgets('the Galerie opens only after a long hold and the parental gate', (tester) async {
     var opened = 0;
     await pumpHome(tester, onGallery: () => opened++);
     await tester.tap(find.byKey(const ValueKey('gallery-hold')));
@@ -203,6 +203,10 @@ void main() {
     final g = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('gallery-hold'))));
     await tester.pump(Duration(milliseconds: defaultTuning.meta.galleryHoldMs + 100));
     await g.up();
+    await settle(tester);
+    expect(opened, 0, reason: 'the parental gate comes first');
+    await answerGate(tester);
+    await settle(tester);
     expect(opened, 1);
   });
 
@@ -218,7 +222,7 @@ void main() {
       for (final k in ['profile-1', 'profile-2', 'next', 'engine-board', 'game-dama']) {
         await tap(tester, k);
       }
-      await tester.tap(find.byKey(const ValueKey('world-led')));
+      await tester.tap(find.byKey(const ValueKey('world-dzungle')));
       await settle(tester);
       return tester.widget<DamaGame>(find.byType(DamaGame));
     }
@@ -235,7 +239,7 @@ void main() {
     expect(meta.state.medals(2), {GameId.dama});
     expect(meta.state.stats(1, GameId.dama), const GameStats(played: 1, lost: 1));
     expect(meta.state.stats(2, GameId.dama), const GameStats(played: 1, won: 1));
-    expect(meta.state.hasSticker(1, GameId.dama, WorldId.led), isTrue);
+    expect(meta.state.hasSticker(1, GameId.dama, WorldId.dzungle), isTrue);
 
     // back home: the next dama starts without the tutorial; the album shows the sticker
     await leave(tester);
@@ -248,7 +252,7 @@ void main() {
     await tap(tester, 'album');
     await settle(tester);
     expect(find.byKey(const ValueKey('medal-dama')), findsOneWidget);
-    expect(find.byKey(const ValueKey('sticker-dama@led')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sticker-dama@dzungle')), findsOneWidget);
     await tap(tester, 'album-1');
     expect(find.byKey(const ValueKey('medal-dama')), findsOneWidget);
   });
@@ -291,5 +295,62 @@ void main() {
     await tap(tester, 'tour-done');
     expect(find.byKey(const ValueKey('tournament')), findsOneWidget);
     await leave(tester);
+  });
+
+  testWidgets('locked games and worlds lead through the gate to the purchase; unlocked they play', (tester) async {
+    await tester.runAsync(() => meta.update((s) => s.addProfile('ovecka', 0)));
+    var offers = 0;
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async => avatars ??= await AvatarArt.load());
+    Future<void> pump() async {
+      await tester.pumpWidget(
+        WidgetsApp(
+          color: const Color(0xFF000000),
+          pageRouteBuilder: <T>(s, b) => PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
+          home: HomeScreen(
+            tuning: defaultTuning,
+            locale: 'cs',
+            meta: meta,
+            launcher: launcher,
+            avatars: avatars,
+            random: math.Random(1),
+            onUnlock: (_) async => offers++,
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    await pump();
+    for (final k in ['profile-1', 'guide', 'next', 'engine-board']) {
+      await tap(tester, k);
+    }
+    Finder lockOf(String key) =>
+        find.descendant(of: find.byKey(ValueKey(key)), matching: find.byKey(const ValueKey('lock')));
+    expect(gameCatalog[GameId.dama]!.free, isTrue);
+    expect(lockOf('game-dama'), findsNothing);
+    expect(lockOf('game-mlyn'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('game-mlyn')));
+    await settle(tester);
+    await tap(tester, 'gate-leave');
+    await settle(tester);
+    expect(offers, 0, reason: 'no purchase without the gate');
+    await tester.tap(find.byKey(const ValueKey('game-mlyn')));
+    await settle(tester);
+    await answerGate(tester);
+    await settle(tester);
+    expect(offers, 1);
+    expect(find.byKey(const ValueKey('world-farma')), findsNothing, reason: 'a locked game does not start');
+
+    await tap(tester, 'game-dama');
+    expect(lockOf('world-farma'), findsNothing);
+    expect(lockOf('world-dzungle'), findsNothing);
+    expect(lockOf('world-ocean'), findsOneWidget);
+
+    await tester.runAsync(() => meta.update((s) => s.unlocked = true));
+    await tap(tester, 'back');
+    expect(find.byKey(const ValueKey('lock')), findsNothing);
   });
 }

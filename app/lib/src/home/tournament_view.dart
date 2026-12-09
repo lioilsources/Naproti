@@ -31,7 +31,9 @@ class TournamentSetupView extends StatelessWidget {
   final Map<GuideId, ui.Image> guideArt;
   final ValueChanged<EngineId> onKind;
   final ValueChanged<int> onLength;
-  final VoidCallback onStart;
+
+  /// Null while the chosen kinds have no playable game.
+  final VoidCallback? onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +95,7 @@ class TournamentSetupView extends StatelessWidget {
               glyph: Glyph.play,
               size: button * 1.4,
               strong: true,
-              onTap: kinds.isEmpty ? null : onStart,
+              onTap: onStart,
             ),
           ),
         ),
