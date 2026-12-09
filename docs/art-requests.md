@@ -124,6 +124,15 @@ Zajíc rychlý a nadšený, Bobr pomalý a dobrácký, Veverka čilá a zvědav�
 Šest hlasových barev (`maly, velky, pisklavy, brucoun, robot, bublavy`), každá 12 slabik beze smyslu
 `delivery/guides/babble/<voice>/01.ogg … 12.ogg`, 0,06–0,5 s, Ogg. Do té doby žvatlá appka zástupným zvukem z kódu.
 
+### 7. Farma: živé obrázky L2 (doobjednávka 2026-12-09)
+
+Balíček `pack-farma-5` má figurky L2, ale obrázky (`portraits/<id>/`) jen L1: pexeso tak nemá živé kartičky a M1-A2
+nejde uzavřít. Pro všech 14 postav Farmy rozhýbat schválený obrázek podle tříd ze `specs/art-delivery.md`:
+P1 (kuzlatko, kravicka, kohout, lasicka, liska, lis) 4 klipy, P2 (ostatních 8) 2 klipy, celkem 6 × 4 + 8 × 2 = 40.
+Obrázek se nemění (stejný `still`, jen klipy), takže kartičky dál patří k figurkám. Výstup: `pack-farma-6`
+(1x, 2x), řádek v `packs.lock` přes PR, `naproti art qa` bez chyb. Hlídat paměť: na pexesu 6×6 hrají nejvýš
+4 klipy naráz (12), měří se v M1-A3.
+
 ## Stav
 
 | Krok | Stav |
