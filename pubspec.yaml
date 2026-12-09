@@ -11,6 +11,7 @@ workspace:
   - packages/table_kit
   - packages/figure_kit
   - packages/skin_kit
+  - packages/meta_kit
   - packages/card_kit
   - packages/tg_pexeso
   - packages/dice_kit

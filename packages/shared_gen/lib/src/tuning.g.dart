@@ -74,6 +74,7 @@ class Tuning {
         dice = TuningDice._(r.sub('dice')),
         sound = TuningSound._(r.sub('sound')),
         skin = TuningSkin._(r.sub('skin')),
+        meta = TuningMeta._(r.sub('meta')),
         guides = TuningGuides._(r.sub('guides')),
         handicap = TuningHandicap._(r.sub('handicap')),
         games = TuningGames._(r.sub('games'));
@@ -98,6 +99,9 @@ class Tuning {
 
   final TuningSkin skin;
 
+  /// Meta (13, specs/meta.md): profiles, album, tournament.
+  final TuningMeta meta;
+
   /// Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.
   final TuningGuides guides;
 
@@ -115,6 +119,7 @@ class Tuning {
         'dice': dice.toJson(),
         'sound': sound.toJson(),
         'skin': skin.toJson(),
+        'meta': meta.toJson(),
         'guides': guides.toJson(),
         'handicap': handicap.toJson(),
         'games': games.toJson(),
@@ -526,6 +531,34 @@ class TuningSkin {
       };
 
   static const keys = ['cache_mb', 'pack_2x_min_px'];
+}
+
+/// Meta (13, specs/meta.md): profiles, album, tournament.
+class TuningMeta {
+  TuningMeta._(_R r)
+      : maxProfiles = r.i('max_profiles'),
+        tournamentLengths = r.il('tournament_lengths'),
+        pointsWin = r.i('points_win'),
+        pointsDraw = r.i('points_draw');
+
+  /// local players on one device
+  int maxProfiles;
+
+  /// games in a tournament series
+  List<int> tournamentLengths;
+
+  /// tournament points for a won game
+  int pointsWin;
+
+  /// and for a draw; a loss scores 0
+  int pointsDraw;
+
+  Map<String, Object> toJson() => {
+        'max_profiles': maxProfiles,
+        'tournament_lengths': tournamentLengths,
+        'points_win': pointsWin,
+        'points_draw': pointsDraw,
+      };
 }
 
 /// Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.

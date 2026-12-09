@@ -15,14 +15,15 @@ album, turnaj a obchod. Galerie zůstává v ladicím buildu.
 - **Rodičovská brána** stojí před nákupem, obnovením nákupu, odkazy ven a nastavením, které maže data.
 - **Default z otázky 5 (kap. 16), dokud Ol1n nerozhodne:** zdarma 10 her a 2 světy (Farma a jeden stažitelný),
   jeden jednorázový nákup odemkne všechno. Které hry a svět, určuje příznak `free` u her a světů
-  v `content/games/catalog.yaml`; cenu určí Ol1n v obchodech, v kódu žádná není.
+  v `content/games/catalog.yaml`. Cena podle pravidla IAP appek Ol1n: nekonzumovatelný produkt
+  `com.ol1n.naproti.pack.all` za $0,99; v kódu žádná cena není.
 - **Ol1n Pass (PASS_PLAN):** **OVĚŘ**, jestli a jak se napojit. Do té doby jen vlastní nákup v appce.
 
 ## Rozsah
 
 | id | Položka | Důkaz |
 |---|---|---|
-| M7-S1 | spec `specs/meta.md`: domov, profily, album, turnaj, odemčení, brána, formát `meta/` (verze, migrace) | spec; `naproti validate` nad schématem |
+| M7-S1 | spec `specs/meta.md`: domov, profily, album, turnaj, odemčení, brána, formát `meta/` (verze, migrace) | spec; testy `meta_kit` drží jeho tvar |
 | M7-S2 | úložiště `meta_kit`: profily, statistiky, album, stav odemčení v JSON, atomický zápis, poškozený soubor = výchozí stav | testy `meta_kit` |
 | M7-S3 | domov: výběr hry (kategorie, obrázek hry), světa a hráčů; hra se spouští stejně jako z Galerie | widget test domova |
 | M7-S4 | profily: až 6 místních hráčů, avatar a barva bez psaní, výběr dvou hráčů ke stolu, statistiky her | testy `meta_kit`, widget test |
@@ -42,7 +43,7 @@ album, turnaj a obchod. Galerie zůstává v ladicím buildu.
 | M7-A3 | turnaj 3 i 5 her doběhne do vyhlášení v režimu naproti i solo | widget test turnaje |
 | M7-A4 | zdarma hraje 10 her a 2 světy; nákup a obnovení odemknou vše, i po přeinstalaci | testy S8, S9; sandbox na iPhonu a Androidu |
 | M7-A5 | nákup, obnovení a odkazy ven jsou jen za bránou; appka nic neodesílá | testy S7; kontrola síťových volání (R9, R10) |
-| M7-A6 | brána: Ol1n rozhodne otázku 5 (které hry a světy zdarma, cena) a schválí domov | čeká na Ol1na |
+| M7-A6 | brána: Ol1n rozhodne otázku 5 (které hry a světy zdarma) a schválí domov | čeká na Ol1na |
 
 ## Pořadí
 

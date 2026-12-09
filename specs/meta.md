@@ -1,0 +1,83 @@
+# Meta: domov, profily, album, turnaj, odemčení, brána
+
+**version: 1** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
+
+Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepotřebuje účet ani síť (R9, R10).
+
+## Domov
+
+Domov je první obrazovka appky v release buildu (Galerie zůstává v ladicím). Ovládá se bez čtení: obrázky her,
+glyfy (`Glyph`), barvy a avatary. Kroky: kdo hraje (dva profily, profil a AI, nebo bez profilu) → kategorie
+(engine z katalogu, obrázek průvodce) → hra → svět → stůl. Volba světa se pamatuje (`lastWorld`).
+
+## Profily
+
+- Nejvýš `tuning.yaml` → `meta.max_profiles` (6) místních hráčů.
+- Profil = `id` (kladné celé číslo, nikdy se znovu nepoužije), `avatar` a `color`. **Bez jména**, nic se nepíše.
+- `avatar` je id postavy z obsazení Farmy nebo id průvodce (seznam a výběr v M7-S4); neznámé id kreslí L0.
+- `color` je index do palety profilů v `design/tokens.json` (M7-S4).
+- Smazání profilu smaže i jeho statistiky, nálepky a medaile.
+- Ke stolu sedají nejvýš dva profily (sedadla A a B); sedadlo bez profilu je host nebo AI a nic nesbírá.
+
+## Statistiky
+
+Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohraná partie (výsledek z `result`,
+`specs/README.md`); vzdaná partie se počítá jako prohra toho, kdo vzdal. Přerušená (opuštěná) partie se nepočítá.
+
+## Album
+
+- **Nálepka** `<game>@<world>` za každou dohranou partii hry v daném světě, každému profilu u stolu (vítězství není
+  podmínka). 50 her × 10 světů = 500 nálepek na profil. Opakovaná partie nic nepřidá.
+- **Medaile** od průvodce za dokončený tutoriál hry (`TutorialRun` doběhne do konce), jedna na hru a profil.
+- Žádná měna, nic se nedá koupit, vyměnit ani ztratit (R11). Album jen ukazuje, co je sesbírané.
+
+## Turnaj
+
+- Série `tuning.yaml` → `meta.tournament_lengths` (3 nebo 5) her ze zvolených kategorií, losuje se bez opakování
+  PRNG ze `specs/prng.md` se seedem turnaje.
+- Body: výhra `meta.points_win`, remíza `meta.points_draw`, prohra 0. Na konci společné vyhlášení: oba dostanou
+  pohár, vítěz série větší. Rozehraný turnaj se neukládá; body platí jen do vyhlášení.
+- Dohrané partie turnaje se počítají do statistik a alba jako každé jiné.
+
+## Odemčení
+
+- Zdarma jsou hry a světy s `free: true` v `content/games/catalog.yaml` (M7-S8; default z otázky 5: 10 her a 2 světy).
+- Jeden nekonzumovatelný nákup v obchodě odemkne všechno. Stav se ukládá do `meta.json` (`unlock`), aby appka
+  hrála i offline; při startu s obchodem se ověří znovu a obnovení nákupu ho přepíše.
+- Zamčená hra nebo svět se v domově ukáže se zámkem; ťuknutí vede přes bránu k nákupu.
+- Produkt `com.ol1n.naproti.pack.all`, nekonzumovatelný, $0,99 (cenová hladina USD 0.99, ostatní měny přepočte
+  obchod; pravidlo IAP pro appky Ol1n). Cena v kódu není; appka ukazuje tu, kterou vrátí obchod.
+
+## Rodičovská brána
+
+Stojí před nákupem, obnovením nákupu, odkazy ven a mazáním profilu. Úkol pro dospělého, který dítě 5–10 let
+bez čtení nesplní: **OVĚŘ** druh podle pravidel storů (M7-S10). Čísla (počet pokusů, časy) v `tuning.yaml` → `meta.gate`.
+
+## Úložiště
+
+Soubor `<app support>/meta/meta.json`, JSON, UTF-8:
+
+```json
+{
+  "version": 1,
+  "nextProfileId": 3,
+  "profiles": [{"id": 1, "avatar": "ovecka", "color": 0}, {"id": 2, "avatar": "sova", "color": 4}],
+  "stats": {"1": {"dama": {"played": 3, "won": 2, "lost": 1, "draw": 0}}},
+  "stickers": {"1": ["dama@farma", "pexeso@ocean"]},
+  "medals": {"1": ["dama"]},
+  "lastWorld": "farma",
+  "unlock": {"full": false}
+}
+```
+
+- Klíče map jsou `id` profilu jako text; seznamy nálepek a medailí jsou seřazené a bez duplicit.
+- Neznámá hra nebo svět (starší či novější katalog) se při čtení zahodí, nic nespadne.
+- **Zápis atomicky:** `meta.json.tmp` a přejmenování. Do `meta.json` se nikdy nepíše po kouscích.
+- **Poškozený soubor** (nečitelný JSON, špatný tvar): odsune se na `meta.json.bad` a appka začne s prázdným stavem.
+- **Novější `version`** (appka byla vrácena na starší verzi): soubor se nečte ani nepřepíše; appka běží s prázdným
+  stavem jen v paměti, aby se data novější verze neztratila.
+- **Migrace:** `version` se zvedá jen se změnou tvaru; čtení starší verze ji převede a uloží novou.
+
+## Změny
+
+Změna tvaru `meta.json` = vyšší `version` a migrace v `meta_kit`.

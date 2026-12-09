@@ -33,6 +33,7 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - `packages/guide_kit/` – průvodci: `TutorialRun` nad skutečnými pravidly (`content/games/<id>/tutorial.yaml`), `GuideSay`.
 - `packages/sound_kit/` – zvuk přes `flutter_soloud`: efekty, hlas průvodce (`speak`), žvatlání; zástupné zvuky syntetizuje kód; `TableSetup.sound`.
 - `packages/skin_kit/` – svět z balíčku (`specs/pack.md`): `Skin`, náhrady rolí a stupňů, rozpočet paměti, `PackStore` (stahování světů 2–10).
+- `packages/meta_kit/` – meta v zařízení (`specs/meta.md`): profily, statistiky, album, odemčení; `MetaStore` (`meta.json`).
 - `packages/tg_<id>/` – jedna hra: `rules.dart` (čistý), `table_rules.dart` (adaptér v2 u převzatých), `game.dart` (UI).
 - `packages/rules_core/`, `packages/mg_physics/` – převzato z GTT beze změn (`VENDORED.md`).
 - Všech 50 her: `plans/M0_KOSTRA.md` až `plans/M4_FYZIKA.md`; potvrzená rozhodnutí o pravidlech v sekcích „Rozhodnutí“.
