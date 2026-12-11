@@ -133,6 +133,13 @@ Obrázek se nemění (stejný `still`, jen klipy), takže kartičky dál patří
 (1x, 2x), řádek v `packs.lock` přes PR, `naproti art qa` bez chyb. Hlídat paměť: na pexesu 6×6 hrají nejvýš
 4 klipy naráz (12), měří se v M1-A3.
 
+### 8. Obrázky her a světů pro domov (M7)
+
+Domov (`specs/meta.md`) vybírají děti, které neumí číst. Potřebuje ke každé z 50 her obrázek dlaždice
+(`delivery/home/games/<id>.png`, 512 × 512, co je ve hře vidět: deska, karty, míček…) a ke každému z 10 světů
+(`delivery/home/worlds/<world>.png`, 512 × 512, typická scéna světa). Styl jako průvodci, bez textu a čísel.
+Balíček `pack-home-<ver>` jde do základu appky (formát doplní `specs/pack.md`, až přijde dodávka).
+
 ## Stav
 
 | Krok | Stav |

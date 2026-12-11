@@ -73,6 +73,9 @@ meta:
   tournament_lengths: [3, 5] # games in a tournament series
   points_win: 2 # tournament points for a won game
   points_draw: 1 # and for a draw; a loss scores 0
+  ai_level: 2 # AI level 1–5 when a child plays against the guide from home
+  avatar_dp: 96 # avatar tile on the players page
+  gallery_hold_ms: 2000 # hold the top corner of home this long to open the Galerie
 # Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.
 guides:
   # Babble voice of each guide when no recorded line exists (7.4, 8.5).

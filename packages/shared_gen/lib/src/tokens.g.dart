@@ -419,6 +419,12 @@ abstract final class Tokens {
   static const int colorPetanqueAim = 0xCCFFFFFF;
   static const int colorPetanqueHint = 0xFFF4C430;
   static const int colorPetanqueBest = 0xDDFFFFFF;
+  static const int colorProfileP0 = 0xFFE8A33D;
+  static const int colorProfileP1 = 0xFF4F9BD9;
+  static const int colorProfileP2 = 0xFF6DBB5A;
+  static const int colorProfileP3 = 0xFFD9577A;
+  static const int colorProfileP4 = 0xFF9B6FD1;
+  static const int colorProfileP5 = 0xFF3FB8AF;
   static const double spaceXs = 4.0;
   static const double spaceSm = 8.0;
   static const double spaceMd = 16.0;

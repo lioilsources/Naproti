@@ -77,6 +77,13 @@ class Skin {
     return _sheet('portraits/${m.id}', 'portrait.json', const ['still.webp', 'still.png']);
   }
 
+  /// The still picture of the cast member [id] (profile avatars, specs/meta.md), or null when the pack has none.
+  Future<ui.Image?> castPortrait(String id) async {
+    if (!pack.cast.any((m) => m.id == id) || (pack.portraitTiers[id] ?? FigureTier.l0) == FigureTier.l0) return null;
+    final sheet = await _sheet('portraits/$id', 'portrait.json', const ['still.webp', 'still.png']);
+    return sheet?.still;
+  }
+
   /// The still of a guide in pack-guides (world `guides`, `portraits/<guide id>/`, specs/pack.md), or null when the
   /// pack has none: the guide is then drawn by code (L0, `GuideAvatar`).
   Future<ui.Image?> guidePortrait(GuideId guide) async {

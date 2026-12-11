@@ -1,7 +1,11 @@
 import 'dart:ui' as ui;
 
+import 'dart:io';
+
 import 'package:cute_kid_fonts/cute_kid_fonts.dart';
 import 'package:flutter/widgets.dart';
+import 'package:meta_kit/meta_kit.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:sound_kit/sound_kit.dart';
 import 'package:table_kit/table_kit.dart';
@@ -9,6 +13,8 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'src/audio.dart';
 import 'src/gallery.dart';
+import 'src/home/home.dart';
+import 'src/launcher.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +22,14 @@ Future<void> main() async {
   await WakelockPlus.enable();
   final sound = await SoloudSound.start(defaultTuning.sound);
   await loadVoices(sound, deviceLocale());
-  runApp(NaprotiApp(sound: sound));
+  final support = await getApplicationSupportDirectory();
+  final meta = await MetaStore.open(Directory('${support.path}/meta'), tuning: defaultTuning);
+  runApp(
+    NaprotiApp(
+      meta: meta,
+      launcher: GameLauncher(tuning: defaultTuning, sound: sound),
+    ),
+  );
 }
 
 /// Locale of the device if there is a text table for it, else English.
@@ -26,9 +39,10 @@ String deviceLocale() {
 }
 
 class NaprotiApp extends StatelessWidget {
-  const NaprotiApp({super.key, this.sound = const SilentSound()});
+  const NaprotiApp({super.key, required this.meta, required this.launcher});
 
-  final TableSound sound;
+  final MetaStore meta;
+  final GameLauncher launcher;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +59,20 @@ class NaprotiApp extends StatelessWidget {
       ),
       pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
           PageRouteBuilder<T>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
-      home: Gallery(tuning: defaultTuning, locale: locale, sound: sound),
+      home: Builder(
+        builder: (context) => HomeScreen(
+          tuning: defaultTuning,
+          locale: locale,
+          meta: meta,
+          launcher: launcher,
+          onGallery: () => Navigator.of(context).push(
+            PageRouteBuilder<void>(
+              pageBuilder: (_, _, _) =>
+                  Gallery(tuning: defaultTuning, locale: locale, sound: launcher.sound, launcher: launcher),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

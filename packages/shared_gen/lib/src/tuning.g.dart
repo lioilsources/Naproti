@@ -539,7 +539,10 @@ class TuningMeta {
       : maxProfiles = r.i('max_profiles'),
         tournamentLengths = r.il('tournament_lengths'),
         pointsWin = r.i('points_win'),
-        pointsDraw = r.i('points_draw');
+        pointsDraw = r.i('points_draw'),
+        aiLevel = r.i('ai_level'),
+        avatarDp = r.i('avatar_dp'),
+        galleryHoldMs = r.i('gallery_hold_ms');
 
   /// local players on one device
   int maxProfiles;
@@ -553,11 +556,23 @@ class TuningMeta {
   /// and for a draw; a loss scores 0
   int pointsDraw;
 
+  /// AI level 1–5 when a child plays against the guide from home
+  int aiLevel;
+
+  /// avatar tile on the players page
+  int avatarDp;
+
+  /// hold the top corner of home this long to open the Galerie
+  int galleryHoldMs;
+
   Map<String, Object> toJson() => {
         'max_profiles': maxProfiles,
         'tournament_lengths': tournamentLengths,
         'points_win': pointsWin,
         'points_draw': pointsDraw,
+        'ai_level': aiLevel,
+        'avatar_dp': avatarDp,
+        'gallery_hold_ms': galleryHoldMs,
       };
 }
 
