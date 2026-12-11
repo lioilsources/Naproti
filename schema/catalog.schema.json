@@ -5,31 +5,117 @@
   "description": "content/games/catalog.yaml (NAPROTI_PLAN 5.1, 5.2). Cross-checks (engine and guide ids) are in `naproti validate`.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["guides", "engines", "worlds", "games"],
+  "required": [
+    "guides",
+    "engines",
+    "worlds",
+    "games"
+  ],
   "properties": {
-    "guides": {"type": "array", "items": {"type": "string", "pattern": "^[a-z]+$"}, "minItems": 1},
+    "guides": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "minItems": 1
+    },
     "engines": {
       "type": "array",
-      "items": {"type": "object", "additionalProperties": false, "required": ["id", "guide"],
-        "properties": {"id": {"type": "string"}, "guide": {"type": "string"}}}
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "guide"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "string"
+          }
+        }
+      }
     },
-    "worlds": {"type": "array", "items": {"type": "string", "pattern": "^[a-z]+$"}, "minItems": 1},
+    "worlds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "minItems": 1
+    },
     "games": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "engine", "turns", "hidden", "source", "min_age", "minutes"],
+        "required": [
+          "id",
+          "engine",
+          "turns",
+          "hidden",
+          "source",
+          "min_age",
+          "minutes"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^[a-z]+$"},
-          "engine": {"type": "string"},
-          "turns": {"enum": ["T", "TF", "S", "R"]},
-          "hidden": {"type": "array", "items": {"enum": ["peek", "blind", "open"]}},
-          "source": {"enum": ["gtt", "new"]},
-          "min_age": {"type": "integer", "minimum": 3, "maximum": 12},
-          "minutes": {"type": "integer", "minimum": 1, "maximum": 10}
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+$"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "turns": {
+            "enum": [
+              "T",
+              "TF",
+              "S",
+              "R"
+            ]
+          },
+          "hidden": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "peek",
+                "blind",
+                "open"
+              ]
+            }
+          },
+          "source": {
+            "enum": [
+              "gtt",
+              "new"
+            ]
+          },
+          "min_age": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 12
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "free": {
+            "type": "boolean",
+            "description": "Playable without the purchase (specs/meta.md)."
+          }
         }
       }
+    },
+    "free_worlds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Worlds playable without the purchase (specs/meta.md)."
     }
   }
 }

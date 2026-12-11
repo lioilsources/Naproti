@@ -14,7 +14,7 @@ glyfy (`Glyph`), barvy a avatary. Kroky: kdo hraje → kategorie (engine z katal
   může jen na B, úroveň `tuning.yaml` → `meta.ai_level`. Ťuknutí na obsazené sedadlo nahoře ho uvolní.
 - **Svět:** stažený nebo v základu hraje hned; svět se zveřejněným balíčkem ukáže glyf stažení a ťuknutí ho stáhne;
   svět bez balíčku hraje L0 (9.2). Během stahování se hra nespouští (R10).
-- **Galerie** (ladicí seznam) se otevře podržením pravého horního rohu po `meta.gallery_hold_ms`.
+- **Galerie** (ladicí seznam) se otevře podržením pravého horního rohu po `meta.gallery_hold_ms` a přes bránu.
 - Hry a světy zatím mají na dlaždici jen název; obrázky her a světů jsou objednané (`docs/art-requests.md` krok 8).
 
 ## Profily
@@ -56,16 +56,19 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
 
 ## Odemčení
 
-- Zdarma jsou hry a světy s `free: true` v `content/games/catalog.yaml` (M7-S8; default z otázky 5: 10 her a 2 světy).
+- Zdarma jsou hry s `free: true` a světy z `free_worlds` v `content/games/catalog.yaml` (`GameMeta.free`, `freeWorlds`).
+  Default z otázky 5, dokud Ol1n nerozhodne: Dáma, Pexeso, Kostky, Ovečky, Hokej, Piškvorky, Čtyři v řadě, Prší,
+  Postřeh, Minigolf; světy Farma a Džungle.
 - Jeden nekonzumovatelný nákup v obchodě odemkne všechno. Stav se ukládá do `meta.json` (`unlock`), aby appka
   hrála i offline; při startu s obchodem se ověří znovu a obnovení nákupu ho přepíše.
-- Zamčená hra nebo svět se v domově ukáže se zámkem; ťuknutí vede přes bránu k nákupu.
+- Zamčená hra nebo svět se v domově ukáže se zámkem (`Glyph.lock`); ťuknutí vede přes bránu k nákupu a hra se
+  nespustí. Turnaj losuje jen z odemčených her. Galerie hraje všechno, proto je i ona za bránou.
 - Produkt `com.ol1n.naproti.pack.all`, nekonzumovatelný, $0,99 (cenová hladina USD 0.99, ostatní měny přepočte
   obchod; pravidlo IAP pro appky Ol1n). Cena v kódu není; appka ukazuje tu, kterou vrátí obchod.
 
 ## Rodičovská brána
 
-Stojí před nákupem, obnovením nákupu, odkazy ven a mazáním profilu. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
+Stojí před nákupem, obnovením nákupu, odkazy ven, mazáním profilu a Galerií. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
 oba činitele jsou napsané **slovy** (`num_3` … `num_9` v `i18n/`), odpověď se ťuká na číselníku. Dítě, které ještě
 dobře nečte, ji nesplní; Apple uvádí matematický úkol jako příklad brány (`docs/overeni.md`, kap. 13).
 

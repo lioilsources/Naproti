@@ -24,6 +24,7 @@ enum Glyph {
   guest,
   star,
   cup,
+  lock,
 }
 
 class GlyphPainter extends CustomPainter {
@@ -166,6 +167,15 @@ class GlyphPainter extends CustomPainter {
         canvas.drawArc(Rect.fromLTRB(.66 * s, .2 * s, .9 * s, .44 * s), -math.pi / 2, math.pi, false, stroke);
         canvas.drawLine(p(.5, .6), p(.5, .78), stroke);
         canvas.drawLine(p(.3, .84), p(.7, .84), stroke);
+      case Glyph.lock:
+        // Not in the free part (specs/meta.md, Odemčení).
+        canvas.drawArc(Rect.fromLTRB(.3 * s, .14 * s, .7 * s, .58 * s), math.pi, math.pi, false, stroke);
+        canvas.drawLine(p(.3, .36), p(.3, .46), stroke);
+        canvas.drawLine(p(.7, .36), p(.7, .46), stroke);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTRB(.2 * s, .44 * s, .8 * s, .88 * s), Radius.circular(s * .08)),
+          fill,
+        );
       case Glyph.guest:
         // A person without a profile.
         canvas.drawCircle(p(.5, .32), .16 * s, stroke);

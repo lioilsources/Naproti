@@ -173,7 +173,7 @@ náklon k A; matice = `toScreen`; 8×8 na 360 dp drží 36 dp; zástěra B otoč
   `guideCommentLine(key)`, `tutorialActive`, bublina u hrany stolu; nastavení `TableSetup.comments`.
   **Fér hra** (4.9) – `TableSetup.handicap`, `handicapEdge`, `handicapKind`, `hintBadge`, `spendHint`, `hasHint`,
   `undoNeedsConfirm`; `Glyph.fair`, `Glyph.talk`.
-- 4: glyfy domova (`specs/meta.md`): `Glyph.plus`, `Glyph.back`, `Glyph.robot`, `Glyph.guest`, `Glyph.star`, `Glyph.cup`.
+- 4: glyfy domova (`specs/meta.md`): `Glyph.plus`, `Glyph.back`, `Glyph.robot`, `Glyph.guest`, `Glyph.star`, `Glyph.cup`, `Glyph.lock`.
 - 5: hlášení ven (`specs/meta.md`): `TableSetup.onFinished(winner)` jednou za dohranou partii (fyzické sedadlo,
   null = remíza, vzdání se počítá), `TableSetup.onTutorialDone` jen za dokončený tutoriál; hry volají
   `tutorialEnded(completed:)` místo `tutorialActive = false`.

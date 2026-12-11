@@ -51,6 +51,7 @@ class HomeScreen extends StatefulWidget {
     this.avatars,
     this.onGallery,
     this.random,
+    this.onUnlock,
   });
 
   final Tuning tuning;
@@ -66,6 +67,9 @@ class HomeScreen extends StatefulWidget {
 
   /// Seeds of new games; tests pass a fixed one.
   final math.Random? random;
+
+  /// Shows the purchase once the parental gate let a grown-up through (M7-S9); null = no store yet.
+  final Future<void> Function(BuildContext context)? onUnlock;
 
   @override
   State<HomeScreen> createState() => HomeScreenState();
@@ -276,15 +280,38 @@ class HomeScreenState extends State<HomeScreen> {
   void _startTournament() => setState(() {
     _tour = Tournament.draw(
       seed: _random.nextInt(1 << 31),
-      pool: [
-        for (final g in gameCatalog.values)
-          if (_tourKinds.contains(g.engine) && playableGames.containsKey(g.id)) g.id,
-      ],
+      pool: _tourPool,
       length: _tourLength,
       tuning: widget.tuning.meta,
     );
     _step = _Step.standings;
   });
+
+  /// Free games and worlds play without the purchase (specs/meta.md, Odemčení).
+  bool _gameOpen(GameId g) => _meta.unlocked || gameCatalog[g]!.free;
+  bool _worldOpen(WorldId w) => _meta.unlocked || freeWorlds.contains(w);
+
+  List<GameId> get _tourPool => [
+    for (final g in gameCatalog.values)
+      if (_tourKinds.contains(g.engine) && playableGames.containsKey(g.id) && _gameOpen(g.id)) g.id,
+  ];
+
+  /// A locked game or world: a grown-up passes the gate, then the purchase opens.
+  Future<void> _offerUnlock() async {
+    if (!await askParent(context, tuning: widget.tuning, locale: widget.locale, seed: _random.nextInt(1 << 31))) {
+      return;
+    }
+    if (!mounted) return;
+    await widget.onUnlock?.call(context);
+    if (mounted) setState(() {});
+  }
+
+  /// The Galerie plays every game, locked ones too: grown-ups only.
+  Future<void> _openGallery() async {
+    if (await askParent(context, tuning: widget.tuning, locale: widget.locale, seed: _random.nextInt(1 << 31))) {
+      widget.onGallery?.call();
+    }
+  }
 
   Widget _seatAvatar(String seat, double size) => _playerAvatar(seat == 'a' ? _a : _b, size);
 
@@ -295,10 +322,13 @@ class HomeScreenState extends State<HomeScreen> {
           key: ValueKey('game-${g.id.id}'),
           label: t(MessageKey.values.byName('game${_cap(g.id.id)}')),
           caption: '${g.minAge}+',
-          onTap: () => setState(() {
-            _game = g.id;
-            _step = _Step.world;
-          }),
+          locked: !_gameOpen(g.id),
+          onTap: !_gameOpen(g.id)
+              ? _offerUnlock
+              : () => setState(() {
+                  _game = g.id;
+                  _step = _Step.world;
+                }),
         ),
   ]);
 
@@ -311,9 +341,12 @@ class HomeScreenState extends State<HomeScreen> {
           label: t(MessageKey.values.byName('world${_cap(w.id)}')),
           caption: l.busy == w ? '${(l.progress * 100).floor()} %' : null,
           selected: _meta.lastWorld == w,
-          glyph: l.canDownload(w) ? Glyph.download : null,
+          glyph: _worldOpen(w) && l.canDownload(w) ? Glyph.download : null,
+          locked: !_worldOpen(w),
           onTap: l.busy != null
               ? null
+              : !_worldOpen(w)
+              ? _offerUnlock
               : l.canDownload(w)
               ? () => l.download(w)
               : () => _play(w),
@@ -435,7 +468,7 @@ class HomeScreenState extends State<HomeScreen> {
                   const Spacer(),
                   _Hold(
                     duration: Duration(milliseconds: widget.tuning.meta.galleryHoldMs),
-                    onHold: widget.onGallery,
+                    onHold: widget.onGallery == null ? null : _openGallery,
                     child: SizedBox.square(dimension: _button),
                   ),
                 ],
@@ -457,7 +490,7 @@ class HomeScreenState extends State<HomeScreen> {
                   guideArt: widget.launcher.guideArt,
                   onKind: (e) => setState(() => _tourKinds.contains(e) ? _tourKinds.remove(e) : _tourKinds.add(e)),
                   onLength: (n) => setState(() => _tourLength = n),
-                  onStart: _startTournament,
+                  onStart: _tourPool.isEmpty ? null : _startTournament,
                 ),
                 _Step.standings => StandingsView(
                   tuning: widget.tuning,
@@ -508,6 +541,7 @@ class _Tile extends StatelessWidget {
     this.caption,
     this.glyph,
     this.selected = false,
+    this.locked = false,
   });
 
   final String label;
@@ -516,6 +550,9 @@ class _Tile extends StatelessWidget {
   final String? caption;
   final Glyph? glyph;
   final bool selected;
+
+  /// Not in the free part: a lock in the corner, the tap leads to the gate and the purchase.
+  final bool locked;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -532,16 +569,29 @@ class _Tile extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: Center(
-                child:
-                    picture ??
-                    (glyph != null
-                        ? FractionallySizedBox(
-                            widthFactor: 0.4,
-                            heightFactor: 0.6,
-                            child: CustomPaint(painter: GlyphPainter(glyph!, const Color(Tokens.colorUiText))),
-                          )
-                        : const SizedBox.shrink()),
+              child: Stack(
+                children: [
+                  if (locked)
+                    Positioned(
+                      key: const ValueKey('lock'),
+                      right: 0,
+                      top: 0,
+                      width: Tokens.fontXl,
+                      height: Tokens.fontXl,
+                      child: const CustomPaint(painter: GlyphPainter(Glyph.lock, Color(Tokens.colorUiTextMuted))),
+                    ),
+                  Center(
+                    child:
+                        picture ??
+                        (glyph != null
+                            ? FractionallySizedBox(
+                                widthFactor: 0.4,
+                                heightFactor: 0.6,
+                                child: CustomPaint(painter: GlyphPainter(glyph!, const Color(Tokens.colorUiText))),
+                              )
+                            : const SizedBox.shrink()),
+                  ),
+                ],
               ),
             ),
             Text(
