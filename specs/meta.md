@@ -23,7 +23,7 @@ glyfy (`Glyph`), barvy a avatary. Kroky: kdo hraje → kategorie (engine z katal
 - Profil = `id` (kladné celé číslo, nikdy se znovu nepoužije), `avatar` a `color`. **Bez jména**, nic se nepíše.
 - `avatar` je id postavy z obsazení Farmy (obrázek z balíčku v základu, `Skin.castPortrait`); neznámé id = barevný kruh.
 - `color` je index do palety `design/tokens.json` → `color.profile` (6 barev).
-- Nový profil: dlaždice s plusem; úprava: dlouhý stisk profilu. Smazání se potvrzuje ještě jednou (brána v M7-S7).
+- Nový profil: dlaždice s plusem; úprava: dlouhý stisk profilu. Smazání jen přes rodičovskou bránu.
 - Smazání profilu smaže i jeho statistiky, nálepky a medaile.
 - Ke stolu sedají nejvýš dva profily (sedadla A a B); sedadlo bez profilu je host nebo AI a nic nesbírá.
 
@@ -65,8 +65,14 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
 
 ## Rodičovská brána
 
-Stojí před nákupem, obnovením nákupu, odkazy ven a mazáním profilu. Úkol pro dospělého, který dítě 5–10 let
-bez čtení nesplní: **OVĚŘ** druh podle pravidel storů (M7-S10). Čísla (počet pokusů, časy) v `tuning.yaml` → `meta.gate`.
+Stojí před nákupem, obnovením nákupu, odkazy ven a mazáním profilu. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
+oba činitele jsou napsané **slovy** (`num_3` … `num_9` v `i18n/`), odpověď se ťuká na číselníku. Dítě, které ještě
+dobře nečte, ji nesplní; Apple uvádí matematický úkol jako příklad brány (`docs/overeni.md`, kap. 13).
+
+- Činitele, počet pokusů a čekání: `tuning.yaml` → `meta.gate` (3–9, 3 pokusy, 30 s). Úloha z PRNG `specs/prng.md`.
+- Špatná odpověď = nová úloha; po posledním pokusu brána čeká a žádnou odpověď nebere.
+- Šipka zpět bránu opustí bez výsledku; akce za ní se neprovede. Logika `meta_kit` `ParentalGate`, obrazovka
+  `askParent` v appce.
 
 ## Úložiště
 

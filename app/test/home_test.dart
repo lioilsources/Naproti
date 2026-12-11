@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meta_kit/meta_kit.dart';
 import 'package:naproti/src/home/avatar.dart';
 import 'package:naproti/src/home/home.dart';
+import 'package:naproti/src/home/parental_gate.dart';
 import 'package:naproti/src/launcher.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart' show Seat;
@@ -130,16 +131,55 @@ void main() {
     expect(find.byKey(const ValueKey('profile-1')), findsOneWidget);
   });
 
-  testWidgets('a long press edits; deleting asks once more', (tester) async {
+  /// Answers the open parental gate: right from its seed, or wrong.
+  Future<void> answerGate(WidgetTester tester, {bool right = true}) async {
+    final screen = tester.widget<ParentalGateScreen>(find.byType(ParentalGateScreen));
+    final answer = ParentalGate(tuning: defaultTuning.meta.gate, seed: screen.seed).task.answer;
+    for (final d in '${right ? answer : answer + 1}'.split('')) {
+      await tap(tester, 'gate-$d');
+    }
+    await tap(tester, 'gate-ok');
+  }
+
+  testWidgets('a long press edits; deleting needs the parental gate', (tester) async {
     await tester.runAsync(() => meta.update((s) => s.addProfile('ovecka', 0)));
     await pumpHome(tester);
     await tester.longPress(find.byKey(const ValueKey('profile-1')));
     await tester.pump();
     await tap(tester, 'delete');
-    await tester.tap(find.byKey(const ValueKey('delete-yes')));
+    await settle(tester);
+    await tap(tester, 'gate-leave'); // a child walks away: nothing is deleted
+    await settle(tester);
+    expect(meta.state.profiles, hasLength(1));
+    await tap(tester, 'delete');
+    await settle(tester);
+    await answerGate(tester);
     await settle(tester);
     expect(meta.state.profiles, isEmpty);
     expect(find.byKey(const ValueKey('profile-1')), findsNothing);
+  });
+
+  testWidgets('the gate waits after the wrong answers and opens only to the right one', (tester) async {
+    await tester.runAsync(() => meta.update((s) => s.addProfile('ovecka', 0)));
+    await pumpHome(tester);
+    await tester.longPress(find.byKey(const ValueKey('profile-1')));
+    await tester.pump();
+    await tap(tester, 'delete');
+    await settle(tester);
+    final words = [for (var n = 3; n <= 9; n++) tr('cs', MessageKey.values.byName('num$n'))];
+    final q = tester.widget<Text>(find.byKey(const ValueKey('gate-question'))).data!;
+    expect(words.where(q.contains), isNotEmpty, reason: 'numbers are written as words');
+    expect(RegExp(r'\d').hasMatch(q), isFalse);
+    for (var i = 0; i < defaultTuning.meta.gate.attempts; i++) {
+      await answerGate(tester, right: false);
+    }
+    expect(find.text(tr('cs', MessageKey.gateWait)), findsOneWidget);
+    expect(tester.widget<GlyphButton>(find.byKey(const ValueKey('gate-ok'))).onTap, isNull);
+    await tester.pump(Duration(seconds: defaultTuning.meta.gate.cooldownS + 1));
+    expect(find.text(tr('cs', MessageKey.gateWait)), findsNothing);
+    await tap(tester, 'gate-leave');
+    await settle(tester);
+    expect(meta.state.profiles, hasLength(1));
   });
 
   testWidgets('no add tile once meta.max_profiles are there', (tester) async {

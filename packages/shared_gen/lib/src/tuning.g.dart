@@ -542,7 +542,8 @@ class TuningMeta {
         pointsDraw = r.i('points_draw'),
         aiLevel = r.i('ai_level'),
         avatarDp = r.i('avatar_dp'),
-        galleryHoldMs = r.i('gallery_hold_ms');
+        galleryHoldMs = r.i('gallery_hold_ms'),
+        gate = TuningMetaGate._(r.sub('gate'));
 
   /// local players on one device
   int maxProfiles;
@@ -565,6 +566,9 @@ class TuningMeta {
   /// hold the top corner of home this long to open the Galerie
   int galleryHoldMs;
 
+  /// Parental gate (specs/meta.md): a times b with the numbers written as words, answered on a number pad.
+  final TuningMetaGate gate;
+
   Map<String, Object> toJson() => {
         'max_profiles': maxProfiles,
         'tournament_lengths': tournamentLengths,
@@ -573,7 +577,45 @@ class TuningMeta {
         'ai_level': aiLevel,
         'avatar_dp': avatarDp,
         'gallery_hold_ms': galleryHoldMs,
+        'gate': gate.toJson(),
       };
+}
+
+/// Parental gate (specs/meta.md): a times b with the numbers written as words, answered on a number pad.
+class TuningMetaGate {
+  TuningMetaGate._(_R r)
+      : factorMin = r.i('factor_min'),
+        factorMax = r.i('factor_max'),
+        attempts = r.i('attempts'),
+        cooldownS = r.i('cooldown_s');
+
+  int factorMin;
+
+  int factorMax;
+
+  /// wrong answers before the gate waits
+  int attempts;
+
+  /// the wait after the last wrong answer
+  int cooldownS;
+
+  Map<String, Object> toJson() => {
+        'factor_min': factorMin,
+        'factor_max': factorMax,
+        'attempts': attempts,
+        'cooldown_s': cooldownS,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'factor_min' => factorMin,
+        'factor_max' => factorMax,
+        'attempts' => attempts,
+        'cooldown_s' => cooldownS,
+        _ => null,
+      };
+
+  static const keys = ['factor_min', 'factor_max', 'attempts', 'cooldown_s'];
 }
 
 /// Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.

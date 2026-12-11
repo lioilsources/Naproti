@@ -1302,5 +1302,15 @@
   "home_tournament": "Turnaj",
   "tournament_length": "Počet her",
   "tournament_next": "Další hra",
-  "tournament_home": "Konec turnaje"
+  "tournament_home": "Konec turnaje",
+  "gate_title": "Jen pro dospělé",
+  "gate_question": "Kolik je {a} krát {b}?",
+  "gate_wait": "Zkuste to znovu za chvíli.",
+  "num_3": "tři",
+  "num_4": "čtyři",
+  "num_5": "pět",
+  "num_6": "šest",
+  "num_7": "sedm",
+  "num_8": "osm",
+  "num_9": "devět"
 }
