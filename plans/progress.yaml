@@ -247,7 +247,7 @@ items:
   - {id: M6-A2, milestone: M6, name: "500 kombinací her a světů bez výjimky", size: S, status: hotovo,
      started: 2026-12-07T17:00, done: 2026-12-07T17:00, evidence: "app/test/worlds_matrix_test.dart v gate (50 her × 10 světů + bez balíčku)"}
   - {id: M6-A3, milestone: M6, name: "balíček do 45 MB, základ appky do 150 MB", size: S, status: hotovo,
-     started: 2026-12-07T21:48, done: 2026-12-07T21:56, evidence: "packs.lock: největší balíček 3,6 MB, gen hlídá budget_mb.max; flutter build apk --release arm64 = 28,9 MB (iOS build neměřen)"}
+     started: 2026-12-07T21:48, done: 2026-12-07T21:56, evidence: "v0.9.0: největší balíček farma 30 MB (pod 45), v appce farma + průvodci 47 MB; universal APK 120 MB (pod 150); gen hlídá budget_mb.max (iOS build neměřen)"}
   - {id: M6-A4, milestone: M6, name: "paměť: přepnutí světa uvolní listy; pexeso 6×6 na 60 fps", size: S, status: "čeká na Ol1na",
      started: 2026-12-07T21:56, done: 2026-12-07T21:56, evidence: "skin_kit: WorldSkins uvolní listy předchozího světa; chybí pexeso 6×6 s živými obrázky v profile buildu na referenčním telefonu"}
   - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: "čeká na Ol1na",
@@ -271,7 +271,8 @@ items:
      started: 2026-12-09T08:44, done: 2026-12-09T08:53, evidence: "catalog.yaml free + free_worlds (default otázky 5), gen GameMeta.free/freeWorlds + catalog_test; domov: zámky, brána → nákup, turnaj jen z odemčených, Galerie za bránou; home_test: zamčená hra nejde spustit, odemčená ano"}
   - {id: M7-S9, milestone: M7, name: "nákup: jeden produkt, obnovení, offline stav", size: L, status: "čeká na Ol1na",
      started: 2026-12-09T08:58, done: 2026-12-09T09:07, evidence: "in_app_purchase: Shop, StoreBackend, UnlockScreen za bránou, unlock v meta.json; app/test/shop_test.dart (falešný obchod: koupě, čekání, zrušení, obnovení); chybí produkt com.ol1n.naproti.pack.all ($0,99) v App Store Connect a Play Console a zkouška v sandboxu"}
-  - {id: M7-S10, milestone: M7, name: "soukromí a pravidla storů pro dětskou cílovku", size: S, status: todo}
+  - {id: M7-S10, milestone: M7, name: "soukromí a pravidla storů pro dětskou cílovku", size: S, status: "čeká na Ol1na",
+     started: 2026-12-09T09:10, done: 2026-12-09T09:17, evidence: "docs/index|privacy|support.html (vzor Kiran), odpovědi pro App Store Connect a Play Console v docs/release.md; chybí zapnout GitHub Pages z main /docs a vyplnit konzole"}
   # ---------- M7 – Meta a obchod (acceptance)
   - {id: M7-A1, milestone: M7, name: "dítě bez čtení založí profil, vybere hru, svět, soupeře a hraje", size: M, status: todo}
   - {id: M7-A2, milestone: M7, name: "album se plní a přežije restart; nic se nedá koupit", size: S, status: todo}
