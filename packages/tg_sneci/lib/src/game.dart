@@ -165,8 +165,8 @@ class _SneciGameState extends State<SneciGame> with TickerProviderStateMixin, Ta
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

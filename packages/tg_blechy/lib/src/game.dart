@@ -172,8 +172,8 @@ class _BlechyGameState extends State<BlechyGame> with TickerProviderStateMixin, 
   void _endTutorial() {
     _hopTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

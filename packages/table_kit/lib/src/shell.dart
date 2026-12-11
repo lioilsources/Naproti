@@ -143,12 +143,20 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
   /// Ends the game when [over] or someone gave up; true when it did.
   bool finishIfOver(bool over) {
     if (!over && resignedWinner == null) return false;
+    final first = phase != TablePhase.result;
     clock.stop();
     guideTimer?.cancel();
     seesaw.swingTo(null);
     setup.sound.play('win');
     setState(() => phase = TablePhase.result);
+    if (first) setup.onFinished?.call(physicalWinner);
     return true;
+  }
+
+  /// The physical seat that won (a resign included), null for a draw.
+  Seat? get physicalWinner {
+    final r = rulesResult;
+    return resignedWinner ?? (r?.winner == null ? null : phys(r!.winner!));
   }
 
   /// The guide says [key] (a hint, a comment, 8.2–8.5): the recorded line, else babble in the guide's voice.
@@ -164,6 +172,12 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
       _commentTimer?.cancel();
       guideComment = null;
     }
+  }
+
+  /// The game's tutorial is over: comments may come again; [completed] (not skipped) earns the medal.
+  void tutorialEnded({required bool completed}) {
+    tutorialActive = false;
+    if (completed) setup.onTutorialDone?.call();
   }
 
   /// Seconds the guide has been at the table (the comment gap runs on it, also across rounds).
@@ -318,7 +332,7 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
 
   Widget _result() {
     final r = rulesResult;
-    final winner = resignedWinner ?? (r?.winner == null ? null : phys(r!.winner!));
+    final winner = physicalWinner;
     return ResultOverlay(
       locale: locale,
       buttonDp: tableTuning.buttonDp,

@@ -174,8 +174,8 @@ class _DesetitisicGameState extends State<DesetitisicGame> with TickerProviderSt
   void _endTutorial() {
     _rollTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

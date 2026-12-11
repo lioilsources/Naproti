@@ -179,8 +179,8 @@ class _KdodrivGameState extends State<KdodrivGame> with TickerProviderStateMixin
   }
 
   void _endTutorial() => setState(() {
+    tutorialEnded(completed: _tut?.done ?? false);
     _tut = null;
-    tutorialActive = false;
     _tutorialSeen = true;
     _start(first: true);
   });

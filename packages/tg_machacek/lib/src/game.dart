@@ -129,8 +129,8 @@ class _MachacekGameState extends State<MachacekGame> with TickerProviderStateMix
     _rollTimer?.cancel();
     _revealTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

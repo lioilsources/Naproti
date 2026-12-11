@@ -1303,6 +1303,8 @@ enum MessageKey {
   engineSport('engine_sport'),
   engineArcade('engine_arcade'),
   enginePuzzle('engine_puzzle'),
+  homeAlbum('home_album'),
+  albumMedals('album_medals'),
   ;
 
   const MessageKey(this.key);
@@ -2611,6 +2613,8 @@ const Map<String, Map<String, String>> _messages = {
     'engine_sport': 'Sport',
     'engine_arcade': 'Postřeh',
     'engine_puzzle': 'Hlavolamy',
+    'home_album': 'Album nálepek',
+    'album_medals': 'Medaile od průvodců',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -3911,6 +3915,8 @@ const Map<String, Map<String, String>> _messages = {
     'engine_sport': 'Sport',
     'engine_arcade': 'Quick eyes',
     'engine_puzzle': 'Puzzles',
+    'home_album': 'Sticker album',
+    'album_medals': 'Medals from the guides',
   },
 };
 

@@ -129,8 +129,8 @@ class _PraseGameState extends State<PraseGame> with TickerProviderStateMixin, Ta
   void _endTutorial() {
     _rollTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

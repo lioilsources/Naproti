@@ -180,8 +180,8 @@ class _TeckyGameState extends State<TeckyGame> with TickerProviderStateMixin, Ta
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

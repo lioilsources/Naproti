@@ -261,7 +261,8 @@ items:
      started: 2026-12-09T07:00, done: 2026-12-09T08:00, evidence: "app/lib/src/home/home.dart (kdo hraje → kategorie → hra → svět → stůl, stažení světa, Galerie podržením rohu), GameLauncher sdílený s Galerií; app/test/home_test.dart; obrázky her a světů objednané (art-requests krok 8)"}
   - {id: M7-S4, milestone: M7, name: "profily: až 6 hráčů, avatar a barva, statistiky", size: M, status: hotovo,
      started: 2026-12-09T07:00, done: 2026-12-09T08:00, evidence: "ProfileEditor (14 avatarů Farmy, 6 barev, bez psaní, mazání s potvrzením); home_test: založení přežije restart, strop meta.max_profiles; statistiky v meta_kit, zápis po konci hry přijde s albem (S5)"}
-  - {id: M7-S5, milestone: M7, name: "album nálepek 50 × 10 a medaile za tutoriály", size: M, status: todo}
+  - {id: M7-S5, milestone: M7, name: "album nálepek 50 × 10 a medaile za tutoriály", size: M, status: hotovo,
+     started: 2026-12-09T08:02, done: 2026-12-09T08:16, evidence: "TableSetup.onFinished/onTutorialDone, tutorialEnded ve všech 50 hrách (specs/table.md v5, shell_test); domov zapisuje statistiky, nálepky a medaile; AlbumScreen; home_test: konec hry a tutoriálu se zapíše a ukáže v albu"}
   - {id: M7-S6, milestone: M7, name: "turnaj: 3 nebo 5 her, body, vyhlášení", size: M, status: todo}
   - {id: M7-S7, milestone: M7, name: "rodičovská brána", size: S, status: todo}
   - {id: M7-S8, milestone: M7, name: "odemčení: free hry a světy, zámky", size: S, status: todo}

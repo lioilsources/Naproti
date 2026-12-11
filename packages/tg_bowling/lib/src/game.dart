@@ -188,8 +188,8 @@ class _BowlingGameState extends State<BowlingGame> with TickerProviderStateMixin
     _playback.cancel();
     _settle?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

@@ -164,8 +164,8 @@ class _PiskvorkyGameState extends State<PiskvorkyGame> with TickerProviderStateM
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _tutorialMoved = false;
       _start(first: true);

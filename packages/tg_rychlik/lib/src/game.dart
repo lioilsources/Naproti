@@ -183,8 +183,8 @@ class _RychlikGameState extends State<RychlikGame> with TickerProviderStateMixin
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

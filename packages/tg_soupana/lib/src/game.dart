@@ -171,8 +171,8 @@ class _SoupanaGameState extends State<SoupanaGame> with TickerProviderStateMixin
   void _endTutorial() {
     _playback.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

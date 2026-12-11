@@ -133,8 +133,8 @@ class _KostkyGameState extends State<KostkyGame> with TickerProviderStateMixin, 
   void _endTutorial() {
     _rollTimer?.cancel();
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _start(first: true);
     });

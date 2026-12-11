@@ -160,8 +160,8 @@ class _MlynGameState extends State<MlynGame> with TickerProviderStateMixin, Tabl
 
   void _endTutorial() {
     setState(() {
+      tutorialEnded(completed: _tut?.done ?? false);
       _tut = null;
-      tutorialActive = false;
       _tutorialSeen = true;
       _tutorialMoved = false;
       _start(first: true);
