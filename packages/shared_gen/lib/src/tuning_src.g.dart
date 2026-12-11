@@ -67,6 +67,12 @@ sound:
 skin:
   cache_mb: 96 # decoded atlases and stills kept per world (7.5, 12: memory under 350 MB)
   pack_2x_min_px: 1200 # download the 2x pack when the display's shorter side has at least this many pixels (specs/pack.md)
+# Meta (13, specs/meta.md): profiles, album, tournament.
+meta:
+  max_profiles: 6 # local players on one device
+  tournament_lengths: [3, 5] # games in a tournament series
+  points_win: 2 # tournament points for a won game
+  points_draw: 1 # and for a draw; a loss scores 0
 # Guides (8, specs/guides.md): who guides which engine is in games/catalog.yaml.
 guides:
   # Babble voice of each guide when no recorded line exists (7.4, 8.5).

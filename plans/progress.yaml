@@ -253,8 +253,10 @@ items:
   - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: "čeká na Ol1na",
      started: 2026-12-07T21:56, done: 2026-12-07T21:56, evidence: "Galerie: přepínač světa, všech 10 balíčků v packs.lock; schválení vzhledu je na Ol1novi"}
   # ---------- M7 – Meta a obchod (scope), plans/M7_META.md
-  - {id: M7-S1, milestone: M7, name: "spec meta: domov, profily, album, turnaj, odemčení, brána, formát meta/", size: M, status: todo}
-  - {id: M7-S2, milestone: M7, name: "úložiště meta_kit: profily, statistiky, album, odemčení", size: M, status: todo}
+  - {id: M7-S1, milestone: M7, name: "spec meta: domov, profily, album, turnaj, odemčení, brána, formát meta/", size: M, status: hotovo,
+     started: 2026-12-09T05:10, done: 2026-12-09T05:30, evidence: "specs/meta.md version 1; tuning.yaml meta (max_profiles, tournament_lengths, body); tvar meta.json drží testy meta_kit"}
+  - {id: M7-S2, milestone: M7, name: "úložiště meta_kit: profily, statistiky, album, odemčení", size: M, status: hotovo,
+     started: 2026-12-09T05:10, done: 2026-12-09T05:30, evidence: "packages/meta_kit (MetaState, MetaStore: atomický zápis, .bad, novější verze jen v paměti); test/meta_test.dart 9 testů"}
   - {id: M7-S3, milestone: M7, name: "domov: výběr hry, světa a hráčů", size: L, status: todo}
   - {id: M7-S4, milestone: M7, name: "profily: až 6 hráčů, avatar a barva, statistiky", size: M, status: todo}
   - {id: M7-S5, milestone: M7, name: "album nálepek 50 × 10 a medaile za tutoriály", size: M, status: todo}
@@ -269,7 +271,7 @@ items:
   - {id: M7-A3, milestone: M7, name: "turnaj 3 i 5 her doběhne do vyhlášení", size: S, status: todo}
   - {id: M7-A4, milestone: M7, name: "zdarma 10 her a 2 světy; nákup a obnovení odemknou vše", size: M, status: todo}
   - {id: M7-A5, milestone: M7, name: "nákup a odkazy ven jen za bránou; appka nic neodesílá", size: S, status: todo}
-  - {id: M7-A6, milestone: M7, name: "brána: Ol1n rozhodne otázku 5 a schválí domov", size: S, status: todo}
+  - {id: M7-A6, milestone: M7, name: "brána: Ol1n rozhodne, které hry a světy jsou zdarma, a schválí domov", size: S, status: todo}
 
 counters:
   tests: {total: 1244, passing: 1244, measured: 2026-12-05T15:22}

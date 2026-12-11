@@ -1,0 +1,16 @@
+name: meta_kit
+description: Meta state on the device (specs/meta.md) - profiles, stats, sticker album, medals, unlock; atomic JSON storage. Pure Dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  shared_gen:
+    path: ../shared_gen
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
