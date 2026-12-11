@@ -62,7 +62,7 @@ items:
   - {id: M1-A1, milestone: M1, name: "pět her Farmy naproti, solo i loutky", size: M, status: ověřeno,
      started: 2026-12-01T04:58, done: 2026-12-01T05:58, evidence: "Galerie: dama, ovecky, pexeso, kostky, hokej; widget testy každé hry (naproti i solo); chybí partie na zařízení"}
   - {id: M1-A2, milestone: M1, name: "Farma z balíčku: figurky L2, živé kartičky, mluvící Sova", size: M, status: wip,
-     started: 2026-12-02T09:00, evidence: "pack-farma-2-2x v app/assets/packs/farma (L1: 14 postav, portréty, deska, rekvizity, 7 zvuků a hudba), hlas Sovy cs/en (pack-voice-*-1), Titulky; testy app/test/farma_pack_test.dart, credits_test.dart; chybí L2 klipy, obrázek Sovy a žvatlání (pack-guides)"}
+     started: 2026-12-02T09:00, evidence: "stav 2026-12-09: pack-farma-5 má figurky L2, pack-guides-1 Sovu a žvatlání; chybí jen živé obrázky L2 (docs/art-requests.md krok 7). Dříve: pack-farma-2-2x v app/assets/packs/farma (L1: 14 postav, portréty, deska, rekvizity, 7 zvuků a hudba), hlas Sovy cs/en (pack-voice-*-1), Titulky; testy app/test/farma_pack_test.dart, credits_test.dart; chybí L2 klipy, obrázek Sovy a žvatlání (pack-guides)"}
   - {id: M1-A3, milestone: M1, name: "změřeno: čas na klip, velikost balíčku, fps, paměť", size: S, status: todo}
   - {id: M1-A4, milestone: M1, name: "brána: Ol1n schválí vzhled figurek a karet", size: S, status: todo}
 
@@ -213,7 +213,8 @@ items:
      started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "50× content/games/<id>/tutorial.yaml; checkTutorial v testech každé hry"}
   - {id: M5-A2, milestone: M5, name: "handicap u všech enginů (8.4)", size: S, status: hotovo,
      started: 2026-12-04T07:00, done: 2026-12-04T10:20, evidence: "handicap u všech enginů: nápovědy a zpět u deskovek přes TableShell, vlastní pomoc u 37 her (tuning.handicap)"}
-  - {id: M5-A3, milestone: M5, name: "průvodce mluví v cs i en", size: S, status: todo}
+  - {id: M5-A3, milestone: M5, name: "průvodce mluví v cs i en", size: S, status: "čeká na Ol1na",
+     started: 2026-12-09T04:16, done: 2026-12-09T04:16, evidence: "pack-voice-cs-1 a pack-voice-en-1 v app/assets/packs, GuideSay.speak; v0.9.0 na TestFlightu; chybí poslech na zařízení v obou jazycích"}
 
   # ---------- M6 – Světy 2–10 (scope), plans/M6_SVETY.md
   - {id: M6-S1, milestone: M6, name: "stahování balíčků: spec, skin_kit (sha256, rozbalení), výběr světa", size: L, status: hotovo,
@@ -251,6 +252,24 @@ items:
      started: 2026-12-07T21:56, done: 2026-12-07T21:56, evidence: "skin_kit: WorldSkins uvolní listy předchozího světa; chybí pexeso 6×6 s živými obrázky v profile buildu na referenčním telefonu"}
   - {id: M6-A5, milestone: M6, name: "brána: Ol1n schválí vzhled každého světa", size: S, status: "čeká na Ol1na",
      started: 2026-12-07T21:56, done: 2026-12-07T21:56, evidence: "Galerie: přepínač světa, všech 10 balíčků v packs.lock; schválení vzhledu je na Ol1novi"}
+  # ---------- M7 – Meta a obchod (scope), plans/M7_META.md
+  - {id: M7-S1, milestone: M7, name: "spec meta: domov, profily, album, turnaj, odemčení, brána, formát meta/", size: M, status: todo}
+  - {id: M7-S2, milestone: M7, name: "úložiště meta_kit: profily, statistiky, album, odemčení", size: M, status: todo}
+  - {id: M7-S3, milestone: M7, name: "domov: výběr hry, světa a hráčů", size: L, status: todo}
+  - {id: M7-S4, milestone: M7, name: "profily: až 6 hráčů, avatar a barva, statistiky", size: M, status: todo}
+  - {id: M7-S5, milestone: M7, name: "album nálepek 50 × 10 a medaile za tutoriály", size: M, status: todo}
+  - {id: M7-S6, milestone: M7, name: "turnaj: 3 nebo 5 her, body, vyhlášení", size: M, status: todo}
+  - {id: M7-S7, milestone: M7, name: "rodičovská brána", size: S, status: todo}
+  - {id: M7-S8, milestone: M7, name: "odemčení: free hry a světy, zámky", size: S, status: todo}
+  - {id: M7-S9, milestone: M7, name: "nákup: jeden produkt, obnovení, offline stav", size: L, status: todo}
+  - {id: M7-S10, milestone: M7, name: "soukromí a pravidla storů pro dětskou cílovku", size: S, status: todo}
+  # ---------- M7 – Meta a obchod (acceptance)
+  - {id: M7-A1, milestone: M7, name: "dítě bez čtení založí profil, vybere hru, svět, soupeře a hraje", size: M, status: todo}
+  - {id: M7-A2, milestone: M7, name: "album se plní a přežije restart; nic se nedá koupit", size: S, status: todo}
+  - {id: M7-A3, milestone: M7, name: "turnaj 3 i 5 her doběhne do vyhlášení", size: S, status: todo}
+  - {id: M7-A4, milestone: M7, name: "zdarma 10 her a 2 světy; nákup a obnovení odemknou vše", size: M, status: todo}
+  - {id: M7-A5, milestone: M7, name: "nákup a odkazy ven jen za bránou; appka nic neodesílá", size: S, status: todo}
+  - {id: M7-A6, milestone: M7, name: "brána: Ol1n rozhodne otázku 5 a schválí domov", size: S, status: todo}
 
 counters:
   tests: {total: 1244, passing: 1244, measured: 2026-12-05T15:22}
