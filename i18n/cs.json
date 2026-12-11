@@ -1298,5 +1298,9 @@
   "engine_arcade": "Postřeh",
   "engine_puzzle": "Hlavolamy",
   "home_album": "Album nálepek",
-  "album_medals": "Medaile od průvodců"
+  "album_medals": "Medaile od průvodců",
+  "home_tournament": "Turnaj",
+  "tournament_length": "Počet her",
+  "tournament_next": "Další hra",
+  "tournament_home": "Konec turnaje"
 }

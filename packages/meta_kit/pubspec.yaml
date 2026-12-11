@@ -8,6 +8,8 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
+  rules_core:
+    path: ../rules_core
   shared_gen:
     path: ../shared_gen
 

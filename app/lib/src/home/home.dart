@@ -12,6 +12,7 @@ import '../launcher.dart';
 import 'album.dart';
 import 'avatar.dart';
 import 'profile_editor.dart';
+import 'tournament_view.dart';
 
 /// Who sits at one side of the table (specs/meta.md, Profily): a profile, a guest or the guide (AI, seat B only).
 sealed class Player {
@@ -35,7 +36,7 @@ class GuidePlayer extends Player {
   const GuidePlayer();
 }
 
-enum _Step { players, category, game, world }
+enum _Step { players, category, game, world, tournament, standings }
 
 /// The children's way into a game (specs/meta.md, Domov): who plays → kind of game → game → world → table.
 /// Works without reading: avatars, guides, glyphs; texts are for the parent and screen readers.
@@ -74,6 +75,11 @@ class HomeScreenState extends State<HomeScreen> {
   Player? _a, _b;
   EngineId? _engine;
   GameId? _game;
+
+  /// The running tournament (specs/meta.md, Turnaj) and its choice.
+  Tournament? _tour;
+  final Set<EngineId> _tourKinds = {};
+  late int _tourLength = widget.tuning.meta.tournamentLengths.first;
   AvatarArt _avatars = AvatarArt.none;
   late final math.Random _random = widget.random ?? math.Random();
 
@@ -240,18 +246,43 @@ class HomeScreenState extends State<HomeScreen> {
   );
 
   Widget _categories() => _grid([
-    for (final e in EngineId.values)
-      if (gameCatalog.values.any((g) => g.engine == e && playableGames.containsKey(g.id)))
-        _Tile(
-          key: ValueKey('engine-${e.id}'),
-          label: t(MessageKey.values.byName('engine${_cap(e.id)}')),
-          onTap: () => setState(() {
-            _engine = e;
-            _step = _Step.game;
-          }),
-          picture: GuideAvatar(guide: engineGuide[e]!, size: _dp, art: widget.launcher.guideArt[engineGuide[e]!]),
-        ),
+    for (final e in _engines)
+      _Tile(
+        key: ValueKey('engine-${e.id}'),
+        label: t(MessageKey.values.byName('engine${_cap(e.id)}')),
+        onTap: () => setState(() {
+          _engine = e;
+          _step = _Step.game;
+        }),
+        picture: GuideAvatar(guide: engineGuide[e]!, size: _dp, art: widget.launcher.guideArt[engineGuide[e]!]),
+      ),
+    _Tile(
+      key: const ValueKey('tournament'),
+      label: t(MessageKey.homeTournament),
+      glyph: Glyph.cup,
+      onTap: () => setState(() => _step = _Step.tournament),
+    ),
   ]);
+
+  List<EngineId> get _engines => [
+    for (final e in EngineId.values)
+      if (gameCatalog.values.any((g) => g.engine == e && playableGames.containsKey(g.id))) e,
+  ];
+
+  void _startTournament() => setState(() {
+    _tour = Tournament.draw(
+      seed: _random.nextInt(1 << 31),
+      pool: [
+        for (final g in gameCatalog.values)
+          if (_tourKinds.contains(g.engine) && playableGames.containsKey(g.id)) g.id,
+      ],
+      length: _tourLength,
+      tuning: widget.tuning.meta,
+    );
+    _step = _Step.standings;
+  });
+
+  Widget _seatAvatar(String seat, double size) => _playerAvatar(seat == 'a' ? _a : _b, size);
 
   Widget _games() => _grid([
     for (final g in gameCatalog.values)
@@ -290,6 +321,17 @@ class HomeScreenState extends State<HomeScreen> {
     final game = _game;
     if (game == null) return;
     await widget.meta.update((s) => s.lastWorld = world);
+    await _launch(game, world);
+  }
+
+  /// A tournament game plays in the last chosen world.
+  Future<void> _playTournament() async {
+    final game = _tour?.current;
+    if (game == null) return;
+    await _launch(game, _meta.lastWorld ?? WorldId.farma, tournament: _tour);
+  }
+
+  Future<void> _launch(GameId game, WorldId world, {Tournament? tournament}) async {
     final skin = await widget.launcher.prepare(world);
     if (!mounted) return;
     final seats = {'a': _profileOf(_a), 'b': _profileOf(_b)};
@@ -307,9 +349,13 @@ class HomeScreenState extends State<HomeScreen> {
       guideArt: widget.launcher.guideArt,
       // The guide teaches a game until every profile at the table has its medal (guests always learn).
       tutorial: learners.isEmpty || learners.any((id) => !_meta.medals(id).contains(game)),
-      onFinished: (winner) => widget.meta.update(
-        (s) => s.recordGame(game: game, world: world, seats: seats, winner: winner?.name ?? 'draw'),
-      ),
+      onFinished: (winner) {
+        if (tournament != null && tournament.current == game) {
+          tournament.record(winner?.name ?? 'draw');
+          if (mounted) setState(() {});
+        }
+        widget.meta.update((s) => s.recordGame(game: game, world: world, seats: seats, winner: winner?.name ?? 'draw'));
+      },
       onTutorialDone: () => widget.meta.update((s) {
         for (final id in learners) {
           s.recordTutorial(id, game);
@@ -339,7 +385,12 @@ class HomeScreenState extends State<HomeScreen> {
   });
 
   void _back() => setState(() {
-    _step = _Step.values[_step.index - 1];
+    if (_step == _Step.tournament || _step == _Step.standings) {
+      _tour = null;
+      _step = _Step.category;
+    } else {
+      _step = _Step.values[_step.index - 1];
+    }
   });
 
   @override
@@ -393,6 +444,28 @@ class HomeScreenState extends State<HomeScreen> {
                 _Step.category => _categories(),
                 _Step.game => _games(),
                 _Step.world => _worlds(),
+                _Step.tournament => TournamentSetupView(
+                  tuning: widget.tuning,
+                  locale: widget.locale,
+                  engines: _engines,
+                  kinds: _tourKinds,
+                  length: _tourLength,
+                  guideArt: widget.launcher.guideArt,
+                  onKind: (e) => setState(() => _tourKinds.contains(e) ? _tourKinds.remove(e) : _tourKinds.add(e)),
+                  onLength: (n) => setState(() => _tourLength = n),
+                  onStart: _startTournament,
+                ),
+                _Step.standings => StandingsView(
+                  tuning: widget.tuning,
+                  locale: widget.locale,
+                  tournament: _tour!,
+                  seatAvatar: _seatAvatar,
+                  onNext: _playTournament,
+                  onDone: () => setState(() {
+                    _tour = null;
+                    _step = _Step.category;
+                  }),
+                ),
               },
             ),
           ],
