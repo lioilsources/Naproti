@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
-/// The one non-consumable product that unlocks every game and world (specs/meta.md, Odemčení; $0.99 in the
+/// The one non-consumable product that unlocks every game and world (specs/meta.md, Odemčení; $4.99 in the
 /// stores, the price itself is never in the code).
 const unlockProduct = 'com.ol1n.naproti.pack.all';
 

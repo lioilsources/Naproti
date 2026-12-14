@@ -16,7 +16,7 @@ album, turnaj a obchod. Galerie zůstává v ladicím buildu.
 - **Default z otázky 5 (kap. 16), dokud Ol1n nerozhodne:** zdarma 10 her a 2 světy (Farma a jeden stažitelný),
   jeden jednorázový nákup odemkne všechno. Které hry a svět, určuje příznak `free` u her a světů
   v `content/games/catalog.yaml`. Cena podle pravidla IAP appek Ol1n: nekonzumovatelný produkt
-  `com.ol1n.naproti.pack.all` za $0,99; v kódu žádná cena není.
+  `com.ol1n.naproti.pack.all` za $4,99 (celá appka); v kódu žádná cena není.
 - **Ol1n Pass (PASS_PLAN):** **OVĚŘ**, jestli a jak se napojit. Do té doby jen vlastní nákup v appce.
 
 ## Rozsah

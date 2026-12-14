@@ -9,7 +9,7 @@ import 'package:shared_gen/shared_gen.dart';
 /// A store without a network: answers as told, purchases arrive on [events].
 class FakeBackend implements ShopBackend {
   bool available = true;
-  String? knownPrice = r'$0.99';
+  String? knownPrice = r'$4.99';
   final calls = <String>[];
   final _events = StreamController<ShopEvent>.broadcast();
 
@@ -45,7 +45,7 @@ void main() {
     final shop = Shop(b, owned: false, onOwned: () => unlocks++);
     await shop.load();
     expect(shop.status, ShopStatus.ready);
-    expect(shop.price, r'$0.99');
+    expect(shop.price, r'$4.99');
     await shop.buy();
     expect(b.calls, ['price $unlockProduct', 'buy $unlockProduct']);
     expect(shop.status, ShopStatus.busy);
@@ -70,7 +70,7 @@ void main() {
       ..knownPrice = null;
     await shop.load();
     expect(shop.status, ShopStatus.unavailable);
-    b.knownPrice = r'$0.99';
+    b.knownPrice = r'$4.99';
     await shop.load();
     await shop.buy();
     b.send(ShopEvent.canceled);
@@ -107,7 +107,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text(tr('cs', MessageKey.shopBuy, {'price': r'$0.99'})), findsOneWidget);
+    expect(find.text(tr('cs', MessageKey.shopBuy, {'price': r'$4.99'})), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('shop-buy')));
     await tester.pump();
     expect(b.calls, contains('buy $unlockProduct'));
