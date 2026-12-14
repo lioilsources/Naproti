@@ -110,7 +110,9 @@ jobs:
 
   build-ios-debug:
     name: iOS Debug Build (Simulator)
-    runs-on: macos-15
+    # Same image as release-ios.yml: Xcode 27. The macos-15 image has an older Xcode and
+    # waited for a free runner until it was cancelled (run after #31).
+    runs-on: xcode-27
     needs: test
 
     steps:
