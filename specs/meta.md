@@ -66,8 +66,8 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   schválení (Ask to Buy), nepovedlo se, děkujeme. Kód `app/lib/src/shop/` (`Shop`, `StoreBackend`, `UnlockScreen`).
 - Zamčená hra nebo svět se v domově ukáže se zámkem (`Glyph.lock`); ťuknutí vede přes bránu k nákupu a hra se
   nespustí. Turnaj losuje jen z odemčených her. Galerie hraje všechno, proto je i ona za bránou.
-- Produkt `com.ol1n.naproti.pack.all`, nekonzumovatelný, $0,99 (cenová hladina USD 0.99, ostatní měny přepočte
-  obchod; pravidlo IAP pro appky Ol1n). Cena v kódu není; appka ukazuje tu, kterou vrátí obchod.
+- Produkt `com.ol1n.naproti.pack.all`, nekonzumovatelný, **$4,99** (úroveň „celá appka“ z pravidla IAP
+  appek Ol1n; ostatní měny přepočte obchod). Jiné placené balíčky Naproti nemá, proto žádné zlevněné stupně `_s1`–`_s4`. Cena v kódu není; appka ukazuje tu, kterou vrátí obchod.
 
 ## Rodičovská brána
 

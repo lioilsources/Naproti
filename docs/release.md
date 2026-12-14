@@ -35,11 +35,11 @@ privacy `https://lioilsources.github.io/Naproti/privacy.html`, support `…/supp
 - App Privacy: **Data Not Collected**. Žádné sledování (ATT se neptá).
 - Privacy manifest: Flutter a pluginy (`in_app_purchase_storekit`, `path_provider`, …) mají své vlastní; kód appky
   nepoužívá API s povinným důvodem, vlastní `PrivacyInfo.xcprivacy` proto není potřeba.
-- Nákup: `com.ol1n.naproti.pack.all`, Non-Consumable, $0.99, název „Všechny hry a světy“.
+- Nákup: `com.ol1n.naproti.pack.all`, Non-Consumable, $4.99, název „Všechny hry a světy“.
 
 **Play Console**
 - Cílová skupina: 5 a méně ne, **6–8 a 9–12**; appka je pro děti → program Families, reklama: **ne**.
 - Data safety: nesbírá ani nesdílí žádná data; šifrování přenosu ano (stahování světů přes HTTPS); smazání dat:
   odinstalace (data jsou jen v zařízení).
 - Obsahové hodnocení IARC: bez násilí, bez komunikace mezi uživateli, nákupy v appce ano.
-- Produkt: `com.ol1n.naproti.pack.all`, jednorázový, $0.99.
+- Produkt: `com.ol1n.naproti.pack.all`, jednorázový, $4.99.
