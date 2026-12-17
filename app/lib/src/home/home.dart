@@ -9,6 +9,7 @@ import 'package:table_kit/table_kit.dart';
 
 import '../gallery.dart' show playableGames;
 import '../launcher.dart';
+import '../shop/packs.dart';
 import 'album.dart';
 import 'avatar.dart';
 import 'parental_gate.dart';
@@ -68,8 +69,9 @@ class HomeScreen extends StatefulWidget {
   /// Seeds of new games; tests pass a fixed one.
   final math.Random? random;
 
-  /// Shows the purchase once the parental gate let a grown-up through (M7-S9); null = no store yet.
-  final Future<void> Function(BuildContext context)? onUnlock;
+  /// Opens the shop (specs/meta.md, Odemčení) at the pack of a locked game or world, or at the top for null;
+  /// null = no store.
+  final Future<void> Function(BuildContext context, String? pack)? onUnlock;
 
   @override
   State<HomeScreen> createState() => HomeScreenState();
@@ -270,6 +272,8 @@ class HomeScreenState extends State<HomeScreen> {
       glyph: Glyph.cup,
       onTap: () => setState(() => _step = _Step.tournament),
     ),
+    if (widget.onUnlock != null && !_meta.unlocked)
+      _Tile(key: const ValueKey('shop'), label: t(MessageKey.shopOpen), glyph: Glyph.bag, onTap: _openShop),
   ]);
 
   List<EngineId> get _engines => [
@@ -287,22 +291,19 @@ class HomeScreenState extends State<HomeScreen> {
     _step = _Step.standings;
   });
 
-  /// Free games and worlds play without the purchase (specs/meta.md, Odemčení).
-  bool _gameOpen(GameId g) => _meta.unlocked || gameCatalog[g]!.free;
-  bool _worldOpen(WorldId w) => _meta.unlocked || freeWorlds.contains(w);
+  /// Free games and worlds play without a purchase, bought packs open the rest (specs/meta.md, Odemčení).
+  Unlocks get _unlocks => Unlocks(full: _meta.unlocked, packs: _meta.packs);
+  bool _gameOpen(GameId g) => _unlocks.game(g);
+  bool _worldOpen(WorldId w) => _unlocks.world(w);
 
   List<GameId> get _tourPool => [
     for (final g in gameCatalog.values)
       if (_tourKinds.contains(g.engine) && playableGames.containsKey(g.id) && _gameOpen(g.id)) g.id,
   ];
 
-  /// A locked game or world: a grown-up passes the gate, then the purchase opens.
-  Future<void> _offerUnlock() async {
-    if (!await askParent(context, tuning: widget.tuning, locale: widget.locale, seed: _random.nextInt(1 << 31))) {
-      return;
-    }
-    if (!mounted) return;
-    await widget.onUnlock?.call(context);
+  /// A locked game or world opens the shop at its pack; the shop itself from the categories opens at the top.
+  Future<void> _openShop([String? pack]) async {
+    await widget.onUnlock?.call(context, pack);
     if (mounted) setState(() {});
   }
 
@@ -324,7 +325,7 @@ class HomeScreenState extends State<HomeScreen> {
           caption: '${g.minAge}+',
           locked: !_gameOpen(g.id),
           onTap: !_gameOpen(g.id)
-              ? _offerUnlock
+              ? () => _openShop(Unlocks.packFor(game: g.id))
               : () => setState(() {
                   _game = g.id;
                   _step = _Step.world;
@@ -346,7 +347,7 @@ class HomeScreenState extends State<HomeScreen> {
           onTap: l.busy != null
               ? null
               : !_worldOpen(w)
-              ? _offerUnlock
+              ? () => _openShop(Unlocks.packFor(world: w))
               : l.canDownload(w)
               ? () => l.download(w)
               : () => _play(w),
@@ -551,7 +552,7 @@ class _Tile extends StatelessWidget {
   final Glyph? glyph;
   final bool selected;
 
-  /// Not in the free part: a lock in the corner, the tap leads to the gate and the purchase.
+  /// Not in the free part: a lock in the corner, the tap opens the shop at its pack.
   final bool locked;
 
   @override

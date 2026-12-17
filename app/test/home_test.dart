@@ -297,9 +297,9 @@ void main() {
     await leave(tester);
   });
 
-  testWidgets('locked games and worlds lead through the gate to the purchase; unlocked they play', (tester) async {
+  testWidgets('locked games and worlds open the shop at their pack; bought packs play', (tester) async {
     await tester.runAsync(() => meta.update((s) => s.addProfile('ovecka', 0)));
-    var offers = 0;
+    final offers = <String?>[];
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -316,7 +316,7 @@ void main() {
             launcher: launcher,
             avatars: avatars,
             random: math.Random(1),
-            onUnlock: (_) async => offers++,
+            onUnlock: (_, pack) async => offers.add(pack),
           ),
         ),
       );
@@ -324,9 +324,12 @@ void main() {
     }
 
     await pump();
-    for (final k in ['profile-1', 'guide', 'next', 'engine-board']) {
+    for (final k in ['profile-1', 'guide', 'next']) {
       await tap(tester, k);
     }
+    await tap(tester, 'shop');
+    expect(offers, [null], reason: 'the shop tile opens the shop at the top, no gate');
+    await tap(tester, 'engine-board');
     Finder lockOf(String key) =>
         find.descendant(of: find.byKey(ValueKey(key)), matching: find.byKey(const ValueKey('lock')));
     expect(gameCatalog[GameId.dama]!.free, isTrue);
@@ -334,20 +337,23 @@ void main() {
     expect(lockOf('game-mlyn'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('game-mlyn')));
     await settle(tester);
-    await tap(tester, 'gate-leave');
-    await settle(tester);
-    expect(offers, 0, reason: 'no purchase without the gate');
-    await tester.tap(find.byKey(const ValueKey('game-mlyn')));
-    await settle(tester);
-    await answerGate(tester);
-    await settle(tester);
-    expect(offers, 1);
+    expect(offers.last, 'board');
     expect(find.byKey(const ValueKey('world-farma')), findsNothing, reason: 'a locked game does not start');
 
     await tap(tester, 'game-dama');
     expect(lockOf('world-farma'), findsNothing);
     expect(lockOf('world-dzungle'), findsNothing);
     expect(lockOf('world-ocean'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('world-ocean')));
+    await settle(tester);
+    expect(offers.last, 'world_ocean');
+
+    await tester.runAsync(() => meta.update((s) => s.packs.addAll(['board', 'world_ocean'])));
+    await tap(tester, 'back');
+    expect(lockOf('game-mlyn'), findsNothing, reason: 'the board pack opens every board game');
+    await tap(tester, 'game-mlyn');
+    expect(lockOf('world-ocean'), findsNothing);
+    expect(lockOf('world-led'), findsOneWidget);
 
     await tester.runAsync(() => meta.update((s) => s.unlocked = true));
     await tap(tester, 'back');

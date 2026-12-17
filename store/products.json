@@ -1,0 +1,76 @@
+{
+  "products": [
+    {
+      "id": "all",
+      "tier": "all",
+      "title": "All games and worlds",
+      "product_id": "com.ol1n.naproti.pack.all"
+    },
+    {
+      "id": "board",
+      "tier": "pack",
+      "title": "Board games"
+    },
+    {
+      "id": "cards",
+      "tier": "pack",
+      "title": "Card games"
+    },
+    {
+      "id": "dice",
+      "tier": "pack",
+      "title": "Dice games"
+    },
+    {
+      "id": "sport",
+      "tier": "pack",
+      "title": "Flicks and sports"
+    },
+    {
+      "id": "skill",
+      "tier": "pack",
+      "title": "Quick hands and puzzles"
+    },
+    {
+      "id": "world_ocean",
+      "tier": "pack",
+      "title": "World: Ocean"
+    },
+    {
+      "id": "world_vesmir",
+      "tier": "pack",
+      "title": "World: Space"
+    },
+    {
+      "id": "world_dino",
+      "tier": "pack",
+      "title": "World: Dinosaurs"
+    },
+    {
+      "id": "world_hrad",
+      "tier": "pack",
+      "title": "World: Castle"
+    },
+    {
+      "id": "world_cukrarna",
+      "tier": "pack",
+      "title": "World: Sweet shop"
+    },
+    {
+      "id": "world_led",
+      "tier": "pack",
+      "title": "World: Ice and snow"
+    },
+    {
+      "id": "world_zahrada",
+      "tier": "pack",
+      "title": "World: Garden"
+    },
+    {
+      "id": "world_hrackarna",
+      "tier": "pack",
+      "title": "World: Toy shop"
+    }
+  ],
+  "_note": "Seznam musí sedět s app/lib/src/shop/packs.dart (shopProducts); test shop_test.dart to hlídá. Ceny z úrovní: pack 0.99, all 4.99 se stupni _s1–_s4."
+}

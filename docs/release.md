@@ -24,22 +24,40 @@ Team ID se do veřejného repa necommituje. Lokálně ho drží gitignorovaný
 `app/ios/Flutter/Team.xcconfig` (`DEVELOPMENT_TEAM = …`), který `Debug.xcconfig` a `Release.xcconfig`
 načítají přes `#include?`. CI ho dostává ze secretu `IOS_TEAM_ID`.
 
-## Soukromí a dětská cílovka v obchodech (M7-S10)
+## Soukromí, cílovka a nákupy v obchodech
 
 Stránky jsou v `docs/` (GitHub Pages z `main` `/docs`):
 privacy `https://lioilsources.github.io/Naproti/privacy.html`, support `…/support.html`, úvod `…/index.html`.
 
+Naproti **není dětská appka** (Ol1n 17. 12. 2026): žádná Kids Category, žádný program Families, aby vydání
+nečekalo na dětské schvalování. Hrají ji rodiče s dětmi; rodičovská brána před nákupem není.
+
 **App Store Connect**
-- Kategorie: Games → Family, Kids Category „5 and under“ ne, **6–8** (cílovka 5–10; 9–11 by vyřadilo mladší).
+- Kategorie: Games → Board, vedlejší Family. Kids Category **ne**.
 - Věkové hodnocení: všechno „None“ → 4+. Neomezený web ne, uživatelský obsah ne, nákupy v appce ano.
 - App Privacy: **Data Not Collected**. Žádné sledování (ATT se neptá).
 - Privacy manifest: Flutter a pluginy (`in_app_purchase_storekit`, `path_provider`, …) mají své vlastní; kód appky
   nepoužívá API s povinným důvodem, vlastní `PrivacyInfo.xcprivacy` proto není potřeba.
-- Nákup: `com.ol1n.naproti.pack.all`, Non-Consumable, $4.99, název „Všechny hry a světy“.
 
 **Play Console**
-- Cílová skupina: 5 a méně ne, **6–8 a 9–12**; appka je pro děti → program Families, reklama: **ne**.
+- Cílová skupina: **13–15, 16–17, 18+**; mimo program Families. Reklama: **ne**.
+- Přístup pro kontrolory: „Ne“ (bez přihlášení; `stores/formulare.md`).
 - Data safety: nesbírá ani nesdílí žádná data; šifrování přenosu ano (stahování světů přes HTTPS); smazání dat:
   odinstalace (data jsou jen v zařízení).
-- Obsahové hodnocení IARC: bez násilí, bez komunikace mezi uživateli, nákupy v appce ano.
-- Produkt: `com.ol1n.naproti.pack.all`, jednorázový, $4.99.
+- Obsahové hodnocení IARC: bez násilí, bez komunikace mezi uživateli, nákup digitálního zboží ano
+  (Brazílie z toho dává 14+, Ol1n: nechat).
+
+**Produkty** (oba obchody, Non-Consumable / jednorázové; seznam v kódu `app/lib/src/shop/packs.dart`, `shopProducts`)
+
+| Product ID `com.ol1n.naproti.pack.…` | Cena | cs | en |
+|---|---|---|---|
+| `all` | $4.99 | Všechny hry a světy | All games and worlds |
+| `all_s1` … `all_s4` | $3.99 … $0.99 | Všechny hry a světy (sleva) | All games and worlds (discount) |
+| `board` | $0.99 | Deskové hry | Board games |
+| `cards` | $0.99 | Karetní hry | Card games |
+| `dice` | $0.99 | Kostky | Dice games |
+| `sport` | $0.99 | Cvrnkání a sport | Flicks and sports |
+| `skill` | $0.99 | Postřeh a hlavolamy | Quick hands and puzzles |
+| `world_ocean`, `world_vesmir`, `world_dino`, `world_hrad`, `world_cukrarna`, `world_led`, `world_zahrada`, `world_hrackarna` | $0.99 | Svět: <název> | World: <name> |
+
+Stupně `all_s1`–`all_s4` se nezapínají jako propagované nákupy (promoted purchase).

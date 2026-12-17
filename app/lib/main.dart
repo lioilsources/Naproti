@@ -16,7 +16,8 @@ import 'src/gallery.dart';
 import 'src/home/home.dart';
 import 'src/launcher.dart';
 import 'src/shop/shop.dart';
-import 'src/shop/unlock_screen.dart';
+import 'src/shop/packs.dart';
+import 'src/shop/shop_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,9 +27,12 @@ Future<void> main() async {
   await loadVoices(sound, deviceLocale());
   final support = await getApplicationSupportDirectory();
   final meta = await MetaStore.open(Directory('${support.path}/meta'), tuning: defaultTuning);
-  // Purchases the store finishes later (also after a restart) unlock the app; the unlock lives in meta.json.
-  final shop = Shop(StoreBackend(), owned: meta.state.unlocked, onOwned: () => meta.update((s) => s.unlocked = true))
-    ..listen();
+  // Purchases the store finishes later (also after a restart) open their packs; the packs live in meta.json.
+  final shop = Shop(
+    StoreBackend(),
+    unlocks: Unlocks(full: meta.state.unlocked, packs: {...meta.state.packs}),
+    onOwned: (pack) => meta.update((s) => pack == allPack ? s.unlocked = true : s.packs.add(pack)),
+  )..listen();
   runApp(
     NaprotiApp(
       meta: meta,
@@ -72,10 +76,16 @@ class NaprotiApp extends StatelessWidget {
           locale: locale,
           meta: meta,
           launcher: launcher,
-          onUnlock: (ctx) => Navigator.of(ctx).push(
+          onUnlock: (ctx, pack) => Navigator.of(ctx).push(
             PageRouteBuilder<void>(
-              pageBuilder: (c, _, _) =>
-                  UnlockScreen(tuning: defaultTuning, locale: locale, shop: shop, onBack: () => Navigator.of(c).pop()),
+              pageBuilder: (c, _, _) => ShopScreen(
+                tuning: defaultTuning,
+                locale: locale,
+                shop: shop,
+                focus: pack,
+                guideArt: launcher.guideArt,
+                onBack: () => Navigator.of(c).pop(),
+              ),
             ),
           ),
           onGallery: () => Navigator.of(context).push(

@@ -25,6 +25,7 @@ enum Glyph {
   star,
   cup,
   lock,
+  bag,
 }
 
 class GlyphPainter extends CustomPainter {
@@ -176,6 +177,13 @@ class GlyphPainter extends CustomPainter {
           RRect.fromRectAndRadius(Rect.fromLTRB(.2 * s, .44 * s, .8 * s, .88 * s), Radius.circular(s * .08)),
           fill,
         );
+      case Glyph.bag:
+        // The shop (specs/meta.md, Odemčení): a shopping bag with two handles.
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTRB(.18 * s, .36 * s, .82 * s, .88 * s), Radius.circular(s * .08)),
+          fill,
+        );
+        canvas.drawArc(Rect.fromLTRB(.34 * s, .12 * s, .66 * s, .56 * s), math.pi, math.pi, false, stroke);
       case Glyph.guest:
         // A person without a profile.
         canvas.drawCircle(p(.5, .32), .16 * s, stroke);

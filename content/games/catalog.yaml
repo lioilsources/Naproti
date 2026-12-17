@@ -16,8 +16,8 @@ engines:
 
 worlds: [farma, dzungle, ocean, vesmir, dino, hrad, cukrarna, led, zahrada, hrackarna]
 
-# Free without the purchase (specs/meta.md, Odemčení). Default of question 5 until Ol1n decides: 10 games
-# (`free: true` below: the five games of M1 and five more) and 2 worlds.
+# Free without a purchase (specs/meta.md, Odemčení; Ol1n 2026-12-17): 10 games (`free: true` below), at least
+# one in every shop category (guide), and 2 worlds.
 free_worlds: [farma, dzungle]
 
 games:
@@ -26,7 +26,7 @@ games:
   - {id: piskvorky, engine: board, turns: T, hidden: [], source: gtt, min_age: 5, minutes: 5, free: true}
   - {id: ctyri, engine: board, turns: T, hidden: [], source: gtt, min_age: 5, minutes: 4, free: true}
   - {id: reversi, engine: board, turns: T, hidden: [], source: gtt, min_age: 7, minutes: 6}
-  - {id: ovecky, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 5, free: true}
+  - {id: ovecky, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 5}
   - {id: sachy, engine: board, turns: T, hidden: [], source: new, min_age: 7, minutes: 8}
   - {id: vrhcaby, engine: board, turns: T, hidden: [], source: new, min_age: 8, minutes: 8}
   - {id: clovece, engine: board, turns: T, hidden: [], source: new, min_age: 5, minutes: 8}
@@ -65,7 +65,7 @@ games:
   - {id: petanque, engine: flick, turns: TF, hidden: [], source: new, min_age: 6, minutes: 6}
   - {id: blechy, engine: flick, turns: TF, hidden: [], source: new, min_age: 5, minutes: 4}
   - {id: plechovky, engine: sport, turns: TF, hidden: [], source: new, min_age: 5, minutes: 4}
-  - {id: krtek, engine: arcade, turns: S, hidden: [], source: gtt, min_age: 5, minutes: 2}
+  - {id: krtek, engine: arcade, turns: S, hidden: [], source: gtt, min_age: 5, minutes: 2, free: true}
   - {id: posuvne, engine: puzzle, turns: S, hidden: [], source: gtt, min_age: 7, minutes: 4}
   - {id: had, engine: arcade, turns: R, hidden: [], source: gtt, min_age: 7, minutes: 4}
   - {id: kdodriv, engine: arcade, turns: S, hidden: [], source: new, min_age: 5, minutes: 4}
