@@ -69,6 +69,7 @@ void main() {
       s.recordTutorial(a, GameId.dama);
       s.lastWorld = WorldId.led;
       s.unlocked = true;
+      s.packs.addAll(['world_led', 'board']);
       final json = jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>;
       (json['stats'] as Map)['$a']['zzz'] = {'played': 1};
       (json['stickers'] as Map)['$a'].addAll(['zzz@farma', 'dama@zzz', 'bad']);
@@ -80,6 +81,7 @@ void main() {
       expect(back.medals(a), {GameId.dama});
       expect(back.lastWorld, WorldId.led);
       expect(back.unlocked, isTrue);
+      expect(back.packs, {'board', 'world_led'});
       expect(back.toJson(), s.toJson());
       expect(back.addProfile('sova', 0).id, a + 1);
     });

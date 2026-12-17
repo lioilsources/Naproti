@@ -80,6 +80,10 @@ class MetaState {
   WorldId? lastWorld;
   bool unlocked = false;
 
+  /// Bought packs of the shop (a category of games or a world, specs/meta.md, Odemčení); [unlocked] is the
+  /// purchase of everything.
+  final Set<String> packs = {};
+
   List<Profile> get profiles => List.unmodifiable(_profiles);
   bool get full => _profiles.length >= maxProfiles;
   Profile? profile(int id) => _profiles.where((p) => p.id == id).firstOrNull;
@@ -161,7 +165,7 @@ class MetaState {
       'stickers': {for (final id in ids(_stickers.keys)) '$id': _stickers[id]!.toList()..sort()},
       'medals': {for (final id in ids(_medals.keys)) '$id': _medals[id]!.map((g) => g.id).toList()..sort()},
       'lastWorld': lastWorld?.id,
-      'unlock': {'full': unlocked},
+      'unlock': {'full': unlocked, 'packs': packs.toList()..sort()},
     };
   }
 
@@ -219,6 +223,9 @@ class MetaState {
     s.lastWorld = WorldId.values.where((w) => w.id == world).firstOrNull;
     final unlock = json['unlock'];
     s.unlocked = unlock is Map && unlock['full'] == true;
+    if (unlock is Map && unlock['packs'] is List) {
+      s.packs.addAll([for (final p in unlock['packs'] as List) if (p is String) p]);
+    }
     return s;
   }
 }

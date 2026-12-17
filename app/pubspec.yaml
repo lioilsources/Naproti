@@ -143,6 +143,8 @@ dev_dependencies:
 flutter:
   uses-material-design: false
   assets:
+    - assets/shop/games/
+    - assets/shop/worlds/
     - assets/packs/farma/
     - assets/packs/farma/audio/
     - assets/packs/farma/board/

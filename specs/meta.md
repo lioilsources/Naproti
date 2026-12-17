@@ -1,6 +1,6 @@
 # Meta: domov, profily, album, turnaj, odemčení, brána
 
-**version: 1** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
+**version: 2** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
 
 Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepotřebuje účet ani síť (R9, R10).
 
@@ -56,22 +56,30 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
 
 ## Odemčení
 
-- Zdarma jsou hry s `free: true` a světy z `free_worlds` v `content/games/catalog.yaml` (`GameMeta.free`, `freeWorlds`).
-  Default z otázky 5, dokud Ol1n nerozhodne: Dáma, Pexeso, Kostky, Ovečky, Hokej, Piškvorky, Čtyři v řadě, Prší,
-  Postřeh, Minigolf; světy Farma a Džungle.
-- Jeden nekonzumovatelný nákup v obchodě odemkne všechno. Stav se ukládá do `meta.json` (`unlock`), aby appka
-  hrála i offline. Při startu appka jen poslouchá frontu nákupů (dokončí čekající, i po restartu); obchod se ptá
-  na cenu až na stránce nákupu za bránou. Obnovení je tlačítko tamtéž (na iOS si může říct o přihlášení).
-- Stránka nákupu: co nákup dá, cena z obchodu, Koupit, Obnovit nákup; stavy nedostupný obchod, čeká na
-  schválení (Ask to Buy), nepovedlo se, děkujeme. Kód `app/lib/src/shop/` (`Shop`, `StoreBackend`, `UnlockScreen`).
-- Zamčená hra nebo svět se v domově ukáže se zámkem (`Glyph.lock`); ťuknutí vede přes bránu k nákupu a hra se
-  nespustí. Turnaj losuje jen z odemčených her. Galerie hraje všechno, proto je i ona za bránou.
-- Produkt `com.ol1n.naproti.pack.all`, nekonzumovatelný, **$4,99** (úroveň „celá appka“ z pravidla IAP
-  appek Ol1n; ostatní měny přepočte obchod). Jiné placené balíčky Naproti nemá, proto žádné zlevněné stupně `_s1`–`_s4`. Cena v kódu není; appka ukazuje tu, kterou vrátí obchod.
+- Zdarma je 10 her s `free: true` a světy z `free_worlds` v `content/games/catalog.yaml` (`GameMeta.free`,
+  `freeWorlds`): Dáma, Piškvorky, Čtyři v řadě, Pexeso, Postřeh, Prší, Kostky, Hokej, Minigolf, Krtek; světy Farma
+  a Džungle. V každé kategorii obchodu je aspoň jedna hra zdarma (Ol1n 17. 12. 2026).
+- Obchod prodává nekonzumovatelné balíčky ve dvou dimenzích (`app/lib/src/shop/packs.dart`):
+  - **kategorie her** = police průvodce (všechny druhy her jednoho průvodce): `board` (sova), `cards` (lišák),
+    `dice` (zajíc), `sport` (bobr), `skill` (veverka), každá $0,99;
+  - **světy** mimo zdarma: `world_<id>`, každý $0,99;
+  - **vše** `all` $4,99; každý koupený balíček ho zlevní o $1 přes stupně `all_s1`–`all_s4` (3,99 … 0,99).
+- Product ID `com.ol1n.naproti.pack.<balíček>`. Ceny v kódu nejsou; appka ukazuje ty, které vrátí obchod.
+- Stav se ukládá do `meta.json` (`unlock.full` pro vše, `unlock.packs` pro balíčky), aby appka hrála i offline.
+  Při startu appka jen poslouchá frontu nákupů (dokončí čekající, i po restartu); obchod se ptá na ceny až na
+  stránce obchodu. Obnovení nákupů je tlačítko tamtéž (na iOS si může říct o přihlášení).
+- Stránka obchodu (`ShopScreen`): nahoře vše (přeškrtnutá plná cena, když platí stupeň), pak kategorie her
+  s obrázkem průvodce a řadou ukázek her (`assets/shop/games/<hra>.webp`, štítek Zdarma), pak světy s ukázkou
+  (`assets/shop/worlds/<svět>.webp`); chybějící ukázku kreslí kód. Koupený balíček ukazuje „Vaše“. Stavy:
+  nedostupný obchod, čeká na schválení (Ask to Buy), nepovedlo se, děkujeme.
+- Zamčená hra nebo svět se v domově ukáže se zámkem (`Glyph.lock`); ťuknutí otevře obchod u jeho balíčku a hra
+  se nespustí. Mezi kategoriemi je dlaždice Obchod (`Glyph.bag`), dokud není koupeno vše. Před nákupem žádná
+  brána není (appka není v dětských programech obchodů). Turnaj losuje jen z odemčených her. Galerie hraje
+  všechno, proto je za bránou.
 
 ## Rodičovská brána
 
-Stojí před nákupem, obnovením nákupu, odkazy ven, mazáním profilu a Galerií. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
+Stojí před odkazy ven, mazáním profilu a Galerií. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
 oba činitele jsou napsané **slovy** (`num_3` … `num_9` v `i18n/`), odpověď se ťuká na číselníku. Dítě, které ještě
 dobře nečte, ji nesplní; Apple uvádí matematický úkol jako příklad brány (`docs/overeni.md`, kap. 13).
 
@@ -93,7 +101,7 @@ Soubor `<app support>/meta/meta.json`, JSON, UTF-8:
   "stickers": {"1": ["dama@farma", "pexeso@ocean"]},
   "medals": {"1": ["dama"]},
   "lastWorld": "farma",
-  "unlock": {"full": false}
+  "unlock": {"full": false, "packs": ["board", "world_ocean"]}
 }
 ```
 
@@ -107,4 +115,5 @@ Soubor `<app support>/meta/meta.json`, JSON, UTF-8:
 
 ## Změny
 
-Změna tvaru `meta.json` = vyšší `version` a migrace v `meta_kit`.
+Změna tvaru `meta.json` = vyšší `version` a migrace v `meta_kit`. Nepovinné `unlock.packs` (spec v2) tvar
+nemění: soubor bez něj znamená žádný koupený balíček.
