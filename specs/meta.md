@@ -1,6 +1,6 @@
-# Meta: domov, profily, album, turnaj, odemčení, brána
+# Meta: domov, profily, album, turnaj, odemčení, hodnocení, brána
 
-**version: 2** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
+**version: 3** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
 
 Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepotřebuje účet ani síť (R9, R10).
 
@@ -77,9 +77,22 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   brána není (appka není v dětských programech obchodů). Turnaj losuje jen z odemčených her. Galerie hraje
   všechno, proto je za bránou.
 
+## Hodnocení
+
+Žádost o hodnocení obstarává balíček `ol1n_liveops` (stejná pravidla a limity ve všech appkách ol1n; Ol1n
+19. 12. 2026). Kód `app/lib/src/liveops.dart`.
+
+- Hlavní akce je dohraná hra v domově (`game_finished`): po zápisu partie appka zavolá `coreAction` a hned
+  `happyMoment`. Rozhoduje jen balíček. Galerie se nepočítá.
+- U stolu sedí děti, proto `kids: true` (`liveOpsKids`): nativní dialog se po hře sám nikdy neukáže. Nic se neměří
+  a nic se neodesílá; stav balíčku je v `meta/liveops.json` vedle `meta.json`.
+- Obchod zavřený bez nákupu = `paywallClosed` (žádost nejdřív za 10 minut).
+- Řádek „Ohodnotit appku“ pod obnovením nákupu na stránce obchodu: za rodičovskou bránou otevře stránku appky
+  v obchodě, nikdy dialog. Vlastní hvězdičkový dialog, předotázka ani odměna za hodnocení nejsou dovolené.
+
 ## Rodičovská brána
 
-Stojí před odkazy ven, mazáním profilu a Galerií. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
+Stojí před odkazy ven (i „Ohodnotit appku“), mazáním profilu a Galerií. Úkol pro dospělého: „Kolik je sedm krát osm?“ –
 oba činitele jsou napsané **slovy** (`num_3` … `num_9` v `i18n/`), odpověď se ťuká na číselníku. Dítě, které ještě
 dobře nečte, ji nesplní; Apple uvádí matematický úkol jako příklad brány (`docs/overeni.md`, kap. 13).
 

@@ -14,6 +14,11 @@ dependencies:
   http: ^1.6.0
   path_provider: ^2.1.5
   in_app_purchase: ^3.3.1
+  package_info_plus: ^10.2.2
+  ol1n_liveops:
+    git:
+      url: https://github.com/lioilsources/ol1n_liveops.git
+      ref: v0.1.0
   cute_kid_fonts:
     git:
       url: https://github.com/lioilsources/CuteKidFonts.git

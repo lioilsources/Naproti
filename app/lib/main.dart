@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:cute_kid_fonts/cute_kid_fonts.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta_kit/meta_kit.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:sound_kit/sound_kit.dart';
@@ -14,7 +16,9 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'src/audio.dart';
 import 'src/gallery.dart';
 import 'src/home/home.dart';
+import 'src/home/parental_gate.dart';
 import 'src/launcher.dart';
+import 'src/liveops.dart';
 import 'src/shop/shop.dart';
 import 'src/shop/packs.dart';
 import 'src/shop/shop_screen.dart';
@@ -27,6 +31,16 @@ Future<void> main() async {
   await loadVoices(sound, deviceLocale());
   final support = await getApplicationSupportDirectory();
   final meta = await MetaStore.open(Directory('${support.path}/meta'), tuning: defaultTuning);
+  // The review prompt (specs/meta.md, Hodnocení): rules and limits live in ol1n_liveops, nothing is measured.
+  await Ol1nLiveOps.init(
+    LiveOpsConfig(
+      app: liveOpsApp,
+      appVersion: (await PackageInfo.fromPlatform()).version,
+      appStoreId: appStoreId,
+      store: FileLiveOpsStore(File('${support.path}/meta/liveops.json')),
+      kids: liveOpsKids,
+    ),
+  );
   // Purchases the store finishes later (also after a restart) open their packs; the packs live in meta.json.
   final shop = Shop(
     StoreBackend(),
@@ -76,18 +90,30 @@ class NaprotiApp extends StatelessWidget {
           locale: locale,
           meta: meta,
           launcher: launcher,
-          onUnlock: (ctx, pack) => Navigator.of(ctx).push(
-            PageRouteBuilder<void>(
-              pageBuilder: (c, _, _) => ShopScreen(
-                tuning: defaultTuning,
-                locale: locale,
-                shop: shop,
-                focus: pack,
-                guideArt: launcher.guideArt,
-                onBack: () => Navigator.of(c).pop(),
+          onUnlock: (ctx, pack) async {
+            final owned = (meta.state.unlocked, meta.state.packs.length);
+            Ol1nLiveOps.paywallView();
+            await Navigator.of(ctx).push(
+              PageRouteBuilder<void>(
+                pageBuilder: (c, _, _) => ShopScreen(
+                  tuning: defaultTuning,
+                  locale: locale,
+                  shop: shop,
+                  focus: pack,
+                  guideArt: launcher.guideArt,
+                  onBack: () => Navigator.of(c).pop(),
+                  // The store page is a link out: behind the gate (specs/meta.md, Rodičovská brána).
+                  onRate: () async {
+                    if (await askParent(c, tuning: defaultTuning, locale: locale)) {
+                      await Ol1nLiveOps.review.openStorePage();
+                    }
+                  },
+                ),
               ),
-            ),
-          ),
+            );
+            // Left without buying: no review prompt for a while.
+            if (owned == (meta.state.unlocked, meta.state.packs.length)) Ol1nLiveOps.paywallClosed();
+          },
           onGallery: () => Navigator.of(context).push(
             PageRouteBuilder<void>(
               pageBuilder: (_, _, _) =>

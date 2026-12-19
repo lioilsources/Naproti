@@ -13,6 +13,7 @@ import '../shop/packs.dart';
 import 'album.dart';
 import 'avatar.dart';
 import 'parental_gate.dart';
+import '../liveops.dart';
 import 'profile_editor.dart';
 import 'tournament_view.dart';
 
@@ -393,6 +394,7 @@ class HomeScreenState extends State<HomeScreen> {
           if (mounted) setState(() {});
         }
         widget.meta.update((s) => s.recordGame(game: game, world: world, seats: seats, winner: winner?.name ?? 'draw'));
+        gameFinished();
       },
       onTutorialDone: () => widget.meta.update((s) {
         for (final id in learners) {

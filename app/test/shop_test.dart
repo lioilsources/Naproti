@@ -149,6 +149,29 @@ void main() {
     shop.dispose();
   });
 
+  testWidgets('the rate row shows only when the app handles it', (tester) async {
+    final shop = Shop(FakeBackend(), unlocks: const Unlocks(), onOwned: (_) {})..listen();
+    addTearDown(shop.dispose);
+    var rated = 0;
+    Future<void> page(VoidCallback? onRate) => tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: MediaQuery(
+          data: const MediaQueryData(size: Size(800, 600)),
+          child: ShopScreen(tuning: defaultTuning, locale: 'cs', shop: shop, onBack: () {}, onRate: onRate),
+        ),
+      ),
+    );
+    final row = find.byKey(const ValueKey('shop-rate'));
+    await page(null);
+    expect(row, findsNothing);
+    await page(() => rated++);
+    await tester.ensureVisible(row);
+    await tester.pump();
+    await tester.tap(row);
+    expect(rated, 1);
+  });
+
   testWidgets('the page shows store prices, buys a world, then shows it as yours', (tester) async {
     final b = FakeBackend();
     final stored = <String>[];
