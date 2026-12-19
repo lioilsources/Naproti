@@ -20,12 +20,16 @@ class ShopScreen extends StatefulWidget {
     required this.onBack,
     this.focus,
     this.guideArt = const {},
+    this.onRate,
   });
 
   final Tuning tuning;
   final String locale;
   final Shop shop;
   final VoidCallback onBack;
+
+  /// "Rate the app": the app puts its parental gate in front and opens the store page; null hides the row.
+  final VoidCallback? onRate;
   final String? focus;
   final Map<GuideId, ui.Image> guideArt;
 
@@ -283,6 +287,14 @@ class _ShopScreenState extends State<ShopScreen> {
                           label: t(MessageKey.shopRestore),
                           onTap: canRestore ? s.restore : null,
                         ),
+                        if (widget.onRate != null) ...[
+                          const SizedBox(height: Tokens.spaceSm),
+                          _Button(
+                            key: const ValueKey('shop-rate'),
+                            label: t(MessageKey.shopRate),
+                            onTap: widget.onRate,
+                          ),
+                        ],
                       ],
                     ),
                   ),

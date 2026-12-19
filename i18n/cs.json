@@ -1316,6 +1316,7 @@
   "shop_title": "Obchod",
   "shop_buy": "Koupit za {price}",
   "shop_restore": "Obnovit nákup",
+  "shop_rate": "Ohodnotit appku",
   "shop_unavailable": "Obchod teď není dostupný. Zkuste to později.",
   "shop_failed": "Nákup se nepovedl.",
   "shop_pending": "Nákup čeká na schválení.",

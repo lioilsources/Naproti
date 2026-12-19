@@ -1316,6 +1316,7 @@
   "shop_title": "Shop",
   "shop_buy": "Buy for {price}",
   "shop_restore": "Restore purchase",
+  "shop_rate": "Rate the app",
   "shop_unavailable": "The store is not available now. Please try later.",
   "shop_failed": "The purchase did not go through.",
   "shop_pending": "The purchase is waiting for approval.",
