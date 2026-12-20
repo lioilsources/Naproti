@@ -19,8 +19,12 @@ class _NoDialog implements ReviewPlatform {
 
 void main() {
   late Directory dir;
+  late DateTime now;
 
-  setUp(() => dir = Directory.systemTemp.createTempSync('naproti_liveops'));
+  setUp(() {
+    dir = Directory.systemTemp.createTempSync('naproti_liveops');
+    now = DateTime(2026, 12, 20, 12);
+  });
   tearDown(() {
     Ol1nLiveOps.resetForTest();
     dir.deleteSync(recursive: true);
@@ -43,18 +47,43 @@ void main() {
     expect(await FileLiveOpsStore(file).read('liveops_x'), '3');
   });
 
-  test('a finished game is a core action and never shows the dialog to a child', () async {
-    final store = MemoryLiveOpsStore();
+  Future<(MemoryLiveOpsStore, _NoDialog)> start(Map<String, String> saved) async {
+    final store = MemoryLiveOpsStore(saved);
     final platform = _NoDialog();
     await Ol1nLiveOps.init(
       LiveOpsConfig(app: liveOpsApp, appVersion: '0.11.0', store: store, kids: liveOpsKids),
       platform: platform,
+      clock: () => now,
+      reviewDelay: Duration.zero,
       observeLifecycle: false,
     );
-    final verdict = gameFinished();
-    expect(verdict, ReviewVerdict.kidsOutsideParentZone);
-    await Future<void>.delayed(Duration.zero);
+    return (store, platform);
+  }
+
+  test('a finished game on the first day counts, but shows no dialog', () async {
+    final (store, platform) = await start({});
+    now = now.add(const Duration(minutes: 5));
+    expect(gameFinished(), ReviewVerdict.fewActiveDays);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(store.values[LiveOpsReview.kCoreActions], '1');
     expect(platform.asked, 0);
+  });
+
+  test('a regular player gets the native dialog after a finished game, once', () async {
+    final today = liveOpsDay(now);
+    final (_, platform) = await start({
+      LiveOpsReview.kInstallDay: '${today - 10}',
+      LiveOpsReview.kActiveDays: '5',
+      LiveOpsReview.kLastActiveDay: '${today - 1}',
+      LiveOpsReview.kCoreActions: '9',
+      LiveOpsReview.kVersion: '0.11.0',
+      LiveOpsReview.kVersionDays: '4',
+    });
+    now = now.add(const Duration(minutes: 5));
+    expect(gameFinished(), ReviewVerdict.ok);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(gameFinished(), ReviewVerdict.recentRequest);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(platform.asked, 1);
   });
 }

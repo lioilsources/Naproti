@@ -9,9 +9,9 @@ const liveOpsApp = 'naproti';
 /// The numeric App Store id for the store page on iOS. Android opens the Play page by package name.
 const appStoreId = '6841283987';
 
-/// As in `apps.yaml`: children play, so the package never shows the review dialog by itself (specs/meta.md,
-/// Hodnocení). Only the row behind the parental gate leads to the store.
-const liveOpsKids = true;
+/// The app is not in the stores' kids programmes, so now and then the native review dialog may follow a finished
+/// game (Ol1n's decision, specs/meta.md, Hodnocení).
+const liveOpsKids = false;
 
 /// The app's main action (specs/meta.md, Hodnocení).
 const coreAction = 'game_finished';
@@ -61,8 +61,7 @@ class FileLiveOpsStore implements LiveOpsStore {
   }
 }
 
-/// A game ended at the home table: counts as the core action; with [liveOpsKids] the package never asks for a
-/// review here.
+/// A game ended at the home table: counts as the core action and may ask for a review; the package decides.
 ReviewVerdict gameFinished() {
   Ol1nLiveOps.coreAction(coreAction);
   return Ol1nLiveOps.review.happyMoment(coreAction);
