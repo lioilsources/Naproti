@@ -44,6 +44,7 @@ class TableSetup {
     this.guideArt = const {},
     this.onFinished,
     this.onTutorialDone,
+    this.onRules,
   });
 
   final Tuning tuning;
@@ -85,6 +86,9 @@ class TableSetup {
   /// Called when the tutorial ran to its end (not when it was skipped): the guide's medal (specs/meta.md).
   final void Function()? onTutorialDone;
 
+  /// Opens the rule cards from the pause for the physical seat that asked; null hides the button.
+  final void Function(Seat seat)? onRules;
+
   TableSetup copyWith({int? seed, GameId? game, Handicap? handicap, bool? comments}) => TableSetup(
     tuning: tuning,
     locale: locale,
@@ -102,6 +106,7 @@ class TableSetup {
     guideArt: guideArt,
     onFinished: onFinished,
     onTutorialDone: onTutorialDone,
+    onRules: onRules,
   );
 }
 

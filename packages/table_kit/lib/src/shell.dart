@@ -315,6 +315,7 @@ mixin TableShell<W extends StatefulWidget> on State<W>, TickerProvider {
                 buttonDp: t.buttonDp,
                 puppets: setup.mode != SeatMode.naproti,
                 onResume: () => setPaused(false),
+                onRules: setup.onRules,
                 onGiveUp: (seat) {
                   setState(() {
                     paused = false;

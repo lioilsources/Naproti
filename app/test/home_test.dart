@@ -8,6 +8,7 @@ import 'package:naproti/src/home/avatar.dart';
 import 'package:naproti/src/home/home.dart';
 import 'package:naproti/src/home/parental_gate.dart';
 import 'package:naproti/src/launcher.dart';
+import 'package:naproti/src/rules.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart' show Seat;
 import 'package:table_kit/table_kit.dart' show GlyphButton, SeatMode, TableSetup;
@@ -208,6 +209,41 @@ void main() {
     await answerGate(tester);
     await settle(tester);
     expect(opened, 1);
+  });
+
+  testWidgets('"?" shows the rule cards; the lesson runs again in spite of the medal', (tester) async {
+    await tester.runAsync(
+      () => meta.update((s) {
+        s.addProfile('ovecka', 0);
+        s.addProfile('liska', 1);
+        s.recordTutorial(1, GameId.dama);
+        s.recordTutorial(2, GameId.dama);
+      }),
+    );
+    await pumpHome(tester);
+    expect(find.byKey(const ValueKey('rules')), findsNothing);
+    for (final k in ['profile-1', 'profile-2', 'next', 'engine-board', 'game-dama']) {
+      await tap(tester, k);
+    }
+    await tap(tester, 'rules');
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(tr('cs', RulesScreen.cards(GameId.dama).first)), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('rules-lesson')));
+    await settle(tester);
+    final game = tester.widget<DamaGame>(find.byType(DamaGame));
+    expect(game.setup.tutorial, isTrue);
+
+    // from the pause: the cards without the lesson, turned to the player at the top
+    game.setup.onRules!(Seat.b);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('rules-lesson')), findsNothing);
+    final turned = find.ancestor(of: find.byType(RulesScreen), matching: find.byType(RotatedBox));
+    expect(tester.widget<RotatedBox>(turned.first).quarterTurns, 2);
+    await tester.tap(find.byKey(const ValueKey('rules-back')));
+    await settle(tester);
+    expect(find.byType(RulesScreen), findsNothing);
+    expect(find.byType(DamaGame), findsOneWidget);
+    await leave(tester);
   });
 
   testWidgets('a finished game fills stats and the album; a finished tutorial gives the medal', (tester) async {

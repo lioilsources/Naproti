@@ -133,6 +133,7 @@ Galerie: dva čipy „Fér hra" (váhy, šipka k sedadlu, 0–3 tečky), ťuknut
 - Android: `SystemUiMode.immersiveSticky`. iOS: `TableViewController` vrací `preferredScreenEdgesDeferringSystemGestures = .all`
   a skrývá home indikátor; systémové gesto od hrany pak chce druhé přejetí. Ověřit na zařízeních (M0).
 - Odchod z appky nebo hovor = pauza (`AppLifecycleListener.onHide`).
+- Pauza: pokračovat, „?“ (kartičky pravidel, když je appka nabízí přes `TableSetup.onRules`), vzdát.
 
 ## 4.8 Houpačka (`TableProjection`, `SeesawController`)
 
