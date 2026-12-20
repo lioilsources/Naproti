@@ -60,7 +60,7 @@ class _Panel extends StatelessWidget {
   );
 }
 
-/// Pause in both halves: resume or give up.
+/// Pause in both halves: resume, the rules, or give up.
 class PauseOverlay extends StatelessWidget {
   const PauseOverlay({
     super.key,
@@ -68,6 +68,7 @@ class PauseOverlay extends StatelessWidget {
     required this.buttonDp,
     required this.onResume,
     required this.onGiveUp,
+    this.onRules,
     this.puppets = false,
   });
 
@@ -75,6 +76,9 @@ class PauseOverlay extends StatelessWidget {
   final double buttonDp;
   final VoidCallback onResume;
   final void Function(Seat seat) onGiveUp;
+
+  /// Opens the rule cards for the seat that asked; null hides the button.
+  final void Function(Seat seat)? onRules;
   final bool puppets;
 
   @override
@@ -84,6 +88,13 @@ class PauseOverlay extends StatelessWidget {
       title: tr(locale, MessageKey.pauseTitle),
       buttons: [
         GlyphButton(glyph: Glyph.play, size: buttonDp * 1.3, onTap: onResume, strong: true),
+        if (onRules != null)
+          GlyphButton(
+            key: ValueKey('pause-rules-${seat.name}'),
+            glyph: Glyph.help,
+            size: buttonDp * 1.3,
+            onTap: () => onRules!(seat),
+          ),
         GlyphButton(glyph: Glyph.flag, size: buttonDp * 1.3, onTap: () => onGiveUp(seat)),
       ],
     ),

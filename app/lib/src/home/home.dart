@@ -5,15 +5,17 @@ import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
 import 'package:meta_kit/meta_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:table_api/table_api.dart' show Seat;
 import 'package:table_kit/table_kit.dart';
 
 import '../gallery.dart' show playableGames;
 import '../launcher.dart';
+import '../liveops.dart';
+import '../rules.dart';
 import '../shop/packs.dart';
 import 'album.dart';
 import 'avatar.dart';
 import 'parental_gate.dart';
-import '../liveops.dart';
 import 'profile_editor.dart';
 import 'tournament_view.dart';
 
@@ -363,6 +365,23 @@ class HomeScreenState extends State<HomeScreen> {
     await _launch(game, world);
   }
 
+  /// The rule cards of the chosen game; from there the guide's lesson starts again, medal or not, in the last world.
+  void _openRules() {
+    final game = _game;
+    if (game == null) return;
+    _push(
+      (ctx) => RulesScreen(
+        game: game,
+        locale: widget.locale,
+        onBack: () => Navigator.of(ctx).pop(),
+        onLesson: () {
+          Navigator.of(ctx).pop();
+          _launch(game, _meta.lastWorld ?? WorldId.farma, lesson: true);
+        },
+      ),
+    );
+  }
+
   /// A tournament game plays in the last chosen world.
   Future<void> _playTournament() async {
     final game = _tour?.current;
@@ -370,7 +389,7 @@ class HomeScreenState extends State<HomeScreen> {
     await _launch(game, _meta.lastWorld ?? WorldId.farma, tournament: _tour);
   }
 
-  Future<void> _launch(GameId game, WorldId world, {Tournament? tournament}) async {
+  Future<void> _launch(GameId game, WorldId world, {Tournament? tournament, bool lesson = false}) async {
     final skin = await widget.launcher.prepare(world);
     if (!mounted) return;
     final seats = {'a': _profileOf(_a), 'b': _profileOf(_b)};
@@ -387,7 +406,7 @@ class HomeScreenState extends State<HomeScreen> {
       noSwing: MediaQuery.of(context).disableAnimations,
       guideArt: widget.launcher.guideArt,
       // The guide teaches a game until every profile at the table has its medal (guests always learn).
-      tutorial: learners.isEmpty || learners.any((id) => !_meta.medals(id).contains(game)),
+      tutorial: lesson || learners.isEmpty || learners.any((id) => !_meta.medals(id).contains(game)),
       onFinished: (winner) {
         if (tournament != null && tournament.current == game) {
           tournament.record(winner?.name ?? 'draw');
@@ -401,6 +420,13 @@ class HomeScreenState extends State<HomeScreen> {
           s.recordTutorial(id, game);
         }
       }),
+      // The cards face the player who asked.
+      onRules: (seat) => _push(
+        (ctx) => RotatedBox(
+          quarterTurns: seat == Seat.b && _b is! GuidePlayer ? 2 : 0,
+          child: RulesScreen(game: game, locale: widget.locale, onBack: () => Navigator.of(ctx).pop()),
+        ),
+      ),
     );
     _push((ctx) => playableGames[game]!(setup, () => Navigator.of(ctx).pop(), skin));
   }
@@ -472,7 +498,18 @@ class HomeScreenState extends State<HomeScreen> {
                   _Hold(
                     duration: Duration(milliseconds: widget.tuning.meta.galleryHoldMs),
                     onHold: widget.onGallery == null ? null : _openGallery,
-                    child: SizedBox.square(dimension: _button),
+                    child: _step == _Step.world
+                        ? Semantics(
+                            label: t(MessageKey.homeRules),
+                            button: true,
+                            child: GlyphButton(
+                              key: const ValueKey('rules'),
+                              glyph: Glyph.help,
+                              size: _button,
+                              onTap: _openRules,
+                            ),
+                          )
+                        : SizedBox.square(dimension: _button),
                   ),
                 ],
               ),

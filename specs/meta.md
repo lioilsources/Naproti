@@ -1,6 +1,6 @@
 # Meta: domov, profily, album, turnaj, odemčení, hodnocení, brána
 
-**version: 4** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
+**version: 5** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
 
 Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepotřebuje účet ani síť (R9, R10).
 
@@ -16,6 +16,14 @@ glyfy (`Glyph`), barvy a avatary. Kroky: kdo hraje → kategorie (engine z katal
   svět bez balíčku hraje L0 (9.2). Během stahování se hra nespouští (R10).
 - **Galerie** (ladicí seznam) se otevře podržením pravého horního rohu po `meta.gallery_hold_ms` a přes bránu.
 - Hry a světy zatím mají na dlaždici jen název; obrázky her a světů jsou objednané (`docs/art-requests.md` krok 8).
+
+## Pravidla a lekce
+
+- Při volbě světa je v pravém horním rohu „?“ (`Glyph.help`; dlouhé podržení rohu dál otevírá Galerii). Otevře
+  tři kartičky pravidel hry (`RulesScreen`) s tlačítkem „Lekce s průvodcem“.
+- Lekce se spustí znovu i s medailí, v naposledy zvoleném světě (jinak Farma), a po ní hra normálně pokračuje.
+- „?“ je i v pauze každé hry: ukáže jen kartičky, otočené k hráči, který ťukl; hra zůstane v pauze.
+- Zamčená hra vede do obchodu, kartičky nemá.
 
 ## Profily
 

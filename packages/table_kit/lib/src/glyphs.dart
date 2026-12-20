@@ -26,6 +26,7 @@ enum Glyph {
   cup,
   lock,
   bag,
+  help,
 }
 
 class GlyphPainter extends CustomPainter {
@@ -184,6 +185,16 @@ class GlyphPainter extends CustomPainter {
           fill,
         );
         canvas.drawArc(Rect.fromLTRB(.34 * s, .12 * s, .66 * s, .56 * s), math.pi, math.pi, false, stroke);
+      case Glyph.help:
+        // A question mark: the rules and the lesson (specs/meta.md, Pravidla a lekce).
+        canvas.drawPath(
+          Path()
+            ..moveTo(.32 * s, .36 * s)
+            ..cubicTo(.32 * s, .08 * s, .7 * s, .1 * s, .7 * s, .35 * s)
+            ..cubicTo(.7 * s, .5 * s, .5 * s, .5 * s, .5 * s, .66 * s),
+          stroke,
+        );
+        canvas.drawCircle(p(.5, .85), .07 * s, fill);
       case Glyph.guest:
         // A person without a profile.
         canvas.drawCircle(p(.5, .32), .16 * s, stroke);

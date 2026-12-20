@@ -245,6 +245,28 @@ void main() {
     await _settle(tester);
   });
 
+  testWidgets('the pause offers the rules for the seat that asks, and stays paused', (tester) async {
+    Future<_GameState> paused(TableSetup setup) async {
+      final g = await _pump(tester, setup);
+      g.startPlay();
+      g.setPaused(true);
+      await tester.pump();
+      return g;
+    }
+
+    final asked = <Seat>[];
+    var g = await paused(TableSetup(tuning: defaultTuning, locale: 'cs', onRules: asked.add));
+    await tester.tap(find.byKey(const ValueKey('pause-rules-b')));
+    await tester.tap(find.byKey(const ValueKey('pause-rules-a')));
+    expect(asked, [Seat.b, Seat.a]);
+    expect(g.paused, isTrue);
+    await tester.pumpWidget(const SizedBox());
+
+    g = await paused(TableSetup(tuning: defaultTuning, locale: 'cs'));
+    expect(find.byKey(const ValueKey('pause-rules-a')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a finished game is reported once with the physical winner; a resign too', (tester) async {
     final won = <Seat?>[];
     final s = await _pump(tester, _setup(onFinished: won.add));

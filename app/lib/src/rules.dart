@@ -4,11 +4,14 @@ import 'package:shared_gen/shared_gen.dart';
 /// Rule cards for parents (NAPROTI_PLAN 8.1, plans/M5_PRUVODCI.md M5-S7): at most three short cards per game,
 /// i18n keys `<id>_rule_<n>` (game ids are single lowercase words, so the key is `<id>Rule<n>`).
 class RulesScreen extends StatelessWidget {
-  const RulesScreen({required this.game, required this.locale, required this.onBack, super.key});
+  const RulesScreen({required this.game, required this.locale, required this.onBack, this.onLesson, super.key});
 
   final GameId game;
   final String locale;
   final VoidCallback onBack;
+
+  /// Plays the guide's lesson again (specs/meta.md, Pravidla a lekce); null hides the button.
+  final VoidCallback? onLesson;
 
   /// The card keys of [game], in order; empty if it has none.
   static List<MessageKey> cards(GameId game) {
@@ -59,22 +62,32 @@ class RulesScreen extends StatelessWidget {
                 ],
               ),
             ),
-            GestureDetector(
-              onTap: onBack,
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 44),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: const Color(Tokens.colorUiButton),
-                  borderRadius: BorderRadius.circular(Tokens.radiusMd),
-                ),
-                child: Text(tr(locale, MessageKey.galleryBack)),
-              ),
-            ),
+            if (onLesson != null) ...[
+              _button(const ValueKey('rules-lesson'), MessageKey.rulesLesson, onLesson!, strong: true),
+              const SizedBox(height: Tokens.spaceSm),
+            ],
+            _button(const ValueKey('rules-back'), MessageKey.galleryBack, onBack),
             const SizedBox(height: Tokens.spaceMd),
           ],
         ),
       ),
     );
   }
+
+  Widget _button(Key key, MessageKey label, VoidCallback onTap, {bool strong = false}) => GestureDetector(
+    key: key,
+    onTap: onTap,
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Color(strong ? Tokens.colorUiButtonStrong : Tokens.colorUiButton),
+        borderRadius: BorderRadius.circular(Tokens.radiusMd),
+      ),
+      child: Text(
+        tr(locale, label),
+        style: TextStyle(color: Color(strong ? Tokens.colorUiBackground : Tokens.colorUiText)),
+      ),
+    ),
+  );
 }
