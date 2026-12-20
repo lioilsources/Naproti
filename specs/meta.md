@@ -1,6 +1,6 @@
 # Meta: domov, profily, album, turnaj, odemčení, hodnocení, brána
 
-**version: 3** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
+**version: 4** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
 
 Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepotřebuje účet ani síť (R9, R10).
 
@@ -83,9 +83,10 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
 19. 12. 2026). Kód `app/lib/src/liveops.dart`.
 
 - Hlavní akce je dohraná hra v domově (`game_finished`): po zápisu partie appka zavolá `coreAction` a hned
-  `happyMoment`. Rozhoduje jen balíček. Galerie se nepočítá.
-- U stolu sedí děti, proto `kids: true` (`liveOpsKids`): nativní dialog se po hře sám nikdy neukáže. Nic se neměří
-  a nic se neodesílá; stav balíčku je v `meta/liveops.json` vedle `meta.json`.
+  `happyMoment`. Galerie se nepočítá.
+- Nativní dialog obchodu se po hře občas ukáže sám (`liveOpsKids = false`, Ol1n 20. 12. 2026; appka není
+  v dětských programech obchodů). Kdy, rozhoduje jen balíček: aspoň 3 aktivní dny a 5 her, 2 dny od instalace,
+  nejvýš jednou za 120 dní a třikrát za rok. Nic se neměří a nic se neodesílá; stav balíčku je v `meta/liveops.json` vedle `meta.json`.
 - Obchod zavřený bez nákupu = `paywallClosed` (žádost nejdřív za 10 minut).
 - Řádek „Ohodnotit appku“ pod obnovením nákupu na stránce obchodu: za rodičovskou bránou otevře stránku appky
   v obchodě, nikdy dialog. Vlastní hvězdičkový dialog, předotázka ani odměna za hodnocení nejsou dovolené.
