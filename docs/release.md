@@ -33,9 +33,12 @@ Naproti **není dětská appka** (Ol1n 17. 12. 2026): žádná Kids Category, ž
 nečekalo na dětské schvalování. Hrají ji rodiče s dětmi; rodičovská brána před nákupem není.
 
 **App Store Connect**
-- Kategorie: Games → Board, vedlejší Family. Kids Category **ne**.
+- Kategorie: Games → Board, vedlejší Casual (Ol1n 20. 12. 2026, ne Family). Kids Category **ne**.
 - Věkové hodnocení: všechno „None“ → 4+. Neomezený web ne, uživatelský obsah ne, nákupy v appce ano.
 - App Privacy: **Data Not Collected**. Žádné sledování (ATT se neptá).
+- Dostupnost: 174 zemí, **bez pevninské Číny** (Ol1n 20. 12. 2026). S Čínou Apple verzi odmítl (409): chtěl prohlášení
+  Security Assessment a AI Generated or Synthetic Content. Po vyřazení Číny prošla bez nich.
+- První nákupy se k verzi připojí přes API: `reviewSubmissionItems` s relací `inAppPurchaseVersion`.
 - Privacy manifest: Flutter a pluginy (`in_app_purchase_storekit`, `path_provider`, …) mají své vlastní; kód appky
   nepoužívá API s povinným důvodem, vlastní `PrivacyInfo.xcprivacy` proto není potřeba.
 
