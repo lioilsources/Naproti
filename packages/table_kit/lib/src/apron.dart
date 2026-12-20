@@ -80,26 +80,36 @@ class Apron extends StatelessWidget {
           const SizedBox(width: Tokens.spaceSm),
           Expanded(
             flex: 3,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  d.score,
-                  style: const TextStyle(
-                    color: Color(Tokens.colorUiText),
-                    fontSize: Tokens.fontLg,
-                    fontWeight: FontWeight.w800,
+            // A two-line notice may be taller than a low apron: the texts shrink, never overflow.
+            child: LayoutBuilder(
+              builder: (context, box) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: box.maxWidth),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        d.score,
+                        style: const TextStyle(
+                          color: Color(Tokens.colorUiText),
+                          fontSize: Tokens.fontLg,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      if (d.notice != null)
+                        Text(
+                          d.notice!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Color(Tokens.colorUiAccent), fontSize: Tokens.fontSm),
+                        ),
+                    ],
                   ),
                 ),
-                if (d.notice != null)
-                  Text(
-                    d.notice!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Color(Tokens.colorUiAccent), fontSize: Tokens.fontSm),
-                  ),
-              ],
+              ),
             ),
           ),
           const SizedBox(width: Tokens.spaceSm),
