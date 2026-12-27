@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import 'packs.dart';
 
@@ -89,6 +90,17 @@ class Shop extends ChangeNotifier {
   String? buying;
   StreamSubscription<ProductEvent>? _sub;
 
+  /// The purchase being measured (`purchase_start` / `purchase_end`, docs/telemetry.md) and its pack.
+  TelemetryFlow? _purchase;
+  String? _purchasePack;
+
+  void _endPurchase(String result) {
+    final f = _purchase, pack = _purchasePack;
+    _purchase = null;
+    _purchasePack = null;
+    if (f != null && pack != null && !f.ended) f.end(result, {'pack': pack});
+  }
+
   void listen() {
     _sub ??= backend.events().listen(_on, onError: (_) => _set(ShopStatus.failed));
   }
@@ -103,14 +115,19 @@ class Shop extends ChangeNotifier {
               : Unlocks(full: unlocks.full, packs: {...unlocks.packs, pack});
           onOwned(pack);
         }
+        if (e.product == buying) _endPurchase('ok');
         buying = null;
         _set(ShopStatus.ready);
       case ShopEvent.pending:
+        _endPurchase('pending');
         _set(ShopStatus.pending);
       case ShopEvent.failed:
+        _endPurchase('error');
+        Telemetry.errorShown('purchase_failed');
         buying = null;
         _set(ShopStatus.failed);
       case ShopEvent.canceled:
+        _endPurchase('cancel');
         buying = null;
         _set(ShopStatus.ready);
     }
@@ -126,12 +143,17 @@ class Shop extends ChangeNotifier {
     listen();
     _set(ShopStatus.loading);
     try {
-      if (!await backend.isAvailable()) return _set(ShopStatus.unavailable);
+      if (!await backend.isAvailable()) return _unavailable();
       prices = await backend.prices(shopProducts.toSet());
-      _set(prices.isEmpty ? ShopStatus.unavailable : ShopStatus.ready);
+      prices.isEmpty ? _unavailable() : _set(ShopStatus.ready);
     } catch (_) {
-      _set(ShopStatus.unavailable);
+      _unavailable();
     }
+  }
+
+  void _unavailable() {
+    Telemetry.errorShown('store_unavailable');
+    _set(ShopStatus.unavailable);
   }
 
   /// The price of [pack] now; everything follows the discount steps.
@@ -143,20 +165,27 @@ class Shop extends ChangeNotifier {
   bool canBuy(String pack) =>
       !unlocks.owns(pack) && priceOf(pack) != null && (status == ShopStatus.ready || status == ShopStatus.failed);
 
-  Future<void> buy(String pack) async {
+  /// Buys [pack]; [from] says how the page was opened: `locked` (a locked game or world) or `shop`.
+  Future<void> buy(String pack, {String from = 'shop'}) async {
     listen();
     final product = pack == allPack ? unlocks.allProduct : productOf(pack);
     buying = product;
+    _endPurchase('cancel');
+    _purchasePack = pack;
+    _purchase = Telemetry.flow('purchase', {'pack': pack, 'from': from}, () => {'pack': pack});
     _set(ShopStatus.busy);
     try {
       await backend.buy(product);
     } catch (_) {
+      _endPurchase('error');
+      Telemetry.errorShown('purchase_failed');
       buying = null;
       _set(ShopStatus.failed);
     }
   }
 
   Future<void> restore() async {
+    Telemetry.feature('restore');
     listen();
     _set(ShopStatus.busy);
     try {

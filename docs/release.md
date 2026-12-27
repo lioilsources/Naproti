@@ -35,7 +35,10 @@ nečekalo na dětské schvalování. Hrají ji rodiče s dětmi; rodičovská br
 **App Store Connect**
 - Kategorie: Games → Board, vedlejší Casual (Ol1n 20. 12. 2026, ne Family). Kids Category **ne**.
 - Věkové hodnocení: všechno „None“ → 4+. Neomezený web ne, uživatelský obsah ne, nákupy v appce ano.
-- App Privacy: **Data Not Collected**. Žádné sledování (ATT se neptá).
+- App Privacy: do vydání s anonymními statistikami (`docs/telemetry.md`) **Data Not Collected**. **Ve stejném vydání**,
+  které je poprvé pošle (první tag po PR s `ol1n_telemetry`), se štítek mění na: **Usage Data** (Product Interaction)
+  **+ Diagnostics** (Other Diagnostic Data), účel Analytics, **nepropojené s identitou**, **nepoužité ke sledování**
+  (`stores/formulare.md`). Žádné sledování (ATT se neptá).
 - Dostupnost: 174 zemí, **bez pevninské Číny** (Ol1n 20. 12. 2026). S Čínou Apple verzi odmítl (409): chtěl prohlášení
   Security Assessment a AI Generated or Synthetic Content. Po vyřazení Číny prošla bez nich.
 - První nákupy se k verzi připojí přes API: `reviewSubmissionItems` s relací `inAppPurchaseVersion`.
@@ -45,8 +48,13 @@ nečekalo na dětské schvalování. Hrají ji rodiče s dětmi; rodičovská br
 **Play Console**
 - Cílová skupina: **13–15, 16–17, 18+**; mimo program Families. Reklama: **ne**.
 - Přístup pro kontrolory: „Ne“ (bez přihlášení; `stores/formulare.md`).
-- Data safety: nesbírá ani nesdílí žádná data; šifrování přenosu ano (stahování světů přes HTTPS); smazání dat:
-  odinstalace (data jsou jen v zařízení).
+- Data safety: do vydání s anonymními statistikami nesbírá ani nesdílí žádná data. **Ve stejném vydání**, které je
+  poprvé pošle, se mění na: sbírá **App activity** (App interactions) **+ App info and performance** (Diagnostics),
+  účel Analytics, nesdílí se, nepropojené s identitou, šifrování přenosu ano (HTTPS), smazání na žádost **ne**
+  (anonymní, nejde přiřadit k uživateli; vypínač v appce smaže čekající záznamy). Sběr je volitelný (vypínač
+  v obchodě), ale ve výchozím stavu zapnutý: odpověď „sběr je povinný“ ne, „uživatel může odmítnout“ ano.
+- Release buildy dostávají `TELEMETRY_KEY` a `TELEMETRY_HOST` z GitHub secrets; bez nich je build tichý a štítek
+  se zatím nemění. Konzole obchodů tahle změna repa neupravuje, vyplňují se s vydáním.
 - Obsahové hodnocení IARC: bez násilí, bez komunikace mezi uživateli, nákup digitálního zboží ano
   (Brazílie z toho dává 14+, Ol1n: nechat).
 

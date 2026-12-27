@@ -19,6 +19,10 @@ dependencies:
     git:
       url: https://github.com/lioilsources/ol1n_liveops.git
       ref: v0.1.0
+  ol1n_telemetry:
+    git:
+      url: https://github.com/lioilsources/Ol1nTelemetry.git
+      ref: v0.3.1
   cute_kid_fonts:
     git:
       url: https://github.com/lioilsources/CuteKidFonts.git

@@ -450,6 +450,15 @@ packages:
       url: "https://github.com/lioilsources/ol1n_liveops.git"
     source: git
     version: "0.1.0"
+  ol1n_telemetry:
+    dependency: transitive
+    description:
+      path: "."
+      ref: "v0.3.1"
+      resolved-ref: "65e487c456cefb20167474c11513e1ab39e4d5cf"
+      url: "https://github.com/lioilsources/Ol1nTelemetry.git"
+    source: git
+    version: "0.3.1"
   package_config:
     dependency: transitive
     description:
