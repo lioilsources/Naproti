@@ -6,6 +6,7 @@ import 'package:cute_kid_fonts/cute_kid_fonts.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta_kit/meta_kit.dart';
 import 'package:ol1n_liveops/ol1n_liveops.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_gen/shared_gen.dart';
@@ -22,6 +23,7 @@ import 'src/liveops.dart';
 import 'src/shop/shop.dart';
 import 'src/shop/packs.dart';
 import 'src/shop/shop_screen.dart';
+import 'src/telemetry.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,15 +32,23 @@ Future<void> main() async {
   final sound = await SoloudSound.start(defaultTuning.sound);
   await loadVoices(sound, deviceLocale());
   final support = await getApplicationSupportDirectory();
+  // meta.json from before this build: the app was played before measuring began.
+  final hadMeta = await File('${support.path}/meta/meta.json').exists();
   final meta = await MetaStore.open(Directory('${support.path}/meta'), tuning: defaultTuning);
-  // The review prompt (specs/meta.md, Hodnocení): rules and limits live in ol1n_liveops, nothing is measured.
+  final version = (await PackageInfo.fromPlatform()).version;
+  // Anonymous statistics (specs/meta.md, Anonymní měření; docs/telemetry.md). Not awaited: nothing waits on it,
+  // and a build without TELEMETRY_KEY and TELEMETRY_HOST does nothing at all.
+  startTelemetry(appVersion: version, support: support, hadDataBefore: hadMeta, lang: deviceLocale).ignore();
+  // The review prompt (specs/meta.md, Hodnocení): rules and limits live in ol1n_liveops; its few events go
+  // through the app's statistics.
   await Ol1nLiveOps.init(
     LiveOpsConfig(
       app: liveOpsApp,
-      appVersion: (await PackageInfo.fromPlatform()).version,
+      appVersion: version,
       appStoreId: appStoreId,
       store: FileLiveOpsStore(File('${support.path}/meta/liveops.json')),
       kids: liveOpsKids,
+      meter: Telemetry.track,
     ),
   );
   // Purchases the store finishes later (also after a restart) open their packs; the packs live in meta.json.
@@ -84,6 +94,7 @@ class NaprotiApp extends StatelessWidget {
       ),
       pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
           PageRouteBuilder<T>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
+      navigatorObservers: [NaprotiNavigatorObserver(naprotiTelemetry)],
       home: Builder(
         builder: (context) => HomeScreen(
           tuning: defaultTuning,
@@ -92,9 +103,12 @@ class NaprotiApp extends StatelessWidget {
           launcher: launcher,
           onUnlock: (ctx, pack) async {
             final owned = (meta.state.unlocked, meta.state.packs.length);
-            Ol1nLiveOps.paywallView();
+            // With everything bought the page is only restore, rating and statistics: no offer.
+            final offer = !meta.state.unlocked;
+            if (offer) Ol1nLiveOps.paywallView();
             await Navigator.of(ctx).push(
               PageRouteBuilder<void>(
+                settings: const RouteSettings(name: '/shop'),
                 pageBuilder: (c, _, _) => ShopScreen(
                   tuning: defaultTuning,
                   locale: locale,
@@ -112,12 +126,16 @@ class NaprotiApp extends StatelessWidget {
               ),
             );
             // Left without buying: no review prompt for a while.
-            if (owned == (meta.state.unlocked, meta.state.packs.length)) Ol1nLiveOps.paywallClosed();
+            if (offer && owned == (meta.state.unlocked, meta.state.packs.length)) Ol1nLiveOps.paywallClosed();
           },
-          onGallery: () => Navigator.of(context).push(
-            PageRouteBuilder<void>(
-              pageBuilder: (_, _, _) =>
-                  Gallery(tuning: defaultTuning, locale: locale, sound: launcher.sound, launcher: launcher),
+          // The Galerie plays games too: no network while it is open (R9).
+          onGallery: () => naprotiTelemetry.holdWhile(
+            Navigator.of(context).push(
+              PageRouteBuilder<void>(
+                settings: const RouteSettings(name: '/gallery'),
+                pageBuilder: (_, _, _) =>
+                    Gallery(tuning: defaultTuning, locale: locale, sound: launcher.sound, launcher: launcher),
+              ),
             ),
           ),
         ),

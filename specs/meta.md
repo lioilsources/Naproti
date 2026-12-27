@@ -1,8 +1,9 @@
 # Meta: domov, profily, album, turnaj, odemčení, hodnocení, brána
 
-**version: 5** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
+**version: 6** · plán: NAPROTI_PLAN 13, 15 (M7), R9–R11 · rozpis `plans/M7_META.md` · kód `packages/meta_kit`, `app/`
 
-Všechno v tomhle souboru žije jen v zařízení. Nic se neodesílá, nic nepotřebuje účet ani síť (R9, R10).
+Všechno v tomhle souboru žije jen v zařízení a nic nepotřebuje účet ani síť (R9, R10). Jediné, co odchází, jsou
+anonymní statistiky (kap. Anonymní měření); nic z profilů v nich není.
 
 ## Domov
 
@@ -81,7 +82,8 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   (`assets/shop/worlds/<svět>.webp`); chybějící ukázku kreslí kód. Koupený balíček ukazuje „Vaše“. Stavy:
   nedostupný obchod, čeká na schválení (Ask to Buy), nepovedlo se, děkujeme.
 - Zamčená hra nebo svět se v domově ukáže se zámkem (`Glyph.lock`); ťuknutí otevře obchod u jeho balíčku a hra
-  se nespustí. Mezi kategoriemi je dlaždice Obchod (`Glyph.bag`), dokud není koupeno vše. Před nákupem žádná
+  se nespustí. Mezi kategoriemi je dlaždice Obchod (`Glyph.bag`), i když je koupeno vše (obnovení, hodnocení
+  a vypínač statistik jsou tam). Před nákupem žádná
   brána není (appka není v dětských programech obchodů). Turnaj losuje jen z odemčených her. Galerie hraje
   všechno, proto je za bránou.
 
@@ -94,10 +96,25 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   `happyMoment`. Galerie se nepočítá.
 - Nativní dialog obchodu se po hře občas ukáže sám (`liveOpsKids = false`, Ol1n 20. 12. 2026; appka není
   v dětských programech obchodů). Kdy, rozhoduje jen balíček: aspoň 3 aktivní dny a 5 her, 2 dny od instalace,
-  nejvýš jednou za 120 dní a třikrát za rok. Nic se neměří a nic se neodesílá; stav balíčku je v `meta/liveops.json` vedle `meta.json`.
-- Obchod zavřený bez nákupu = `paywallClosed` (žádost nejdřív za 10 minut).
+  nejvýš jednou za 120 dní a třikrát za rok. Stav balíčku je v `meta/liveops.json` vedle `meta.json`; jeho
+  události (`core_action`, `paywall_view`, `review_requested`, `store_review_link`) jdou přes anonymní měření.
+- Obchod zavřený bez nákupu = `paywallClosed` (žádost nejdřív za 10 minut). Se vším koupeným obchod nic nenabízí:
+  `paywallView` ani `paywallClosed` se nevolá.
 - Řádek „Ohodnotit appku“ pod obnovením nákupu na stránce obchodu: za rodičovskou bránou otevře stránku appky
   v obchodě, nikdy dialog. Vlastní hvězdičkový dialog, předotázka ani odměna za hodnocení nejsou dovolené.
+
+## Anonymní měření
+
+Anonymní statistiky přes `ol1n_telemetry` (Ol1n 27. 12. 2026: každá živá appka; Naproti není dětská appka,
+Ol1n 17. 12. 2026). Slovník událostí `docs/telemetry.md`, kód `app/lib/src/telemetry.dart`.
+
+- Bez trvalého identifikátoru, jen výčty, pásma a čísla; nic o profilech (avatar, barva, statistiky, album).
+- **Během hry se nic neodesílá (R9):** dokud je hra na stole nebo otevřená Galerie, dávky čekají ve frontě
+  (`HoldDuringPlaySink`) a odejdou po odchodu od stolu.
+- Bez `TELEMETRY_KEY` a `TELEMETRY_HOST` se nic nezaznamená ani neodešle a vypínač se neukáže.
+- Vypínač je poslední řádek stránky obchodu („Anonymní statistiky: zapnuté / vypnuté“, bez brány); vypnutí hned
+  smaže čekající záznamy. Výchozí stav zapnuto.
+- Fronta a pár hodnot balíčku: `<app support>/telemetry/`. `days_band: pre`, když `meta.json` existoval dřív.
 
 ## Rodičovská brána
 

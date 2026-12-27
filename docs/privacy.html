@@ -27,12 +27,14 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="sub">Last updated: December 9, 2026</p>
+  <p class="sub">Last updated: December 27, 2026</p>
 
   <h2>Overview</h2>
   <p>
     Naproti (<code>com.ol1n.naproti</code>) is a game for two players at one table, made for children and their
-    parents. It does not collect, send or share any personal information.
+    parents. It does not collect, send or share any personal information. To learn which games are played and
+    where the app fails, it sends anonymous usage statistics, described below, which you can turn off at any
+    time.
   </p>
 
   <h2>What stays on the device</h2>
@@ -45,15 +47,65 @@
   <ul>
     <li>no names, e-mail addresses, phone numbers or photos</li>
     <li>no location</li>
-    <li>no device identifiers or advertising ID</li>
-    <li>no analytics, crash reports or telemetry</li>
+    <li>no device identifiers, advertising ID or exact device model</li>
+    <li>nothing about the player profiles: no picture, colour, statistics or album</li>
+    <li>no crash reports</li>
   </ul>
+
+  <h2>Anonymous usage statistics</h2>
+  <p>
+    <strong>What is sent.</strong> Short records of moments in the app: the app was opened or went to the
+    background, which screen was shown and for how many seconds, which game and world were set on the table,
+    whether the guide played, how many games were played to the end and which seat won (seat A, seat B or a
+    draw), that the table was left, that a feature was used for the first time in a session (for example the
+    album, the rule cards or a tournament), that a locked game or world was tapped, that the shop was opened, that
+    a purchase or a world download started and how it ended, that the review prompt was offered, and that an error
+    state was shown (its type only). Each record also carries the app version, platform (iOS or Android), app
+    language, whether it is a tester build, and coarse bands: roughly how many times the app has been used on
+    this device (1, 2, 3–5, 6–10, 11+), roughly how many days ago that began (0, 1, 2–6, 7–29, 30+), and whether
+    this is the first opening of the day, week or month. The full list is published in the app's source
+    repository (<code>docs/telemetry.md</code>).
+  </p>
+  <p>
+    <strong>Never about the players.</strong> The statistics contain nothing about who plays: no profile picture or
+    colour, no name (the app has none), no statistics or stickers of a profile, nothing typed.
+  </p>
+  <p>
+    <strong>Why.</strong> To see what new players do after the first launch, which games and worlds are played,
+    whether games are balanced, and where buying or downloading fails, so we can fix it.
+  </p>
+  <p>
+    <strong>No identifiers.</strong> The statistics contain no name, no email, no account, no device or
+    advertising identifier and no exact device model. Each session gets a random number that exists only while the
+    app runs, so two sessions cannot be linked to each other or to anyone. The statistics are not used for
+    advertising or tracking and are not sold.
+  </p>
+  <p>
+    <strong>Who receives them, and where.</strong> The statistics are received and stored by the developer on our
+    own server in the EU (Czech Republic). No one else receives them. Sending them, like any internet connection,
+    reveals the device's IP address to our server; it is used only to work out the country and is not stored or
+    logged. The country is the only location information kept.
+  </p>
+  <p>
+    <strong>How long.</strong> Statistics are kept for 12 months and then deleted.
+  </p>
+  <p>
+    <strong>Never during a game.</strong> Nothing is sent while a game is on the table. Without a connection, up to
+    500 recent records wait on the device and are sent later; older ones are discarded.
+  </p>
+  <p>
+    <strong>How to turn them off.</strong> Open the shop (the bag tile among the kinds of games) and tap
+    <em>Anonymous statistics: on</em> at the bottom of the page (the label is translated into the app's language).
+    This takes effect immediately: records waiting on the device are deleted and nothing more is sent, until you
+    turn it back on.
+  </p>
 
   <h2>Network</h2>
   <p>
-    Games never use the network. The app goes online only when a grown-up asks for it: to download the art of a
-    world or a voice pack from GitHub (github.com), and to talk to the App Store or Google Play about the
-    purchase. Like any web request, GitHub sees the device's IP address; nothing else is sent.
+    Games never use the network. Outside a game the app sends the anonymous statistics above to our server. It
+    also goes online when a grown-up asks for it: to download the art of a world or a voice pack from GitHub
+    (github.com), and to talk to the App Store or Google Play about the purchase. Like any web request, GitHub sees
+    the device's IP address; nothing else is sent to it.
   </p>
 
   <h2>Purchases</h2>
@@ -63,7 +115,10 @@
   </p>
 
   <h2>Third parties</h2>
-  <p>No advertising, analytics or tracking SDKs are in the app. There is no chat and no account.</p>
+  <p>
+    No third-party advertising, analytics or tracking SDKs are in the app; the anonymous statistics go only to our
+    own server. There is no chat and no account.
+  </p>
 
   <h2>Contact</h2>
   <p><a href="mailto:business@olin.now">business@olin.now</a></p>
@@ -72,9 +127,15 @@
     <h2>Česky</h2>
     <p>
       Naproti nesbírá, neodesílá ani nesdílí žádné osobní údaje. Profily hráčů (obrázek a barva, bez jména),
-      statistiky, album nálepek a stav nákupu zůstávají jen v zařízení. Hry síť nepoužívají; appka jde online jen
-      na pokyn dospělého: stáhnout grafiku světa nebo hlas z GitHubu a vyřídit nákup přes App Store nebo Google Play.
-      Žádné reklamy, analytika, sledování, účty ani chat. Nákupy vyřizuje App Store nebo Google Play, odkazy ven jsou za rodičovskou bránou.
+      jejich statistiky, album nálepek a stav nákupu zůstávají jen v zařízení. Mimo hru appka posílá na náš server
+      v EU anonymní statistiky používání: které obrazovky, hry a světy se otevřely, jak hra skončila, jak dopadl
+      nákup nebo stažení světa a jaké chyby se ukázaly, s verzí appky, platformou, jazykem a hrubými pásmy (kolikáté
+      spuštění, kolik dní od začátku). Nikdy nic o hráčích, žádné jméno, identifikátor zařízení ani reklamní ID;
+      relace má jen náhodné číslo v paměti. Data uchováváme 12 měsíců, nikomu je nedáváme a nepoužíváme k reklamě ani
+      sledování. Vypnout je jde v obchodě (dlaždice s taškou) tlačítkem „Anonymní statistiky“ dole na stránce;
+      vypnutí hned smaže i čekající záznamy. Během hry se nic neodesílá. Jinak jde appka online jen na pokyn
+      dospělého: stáhnout grafiku světa nebo hlas z GitHubu a vyřídit nákup přes App Store nebo Google Play.
+      Žádné reklamy, účty ani chat. Nákupy vyřizuje App Store nebo Google Play, odkazy ven jsou za rodičovskou bránou.
       Kontakt: <a href="mailto:business@olin.now">business@olin.now</a>.
     </p>
   </div>

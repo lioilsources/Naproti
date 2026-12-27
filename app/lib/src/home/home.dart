@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:meta_kit/meta_kit.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_api/table_api.dart' show Seat;
@@ -13,6 +14,7 @@ import '../launcher.dart';
 import '../liveops.dart';
 import '../rules.dart';
 import '../shop/packs.dart';
+import '../telemetry.dart';
 import 'album.dart';
 import 'avatar.dart';
 import 'parental_gate.dart';
@@ -82,6 +84,9 @@ class HomeScreen extends StatefulWidget {
 
 class HomeScreenState extends State<HomeScreen> {
   _Step _step = _Step.players;
+
+  /// The step last reported as a screen (docs/telemetry.md).
+  _Step _reported = _Step.players;
   Player? _a, _b;
   EngineId? _engine;
   GameId? _game;
@@ -125,8 +130,13 @@ class HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _push(Widget Function(BuildContext) page) =>
-      Navigator.of(context).push(PageRouteBuilder<void>(pageBuilder: (context, _, _) => page(context)));
+  /// Pushes a page; [name] is its route name, reported as a screen (`screenRoutes`).
+  Future<void> _push(String name, Widget Function(BuildContext) page) => Navigator.of(context).push(
+    PageRouteBuilder<void>(
+      settings: RouteSettings(name: name),
+      pageBuilder: (context, _, _) => page(context),
+    ),
+  );
 
   // ---------- players
 
@@ -139,6 +149,7 @@ class HomeScreenState extends State<HomeScreen> {
   });
 
   void _editProfile([Profile? profile]) => _push(
+    '/profile',
     (ctx) => ProfileEditor(
       tuning: widget.tuning,
       locale: widget.locale,
@@ -146,6 +157,7 @@ class HomeScreenState extends State<HomeScreen> {
       profile: profile,
       onCancel: () => Navigator.of(ctx).pop(),
       onSave: (avatar, color) async {
+        if (profile == null) Telemetry.feature('profile_add');
         await widget.meta.update(
           (s) => profile == null
               ? s.addProfile(avatar, color)
@@ -275,7 +287,8 @@ class HomeScreenState extends State<HomeScreen> {
       glyph: Glyph.cup,
       onTap: () => setState(() => _step = _Step.tournament),
     ),
-    if (widget.onUnlock != null && !_meta.unlocked)
+    // Also with everything bought: restore, rating and the statistics switch live there.
+    if (widget.onUnlock != null)
       _Tile(key: const ValueKey('shop'), label: t(MessageKey.shopOpen), glyph: Glyph.bag, onTap: _openShop),
   ]);
 
@@ -285,6 +298,7 @@ class HomeScreenState extends State<HomeScreen> {
   ];
 
   void _startTournament() => setState(() {
+    Telemetry.feature('tournament');
     _tour = Tournament.draw(
       seed: _random.nextInt(1 << 31),
       pool: _tourPool,
@@ -306,6 +320,7 @@ class HomeScreenState extends State<HomeScreen> {
 
   /// A locked game or world opens the shop at its pack; the shop itself from the categories opens at the top.
   Future<void> _openShop([String? pack]) async {
+    if (pack != null) Telemetry.lockedTap(pack);
     await widget.onUnlock?.call(context, pack);
     if (mounted) setState(() {});
   }
@@ -369,12 +384,15 @@ class HomeScreenState extends State<HomeScreen> {
   void _openRules() {
     final game = _game;
     if (game == null) return;
+    Telemetry.feature('rules');
     _push(
+      '/rules',
       (ctx) => RulesScreen(
         game: game,
         locale: widget.locale,
         onBack: () => Navigator.of(ctx).pop(),
         onLesson: () {
+          Telemetry.feature('lesson');
           Navigator.of(ctx).pop();
           _launch(game, _meta.lastWorld ?? WorldId.farma, lesson: true);
         },
@@ -394,10 +412,12 @@ class HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     final seats = {'a': _profileOf(_a), 'b': _profileOf(_b)};
     final learners = [for (final id in seats.values) ?id];
+    final vsGuide = _b is GuidePlayer;
+    final tutorial = lesson || learners.isEmpty || learners.any((id) => !_meta.medals(id).contains(game));
     final setup = TableSetup(
       tuning: widget.tuning,
       locale: widget.locale,
-      mode: _b is GuidePlayer ? SeatMode.solo : SeatMode.naproti,
+      mode: vsGuide ? SeatMode.solo : SeatMode.naproti,
       seed: _random.nextInt(1 << 31),
       aiLevel: widget.tuning.meta.aiLevel,
       world: world,
@@ -406,13 +426,14 @@ class HomeScreenState extends State<HomeScreen> {
       noSwing: MediaQuery.of(context).disableAnimations,
       guideArt: widget.launcher.guideArt,
       // The guide teaches a game until every profile at the table has its medal (guests always learn).
-      tutorial: lesson || learners.isEmpty || learners.any((id) => !_meta.medals(id).contains(game)),
+      tutorial: tutorial,
       onFinished: (winner) {
         if (tournament != null && tournament.current == game) {
           tournament.record(winner?.name ?? 'draw');
           if (mounted) setState(() {});
         }
         widget.meta.update((s) => s.recordGame(game: game, world: world, seats: seats, winner: winner?.name ?? 'draw'));
+        naprotiTelemetry.gameFinished(winner?.name, vsGuide: vsGuide);
         gameFinished();
       },
       onTutorialDone: () => widget.meta.update((s) {
@@ -421,29 +442,49 @@ class HomeScreenState extends State<HomeScreen> {
         }
       }),
       // The cards face the player who asked.
-      onRules: (seat) => _push(
-        (ctx) => RotatedBox(
-          quarterTurns: seat == Seat.b && _b is! GuidePlayer ? 2 : 0,
-          child: RulesScreen(game: game, locale: widget.locale, onBack: () => Navigator.of(ctx).pop()),
-        ),
-      ),
+      onRules: (seat) {
+        Telemetry.feature('rules_in_game');
+        _push(
+          '/rules',
+          (ctx) => RotatedBox(
+            quarterTurns: seat == Seat.b && _b is! GuidePlayer ? 2 : 0,
+            child: RulesScreen(game: game, locale: widget.locale, onBack: () => Navigator.of(ctx).pop()),
+          ),
+        );
+      },
     );
-    _push((ctx) => playableGames[game]!(setup, () => Navigator.of(ctx).pop(), skin));
+    naprotiTelemetry.tableOpened(
+      game: game,
+      world: world,
+      vsGuide: vsGuide,
+      from: lesson ? GameFrom.lesson : (tournament != null ? GameFrom.tournament : GameFrom.home),
+      tutorial: tutorial,
+      profiles: learners.length,
+    );
+    // No network while the game is on the table (R9); the statistics wait in the queue.
+    await naprotiTelemetry.holdWhile(
+      _push(gameRoute, (ctx) => playableGames[game]!(setup, () => Navigator.of(ctx).pop(), skin)),
+    );
+    naprotiTelemetry.tableClosed();
   }
 
   static int? _profileOf(Player? p) => p is ProfilePlayer ? p.id : null;
 
-  void _openAlbum() => _push(
-    (ctx) => AlbumScreen(
-      tuning: widget.tuning,
-      locale: widget.locale,
-      meta: _meta,
-      avatars: _avatars,
-      guideArt: widget.launcher.guideArt,
-      profile: _profileOf(_a),
-      onBack: () => Navigator.of(ctx).pop(),
-    ),
-  );
+  void _openAlbum() {
+    Telemetry.feature('album');
+    _push(
+      '/album',
+      (ctx) => AlbumScreen(
+        tuning: widget.tuning,
+        locale: widget.locale,
+        meta: _meta,
+        avatars: _avatars,
+        guideArt: widget.launcher.guideArt,
+        profile: _profileOf(_a),
+        onBack: () => Navigator.of(ctx).pop(),
+      ),
+    );
+  }
 
   void _free(int seat) => setState(() {
     if (seat == 0) _a = _b is GuidePlayer ? null : _b;
@@ -459,8 +500,16 @@ class HomeScreenState extends State<HomeScreen> {
     }
   });
 
+  /// Home steps are screens too (docs/telemetry.md); only the step on top is reported.
+  void _reportStep() {
+    if (_step == _reported || ModalRoute.of(context)?.isCurrent == false) return;
+    _reported = _step;
+    naprotiTelemetry.homeStep(homeSteps[_step.index]);
+  }
+
   @override
   Widget build(BuildContext context) {
+    _reportStep();
     final pad = MediaQuery.of(context).padding;
     return ColoredBox(
       color: const Color(Tokens.colorUiBackground),

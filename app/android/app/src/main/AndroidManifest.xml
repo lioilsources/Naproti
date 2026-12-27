@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- World and voice downloads, purchases and anonymous statistics (docs/telemetry.md). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Naproti"
         android:name="${applicationName}"

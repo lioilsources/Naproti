@@ -51,6 +51,7 @@ Gate před pushem: všechny řádky výše kromě `flutter run`.
 - Dotyk přes `SeatPointerRouter` (surové `Listener` události), ne `GestureDetector` na stole.
 - Převzaté z GTT se mění jen přes `naproti vendor`; `specs/games/*.gtt.md` a `vectors/gtt/` needitovat. GTT se odsud nemění.
 - Žádné LLM za běhu, žádná síť při hře, žádné reklamy ani sledování (R9, R10). Nic o peníze (R11).
+  Výjimka: anonymní statistiky `ol1n_telemetry` (Ol1n 27. 12. 2026), mimo hru, vypínač v obchodě (`docs/telemetry.md`).
 - Obecné názvy her; chráněná jména her a studií nikde v produktu (R13).
 - Nástroje v Go, žádný bash (R14).
 

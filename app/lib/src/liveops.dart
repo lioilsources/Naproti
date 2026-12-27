@@ -16,7 +16,8 @@ const liveOpsKids = false;
 /// The app's main action (specs/meta.md, Hodnocení).
 const coreAction = 'game_finished';
 
-/// The package's few values in one small JSON file next to `meta.json`; never leaves the device.
+/// The package's few values in one small JSON file next to `meta.json`; never leaves the device (its events go
+/// through the app's anonymous statistics, `docs/telemetry.md`).
 class FileLiveOpsStore implements LiveOpsStore {
   FileLiveOpsStore(this.file);
 

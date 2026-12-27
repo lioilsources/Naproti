@@ -11,6 +11,7 @@ import 'package:table_kit/table_kit.dart';
 Future<bool> askParent(BuildContext context, {required Tuning tuning, required String locale, int? seed}) async {
   final ok = await Navigator.of(context).push<bool>(
     PageRouteBuilder<bool>(
+      settings: const RouteSettings(name: '/gate'),
       pageBuilder: (ctx, _, _) => ParentalGateScreen(
         tuning: tuning,
         locale: locale,

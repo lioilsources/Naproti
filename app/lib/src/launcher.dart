@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:skin_kit/skin_kit.dart';
 import 'package:sound_kit/sound_kit.dart';
@@ -74,6 +75,8 @@ class GameLauncher extends ChangeNotifier {
     progress = 0;
     failed = null;
     notifyListeners();
+    final props = {'world': world.id};
+    final flow = Telemetry.flow('download', props, () => props);
     try {
       await for (final p in store.install(world.id)) {
         progress = p;
@@ -81,8 +84,11 @@ class GameLauncher extends ChangeNotifier {
       }
       _skins.forget(world.id);
       installed = (await store.installed()).keys.toSet();
+      flow.end('ok', props);
     } on Object {
       failed = world;
+      flow.end('error', props);
+      Telemetry.errorShown('download_failed');
     }
     busy = null;
     notifyListeners();

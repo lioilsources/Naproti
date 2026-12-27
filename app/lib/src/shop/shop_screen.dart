@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:table_kit/table_kit.dart';
 
@@ -9,7 +10,7 @@ import 'packs.dart';
 import 'shop.dart';
 
 /// The shop (specs/meta.md, Odemčení): everything at the top, then the categories of games with a row of
-/// previews each, then the worlds; restore at the bottom. Prices come from the store. [focus] scrolls to the
+/// previews each, then the worlds; restore, rating and the statistics switch at the bottom. Prices come from the store. [focus] scrolls to the
 /// pack of the locked game or world that opened the page.
 class ShopScreen extends StatefulWidget {
   const ShopScreen({
@@ -92,7 +93,7 @@ class _ShopScreenState extends State<ShopScreen> {
       key: ValueKey('buy-$pack'),
       label: busy ? '…' : t(MessageKey.shopBuy, {'price': _shop.priceOf(pack) ?? '…'}),
       strong: strong,
-      onTap: _shop.canBuy(pack) ? () => _shop.buy(pack) : null,
+      onTap: _shop.canBuy(pack) ? () => _shop.buy(pack, from: widget.focus != null ? 'locked' : 'shop') : null,
     );
   }
 
@@ -131,10 +132,7 @@ class _ShopScreenState extends State<ShopScreen> {
               full,
               key: const ValueKey('all-full-price'),
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(Tokens.colorUiTextMuted),
-                decoration: TextDecoration.lineThrough,
-              ),
+              style: const TextStyle(color: Color(Tokens.colorUiTextMuted), decoration: TextDecoration.lineThrough),
             ),
           _buy(allPack, strong: true),
         ],
@@ -224,7 +222,10 @@ class _ShopScreenState extends State<ShopScreen> {
 
   Widget _heading(MessageKey k) => Padding(
     padding: const EdgeInsets.only(top: Tokens.spaceLg, bottom: Tokens.spaceSm),
-    child: Text(t(k), style: const TextStyle(fontSize: Tokens.fontLg, fontWeight: FontWeight.w800)),
+    child: Text(
+      t(k),
+      style: const TextStyle(fontSize: Tokens.fontLg, fontWeight: FontWeight.w800),
+    ),
   );
 
   @override
@@ -293,6 +294,30 @@ class _ShopScreenState extends State<ShopScreen> {
                             key: const ValueKey('shop-rate'),
                             label: t(MessageKey.shopRate),
                             onTap: widget.onRate,
+                          ),
+                        ],
+                        // Anonymous statistics (docs/telemetry.md): shown only in a build that can send.
+                        // Off wipes the queue at once.
+                        if (Telemetry.isConfigured) ...[
+                          const SizedBox(height: Tokens.spaceSm),
+                          Semantics(
+                            toggled: Telemetry.isEnabled,
+                            child: _Button(
+                              key: const ValueKey('shop-stats'),
+                              label: t(Telemetry.isEnabled ? MessageKey.shopStatsOn : MessageKey.shopStatsOff),
+                              onTap: () async {
+                                await Telemetry.setEnabled(!Telemetry.isEnabled);
+                                _changed();
+                              },
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: Tokens.spaceXs),
+                            child: Text(
+                              t(MessageKey.shopStatsHint),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: Tokens.fontSm, color: Color(Tokens.colorUiTextMuted)),
+                            ),
                           ),
                         ],
                       ],
@@ -366,12 +391,20 @@ class _GamePreview extends StatelessWidget {
                 fallback: Center(
                   child: Padding(
                     padding: const EdgeInsets.all(Tokens.spaceXs),
-                    child: Text(name, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    child: Text(
+                      name,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   ),
                 ),
               ),
               if (free != null)
-                Positioned(top: Tokens.spaceXs, left: Tokens.spaceXs, child: _Chip(label: free!)),
+                Positioned(
+                  top: Tokens.spaceXs,
+                  left: Tokens.spaceXs,
+                  child: _Chip(label: free!),
+                ),
             ],
           ),
         ),
