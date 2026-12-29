@@ -25,7 +25,7 @@ první nabídkou. Pass nemění, co je zdarma.
    (`hasPass` z cache balíčku). Výjimka z R9/R10: síť i pro RevenueCat a Pass API (jen nákup a nárok).
 2. Závislost `ol1n_pass` (git tag `v0.2.1`, `path: ol1n_pass`); lokálně `dependency_overrides` jen mimo commit.
 3. `PassService.instance.init(PassConfig(appSlug: 'naproti', kidsMode: false, …))` v `main` před `runApp`;
-   klíče přes `--dart-define` `RC_IOS_KEY`, `RC_ANDROID_KEY`, `PASS_KEYCHAIN_GROUP`. Bez klíče Pass mlčí
+   klíče přes `--dart-define` `RC_IOS_KEY`, `RC_ANDROID_KEY`, `PASS_KEYCHAIN_GROUP` (v CI `<IOS_TEAM_ID>.com.ol1n.pass` jako u ostatních appek). Bez klíče Pass mlčí
    (karta se neukáže), stejně jako telemetrie bez `TELEMETRY_KEY`.
 4. `Shop`/`unlocks.owns(pack)`: odemčeno = vlastní nákup || `hasPass`; poslouchat `hasPass` (překreslit domov).
 5. `ShopScreen`: karta Passu, odznak, společné obnovení; stavy jako u vlastních nákupů (čeká, nepovedlo se, děkujeme).
