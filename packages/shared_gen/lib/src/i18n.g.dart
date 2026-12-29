@@ -1345,6 +1345,14 @@ enum MessageKey {
   shopFree('shop_free'),
   shopHave('shop_have'),
   shopOpen('shop_open'),
+  shopPassTitle('shop_pass_title'),
+  shopPassBody('shop_pass_body'),
+  shopPassBuy('shop_pass_buy'),
+  shopPassValue('shop_pass_value'),
+  shopPassApps('shop_pass_apps'),
+  shopPassOwned('shop_pass_owned'),
+  shopPassOwnedApps('shop_pass_owned_apps'),
+  shopPassOr('shop_pass_or'),
   ;
 
   const MessageKey(this.key);
@@ -2695,6 +2703,14 @@ const Map<String, Map<String, String>> _messages = {
     'shop_free': 'Zdarma',
     'shop_have': 'Vaše',
     'shop_open': 'Obchod',
+    'shop_pass_title': 'Ol1n Pass',
+    'shop_pass_body': 'Jeden nákup odemkne všechny appky Ol1n, i ty budoucí. Bez předplatného.',
+    'shop_pass_buy': 'Koupit Ol1n Pass za {price}',
+    'shop_pass_value': 'Hodnota všech balíčků dnes: {value} · Ol1n Pass {price}',
+    'shop_pass_apps': 'Odemkne i:',
+    'shop_pass_owned': 'Máš Ol1n Pass. Všechno tady je odemčené.',
+    'shop_pass_owned_apps': 'Odemčeno i v:',
+    'shop_pass_or': 'Nebo všechny appky Ol1n s Ol1n Pass za {price}',
   },
   'en': {
     'appTitle': 'Naproti',
@@ -4037,6 +4053,14 @@ const Map<String, Map<String, String>> _messages = {
     'shop_free': 'Free',
     'shop_have': 'Yours',
     'shop_open': 'Shop',
+    'shop_pass_title': 'Ol1n Pass',
+    'shop_pass_body': 'One purchase opens every Ol1n app, the future ones too. No subscription.',
+    'shop_pass_buy': 'Buy Ol1n Pass for {price}',
+    'shop_pass_value': 'Value of all packs today: {value} · Ol1n Pass {price}',
+    'shop_pass_apps': 'It also opens:',
+    'shop_pass_owned': 'You have the Ol1n Pass. Everything here is open.',
+    'shop_pass_owned_apps': 'Also open in:',
+    'shop_pass_or': 'Or every Ol1n app with the Ol1n Pass for {price}',
   },
 };
 

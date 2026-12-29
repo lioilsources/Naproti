@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:guide_kit/guide_kit.dart';
@@ -58,6 +59,7 @@ class HomeScreen extends StatefulWidget {
     this.onGallery,
     this.random,
     this.onUnlock,
+    this.hasPass,
   });
 
   final Tuning tuning;
@@ -77,6 +79,9 @@ class HomeScreen extends StatefulWidget {
   /// Opens the shop (specs/meta.md, Odemčení) at the pack of a locked game or world, or at the top for null;
   /// null = no store.
   final Future<void> Function(BuildContext context, String? pack)? onUnlock;
+
+  /// The Ol1n Pass is owned: every pack is open (Prompts/02-PASS_PLAN.md); null in a build without the Pass.
+  final ValueListenable<bool>? hasPass;
 
   @override
   State<HomeScreen> createState() => HomeScreenState();
@@ -107,6 +112,7 @@ class HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     widget.launcher.addListener(_changed);
+    widget.hasPass?.addListener(_changed);
     widget.launcher.ensureGuides();
     if (widget.avatars != null) {
       _avatars = widget.avatars!;
@@ -126,6 +132,7 @@ class HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     widget.launcher.removeListener(_changed);
+    widget.hasPass?.removeListener(_changed);
     if (widget.avatars == null) _avatars.dispose();
     super.dispose();
   }
@@ -309,7 +316,8 @@ class HomeScreenState extends State<HomeScreen> {
   });
 
   /// Free games and worlds play without a purchase, bought packs open the rest (specs/meta.md, Odemčení).
-  Unlocks get _unlocks => Unlocks(full: _meta.unlocked, packs: _meta.packs);
+  Unlocks get _unlocks =>
+      Unlocks(full: _meta.unlocked, packs: _meta.packs, pass: widget.hasPass?.value ?? false);
   bool _gameOpen(GameId g) => _unlocks.game(g);
   bool _worldOpen(WorldId w) => _unlocks.world(w);
 

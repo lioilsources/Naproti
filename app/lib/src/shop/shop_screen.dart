@@ -7,9 +7,10 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:table_kit/table_kit.dart';
 
 import 'packs.dart';
+import 'pass.dart';
 import 'shop.dart';
 
-/// The shop (specs/meta.md, Odemčení): everything at the top, then the categories of games with a row of
+/// The shop (specs/meta.md, Odemčení): everything at the top, the Ol1n Pass under it, then the categories of games with a row of
 /// previews each, then the worlds; restore, rating and the statistics switch at the bottom. Prices come from the store. [focus] scrolls to the
 /// pack of the locked game or world that opened the page.
 class ShopScreen extends StatefulWidget {
@@ -94,6 +95,95 @@ class _ShopScreenState extends State<ShopScreen> {
       label: busy ? '…' : t(MessageKey.shopBuy, {'price': _shop.priceOf(pack) ?? '…'}),
       strong: strong,
       onTap: _shop.canBuy(pack) ? () => _shop.buy(pack, from: widget.focus != null ? 'locked' : 'shop') : null,
+    );
+  }
+
+  /// The Ol1n Pass (Prompts/02-PASS_PLAN.md): the offer, or who owns it and where else it opens. Hidden in a
+  /// build without the Pass or before the store answers.
+  Widget _pass() {
+    final p = _shop.pass;
+    if (p == null) return const SizedBox.shrink();
+    final state = p.state.value;
+    final catalog = p.catalog;
+    final names = [
+      for (final a in catalog?.appsWithPass ?? const [])
+        if (a.slug != passSlug) a.name,
+    ];
+    if (_shop.hasPass) {
+      return _Card(
+        key: const ValueKey('pass-owned'),
+        color: const Color(Tokens.colorUiApronActive),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              t(MessageKey.shopPassOwned),
+              style: const TextStyle(fontSize: Tokens.fontLg, fontWeight: FontWeight.w800),
+            ),
+            if (names.isNotEmpty) ...[
+              const SizedBox(height: Tokens.spaceXs),
+              Text('${t(MessageKey.shopPassOwnedApps)} ${names.join(' · ')}'),
+            ],
+          ],
+        ),
+      );
+    }
+    final offer = PassOffer.of(state, catalog);
+    if (offer == null) return const SizedBox.shrink();
+    return _Card(
+      key: const ValueKey('pass-offer'),
+      color: const Color(Tokens.colorUiApron),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            t(MessageKey.shopPassTitle),
+            style: const TextStyle(fontSize: Tokens.fontLg, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: Tokens.spaceXs),
+          Text(t(MessageKey.shopPassBody)),
+          if (offer.apps.isNotEmpty) ...[
+            const SizedBox(height: Tokens.spaceSm),
+            Text(t(MessageKey.shopPassApps), style: const TextStyle(fontWeight: FontWeight.w700)),
+            for (final a in offer.apps)
+              Text(
+                a.unlocks.isEmpty ? a.name : '${a.name} · ${a.unlocks.join(' · ')}',
+                key: ValueKey('pass-app-${a.slug}'),
+              ),
+          ],
+          if (offer.valueUsd != null) ...[
+            const SizedBox(height: Tokens.spaceSm),
+            Text(
+              t(MessageKey.shopPassValue, {'value': offer.valueUsd!, 'price': offer.priceUsd!}),
+              key: const ValueKey('pass-value'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(Tokens.colorUiTextMuted)),
+            ),
+          ],
+          const SizedBox(height: Tokens.spaceSm),
+          _Button(
+            key: const ValueKey('buy-pass'),
+            label: _shop.passBusy ? '…' : t(MessageKey.shopPassBuy, {'price': offer.price}),
+            onTap: _shop.canBuyPass ? _shop.buyPass : null,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Under the pack of a locked game or world: the Pass as the second choice, after the pack itself.
+  Widget _passAlso(String pack) {
+    final p = _shop.pass;
+    if (p == null || pack != widget.focus || _shop.unlocks.owns(pack)) return const SizedBox.shrink();
+    final offer = PassOffer.of(p.state.value, p.catalog);
+    if (offer == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: Tokens.spaceSm),
+      child: _Button(
+        key: ValueKey('pass-also-$pack'),
+        label: t(MessageKey.shopPassOr, {'price': offer.price}),
+        onTap: _shop.canBuyPass ? _shop.buyPass : null,
+      ),
     );
   }
 
@@ -182,6 +272,7 @@ class _ShopScreenState extends State<ShopScreen> {
           ),
           const SizedBox(height: Tokens.spaceSm),
           _buy(pack),
+          _passAlso(pack),
         ],
       ),
     );
@@ -215,6 +306,7 @@ class _ShopScreenState extends State<ShopScreen> {
           Text(t(MessageKey.shopWorldBody), style: const TextStyle(color: Color(Tokens.colorUiTextMuted))),
           const SizedBox(height: Tokens.spaceSm),
           _buy(pack),
+          _passAlso(pack),
         ],
       ),
     );
@@ -236,7 +328,7 @@ class _ShopScreenState extends State<ShopScreen> {
       ShopStatus.unavailable => t(MessageKey.shopUnavailable),
       ShopStatus.failed => t(MessageKey.shopFailed),
       ShopStatus.pending => t(MessageKey.shopPending),
-      _ => s.unlocks.full ? t(MessageKey.shopOwned) : '',
+      _ => s.unlocks.full && !s.hasPass ? t(MessageKey.shopOwned) : '',
     };
     final canRestore = s.status != ShopStatus.busy && s.status != ShopStatus.loading;
     return ColoredBox(
@@ -278,6 +370,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _all(),
+                        _pass(),
                         _heading(MessageKey.shopGames),
                         for (final g in GuideId.values) _category(g),
                         _heading(MessageKey.shopWorlds),

@@ -52,14 +52,20 @@ List<GameMeta> gamesOf(GuideId guide) => [
     if (engineGuide[g.engine] == guide) g,
 ];
 
-/// What is open: the free part, bought packs, or everything.
+/// What is open: the free part, bought packs, or everything (bought here or through the Ol1n Pass).
 class Unlocks {
-  const Unlocks({this.full = false, this.packs = const {}});
+  const Unlocks({this.full = false, this.packs = const {}, this.pass = false});
 
   final bool full;
   final Set<String> packs;
 
-  bool owns(String pack) => full || packs.contains(pack);
+  /// The Ol1n Pass owns every pack (Prompts/02-PASS_PLAN.md); it does not count as a bought pack.
+  final bool pass;
+
+  bool owns(String pack) => full || pass || packs.contains(pack);
+
+  /// The same purchases with or without the Pass.
+  Unlocks withPass(bool on) => on == pass ? this : Unlocks(full: full, packs: packs, pass: on);
 
   bool game(GameId g) {
     final meta = gameCatalog[g]!;

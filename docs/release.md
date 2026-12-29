@@ -39,6 +39,12 @@ nečekalo na dětské schvalování. Hrají ji rodiče s dětmi; rodičovská br
   které je poprvé pošle (první tag po PR s `ol1n_telemetry`), se štítek mění na: **Usage Data** (Product Interaction)
   **+ Diagnostics** (Other Diagnostic Data), účel Analytics, **nepropojené s identitou**, **nepoužité ke sledování**
   (`stores/formulare.md`). Žádné sledování (ATT se neptá).
+- App Privacy s **Ol1n Pass** (`Prompts/02-PASS_PLAN.md`), ve stejném vydání, které Pass poprvé má (build s
+  `RC_IOS_KEY`): navíc **Purchases → Purchase History** a **Identifiers → User ID**, účel App Functionality,
+  **propojené** (anonymní Pass `app_user_id` sdílený appkami Ol1n), nepoužité ke sledování. Contact Info ne.
+  Play Data safety totéž (Purchase history, User IDs), šifrováno při přenosu, smazání na žádost přes
+  `business@olin.now`. Produkt `com.ol1n.pass.lifetime.naproti` jde do review se stejnou verzí; `pass_since`
+  v katalogu Passu nastaví Pass session na její číslo.
 - Dostupnost: 174 zemí, **bez pevninské Číny** (Ol1n 20. 12. 2026). S Čínou Apple verzi odmítl (409): chtěl prohlášení
   Security Assessment a AI Generated or Synthetic Content. Po vyřazení Číny prošla bez nich.
 - První nákupy se k verzi připojí přes API: `reviewSubmissionItems` s relací `inAppPurchaseVersion`.
