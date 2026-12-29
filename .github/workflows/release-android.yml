@@ -66,11 +66,11 @@ jobs:
 
       - name: Build release AAB
         working-directory: app
-        run: flutter build appbundle --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
+        run: flutter build appbundle --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }} --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }} --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=PASS_KEYCHAIN_GROUP=${{ secrets.PASS_KEYCHAIN_GROUP }}
 
       - name: Build release APK
         working-directory: app
-        run: flutter build apk --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
+        run: flutter build apk --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }} --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }} --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=PASS_KEYCHAIN_GROUP=${{ secrets.PASS_KEYCHAIN_GROUP }}
 
       - name: Verify APK signing certificate
         run: |

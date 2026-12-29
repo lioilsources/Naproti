@@ -20,6 +20,7 @@ import 'src/home/home.dart';
 import 'src/home/parental_gate.dart';
 import 'src/launcher.dart';
 import 'src/liveops.dart';
+import 'src/shop/pass.dart';
 import 'src/shop/shop.dart';
 import 'src/shop/packs.dart';
 import 'src/shop/shop_screen.dart';
@@ -51,11 +52,15 @@ Future<void> main() async {
       meter: Telemetry.track,
     ),
   );
+  // The Ol1n Pass (Prompts/02-PASS_PLAN.md): not awaited, the shop shows it once the store answers. A build
+  // without the keys has no Pass.
+  final pass = startPass();
   // Purchases the store finishes later (also after a restart) open their packs; the packs live in meta.json.
   final shop = Shop(
     StoreBackend(),
     unlocks: Unlocks(full: meta.state.unlocked, packs: {...meta.state.packs}),
     onOwned: (pack) => meta.update((s) => pack == allPack ? s.unlocked = true : s.packs.add(pack)),
+    pass: pass,
   )..listen();
   runApp(
     NaprotiApp(
@@ -101,10 +106,11 @@ class NaprotiApp extends StatelessWidget {
           locale: locale,
           meta: meta,
           launcher: launcher,
+          hasPass: shop.pass?.hasPass,
           onUnlock: (ctx, pack) async {
-            final owned = (meta.state.unlocked, meta.state.packs.length);
+            final owned = (meta.state.unlocked, meta.state.packs.length, shop.hasPass);
             // With everything bought the page is only restore, rating and statistics: no offer.
-            final offer = !meta.state.unlocked;
+            final offer = !meta.state.unlocked && !shop.hasPass;
             if (offer) Ol1nLiveOps.paywallView();
             await Navigator.of(ctx).push(
               PageRouteBuilder<void>(
@@ -126,7 +132,7 @@ class NaprotiApp extends StatelessWidget {
               ),
             );
             // Left without buying: no review prompt for a while.
-            if (offer && owned == (meta.state.unlocked, meta.state.packs.length)) Ol1nLiveOps.paywallClosed();
+            if (offer && owned == (meta.state.unlocked, meta.state.packs.length, shop.hasPass)) Ol1nLiveOps.paywallClosed();
           },
           // The Galerie plays games too: no network while it is open (R9).
           onGallery: () => naprotiTelemetry.holdWhile(

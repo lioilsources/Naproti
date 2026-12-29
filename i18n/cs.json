@@ -1338,5 +1338,13 @@
   "shop_pack_skill": "Postřeh a hlavolamy",
   "shop_free": "Zdarma",
   "shop_have": "Vaše",
-  "shop_open": "Obchod"
+  "shop_open": "Obchod",
+  "shop_pass_title": "Ol1n Pass",
+  "shop_pass_body": "Jeden nákup odemkne všechny appky Ol1n, i ty budoucí. Bez předplatného.",
+  "shop_pass_buy": "Koupit Ol1n Pass za {price}",
+  "shop_pass_value": "Hodnota všech balíčků dnes: {value} · Ol1n Pass {price}",
+  "shop_pass_apps": "Odemkne i:",
+  "shop_pass_owned": "Máš Ol1n Pass. Všechno tady je odemčené.",
+  "shop_pass_owned_apps": "Odemčeno i v:",
+  "shop_pass_or": "Nebo všechny appky Ol1n s Ol1n Pass za {price}"
 }

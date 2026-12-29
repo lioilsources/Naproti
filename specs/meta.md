@@ -86,6 +86,19 @@ Pro každý profil a hru: `played`, `won`, `lost`, `draw`. Zapisuje se jen dohra
   a vypínač statistik jsou tam). Před nákupem žádná
   brána není (appka není v dětských programech obchodů). Turnaj losuje jen z odemčených her. Galerie hraje
   všechno, proto je za bránou.
+- **Ol1n Pass** (`Prompts/02-PASS_PLAN.md`, balíček `ol1n_pass`): druhý zdroj nároku. Kdo má Pass, má otevřené
+  všechny balíčky (`Unlocks.pass`); do `meta.json` se nezapisuje a stupně „vše“ nezlevňuje. Nárok drží balíček
+  (RevenueCat, cache v zařízení), takže platí i offline. Build bez klíčů `RC_IOS_KEY` / `RC_ANDROID_KEY` Pass
+  nemá vůbec (`app/lib/src/shop/pass.dart`).
+  - Obchod: karta Passu hned pod „Vše“: cena ze storu (do odpovědi storu cena z katalogu), ostatní appky
+    s Passem z katalogu (ne tahle, ne „brzy“) a „Hodnota všech balíčků dnes: … · Ol1n Pass …“, jen když hodnota
+    převyšuje cenu. U zamčené hry nebo světa je pod tlačítkem jeho balíčku druhá volba „Nebo všechny appky Ol1n
+    s Ol1n Pass“; balíček je vždy první. Do onboardingu Pass nepatří.
+  - S Passem karta ukáže „Máš Ol1n Pass“ a appky, kde je odemčeno i jinde; balíčky mají „Vaše“.
+  - Obnovení nákupů obnoví vlastní balíčky i Pass jedním tlačítkem. Fronta nákupů appky dokončuje jen
+    `com.ol1n.naproti.*`; transakce Passu dokončuje RevenueCat.
+  - Síť: kromě obchodu i RevenueCat a katalog Passu (`olin.now/pass.json`), jen při startu a v obchodě, nikdy
+    kvůli hře (výjimka z R9/R10 jen pro nákup a nárok). Pass na Androidu bez propojení s Google účtem a bez kódu.
 
 ## Hodnocení
 

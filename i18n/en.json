@@ -1338,5 +1338,13 @@
   "shop_pack_skill": "Quick hands and puzzles",
   "shop_free": "Free",
   "shop_have": "Yours",
-  "shop_open": "Shop"
+  "shop_open": "Shop",
+  "shop_pass_title": "Ol1n Pass",
+  "shop_pass_body": "One purchase opens every Ol1n app, the future ones too. No subscription.",
+  "shop_pass_buy": "Buy Ol1n Pass for {price}",
+  "shop_pass_value": "Value of all packs today: {value} · Ol1n Pass {price}",
+  "shop_pass_apps": "It also opens:",
+  "shop_pass_owned": "You have the Ol1n Pass. Everything here is open.",
+  "shop_pass_owned_apps": "Also open in:",
+  "shop_pass_or": "Or every Ol1n app with the Ol1n Pass for {price}"
 }

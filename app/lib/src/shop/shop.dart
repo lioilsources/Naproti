@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:ol1n_pass/ol1n_pass.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import 'packs.dart';
@@ -73,14 +74,26 @@ enum ShopStatus { idle, loading, ready, unavailable, busy, pending, failed }
 
 /// The packs of the shop (specs/meta.md, Odemčení). [onOwned] stores a bought pack in meta.json, so the app
 /// stays unlocked offline; purchases the store finishes later (also after a restart) arrive through [listen].
+/// [pass] is the Ol1n Pass (Prompts/02-PASS_PLAN.md): a second way to own every pack; null in a build without it.
 class Shop extends ChangeNotifier {
-  Shop(this.backend, {required this.unlocks, required this.onOwned});
+  Shop(this.backend, {required Unlocks unlocks, required this.onOwned, this.pass}) : _bought = unlocks {
+    pass?.state.addListener(notifyListeners);
+  }
 
   final ShopBackend backend;
   final ValueChanged<String> onOwned;
+  final PassService? pass;
 
-  /// What is open now; replaced when a pack arrives.
-  Unlocks unlocks;
+  /// Packs bought in this app; replaced when a pack arrives.
+  Unlocks _bought;
+
+  /// What is open now: bought packs, and everything while the Pass is owned.
+  Unlocks get unlocks => _bought.withPass(hasPass);
+
+  bool get hasPass => pass?.hasPass.value ?? false;
+
+  /// The Pass purchase is running (its store sheet is open).
+  bool passBusy = false;
 
   /// Store prices by product id.
   Map<String, String> prices = {};
@@ -109,10 +122,10 @@ class Shop extends ChangeNotifier {
     switch (e.event) {
       case ShopEvent.owned:
         final pack = packOf(e.product)!;
-        if (!unlocks.owns(pack)) {
-          unlocks = pack == allPack
-              ? Unlocks(full: true, packs: unlocks.packs)
-              : Unlocks(full: unlocks.full, packs: {...unlocks.packs, pack});
+        if (!_bought.owns(pack)) {
+          _bought = pack == allPack
+              ? Unlocks(full: true, packs: _bought.packs)
+              : Unlocks(full: _bought.full, packs: {..._bought.packs, pack});
           onOwned(pack);
         }
         if (e.product == buying) _endPurchase('ok');
@@ -163,7 +176,38 @@ class Shop extends ChangeNotifier {
   String? get allFullPrice => prices[productOf(allPack)];
 
   bool canBuy(String pack) =>
-      !unlocks.owns(pack) && priceOf(pack) != null && (status == ShopStatus.ready || status == ShopStatus.failed);
+      !unlocks.owns(pack) &&
+      !passBusy &&
+      priceOf(pack) != null &&
+      (status == ShopStatus.ready || status == ShopStatus.failed);
+
+  /// The Pass can be bought: offered by the store, not owned, nothing else running.
+  bool get canBuyPass =>
+      pass != null &&
+      !hasPass &&
+      !passBusy &&
+      buying == null &&
+      status != ShopStatus.busy &&
+      (pass!.state.value.supported);
+
+  /// Buys the lifetime Pass; RevenueCat finishes its transaction, the app's queue never touches it.
+  Future<void> buyPass() async {
+    final p = pass;
+    if (p == null || !canBuyPass) return;
+    passBusy = true;
+    notifyListeners();
+    try {
+      final r = await p.buyLifetime();
+      passBusy = false;
+      _set(switch (r.status) {
+        PassPurchaseStatus.success || PassPurchaseStatus.cancelled => status == ShopStatus.failed ? ShopStatus.ready : status,
+        PassPurchaseStatus.error => ShopStatus.failed,
+      });
+    } catch (_) {
+      passBusy = false;
+      _set(ShopStatus.failed);
+    }
+  }
 
   /// Buys [pack]; [from] says how the page was opened: `locked` (a locked game or world) or `shop`.
   Future<void> buy(String pack, {String from = 'shop'}) async {
@@ -188,17 +232,22 @@ class Shop extends ChangeNotifier {
     Telemetry.feature('restore');
     listen();
     _set(ShopStatus.busy);
+    // One button restores both: the app's packs and the Ol1n Pass (App Review wants a single restore).
+    final pass = this.pass?.restore().then((_) {}, onError: (Object _) {});
     try {
       await backend.restore();
+      await pass;
       // Nothing to restore leaves the page as it was.
       if (status == ShopStatus.busy) _set(ShopStatus.ready);
     } catch (_) {
+      await pass;
       _set(ShopStatus.failed);
     }
   }
 
   @override
   void dispose() {
+    pass?.state.removeListener(notifyListeners);
     _sub?.cancel();
     super.dispose();
   }
