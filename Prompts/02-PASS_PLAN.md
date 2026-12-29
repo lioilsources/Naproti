@@ -38,8 +38,13 @@ první nabídkou. Pass nemění, co je zdarma.
    `docs/telemetry.md` popíše (změna privacy).
 
 ## Obchody a soukromí
-- App Privacy a `docs/privacy.html`: RevenueCat přidává **Purchases** a **Identifiers** (anonymní
-  `app_user_id`), propojené se zařízením, nesledování. Mění se ve stejném vydání jako Pass (`docs/release.md`).
+- App Privacy (domluveno s Pass session 29. 12.), mění se ve stejném vydání jako Pass (`docs/release.md`):
+  - **Purchases → Purchase History**: účel App Functionality, propojeno s uživatelem ano (anonymní Pass
+    `app_user_id` sdílený appkami Ol1n), sledování ne.
+  - **Identifiers → User ID**: totéž.
+  - Contact Info / Email ne: `linkGoogleAccount` vlastní UI nepoužívá na iOS ani na Androidu.
+  - Data safety v Play: totéž, šifrováno při přenosu, smazání na žádost přes `business@olin.now`.
+- `docs/privacy.html`: RevenueCat jako zpracovatel nákupů a anonymní ID sdílené mezi appkami Ol1n kvůli Passu.
 - Review screenshot IAP Passu: MacBook ze simulátoru (karta Passu v obchodě).
 - `pass_since` v `Pass/catalog/apps.json` nastaví Pass session na verzi poslanou do review; číslo jí napsat.
 
