@@ -30,7 +30,12 @@ Stránky jsou v `docs/` (GitHub Pages z `main` `/docs`):
 privacy `https://lioilsources.github.io/Naproti/privacy.html`, support `…/support.html`, úvod `…/index.html`.
 
 Naproti **není dětská appka** (Ol1n 17. 12. 2026): žádná Kids Category, žádný program Families, aby vydání
-nečekalo na dětské schvalování. Hrají ji rodiče s dětmi; rodičovská brána před nákupem není.
+nečekalo na dětské schvalování. Rodičovská brána před nákupem není.
+
+**Google zamítl 0.11.1 23. 12. 2026** (Target Audience: nepřesné cílové publikum). Vyplněno bylo 13+, ale popis na Play
+psal „pro děti i dospělé“ a stránky „pro děti od 5 do 10 let“. Ol1n 2. 1. 2027: zůstává 13+. V listingu, na stránkách
+ani na snímcích proto nesmí být nic, co míří na děti: žádný věk dětí, „kdo ještě nečte“, plyšová zvířátka.
+Texty pro Play jsou ve `store/listing/play-{cs,en}.json`, snímky ve `store/screenshots/play/`.
 
 **App Store Connect**
 - Kategorie: Games → Board, vedlejší Casual (Ol1n 20. 12. 2026, ne Family). Kids Category **ne**.
