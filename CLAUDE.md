@@ -2,7 +2,7 @@
 
 ## Účel
 Mobilní appka (Flutter, iOS a Android) s 50 hrami pro dva na jednom zařízení: telefon nebo tablet leží
-na stole, hráči sedí naproti sobě a každý vidí hru ze svého pohledu. Cílovka 5–10 let a rodič.
+na stole, hráči sedí naproti sobě a každý vidí hru ze svého pohledu. Cílovka 13+ a dospělí, není dětská appka (`docs/release.md`).
 Zadání: `Prompts/00-NAPROTI_PLAN.md` (plán 00 se nemění; přírůstky `01-…`). Postup: `plans/PROGRESS.md`.
 Grafiku vyrábí session @L40S v repu `Naproti-content`; tady jen objednávka, formát a `naproti art qa|pack`.
 
